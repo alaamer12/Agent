@@ -1,260 +1,274 @@
 {
-  "version": 2,
   "skills": {
     "agent-browser": {
-      "source": "vercel-labs/agent-browser",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/agent-browser/SKILL.md",
-      "computedHash": ""
+      "source": "vercel-labs/agent-browser",
+      "sourceType": "github"
     },
     "animation-on-scroll": {
-      "source": "mengto/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "agent-skills/web-design/animation-on-scroll/SKILL.md",
-      "computedHash": ""
+      "source": "mengto/skills",
+      "sourceType": "github"
     },
     "animation-systems": {
-      "source": "mengto/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "agent-skills/web-design/animation-systems/SKILL.md",
-      "computedHash": ""
+      "source": "mengto/skills",
+      "sourceType": "github"
     },
     "animation-vocabulary": {
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/animation-vocabulary/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
     },
     "anti-ai-writing": {
-      "source": "iustinvaliza-del/anti-ai-writing-skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "SKILL.md",
-      "computedHash": ""
+      "source": "iustinvaliza-del/anti-ai-writing-skill",
+      "sourceType": "github"
     },
     "ascii-animation": {
-      "source": "iart-ai/web-animation-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/ascii-animation/SKILL.md",
-      "computedHash": ""
+      "source": "iart-ai/web-animation-skills",
+      "sourceType": "github"
     },
     "authoring-github-workflows": {
-      "source": "dotnet/skills",
-      "sourceType": "github",
+      "computedHash": "40c2593a62798bb4d53e88dc63954f6db7714be59204bc93d9329655254961cd",
       "skillPath": ".agents/skills/authoring-github-workflows/SKILL.md",
-      "computedHash": "40c2593a62798bb4d53e88dc63954f6db7714be59204bc93d9329655254961cd"
+      "source": "dotnet/skills",
+      "sourceType": "github"
+    },
+    "blog": {
+      "commit": "4f9c2cb8fd17f594e868d6c2ce0e8fb2c971f987",
+      "computedHash": "3be06e6c81ce68813cbd4faa91c2545aefa94ab167feeac0162c4fd4b051f304",
+      "skillPath": "skills/blog/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
     },
     "brainstorming": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
+      "computedHash": "7d948b659fa494b6121055f66d6b94133381110a9f2304b8c0187a8e1581cdb0",
       "skillPath": "skills/brainstorming/SKILL.md",
-      "computedHash": "7d948b659fa494b6121055f66d6b94133381110a9f2304b8c0187a8e1581cdb0"
+      "source": "obra/superpowers",
+      "sourceType": "github"
     },
     "breakdown-test": {
-      "source": "github/awesome-copilot",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/breakdown-test/SKILL.md",
-      "computedHash": ""
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
     },
     "caption-animation": {
-      "source": "iart-ai/tiktok-video-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/caption-animation/SKILL.md",
-      "computedHash": ""
+      "source": "iart-ai/tiktok-video-skills",
+      "sourceType": "github"
     },
     "cast": {
-      "source": "athevon/genjutsu",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/cast/SKILL.md",
-      "computedHash": ""
+      "source": "athevon/genjutsu",
+      "sourceType": "github"
     },
     "code-review": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/engineering/code-review/SKILL.md",
-      "computedHash": ""
+      "source": "mattpocock/skills",
+      "sourceType": "github"
     },
     "creative-thinking-for-research": {
-      "source": "orchestra-research/ai-research-skills",
-      "sourceType": "github",
+      "computedHash": "647822185b60d4d2441cbfa8816e8d444df3f00be8615f19a96f0489d66bdff1",
       "skillPath": "21-research-ideation/creative-thinking-for-research/SKILL.md",
-      "computedHash": "647822185b60d4d2441cbfa8816e8d444df3f00be8615f19a96f0489d66bdff1"
+      "source": "orchestra-research/ai-research-skills",
+      "sourceType": "github"
     },
     "design-taste-frontend": {
-      "source": "leonxlnx/taste-skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/taste-skill/SKILL.md",
-      "computedHash": ""
+      "source": "leonxlnx/taste-skill",
+      "sourceType": "github"
     },
     "entrance-animations": {
-      "source": "dylantarre/animation-principles",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/05-by-animation-type/entrance-animations/SKILL.md",
-      "computedHash": ""
+      "source": "dylantarre/animation-principles",
+      "sourceType": "github"
     },
     "find-animation-opportunities": {
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/find-animation-opportunities/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
     },
     "gh-fix-ci": {
-      "source": "openai/skills",
-      "sourceType": "github",
+      "computedHash": "c937071ab3bf10c67ce9ca4152f318de0d9fbb5a24e2652a7e7d5a760bbc31be",
       "skillPath": "skills/.curated/gh-fix-ci/SKILL.md",
-      "computedHash": "c937071ab3bf10c67ce9ca4152f318de0d9fbb5a24e2652a7e7d5a760bbc31be"
+      "source": "openai/skills",
+      "sourceType": "github"
     },
     "godot-gdscript-mastery": {
-      "source": "thedivergentai/game-dev-agentic-skills",
-      "sourceType": "github",
+      "computedHash": "7eb22d05e74b9db4e85e22de06a9fc69e37b7729a6ce374a4675550fa9270665",
       "skillPath": "skills/godot-gdscript-mastery/SKILL.md",
-      "computedHash": "7eb22d05e74b9db4e85e22de06a9fc69e37b7729a6ce374a4675550fa9270665"
+      "source": "thedivergentai/game-dev-agentic-skills",
+      "sourceType": "github"
     },
     "grill-me": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "computedHash": ""
+      "source": "mattpocock/skills",
+      "sourceType": "github"
     },
     "implement": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/engineering/implement/SKILL.md",
-      "computedHash": ""
+      "source": "mattpocock/skills",
+      "sourceType": "github"
     },
     "ios-design": {
-      "source": "uizze.sh",
-      "sourceUrl": "https://uizze.sh/",
-      "sourceType": "well-known",
       "computedHash": "bf6f8ac938352d92b8a1150f069c7c0a8ae4d9e18feccacc81862e2e7c72ebdb",
+      "source": "uizze.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://uizze.sh/",
       "wellKnownDigest": "sha256:ae3d720aa60c1655c3dae48bc07c448527e367ab24ed829020ba0a5f6268b691"
     },
     "page-transition-animation": {
-      "source": "iart-ai/web-animation-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/page-transition-animation/SKILL.md",
-      "computedHash": ""
+      "source": "iart-ai/web-animation-skills",
+      "sourceType": "github"
     },
     "pdf": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/pdf/SKILL.md",
-      "computedHash": ""
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "pocketbase": {
+      "commit": "b895117edbc3ff4f08b613277e4ece39dffc8e54",
+      "computedHash": "0c093ea5e53d9ce7fd664a6a4a2af5ac39db6f04c1adeca5529d04852f9feebf",
+      "skillPath": "skills/pocketbase/SKILL.md",
+      "source": "ikumasudo/pocketbase-skill",
+      "sourceType": "github"
+    },
+    "pocketbase-best-practices": {
+      "commit": "6565fa03a8356bfc3127b1e7d086787a19e71813",
+      "computedHash": "7ad21bddba59c2c3ad9bb882b10af77607b8681e50efa75d7846de5c9fe06fee",
+      "skillPath": "skills/pocketbase-best-practices/SKILL.md",
+      "source": "greendesertsnow/pocketbase-skills",
+      "sourceType": "github"
     },
     "programmatic-seo": {
-      "source": "coreyhaines31/marketingskills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/programmatic-seo/SKILL.md",
-      "computedHash": ""
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
     },
     "refactor": {
-      "source": "github/awesome-copilot",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/refactor/SKILL.md",
-      "computedHash": ""
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
     },
     "refactoring-patterns": {
-      "source": "wondelai/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "refactoring-patterns/SKILL.md",
-      "computedHash": ""
+      "source": "wondelai/skills",
+      "sourceType": "github"
     },
     "review-animations": {
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/review-animations/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
     },
     "safe-debug": {
-      "source": "lllllllama/rigorpilot-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/safe-debug/SKILL.md",
-      "computedHash": ""
+      "source": "lllllllama/rigorpilot-skills",
+      "sourceType": "github"
     },
     "seo-audit": {
-      "source": "coreyhaines31/marketingskills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/seo-audit/SKILL.md",
-      "computedHash": ""
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
     },
     "surprise-me": {
-      "source": "bytedance/deer-flow",
-      "sourceType": "github",
+      "computedHash": "3e945d34ea3e1efef0890a36d7cbf2c70d613b093b22e1aefed6fdaf84958015",
       "skillPath": "skills/public/surprise-me/SKILL.md",
-      "computedHash": "3e945d34ea3e1efef0890a36d7cbf2c70d613b093b22e1aefed6fdaf84958015"
+      "source": "bytedance/deer-flow",
+      "sourceType": "github"
     },
     "systematic-debugging": {
-      "source": "obra/superpowers",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/systematic-debugging/SKILL.md",
-      "computedHash": ""
+      "source": "obra/superpowers",
+      "sourceType": "github"
     },
     "teach": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
+      "computedHash": "31bb3eed09dd2787e290e933def99fbf7d65044a29119c224af47c01404ab228",
       "skillPath": "skills/productivity/teach/SKILL.md",
-      "computedHash": "31bb3eed09dd2787e290e933def99fbf7d65044a29119c224af47c01404ab228"
+      "source": "mattpocock/skills",
+      "sourceType": "github"
     },
     "testing-changes": {
-      "source": "riekelt/principal-engineer",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "plugins/principal-engineer/skills/testing-changes/SKILL.md",
-      "computedHash": ""
+      "source": "riekelt/principal-engineer",
+      "sourceType": "github"
     },
     "ui-animation": {
-      "source": "mblode/agent-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/ui-animation/SKILL.md",
-      "computedHash": ""
+      "source": "mblode/agent-skills",
+      "sourceType": "github"
     },
     "ui-taste": {
-      "source": "uizze.sh",
-      "sourceUrl": "https://uizze.sh/",
-      "sourceType": "well-known",
       "computedHash": "",
+      "source": "uizze.sh",
+      "sourceType": "well-known",
+      "sourceUrl": "https://uizze.sh/",
       "wellKnownDigest": "sha256:f26d607ceb3f3a6fa8c98f8dbcb2b1aeb0392de1953e826bb8893d9e49983bf9"
     },
     "ui-ux-pro-max": {
-      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
-      "computedHash": ""
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
     },
     "watch": {
-      "source": "oxbshw/watch-skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/watch/SKILL.md",
-      "computedHash": ""
+      "source": "oxbshw/watch-skill",
+      "sourceType": "github"
     },
     "watching-videos": {
-      "source": "oxbshw/watch-skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/watching-videos/SKILL.md",
-      "computedHash": ""
+      "source": "oxbshw/watch-skill",
+      "sourceType": "github"
     },
     "web-design-expert": {
-      "source": "curiositech/some_claude_skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": ".claude/skills/web-design-expert/SKILL.md",
-      "computedHash": ""
+      "source": "curiositech/some_claude_skills",
+      "sourceType": "github"
     },
     "whiteboard-animation": {
-      "source": "yangagent/whiteboard-animation-skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/whiteboard-animation/SKILL.md",
-      "computedHash": ""
+      "source": "yangagent/whiteboard-animation-skill",
+      "sourceType": "github"
     },
     "writing-unit-tests": {
-      "source": "riekelt/principal-engineer",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "plugins/principal-engineer/skills/writing-unit-tests/SKILL.md",
-      "computedHash": ""
-    },
-    "blog": {
-      "source": "AgriciDaniel/claude-blog",
-      "commit": "4f9c2cb8fd17f594e868d6c2ce0e8fb2c971f987",
-      "sourceType": "github",
-      "skillPath": "skills/blog/SKILL.md",
-      "computedHash": "3be06e6c81ce68813cbd4faa91c2545aefa94ab167feeac0162c4fd4b051f304"
+      "source": "riekelt/principal-engineer",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

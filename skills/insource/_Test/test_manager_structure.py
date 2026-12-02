@@ -862,6 +862,85 @@ class SkillRemoveTests(ManagerFixture):
         self.assertEqual(result.stdout.count("| three "), 1)
 
 
+class SkillResolutionTests(ManagerFixture):
+    def test_bare_name_reaches_a_nested_registry_skill(self):
+        source = self.skill("Groups/Code/update")
+        self.assertEqual(manager.resolve_skill("update", self.root, self.registry), source.resolve())
+
+    def test_path_tail_reaches_the_same_skill(self):
+        source = self.skill("Groups/Code/update").resolve()
+        for raw in ("Code/update", "Groups/Code/update"):
+            self.assertEqual(manager.resolve_skill(raw, self.root, self.registry), source)
+
+    def test_cwd_skill_wins_over_a_registry_skill_with_the_same_name(self):
+        local = self.skill("update", base=self.root)
+        self.skill("Groups/Code/update")
+        self.assertEqual(manager.resolve_skill("update", self.root, self.registry), local.resolve())
+
+    def test_single_clear_typo_is_repaired(self):
+        source = self.skill("Groups/Code/update")
+        self.assertEqual(manager.resolve_skill("updte", self.root, self.registry), source.resolve())
+        self.assertEqual(manager.resolve_skill("Gropus/Cde/updte", self.root, self.registry),
+                         source.resolve())
+
+    def test_near_tie_is_reported_instead_of_guessed(self):
+        self.skill("Groups/Code/update")
+        self.skill("Groups/Code/updater")
+        with self.assertRaises(manager.ManagerError) as raised:
+            manager.resolve_skill("updte", self.root, self.registry)
+        message = str(raised.exception)
+        self.assertIn("did you mean", message.lower())
+        self.assertIn("update", message)
+        self.assertIn("updater", message)
+
+    def test_conflicting_basenames_are_listed_not_guessed(self):
+        first = self.skill("Groups/A/update")
+        second = self.skill("Groups/B/update")
+        with self.assertRaises(manager.ManagerError) as raised:
+            manager.resolve_skill("update", self.root, self.registry)
+        message = str(raised.exception)
+        self.assertIn("matches 2 skills", message)
+        self.assertIn("A/update", message)
+        self.assertIn("B/update", message)
+        self.assertEqual(manager.resolve_skill("B/update", self.root, self.registry),
+                         second.resolve())
+        self.assertEqual(manager.resolve_skill("Groups/A/update", self.root, self.registry),
+                         first.resolve())
+
+    def test_group_folder_keeps_its_own_explanation(self):
+        self.skill("Groups/Code/update")
+        with self.assertRaises(manager.ManagerError) as raised:
+            manager.resolve_skill("Groups/Code", self.root, self.registry)
+        self.assertIn("organizational group", str(raised.exception))
+
+    def test_unknown_name_with_nothing_close_keeps_the_old_diagnostic(self):
+        with self.assertRaises(manager.ManagerError) as raised:
+            manager.resolve_skill("qwertyuiop", self.root, self.registry)
+        self.assertIn("no skill named 'qwertyuiop'", str(raised.exception))
+
+    def test_install_by_mistyped_name_installs_the_real_skill(self):
+        self.skill("Groups/Code/update")
+        destination = self.root / "project"
+        result = self.cli("skill", "updte", "--into", str(destination))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("assuming 'update'", result.stdout)
+        self.assertTrue((destination / "update").is_dir())
+        self.assertFalse((destination / "updte").exists())
+
+    def test_find_offers_the_close_name(self):
+        self.skill("Groups/Code/update")
+        result = self.cli("find", "updte")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("did you mean update", result.stderr)
+
+    def test_remove_of_a_typo_only_suggests_never_uninstalls(self):
+        self.skill("Groups/Code/update")
+        result = self.cli("skill", "-U", "updte", "--agents", "qoder")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("not installed anywhere", result.stderr)
+        self.assertIn("did you mean update", result.stderr)
+
+
 class AgentsTableTests(ManagerFixture):
     def _table(self) -> dict:
         result = self.cli("agents", "--json")

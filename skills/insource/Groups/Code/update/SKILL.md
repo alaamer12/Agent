@@ -1,6 +1,6 @@
 ---
 name: update
-version: 1.0.2
+version: 1.0.3
 author: Amr
 specialized: none
 description: >-
@@ -13,7 +13,7 @@ description: >-
   string is named. Pins the claim, finds its source of truth, sweeps by exact text, naming
   variants, i18n/locale files in every language, tests, docs, config, SEO/a11y text, and by
   meaning; classifies hits, asks how far to go instead of deciding scope alone, applies, and
-  proves nothing stale remains. Builds a dry-run batch script for wide mechanical edits. Not for
+  proves nothing stale remains. Prefers a token-less dry-run batch script over file-by-file edits whenever a mechanical change touches 3+ files. Not for
   new features; for a true defect, find the root cause first.
 ---
 
@@ -49,7 +49,7 @@ Do not edit anything before step 7. Steps 1-5 are read-only and cheap; do them e
 4. **Implicit sweep.** Ask what *else* states, relies on, quotes, or derives from this claim without matching text: SEO/social metadata, accessibility text, other languages, emails, store listings, FAQs, paraphrases, infrastructure (a proxy limit that contradicts an app limit fails only in production). Walk the catalog in `references/reference-surfaces.md`. For a meaning change walk all of it; for a pure wording change the first four groups plus any surface that quotes the text usually suffice.
 5. **Classify every hit** by the role it plays, then decide update / leave / ask. See `references/classify-and-verify.md`.
 6. **Report and ask. Mandatory unless an exception below applies.** Present counts per bucket with examples, call out the risky items, give a recommendation, and ask one scope question. Use the structured question tool (e.g. `ask_user_input_v0`) so the user answers with one tap; otherwise end with a numbered question. Format in `assets/report-template.md`.
-7. **Apply exactly the chosen scope.** Change the source first, then its dependents, so no intermediate state contradicts itself. Keep each copy faithful to the conventions of the place it lives (structure, markup, placeholders, escaping, units, style). Regenerate derived files. Hand-edit copies that need judgment; use the batch path below when one mechanical edit repeats across many files. If the user chose a narrow scope, do not argue or re-ask; record the skipped items in the summary.
+7. **Apply exactly the chosen scope.** Change the source first, then its dependents, so no intermediate state contradicts itself. Keep each copy faithful to the conventions of the place it lives (structure, markup, placeholders, escaping, units, style). Regenerate derived files. **Default to the token-less batch path below over file-by-file edits** whenever a mechanical edit repeats across 3+ files (it costs zero per-file tokens, avoids tool-call churn, and gives a verifiable dry-run). Reserve file-by-file edits strictly for 1-2 files or copies that need per-file judgment. If the user chose a narrow scope, do not argue or re-ask; record the skipped items in the summary.
 8. **Verify by re-sweeping.** The re-sweep, not your memory of what you edited, is the evidence. Then report. See "Verify" below.
 
 ## Step 5 in short: buckets and decisions
@@ -104,11 +104,15 @@ When the claim also exists in other languages, a translation of the old claim is
 
 If the convention is unclear, ask once rather than guess per file. Details, format-by-format notes, and Arabic/RTL/plural-form guidance are in `references/localization-and-i18n.md`.
 
-## When the edit is mechanical and wide: batch path
+## Prefer batch updates (token-less) over file-by-file edits
 
-If the sweep shows the same transformation repeated across many files (a rename, an import path, a key, a version string, a constant's value; more than a handful), do not hand-edit. Follow `references/batch-update.md`: verify patterns with real counts (they must sum to the total), generate the script from `scripts/batch_update_template.py`, check it with `--dry-run` and a random `--sample`, then **stop and give the user the exact `--apply` command**. Do not apply it yourself.
+**Default to a batch script over file-by-file edits** whenever the approved scope has a mechanical, repeatable transformation across **3 or more files** (a rename, import path, key, version string, URL, constant value, config key, or repeated pattern — or even 2 files with heavy repetition).
 
-Scope the batch with step 5: only mechanical *update* hits go in; *leave*/*ask* files, generated output, and vendored code stay out. Judgment-based copies (rewritten prose, new translations) are edited directly. Skip the batch path for a handful of files. Because you stop before applying, verification happens **after the user runs `--apply`**; offer to run it then.
+Why: file-by-file editing burns input/output tokens linearly on every read/write tool call, is slow, and risks inconsistent misses. A local batch script is **token-less** per file, deterministic, and gives the user a full preview before anything is written. Do not rationalize 4, 8, or 15 mechanical files as "small enough to edit by hand."
+
+Follow `references/batch-update.md`: verify patterns with real counts (they must sum to the total), generate the script from `scripts/batch_update_template.py`, check it with `--dry-run` and a random `--sample`, then **stop and give the user the exact `--apply` command**. Do not apply it yourself.
+
+Scope the batch with step 5: only mechanical *update* hits go in; *leave*/*ask* files, generated output, and vendored code stay out. Reserve file-by-file edits strictly for **1-2 files** or copies that require per-file judgment (rewritten prose, new translations). When a change has both mechanical hits (3+ files) and judgment-based hits, split them: batch the mechanical files and hand-edit only the judgment files. Because you stop before applying, verification happens **after the user runs `--apply`**; offer to run it then.
 
 ## Boundary rule
 
@@ -136,6 +140,7 @@ Finish with the post-change summary from `assets/report-template.md`: scope chos
 ## Anti-patterns
 
 - **Silent minimal edit**: changing the visible string and leaving locales, metadata, tests, docs, and identifiers saying the old thing.
+- **File-by-file churn on mechanical edits**: manually editing 3+ files one by one with repeated read/edit tool calls instead of generating a token-less batch script. If a pattern repeats mechanically across 3+ files, script it—never burn tokens doing repetitive edits by hand.
 - **Silent maximal edit**: replacing every hit without asking; wide search does not license wide editing.
 - **Exact-string-only search**: misses keys, escapes, wrapped lines, plurals, other languages, paraphrases.
 - **Assumption as statement**: deciding contract/scope questions out loud instead of asking them.

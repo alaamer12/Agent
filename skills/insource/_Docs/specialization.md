@@ -22,7 +22,7 @@ description: ...
 
 | Value | Meaning | Examples |
 |---|---|---|
-| `none` | A general skill: a method, posture, or workflow that works across technologies. Polyglot examples inside it do not make it specialized. | `dtb`, `iwts`, `planner`, `update`, `readme-md` |
+| `none` | A general skill: a method, posture, or workflow that works across technologies. Polyglot examples inside it do not make it specialized. | `dtb`, `iwts`, `hypothesis`, `update`, `readme-md` |
 | one technology | The skill's rules only make sense inside that technology. | `scss` → `scss`, `gh` → `github`, `pdf` → `pdf` |
 
 Rules:

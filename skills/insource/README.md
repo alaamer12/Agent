@@ -2,7 +2,7 @@
 
 The inventory skills system of this workshop — a collection of modular Agent Skills developed by **Amr**. Each skill provides specialized domain instructions, operational workflows, patterns, and best practices for agents; [`manager.py`](manager.py) inventories, lints, versions, and installs them.
 
-Total active skills: **123** — 37 standalone at the repository root and the rest organized under 16 topic groups. 29 archived skills are catalogued in [`_Docs/archive.md`](_Docs/archive.md).
+Total active skills: **128** — 41 standalone at the repository root and the rest organized under 16 topic groups. 29 archived skills are catalogued in [`_Docs/archive.md`](_Docs/archive.md).
 
 > **Refactored 2026-11-16.** This README used to carry the whole catalog (≈1,400 lines). It has been refactored into a slim entry point, and almost all of its data now lives in [`_Docs/`](_Docs/index.md) as separate files. Nothing was dropped — every section moved; the catalog data (Quick Index, Skill Details, Archive) was regenerated fresh from the skills on disk. `manager.py lint --readme` follows the split layout and checks these files against the registry.
 
@@ -46,5 +46,7 @@ python manager.py interactive            # arrow-key multi-select checklist: tog
 python manager.py agents --set NAME --skill-dir PATH [--md-path PATH ...]  # register or update an agent; conflicting values error unless --override
 python manager.py agents --remove NAME     # unregister an agent (a seeded default stays unregistered until re-set)
 ```
+
+Skill names match by bare folder name at any depth: `python manager.py skill update` reaches `Groups/Code/update`, and a path tail (`Code/update`) works too. The current folder wins over the registry; when two folders share a name the candidates are listed instead of guessed. A single clear typo (`updte`) is corrected with a printed note, and `find`, `report` and `--remove` print a "did you mean" hint when nothing matches.
 
 To add or move a skill, update the catalog data in `_Docs/` (regenerate or edit `quick-index.md` / `skill-details.md` / `archive.md`), then verify with `lint --strict --readme`.

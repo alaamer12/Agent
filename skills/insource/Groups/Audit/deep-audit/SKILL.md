@@ -1,6 +1,6 @@
 ---
 name: deep-audit
-version: 1.0.2
+version: 1.0.3
 author: Amr
 specialized: none
 description: 'End-to-end self-consistency loop for a project whose artifacts disagree with themselves: fan out read-only census subagents over non-overlapping slices hunting a fixed defect taxonomy (boundary violations, contradictions, invented content, stale markers, terminology drift, duplicate homes), ask the owner the weight-bearing questions in blocking rounds, write the reconciliation plan, then execute it in dependency-ordered WAVES — one atomic commit per wave behind a verification gate, teammate-safe, deviations recorded — and finish with rulebook sync plus a completeness proof. One entry point; modes: census, plan, fix, verify. Use for "deep-audit", "find the contradictions", "reconcile the docs", "organize the waves of reconciling", or when scaffolds exist but content drifted. Discovery-only routes to crosscheck; proof-only to please-verify; orientation to exmaine — deep-audit REMEDIATES.'
@@ -26,7 +26,7 @@ ships a report, not churn.
 | Discover findings with blind orthogonal lenses, report only | `crosscheck` (deep-audit's census may dispatch through it when installed) |
 | Prove whether work is complete/verified, fix nothing | `please-verify` |
 | Orient an agent in an unfamiliar project | `exmaine` |
-| Plan without auditing first | `planner` |
+| Plan without auditing first | `hypothesis` |
 | Audit the corpus, settle owner decisions, reconcile with gates | **deep-audit** |
 
 ## Modes (one entry point)

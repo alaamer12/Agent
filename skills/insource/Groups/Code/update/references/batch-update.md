@@ -1,6 +1,6 @@
-# Batch Update: Reviewable Mechanical Edits Across Many Files
+# Batch Update: Token-Less, Reviewable Mechanical Edits
 
-Merged from the standalone `batch-update` skill. Use it inside `update` whenever one mechanical edit has to be repeated across many files.
+Merged from the standalone `batch-update` skill. **Prefer this over file-by-file edits** inside `update` whenever a mechanical edit repeats across **3 or more files**.
 
 ## Contents
 1. Why this exists
@@ -13,22 +13,24 @@ Merged from the standalone `batch-update` skill. Use it inside `update` whenever
 
 ## 1. Why this exists
 
-Editing many files one by one is slow, easy to get subtly wrong, and gives the user no chance to review before the change is real. Instead, build a small disposable script that performs the edit, let the user preview it (in full and as a random sample), and have **the user** run the final write. The aim is not automation for its own sake; it is making a repetitive change **inspectable** and **controlled** before it becomes hard to undo.
+Editing files one by one with repeated agent tool calls burns input and output tokens linearly with every file, is slow, is easy to get subtly wrong, and gives the user no chance to review before the change is real. Instead, build a small disposable script that performs the edit locally with **zero per-file token cost** (token-less execution), let the user preview it (in full and as a random sample), and have **the user** run the final write. The goal is both **token efficiency** and making repetitive changes **deterministic, inspectable, and controlled** before they become hard to undo.
 
 ## 2. When to use it (and when not)
 
-Use it when the same kind of edit repeats in more files than you would want to review by hand:
+**Default to batch updates** whenever the same mechanical edit repeats across **3 or more files** (or 2+ files with heavy repetition). Do not rationalize 4, 8, or 15 files as "just a handful" or "faster to edit directly" — if the edit is mechanical and touches 3+ files, batch it:
 
 - A file, module, class, or symbol was renamed and other files reference the old name.
 - An import path, config key, environment variable, translation key, or API field changed.
 - A version string, URL, constant value, or product name must change everywhere it appears.
 - A deprecated pattern is replaced with a new one across the codebase or document set.
 
+When a change mixes mechanical hits (3+ files) with judgment-based hits (prose or translations), **split them**: put the mechanical files into the batch script and edit only the judgment files by hand.
+
 Do not use it for:
 
-- A single file or a handful of clearly distinct edits - just make them.
-- Edits that need judgment in every file (rewritten prose, new translations, per-page copy). Nothing mechanical to script; edit by hand with full context.
-- Structured data where a text pattern could corrupt the format. Prefer a format-aware approach (parse and re-serialize, or an `ast`-based rewrite) and still follow the same dry-run/sample/handoff discipline.
+- **1-2 files** with a few straightforward edits — just make them directly.
+- Edits that need per-file judgment (rewritten prose, new translations, per-page copy). Nothing mechanical to script; edit by hand with full context.
+- Structured data where a raw regex could corrupt the format. Prefer a format-aware batch script (parse and re-serialize `json`/`yaml`/`toml`, or an `ast`-based rewrite) and still follow the same dry-run/sample/handoff discipline.
 
 ## 3. How it fits into `update`
 

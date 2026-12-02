@@ -41,6 +41,7 @@ translate + flag for native review / source locale only, pipeline fills the rest
 
 **My recommendation:** <scope>, because <one-line reason>. This is only a
 suggestion.
+**Apply plan:** <if 3+ files are mechanical, state: "Token-less dry-run batch script for the <k> mechanical files (you run `--apply`); direct edits only for <m> judgment-based files." Delete this line if 1-2 files only.>
 ```
 
 ---

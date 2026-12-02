@@ -13,6 +13,13 @@ Commands
 The default command is ``skill``, so ``python manager.py avatar`` and
 ``python manager.py skill avatar`` are equivalent.
 
+Skill names resolve by their bare folder name, no matter how deep the skill
+sits: ``python manager.py skill update`` finds ``Groups/Code/update``. A path
+tail (``Code/update``) also works, the current folder wins over the registry,
+and a name that matches two folders is reported with both instead of guessed.
+A single clear typo (``updte``) is corrected with a printed note; otherwise the
+closest names are offered.
+
 Skills link into each agent's global skill directory by default. ``--into``
 redirects them into a local project instead. ``--hard-copy`` copies instead of
 linking and records a source path plus fingerprints so every later run can
@@ -34,6 +41,7 @@ Examples
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import json
 import os
@@ -53,7 +61,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Literal, Sequence
 from urllib.parse import unquote
 
-__version__ = "2.13.0"
+__version__ = "2.14.0"
 
 # ---------------------------------------------------------------------------
 # optional dependencies
@@ -115,6 +123,14 @@ LINT_RULE_IDS = {
     "skill-length", "argument-hint",
 }
 INITIAL_VERSION = "1.0.0"
+# Typo tolerance for skill names: close enough to act on, never when another
+# name is nearly as plausible. Ratios are difflib.SequenceMatcher values on
+# separator-free lowercase names (see skill_name_key).
+TYPO_AUTOFIX_RATIO = 0.80
+TYPO_AUTOFIX_MARGIN = 0.10
+TYPO_SUGGEST_RATIO = 0.60
+TYPO_SUGGEST_SPREAD = 0.15
+TYPO_SUGGEST_LIMIT = 5
 DB_APP_DIR = "insource-manager"
 DB_FILE_NAME = "manager.db"
 LEGACY_STORE_FILES = {"copies": "manager-copies.json", "lock": "skills-lock.json",
@@ -2249,8 +2265,130 @@ def skill_parent(path: Path, skills: Iterable[Path]) -> Path | None:
     return max(parents, key=lambda parent: len(parent.parts)) if parents else None
 
 
-def diagnose_missing_skill(name: str, cwd: Path, registry_root: Path) -> str:
-    """Provide detailed, actionable diagnostic feedback when a requested skill cannot be resolved."""
+def skill_name_key(name: str) -> str:
+    """Comparison form of a skill name: lowercase alphanumerics only.
+
+    ``scss_modules``, ``SCSS-Modules`` and ``scssmodules`` share one key, so a
+    different separator style is never mistaken for a typo.
+    """
+    return re.sub(r"[^a-z0-9]+", "", name.strip().lower())
+
+
+def _relative_label(path: Path, *roots: Path) -> str:
+    """The shortest readable label for ``path``: root-relative, else absolute."""
+    for root in roots:
+        try:
+            relative = path.relative_to(root)
+        except ValueError:
+            continue
+        if str(relative) not in ("", "."):
+            return relative.as_posix()
+    return path.as_posix()
+
+
+def skill_suffix_matches(raw: str, root: Path) -> list[Path]:
+    """Skills under ``root`` whose path ends with the segments of ``raw``.
+
+    Every one of ``update``, ``Code/update`` and ``Groups/Code/update`` reaches
+    the same skill, so a bare name is enough when it is unique. More than one
+    hit is returned as-is; the caller reports the conflict instead of guessing.
+    """
+    if not raw.strip() or not root.is_dir():
+        return []
+    wanted = [
+        part.lower()
+        for part in re.split(r"[\\/]+", raw.strip())
+        if part not in ("", ".", "..")
+    ]
+    if not wanted:
+        return []
+    hits: list[Path] = []
+    for path in walk_skills(root, prune=False):
+        parts = [part.lower() for part in path.relative_to(root).parts]
+        if parts[-len(wanted):] != wanted:
+            continue
+        if not any(same_path(path, seen) for seen in hits):
+            hits.append(path)
+    return hits
+
+
+@dataclass(frozen=True)
+class SkillSuggestion:
+    """A skill name close to what the user typed."""
+
+    name: str
+    path: Path
+    ratio: float
+
+
+def rank_skill_suggestions(
+    raw: str, cwd: Path, registry_root: Path
+) -> list[SkillSuggestion]:
+    """Plausible skills for a mistyped name, best match first.
+
+    Compares the last path segment (``Groups/Cdoe/update`` -> ``update``)
+    against every skill visible from the CWD and the registry, dropping names
+    that are merely far-fetched and keeping the few near the best match.
+    """
+    leaf = Path(raw.strip()).name or raw.strip()
+    key = skill_name_key(leaf)
+    if not key:
+        return []
+    catalog: dict[str, Path] = {}
+    roots = [cwd] if same_path(cwd, registry_root) else [cwd, registry_root]
+    for root in roots:
+        if not root.is_dir():
+            continue
+        for path in walk_skills(root, prune=False):
+            catalog.setdefault(path.name, path)
+    scored = [
+        SkillSuggestion(
+            name,
+            path,
+            difflib.SequenceMatcher(None, key, skill_name_key(name)).ratio(),
+        )
+        for name, path in catalog.items()
+    ]
+    scored = [item for item in scored if item.ratio >= TYPO_SUGGEST_RATIO]
+    scored.sort(key=lambda item: (-item.ratio, item.name))
+    if not scored:
+        return []
+    floor = scored[0].ratio - TYPO_SUGGEST_SPREAD
+    return [item for item in scored if item.ratio >= floor][:TYPO_SUGGEST_LIMIT]
+
+
+def repair_skill_name(raw: str, cwd: Path, registry_root: Path) -> SkillSuggestion | None:
+    """The single skill a typo almost certainly meant, or None when unsure.
+
+    Auto-repair needs one confident match that is clearly ahead of the runner
+    up; a near-tie is left to the user so a typo never silently installs the
+    wrong skill.
+    """
+    suggestions = rank_skill_suggestions(raw, cwd, registry_root)
+    if not suggestions:
+        return None
+    best = suggestions[0]
+    runner_up = suggestions[1].ratio if len(suggestions) > 1 else 0.0
+    if best.ratio < TYPO_AUTOFIX_RATIO or best.ratio - runner_up < TYPO_AUTOFIX_MARGIN:
+        return None
+    return best
+
+
+def skill_suggestion_hint(raw: str, cwd: Path, registry_root: Path) -> str:
+    """A one-line ``did you mean ...`` hint, or '' when nothing is close."""
+    suggestions = rank_skill_suggestions(raw, cwd, registry_root)
+    if not suggestions:
+        return ""
+    names = ", ".join(item.name for item in suggestions)
+    return f"did you mean {names}?"
+
+
+def explain_missing_skill(name: str, cwd: Path, registry_root: Path) -> str | None:
+    """Why ``name`` is not deployable, when it names something real.
+
+    A group folder, an internal battery module and a folder without a SKILL.md
+    each get a precise explanation; None means the name is simply unknown.
+    """
     roots: list[Path] = []
     for root in (cwd, registry_root):
         if root and root.is_dir() and not any(same_path(root, r) for r in roots):
@@ -2300,31 +2438,81 @@ def diagnose_missing_skill(name: str, cwd: Path, registry_root: Path) -> str:
                         f"Deploy the parent skill instead: 'manager.py skill {skill_path.name}'"
                     )
 
-    # Default fallback
+    # Default fallback: nothing here names a real folder, group or module.
+    return None
+
+
+def diagnose_missing_skill(name: str, cwd: Path, registry_root: Path) -> str:
+    """A detailed explanation for an unresolvable skill name."""
+    reason = explain_missing_skill(name, cwd, registry_root)
+    if reason is not None:
+        return reason
     return f"no skill named '{name}' found in {cwd} or the registry {registry_root}"
 
 
 def resolve_skill(name: str, cwd: Path, registry_root: Path) -> Path:
-    candidate = Path(name).expanduser()
-    if candidate.is_dir() and has_skill(candidate):
-        return candidate.resolve()
+    """Turn a user-typed skill reference into a skill directory.
 
-    local = cwd / name
-    if local.is_dir() and has_skill(local):
-        return local.resolve()
+    A bare name is enough: ``update``, ``Code/update`` and
+    ``Groups/Code/update`` all reach the same skill, with the CWD consulted
+    before the registry. When a name matches more than one folder the
+    candidates are listed instead of guessed. When nothing matches exactly,
+    one unambiguous near-miss (a typo such as ``updte``) is used with a note;
+    otherwise the closest names are offered.
+    """
+    raw = name.strip()
+    if not raw:
+        raise ManagerError("empty skill name")
 
-    matches = [path for path in walk_skills(cwd, prune=False) if path.name == name]
-    if len(matches) == 1:
-        return matches[0].resolve()
-    if len(matches) > 1:
-        listing = "\n  ".join(str(path) for path in matches)
-        raise ManagerError(f"'{name}' is ambiguous under {cwd}:\n  {listing}")
+    typed = Path(raw).expanduser()
+    # Relative references resolve against the caller's CWD, never the process
+    # CWD, so in-process callers see the same result as the CLI.
+    if not typed.is_absolute():
+        typed = cwd / typed
+    if typed.is_dir() and has_skill(typed):
+        return typed.resolve()
 
-    fallback = registry_skills(registry_root).get(name)
-    if fallback is not None:
-        return fallback.resolve()
+    # Exact bare name (or path tail) under the CWD, then the registry.
+    roots = [cwd] if same_path(cwd, registry_root) else [cwd, registry_root]
+    for root in roots:
+        matches = skill_suffix_matches(raw, root)
+        if len(matches) == 1:
+            return matches[0].resolve()
+        if len(matches) > 1:
+            listing = "\n  ".join(
+                _relative_label(path, root, cwd, registry_root) for path in matches
+            )
+            raise ManagerError(
+                f"'{raw}' matches {len(matches)} skills:\n  {listing}\n"
+                f"Pass more of the path (for example 'Groups/Code/update') to pick one."
+            )
 
-    raise ManagerError(diagnose_missing_skill(name, cwd, registry_root))
+    # A real folder that is not deployable (group, battery module, no SKILL.md)
+    # already has a precise explanation; that beats a typo suggestion.
+    reason = explain_missing_skill(raw, cwd, registry_root)
+    if reason is not None:
+        raise ManagerError(reason)
+
+    repaired = repair_skill_name(raw, cwd, registry_root)
+    if repaired is not None:
+        display_info(
+            f"'{raw}' is not a skill; assuming '{repaired.name}' "
+            f"({_relative_label(repaired.path, cwd, registry_root)})"
+        )
+        return repaired.path.resolve()
+
+    suggestions = rank_skill_suggestions(raw, cwd, registry_root)
+    if suggestions:
+        listing = "\n  ".join(
+            f"{item.name}  ({_relative_label(item.path, cwd, registry_root)})"
+            for item in suggestions
+        )
+        raise ManagerError(
+            f"no skill named '{raw}'. Did you mean:\n  {listing}\n"
+            f"Re-run with one of those names."
+        )
+
+    raise ManagerError(diagnose_missing_skill(raw, cwd, registry_root))
 
 
 def parse_agents(raw: str) -> list[str]:
@@ -2922,6 +3110,16 @@ def cmd_skill_remove(args: argparse.Namespace, registry: Path, into: Path | None
 
     display_table(["Target", "Skill", "Kind", "Action", "Detail"], rows, title="skill removal")
     display_counts(counts)
+    if not args.all:
+        known_names = set(registry_skills(registry))
+        for name in names:
+            if name in known_names:
+                continue
+            if any(row[1] == name and row[3] != "absent" for row in rows):
+                continue
+            hint = skill_suggestion_hint(name, Path.cwd(), registry)
+            if hint:
+                display_warn(f"--remove: '{name}' is not installed anywhere; {hint}")
     if not args.dry_run and counts.get("removed", 0) + counts.get("unlinked", 0):
         removed_rows = prune_installs(registry)
         if removed_rows:
@@ -4559,7 +4757,9 @@ def cmd_report(args: argparse.Namespace, registry: Path, jobs: int) -> int:
             rows.append(row)
     if wanted:
         for name in sorted(missing):
-            display_warn(f"no {'registry or remote ' if len(roots) > 1 else 'registry '}skill named '{name}'")
+            hint = skill_suggestion_hint(name, Path.cwd(), registry)
+            display_warn(f"no {'registry or remote ' if len(roots) > 1 else 'registry '}skill named '{name}'"
+                         + (f" - {hint}" if hint else ""))
     head = heads[0][1] if heads else None
     sort_key = args.sort
     rows.sort(key=lambda r: r[sort_key] if sort_key != "name" else r["name"].lower(),
@@ -4691,7 +4891,9 @@ def cmd_find(args: argparse.Namespace, registry: Path, jobs: int) -> int:
             display_table(["Where", "Type", "Path", "Note"], rows,
                           title=f"find: {item} ({len(rows)} match(es))", always=True)
         else:
-            display_warn(f"find: '{item}' not in the registry, agent folders, or recorded --into installs")
+            hint = skill_suggestion_hint(item, Path.cwd(), registry)
+            display_warn(f"find: '{item}' not in the registry, agent folders, or recorded --into installs"
+                         + (f" - {hint}" if hint else ""))
     return 0 if found_any else 1
 
 

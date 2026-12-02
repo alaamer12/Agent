@@ -76,7 +76,7 @@ its file and the indexes in the same change.
 
 Counts by kind and segment; which screens are new against existing route files; splits and
 redirects recorded; exclusions recorded; what's next (`/pages secondary` for trust docs,
-`/pages complementary` for conditional surfaces, then `/prototype` or `/planner`).
+`/pages complementary` for conditional surfaces, then `/prototype` or `/hypothesis`).
 
 ## The catalog — `references/data.csv`
 

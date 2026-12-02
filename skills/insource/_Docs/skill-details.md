@@ -225,11 +225,6 @@
 
 ---
 
-#### `planner`
-
-- **Path:** [`Groups/Code/planner/SKILL.md`](../Groups/Code/planner/SKILL.md)
-- **Description:** Enforce rigorous, systematic, language-agnostic planning before implementation. Captures the full request, first clarifies vague or slang-heavy language if needed, then generates structured hypotheses that surface explicit requirements plus professional reading-between-the-lines concerns, gathers local and web context, iterates with the user until hypotheses are approved, and finally produces a solid plan. Use in planning-mode or quest-mode, or whenever the user asks for a plan, architecture outline, implementation roadmap, or disciplined decomposition of a complex task. Triggers include planner, planning mode, quest mode, make a plan, rigorous plan, hypothesis-driven planning.
-
 ---
 
 #### `refactor`
@@ -352,7 +347,7 @@
 #### `pages`
 
 - **Path:** [`Groups/Design/pages/SKILL.md`](../Groups/Design/pages/SKILL.md)
-- **Description:** A product's complete page universe: one skill, three modes, one route tree. /pages main plans the core-screen inventory, pruning a 492-row 30-discipline catalog against evidence, splitting mixed concerns, recording redirects/exclusions with reasons. /pages secondary writes the trust documents (ToS, Privacy, Cookies, Contact, Status, DPA, delete-account; scale/phase-gated, one canon each, never invented legal facts). /pages complementary designs the conditional screens that fire only on a trigger, the app fine without them (onboarding, transaction outcomes, HTTP errors, session/access gates, maintenance, token handoffs, relays). Every page is one lean file in a <docs>/pages/ route tree (path = route, _.md root, [param].md dynamic), a shard index.md per directory; kind/access/decisions on the map; nothing a product lacks gets invented. Triggers: plan my pages, legal pages, onboarding flow, error page, callback URL. Not for designing/building screens (prototype, impeccable) or implementation order (planner).
+- **Description:** A product's complete page universe: one skill, three modes, one route tree. /pages main plans the core-screen inventory, pruning a 492-row 30-discipline catalog against evidence, splitting mixed concerns, recording redirects/exclusions with reasons. /pages secondary writes the trust documents (ToS, Privacy, Cookies, Contact, Status, DPA, delete-account; scale/phase-gated, one canon each, never invented legal facts). /pages complementary designs the conditional screens that fire only on a trigger, the app fine without them (onboarding, transaction outcomes, HTTP errors, session/access gates, maintenance, token handoffs, relays). Every page is one lean file in a <docs>/pages/ route tree (path = route, _.md root, [param].md dynamic), a shard index.md per directory; kind/access/decisions on the map; nothing a product lacks gets invented. Triggers: plan my pages, legal pages, onboarding flow, error page, callback URL. Not for designing/building screens (prototype, impeccable) or implementation order (hypothesis).
 - **Use-case:** Any question of which pages a product has, needs, or must not have — core inventory, trust documents, conditional screens — or when a change touches the <docs>/pages/ tree.
 - **Usage:** `/pages [main|secondary|complementary] [plan|list|new <x>|audit]`
 
@@ -645,7 +640,7 @@
 #### `commitments-md`
 
 - **Path:** [`Groups/Viber/commitments-md/SKILL.md`](../Groups/Viber/commitments-md/SKILL.md)
-- **Description:** Creates and maintains COMMITMENTS.md - the project's declared goals, priorities and trade-offs - or a small Commitments section in AGENTS.md when tiny. Premise: you cannot get the gold in every case. Some goals are mutually exclusive, some reinforce each other, and every priority has a price, a horizon (MVP vs later) and, where possible, a measurable bar. The skill never invents priorities: it collects the stated goals, maps which ones compete, asks which wins when they collide and what is sacrificed, marks the pairs that do not conflict so nobody pays for a fake trade-off, and records the hard constraints that are never traded. Placement: a small set goes into AGENTS.md; a big set (several dimensions, conflict tables, phases) becomes COMMITMENTS.md with a pointer from AGENTS.md. Triggers: 'what are our priorities', 'what should we sacrifice', 'is DX more important than perf here', 'define the trade-offs'. Not the idea itself (idea-md), not choosing the stack (techstack/thebest), not task planning (planner).
+- **Description:** Creates and maintains COMMITMENTS.md - the project's declared goals, priorities and trade-offs - or a small Commitments section in AGENTS.md when tiny. Premise: you cannot get the gold every time. Goals may conflict or reinforce each other, and every priority has a price, a horizon (MVP vs later) and, where possible, a measurable bar. The skill never invents priorities: it collects the stated goals, maps which ones compete, asks which wins when they collide and what is sacrificed, marks the pairs that do not conflict so nobody pays for a fake trade-off, and records the hard constraints that are never traded. Placement: a small set goes into AGENTS.md; a big set (several dimensions, conflict tables, phases) becomes COMMITMENTS.md with a pointer from AGENTS.md. Triggers: 'what are our priorities', 'what should we sacrifice', 'is DX more important than perf here', 'define the trade-offs'. Not the idea itself (idea-md), not choosing the stack (techstack/thebest), not task planning (hypothesis).
 - **Use-case:** The user states competing goals, asks which priority wins, wants the project's trade-offs written down, or a project needs its commitments recorded/updated. Also /commitments-md.
 - **Usage:** `/commitments-md [the project, or the goals/priorities to record]`
 
@@ -785,7 +780,7 @@
 #### `close-topics`
 
 - **Path:** [`close-topics/SKILL.md`](../close-topics/SKILL.md)
-- **Description:** Guided, conversational, topic-by-topic technical specification: close one design area before opening the next. Use when a project has undecided architecture (scrapers, workers, pipelines, caching, data models, queues, storage, deployment) and the user wants to work through it sequentially - ask targeted questions with real options and trade-offs, collect the decision, write it into a specification document in the project's docs, update the index, then hand off to the next topic. New topics are disclosed immediately; explicit deferrals use structured Pending (Drafting) markers, and every marker closes before Draft [DR] completes. Stops at design: no implementation until every agreed topic is resolved and the user says go. Standalone independent skill. Not for choosing a technology stack (techstack), not for deciding how to build something the agent already owns (dtb), not for planning a task list (planner), not for reorganizing or splitting docs (document).
+- **Description:** Guided, conversational, topic-by-topic technical specification: close one design area before opening the next. Use when a project has undecided architecture (scrapers, workers, pipelines, caching, data models, queues, storage, deployment) and the user wants to work through it sequentially - ask targeted questions with real options and trade-offs, collect the decision, write it into a specification document in the project's docs, update the index, then hand off to the next topic. New topics are disclosed immediately; explicit deferrals use structured Pending (Drafting) markers, and every marker closes before Draft [DR] completes. Stops at design: no implementation until every agreed topic is resolved and the user says go. Standalone independent skill. Not for choosing a technology stack (techstack), not for deciding how to build something the agent already owns (dtb), not for planning a task list (hypothesis), not for reorganizing or splitting docs (document).
 - **Use-case:** The user wants to "work through the design topic by topic", nail down missing architecture decisions, resolve open technical questions before building, review what a project has not specified yet, or invokes /close-topics. Also when a spec is half-written and the gaps need closing one at a time.
 - **Usage:** `/close-topics [topic to close, or 'what is still unspecified?']`
 
@@ -849,12 +844,12 @@
 
 ---
 
-#### `install`
+#### `hypothesis`
 
-- **Path:** [`styling/specialized/daisyui/install/SKILL.md`](../styling/specialized/daisyui/install/SKILL.md)
-- **Parent:** `daisyui`
-- **Description:** Installation instructions for daisyUI 5
-
+- **Path:** [`hypothesis/SKILL.md`](../hypothesis/SKILL.md)
+- **Description:** Evidence-driven hypothesis work for any problem, improvement, or plan, not just performance - correctness bugs, data quality, reliability, security behavior, UX, cost, and process questions. Use when the user states a suspected cause, asks to prove or disprove a theory, reports a symptom with no known source, asks for before/after proof, asks for a plan, roadmap, or task breakdown, or wants a change justified by evidence. Turns the request into falsifiable hypotheses - readings of what is needed and explanations of what is observed - ranks them by evidence and impact, runs the cheapest experiment that can refute each one, gates both planning and implementation on approval, and verifies with identical evidence and preserved guardrails.
+- **Use-case:** The user says "I think it is X", "it must be the cache", "prove it", "is this the cause?", "why does this happen?", "make a plan", "planning mode", "break this down", "make X faster, cheaper, or more reliable", or asks to validate an assumption before or after a change. Use before implementing a fix whose cause is unproven, and before producing a plan or task breakdown that must survive review, in any domain and any stack. Skip when the task is fully specified with no causal question and no planning needed, or when the project's debugging skill already owns a single known defect loop.
+- **Usage:** `/[question, symptom, theory, plan request, or improvement target]`
 ---
 
 #### `infer`
@@ -901,7 +896,7 @@
 #### `parallelize`
 
 - **Path:** [`parallelize/SKILL.md`](../parallelize/SKILL.md)
-- **Description:** Plan and run parallel work: the main agent decides in chat how to fan out a large or newly approved job, keeps the most sensitive work for itself, and hands bounded slices to subagents in waves that respect the harness concurrency cap. Use when the job is large enough to split, a plan was just approved, the user says "parallelize the work", "run agents in parallel", "fan this out", "use a worker pool", "split this across agents", "parallelize with staggering", or the agent sees three or more independent chunks. Core rules: no two agents write the same file; interfaces and naming decided before launch; the main agent never idles while subagents work; wave size follows dependencies and review load; a failed slice re-runs alone; staggering delays start times and never replaces dependency ordering. Not for deciding what to build (planner), writing the brief (subagent), or the pre-code gates (implement).
+- **Description:** Plan and run parallel work: the main agent decides in chat how to fan out a large or newly approved job, keeps the most sensitive work for itself, and hands bounded slices to subagents in waves that respect the harness concurrency cap. Use when the job is large enough to split, a plan was just approved, the user says "parallelize the work", "run agents in parallel", "fan this out", "use a worker pool", "split this across agents", "parallelize with staggering", or the agent sees three or more independent chunks. Core rules: no two agents write the same file; interfaces and naming decided before launch; the main agent never idles while subagents work; wave size follows dependencies and review load; a failed slice re-runs alone; staggering delays start times and never replaces dependency ordering. Not for deciding what to build (hypothesis), writing the brief (subagent), or the pre-code gates (implement).
 - **Use-case:** A job is large or an approved plan is about to be executed, or the user asks to parallelize/fan out/spawn workers — including "/parallelize with staggering <spec>" — also self-initiated when a task has several genuinely independent chunks.
 - **Usage:** `/parallelize [the plan, task, or scope to parallelize] [with staggering <spec>]`
 

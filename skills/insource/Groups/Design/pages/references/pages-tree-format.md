@@ -4,7 +4,7 @@ The artifact is a **route-mirroring tree** under the project's docs root: `<docs
 The filesystem path *is* the route. Every page is one spec file; every directory carries a
 shard `index.md` that maps its contents. The root `index.md` is the full typed map of every
 page. This tree is the contract every downstream skill reads — `prototype`, `impeccable`,
-`planner`, `seo`, `collection` — and updates in the same change it adds, removes, or renames a
+`hypothesis`, `seo`, `collection` — and updates in the same change it adds, removes, or renames a
 page. Nothing outside the tree maintains a screen list.
 
 **Inspiration — the OKF directory model.** This tree adapts the Open Knowledge Format (OKF,
@@ -257,7 +257,7 @@ it is not:
 |---|---|---|
 | `prototype` | page files + root index | one page per confirmed route; states as variants; conditional pages built per their anatomy |
 | `impeccable` / design | root index map + role notes | the screen set and role surfaces |
-| `planner` | root index + splits/exclusions | work breakdown that respects the map |
+| `hypothesis` | root index + splits/exclusions | work breakdown that respects the map |
 | `seo` | secondary canons + root index | canon routes, sitemap completeness |
 | `collection` | the page list from the tree/index | a BOM per page; never invents pages |
 | implementation | the whole tree | no pages outside the map; a conditional page with no file stops and registers first |
