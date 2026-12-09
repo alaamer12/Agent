@@ -20,7 +20,7 @@ In JSON the flag is `"solo"`; the summary counts solo skills so a deck drifting 
 
 ## What the manager lints
 
-`python manager.py lint` (and `--strict`) reports `skill-length` on registry skills only — foreign skills installed into agent folders by other sources are not policed, and battery modules carry no `SKILL.md` to check. A meta-child is a real skill: the limit applies to its entrypoint too. The finding reads, e.g.:
+`python manager.py lint` (and `--strict`) reports `skill-length` on registry skills only — foreign skills installed into target folders by other sources are not policed, and battery modules carry no `SKILL.md` to check. A meta-child is a real skill: the limit applies to its entrypoint too. The finding reads, e.g.:
 
 ```
 SKILL.md has 214 lines (limit 200); split depth into references/ or modules

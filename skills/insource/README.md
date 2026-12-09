@@ -17,7 +17,9 @@ Full map: [`_Docs/index.md`](_Docs/index.md).
 | [lint-accept.md](_Docs/lint-accept.md) | Waiving an intentional lint finding with a recorded reason |
 | [skill-length.md](_Docs/skill-length.md) | `SKILL.md` must stay under 200 lines unless it is the skill's only file; the `report` solo flag |
 | [argument-hint.md](_Docs/argument-hint.md) | Skills that present commands or modes must declare `argument-hint`; what the detector counts and ignores |
-| [crossreferences.md](_Docs/crossreferences.md) | `crossreference` (skill mention graph) and `agent` (instruction deployment) |
+| [orphan-files.md](_Docs/orphan-files.md) | `orphan-file`: a file no document in its skill mentions, owned by the direct module or child skill |
+| [crossreferences.md](_Docs/crossreferences.md) | `crossreference` (skill mention graph) and `instructions` (instruction deployment) |
+| [upstream.md](_Docs/upstream.md) | `upstream`: record the git repo a local skill came from, check for creator changes, and pull them into the copy |
 | [quick-index.md](_Docs/quick-index.md) | One bullet per top-level skill, grouped by category |
 | [skill-details.md](_Docs/skill-details.md) | Path, description, use-case, usage, parent/sub-skills per skill |
 | [archive.md](_Docs/archive.md) | Archived skills under `_Archive/` |
@@ -26,12 +28,13 @@ Full map: [`_Docs/index.md`](_Docs/index.md).
 
 ```bash
 python manager.py lint --strict --readme   # registry vs README + _Docs must match
+python manager.py lint                    # metadata + orphan-file reachability (a file no document names) + sync issues
 python manager.py report --sort type       # per-skill inventory
-python manager.py find <name>              # where a skill exists: inventory, agents, installs
-python manager.py skill <name>...           # install one or more skills into the agent folders
-python manager.py skill --remove <name>...  # uninstall them wherever deployed: links, junctions, tracked copies (agent folders or --into)
-python manager.py agents                   # list code-agent locations from the agents table (defaults seeded on first use)
-python manager.py agents --inventory       # every skill installed in each agent folder, with kind and source
+python manager.py find <name>              # where a skill exists: inventory, targets, installs
+python manager.py skill <name>...           # install one or more skills into the target folders
+python manager.py skill --remove <name>...  # uninstall them wherever deployed: links, junctions, tracked copies (target folders or --into)
+python manager.py targets                   # list code-agent locations from the targets table (defaults seeded on first use)
+python manager.py targets --inventory       # every skill installed in each target folder, with kind and source
 python manager.py claim <X> <Y>            # claim X into Y: Y ends with X's skill set (default override: replace shared, add missing, remove Y's managed extras; unmanaged folders are protected unless --force)
 python manager.py claim <X> <Y> --append   # only add what Y lacks; existing Y entries are never touched (deduped by name)
 python manager.py skill --remote URL <name...>  # install skill(s) fetched from a remote git repo (https/ssh/git@/local repo); registers the remote, clones into the manager cache, deploys from it
@@ -39,12 +42,19 @@ python manager.py remote                   # list registered remotes: url, subpa
 python manager.py remote --add URL [-n NAME] [-p SUBPATH] [--ref REF]  # register + fetch without installing; conflicts need --force
 python manager.py remote --update          # re-fetch all remotes (git fetch --depth 1, reset to the tracked ref); names narrow it
 python manager.py remote --remove NAME     # unregister and delete its cache; warns which agent links point into it
+python manager.py upstream                 # list skills linked to an upstream repo (same as --status)
+python manager.py upstream --link NAME --remote URL [-p SUBPATH] [--ref REF] [--into PATH]  # attach provenance to a skill already on disk and clone the repo into the shared cache
+python manager.py upstream --status [NAME] [--offline]  # fetch each repo and say whether the creator changed the skill, and whether the local copy was edited
+python manager.py upstream --update [NAME|--all]  # refresh the cache and pull upstream changes into the recorded copy (locally modified copies need --force; backed up first)
+python manager.py upstream --unlink NAME   # forget the provenance only; files and cache stay
 python manager.py lint --remote          # also lint every skill found in the registered remotes
 python manager.py report --remote        # include remote skills in the inventory (their own git state shown)
 python manager.py find <name> --remote   # search remotes too: a remote skill resolves even if absent from the registry
 python manager.py interactive            # arrow-key multi-select checklist: toggle which skills stay installed (space toggles, typing filters, ctrl-a all, ctrl-i invert, enter plans) - shows the install/uninstall plan and applies nothing until you confirm; --no-tui falls back to a numbered prompt
-python manager.py agents --set NAME --skill-dir PATH [--md-path PATH ...]  # register or update an agent; conflicting values error unless --override
-python manager.py agents --remove NAME     # unregister an agent (a seeded default stays unregistered until re-set)
+python manager.py targets --register NAME --skills-dir PATH [--instructions PATH ...]  # register or update a target; conflicting values error unless --force
+python manager.py targets --unregister NAME  # unregister a target (a seeded default stays unregistered until re-set)
+python manager.py targets --alias agv gemini # short name for a target, usable anywhere a target name is (--targets, claim); cannot shadow an existing name
+python manager.py instructions --targets qoder  # deploy _Resources/AGENTS.md into the selected targets' instruction files
 ```
 
 Skill names match by bare folder name at any depth: `python manager.py skill update` reaches `Groups/Code/update`, and a path tail (`Code/update`) works too. The current folder wins over the registry; when two folders share a name the candidates are listed instead of guessed. A single clear typo (`updte`) is corrected with a printed note, and `find`, `report` and `--remove` print a "did you mean" hint when nothing matches.

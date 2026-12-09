@@ -1,0 +1,19 @@
+# golangci-forbidigo.yml : Go enforcement.
+# Check this against your golangci-lint version: the config schema changed between v1 and v2
+# (v1: linters-settings.forbidigo; v2: linters.settings.forbidigo). forbidigo matches identifiers by
+# regular expression, which suits qualified calls like strings.ToLower well. Names are examples.
+linters:
+  enable: [forbidigo]
+linters-settings:
+  forbidigo:
+    forbid:
+      - p: '^strings\.(ToLower|ToUpper|TrimSpace)$'
+        msg: "Bugfree: inline text normalization. Use the text helper (CONTRACTS.md)."
+      - p: '^time\.Now$'
+        msg: "Bugfree: hidden clock read. Inject a Clock."
+      - p: '^strconv\.(ParseFloat|Atoi)$'
+        msg: "Bugfree: lenient/inconsistent parsing. Use the number helper."
+issues:
+  exclude-rules:
+    - path: 'internal/present/|internal/conventions/'
+      linters: [forbidigo]

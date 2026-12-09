@@ -42,7 +42,7 @@
       "structural_findings": [
         {
           "patternId": "gradient-text",
-          "path": "C:/Users/amrmu/Downloads/test/anti-slop/evals/fixtures/high-impact.html",
+          "path": "evals/fixtures/high-impact.html",
           "line": 12,
           "column": 106,
           "snippet": "h1 { font-size: 42px; background: linear-gradient(90deg, #fff 0%, #f8faff 100%); color: transparent; background-clip: text; }",
@@ -53,7 +53,7 @@
         },
         {
           "patternId": "side-tab",
-          "path": "C:/Users/amrmu/Downloads/test/anti-slop/evals/fixtures/high-impact.html",
+          "path": "evals/fixtures/high-impact.html",
           "line": 14,
           "column": 12,
           "snippet": ".card { border: 1px solid #d8dde3; border-left: 6px solid #7656d8; border-radius: 12px; padding: 24px; box-shadow: 0 12px 28px #0002; }",
@@ -64,7 +64,7 @@
         },
         {
           "patternId": "gpt-thin-border-wide-shadow",
-          "path": "C:/Users/amrmu/Downloads/test/anti-slop/evals/fixtures/high-impact.html",
+          "path": "evals/fixtures/high-impact.html",
           "line": 14,
           "column": 12,
           "snippet": ".card { border: 1px solid #d8dde3; border-left: 6px solid #7656d8; border-radius: 12px; padding: 24px; box-shadow: 0 12px 28px #0002; }",
@@ -75,7 +75,7 @@
         },
         {
           "patternId": "gpt-thin-border-wide-shadow",
-          "path": "C:/Users/amrmu/Downloads/test/anti-slop/evals/fixtures/high-impact.html",
+          "path": "evals/fixtures/high-impact.html",
           "line": 15,
           "column": 13,
           "snippet": ".panel { border: 1px solid #d8dde3; border-radius: 10px; padding: 16px; box-shadow: 0 8px 22px #0002; margin-top: 18px; }",
@@ -86,7 +86,7 @@
         },
         {
           "patternId": "broken-image",
-          "path": "C:/Users/amrmu/Downloads/test/anti-slop/evals/fixtures/high-impact.html",
+          "path": "evals/fixtures/high-impact.html",
           "line": 28,
           "column": 1,
           "snippet": "<img src=\"assets/missing-checkout-illustration.png\" alt=\"Order securely with Northstar\">",
@@ -97,7 +97,7 @@
         },
         {
           "patternId": "skipped-heading",
-          "path": "C:/Users/amrmu/Downloads/test/anti-slop/evals/fixtures/high-impact.html",
+          "path": "evals/fixtures/high-impact.html",
           "line": 30,
           "column": 1,
           "snippet": "<h3>Review the order details</h3>",
@@ -108,7 +108,7 @@
         },
         {
           "patternId": "nested-cards",
-          "path": "C:/Users/amrmu/Downloads/test/anti-slop/evals/fixtures/high-impact.html",
+          "path": "evals/fixtures/high-impact.html",
           "line": 32,
           "column": 1,
           "snippet": "<article class=\"card\">",
@@ -119,7 +119,7 @@
         },
         {
           "patternId": "nested-cards",
-          "path": "C:/Users/amrmu/Downloads/test/anti-slop/evals/fixtures/high-impact.html",
+          "path": "evals/fixtures/high-impact.html",
           "line": 38,
           "column": 1,
           "snippet": "<article class=\"card\">",
@@ -195,7 +195,7 @@
       "structural_findings": [
         {
           "patternId": "side-tab",
-          "path": "C:/Users/amrmu/Downloads/test/anti-slop/evals/fixtures/medium-impact.html",
+          "path": "evals/fixtures/medium-impact.html",
           "line": 14,
           "column": 15,
           "snippet": ".warning { margin-top: 24px; padding: 18px; border-left: 5px solid #c47a00; border-radius: 8px; background: #fff8e8; }",
@@ -206,7 +206,7 @@
         },
         {
           "patternId": "all-caps-body",
-          "path": "C:/Users/amrmu/Downloads/test/anti-slop/evals/fixtures/medium-impact.html",
+          "path": "evals/fixtures/medium-impact.html",
           "line": 22,
           "column": 1,
           "snippet": "<p class=\"caps\">SERVICE HEALTH IS WITHIN THE EXPECTED RANGE. REVIEW THE REGIONAL DETAILS BELOW TO UNDERSTAND RECENT CHANGES AND FOLLOW UP ON ANY OPEN ITEMS THAT NEED ATTENTION.</p>",
@@ -217,7 +217,7 @@
         },
         {
           "patternId": "nested-cards",
-          "path": "C:/Users/amrmu/Downloads/test/anti-slop/evals/fixtures/medium-impact.html",
+          "path": "evals/fixtures/medium-impact.html",
           "line": 24,
           "column": 1,
           "snippet": "<article class=\"card\"><h2>Availability</h2><strong>99.98%</strong><div class=\"panel\">Availability is measured over the last 24 hours.</div></article>",
@@ -228,7 +228,7 @@
         },
         {
           "patternId": "nested-cards",
-          "path": "C:/Users/amrmu/Downloads/test/anti-slop/evals/fixtures/medium-impact.html",
+          "path": "evals/fixtures/medium-impact.html",
           "line": 25,
           "column": 1,
           "snippet": "<article class=\"card\"><h2>Response time</h2><strong>42 ms</strong><div class=\"panel\">Response time is measured over the last 24 hours.</div></article>",
@@ -239,7 +239,7 @@
         },
         {
           "patternId": "nested-cards",
-          "path": "C:/Users/amrmu/Downloads/test/anti-slop/evals/fixtures/medium-impact.html",
+          "path": "evals/fixtures/medium-impact.html",
           "line": 26,
           "column": 1,
           "snippet": "<article class=\"card\"><h2>Incidents</h2><strong>0</strong><div class=\"panel\">Incidents is measured over the last 24 hours.</div></article>",
@@ -250,7 +250,7 @@
         },
         {
           "patternId": "repeated-container-text",
-          "path": "C:/Users/amrmu/Downloads/test/anti-slop/evals/fixtures/medium-impact.html",
+          "path": "evals/fixtures/medium-impact.html",
           "line": 32,
           "column": 1,
           "snippet": "<section class=\"card\" aria-label=\"Repeated action copy\">",
@@ -301,7 +301,7 @@
       "structural_findings": [
         {
           "patternId": "justified-text",
-          "path": "C:/Users/amrmu/Downloads/test/anti-slop/evals/fixtures/low-impact.html",
+          "path": "evals/fixtures/low-impact.html",
           "line": 11,
           "column": 46,
           "snippet": ".note { width: 360px; margin: 36px auto; text-align: justify; color: #59636d; }",

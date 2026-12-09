@@ -1,24 +1,15 @@
----
-name: postmortem
-version: 1.0.4
-author: Amr
-specialized: none
-description: 'Blameless, self-contained incident documents: postmortem, incident report, RCA, bug write-up, "what went wrong". Modes: file (default) or folder. FILE: one Markdown doc, commands quoted inline, repo files cited by path + commit SHA. FOLDER: a package named "Postmortem - [Component] - [What broke] - [YYYY-MM-DD]" (sanitized) with index.md, the bundled reader index.html, and evidence/, investigation/, fix/, verification/ holding every artifact copied in, SHA256-indexed, secrets redacted, plus a Files and Artifacts Index and a "How we reached this conclusion" narrative with dead ends, so the folder alone re-runs the reasoning. Its 18-section template covers symptom, build and environment traceability, exposure window, timing interval, blast radius, causal chain, cause category, investigation log, fix, evidence level V0-V5, verification, rare-bug soak math, prevention with owner/due/ticket/DoD. Full SHAs, UTC timestamps, quantified claims, never "human error" as a root cause. Prose follows the /document skill.'
-when_to_use: Reached as the postmortem genre child of `document` (there is no separate /postmortem command) when the user asks for a postmortem, incident report, RCA, root-cause analysis, bug write-up, "what went wrong", or a blameless review of an outage, crash or regression; the mode is file (default) or folder.
-lint-accept: {argument-hint: "Genre child of document: its file|folder modes are chosen inside /document, which routes here; a standalone /postmortem command does not exist, so a hint would publish a false Usage row."}
----
-
 # Postmortem
 
 A postmortem is read by someone with **no context, months later**: they must be able to tell what broke, when,
 where, how, what was ruled out, and whether the fix is actually proven — from the document alone. Every rule
 below serves that reader.
 
-This is a **document-type genre child**: it owns structure, evidence discipline and the artifact package;
-[`document`](../SKILL.md) owns prose (its `references/guidelines.md`, `comprehensive.md`). Do not restate
-style rules here — the parent's job A writes.
+This is an **internal method of the `document` battery**: it owns structure, evidence discipline and the
+artifact package; [`document`](../SKILL.md) owns prose (its `references/guidelines.md`, `comprehensive.md`).
+Do not restate style rules here — the parent's job A writes.
 
-**Entry form:** `/document write a postmortem of <incident>` — the router loads this child; job A owns the prose; no separate `/postmortem` command exists.
+**Entry form:** `/document write a postmortem of <incident>` — the router loads this method; job A owns the
+prose; no separate `/postmortem` command exists.
 
 ## Step 0 — pick the mode (ask once)
 

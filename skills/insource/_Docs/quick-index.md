@@ -48,7 +48,7 @@
 
 ### Decision
 
-- [contract](../Groups/Decision/contract/SKILL.md) â€” Documents who owns what across architectural layers as tiny, precise contract files in <docs>/contract/: one responsibility per file, ownership either OoUâ€¦
+- [contract](../Groups/Decision/contract/SKILL.md) â€” Documents who owns what across architectural layers as tiny, precise contract files in {docs}/contract/: one responsibility per file, ownership either OoUâ€¦
 - [decide](../Groups/Decision/decide/SKILL.md) â€” Helps the user choose between candidates (software in any language or platform, databases, tools, cloud services, products, approaches) by researching themâ€¦
 - [dtb](../Groups/Decision/dtb/SKILL.md) â€” Do the Best: decide HOW the work is done while the user keeps owning WHAT is to be built. Use when the user hands over a goal, prototype or reference withoutâ€¦
 - [iwts](../Groups/Decision/iwts/SKILL.md) â€” Autonomous ownership mode â€” "I Want to Sleep". Invoke when the user says iwts, "I want to sleep", "take over", "finish it while I'm away", or delegates theâ€¦

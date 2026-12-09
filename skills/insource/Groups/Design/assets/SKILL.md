@@ -1,12 +1,12 @@
 ---
 name: assets
-version: 3.0.1
+version: 3.0.2
 author: Amr
 specialized: none
 description: >-
   Battery-Skill for a project's imagery pipeline: plan the bill of materials, generate the masters,
   conform them into delivery files. Three internal modules - collection dissects a page or reference
-  into BOM.md, bom/<page>.md and bom/style.md and writes the prompts; generate produces masters;
+  into BOM.md, bom/{page}.md and bom/style.md and writes the prompts; generate produces masters;
   resources (the resource-files module) probes a sheet through its conform step, splits it and fits
   each slot to its delivery spec with a verification report. The router fixes the order and the
   shared key: one slot id across

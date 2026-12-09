@@ -13,7 +13,7 @@ Use `/inquire` when neither the user nor the project defines which anti-patterns
 
 ## Before asking
 
-1. Locate the `/inquire` skill: check the available-skills list first, then common locations (`.claude/skills/inquire/SKILL.md`, `~/.claude/skills/inquire/SKILL.md`, `/mnt/skills/*/inquire/SKILL.md`).
+1. Locate the `/inquire` skill: check the available-skills list first, then common locations (`.claude/skills/inquire/SKILL.md`, `~/.claude/skills/inquire/SKILL.md`, or a container mount matching `**/skills/*/inquire/SKILL.md`).
 2. Read its SKILL.md completely. Follow its real interface, limits, and report workflow. Do not assume a format from memory.
 3. Finish the investigation first. Questions must rest on evidence, not generic preferences.
 
@@ -58,7 +58,7 @@ Rules of thumb: keep the set small (around six questions at most), keep options 
 ## Selecting by editing a marked list
 
 Some users would rather mark a list than answer questions. Same contract, different medium — and the marked list
-lives **in chat or in scratch space outside the repository** (e.g. `/tmp/antipattern/candidates.md`), never as a
+lives **in chat or in scratch space outside the repository** (e.g. `"${TMPDIR:-/tmp}/antipattern/candidates.md"`), never as a
 new file in the project, which the boundaries forbid.
 
 - One bullet per candidate: `- [ ] **Name** (impact: High; confidence: High) — src/path.py:42-49 — one-line why`.

@@ -255,3 +255,5 @@ is going to enforce it every session.
 
 The distinction between *decided*, *inferred*, and *proposed* is worth keeping in the file: it tells the next
 agent how hard to push back, and it makes the next audit pass short - the pending list is the work queue.
+
+Earlier draft notes that fed this guide, kept for provenance: [`draft-interview-topics.md`](../draft-interview-topics.md).

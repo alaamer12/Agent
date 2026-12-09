@@ -83,6 +83,48 @@ class SkillStructureTests(ManagerFixture):
         self.write(battery / "pillar" / "references" / "guide.md")
         self.assertEqual(self.report()["skills"][0]["type"], "battery-skill")
 
+    def test_battery_module_without_method_md_is_reported(self):
+        battery = self.skill("battery")
+        self.write(battery / "mode" / "references" / "guide.md")
+        self.write(battery / "SKILL.md",
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n\n"
+                   "Read `mode/`.\n")
+        result = self.cli("lint", "--strict", "--no-version")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("is missing method.md", result.stdout)
+        self.assertIn("mode/", result.stdout)
+
+    def test_battery_module_must_be_referenced_from_skill_md_body(self):
+        battery = self.skill("battery")
+        self.write(battery / "mode" / "method.md")
+        result = self.cli("lint", "--strict", "--no-version")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("is not routed in SKILL.md", result.stdout)
+
+    def test_frontmatter_mention_does_not_route_a_module(self):
+        battery = self.skill("battery")
+        self.write(battery / "mode" / "method.md")
+        self.write(battery / "SKILL.md",
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Mention mode in the description only.\n---\n\n# Fixture\n")
+        result = self.cli("lint", "--strict", "--no-version")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("is not routed in SKILL.md", result.stdout)
+
+    def test_complete_battery_routes_every_module_and_passes(self):
+        battery = self.skill("battery")
+        self.write(battery / "first" / "method.md")
+        self.write(battery / "second" / "method.md")
+        self.write(battery / "SKILL.md",
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n\n"
+                   "Read `first/method.md` or `second/method.md`.\n")
+        result = self.cli("lint", "--strict", "--no-version", "--verbose")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertNotIn("is missing method.md", result.stdout)
+        self.assertNotIn("is not routed in SKILL.md", result.stdout)
+
     def test_meta_children_have_their_own_types_and_nearest_parent(self):
         self.skill("outer")
         self.skill("outer/nested")
@@ -134,6 +176,10 @@ class SkillStructureTests(ManagerFixture):
     def test_clean_battery_lints_only_its_entrypoint(self):
         root = self.skill("battery")
         self.write(root / "mode" / "method.md", "No YAML needed for a module.\n")
+        self.write(root / "SKILL.md",
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n\n"
+                   "Read `mode/method.md`.\n")
         result = self.cli("lint", "--strict", "--no-version", "--verbose")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("Battery-Skill", result.stdout)
@@ -202,14 +248,14 @@ class SkillStructureTests(ManagerFixture):
     def test_agent_and_recorded_installs_use_structural_type(self):
         source = self.skill("battery")
         self.write(source / "mode" / "method.md")
-        result = self.cli("skill", "battery", "--agents", "qoder", "--hard-copy")
+        result = self.cli("skill", "battery", "--targets", "qoder", "--copy")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         destination = self.root / "project"
-        result = self.cli("skill", "battery", "--into", str(destination), "--hard-copy")
+        result = self.cli("skill", "battery", "--into", str(destination), "--copy")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         result = self.cli("find", "battery")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("agent:qoder", result.stdout)
+        self.assertIn("target:qoder", result.stdout)
         self.assertIn("into (recorded)", result.stdout)
         self.assertEqual(result.stdout.count("Battery-Skill"), 3)
 
@@ -477,12 +523,18 @@ class SkillLengthTests(ManagerFixture):
         f.write_text("\n".join(lines) + "\n", encoding="utf-8")
         return len(f.read_text(encoding="utf-8").splitlines())
 
+    def reference_guide(self, skill: Path) -> None:
+        path = skill / "SKILL.md"
+        self.write(path, path.read_text(encoding="utf-8")
+                   + "\nRead `references/guide.md`.\n")
+
     def lint_strict(self) -> subprocess.CompletedProcess:
         return self.cli("lint", "--strict", "--no-version")
 
     def test_long_entrypoint_with_other_files_fails(self):
         skill = self.skill("router")
         self.write(skill / "references" / "guide.md")
+        self.reference_guide(skill)
         count = self.grow(skill, 210)
         result = self.lint_strict()
         self.assertEqual(result.returncode, 1, result.stderr)
@@ -497,6 +549,7 @@ class SkillLengthTests(ManagerFixture):
     def test_boundary_is_under_200(self):
         skill = self.skill("edge")
         self.write(skill / "references" / "guide.md")
+        self.reference_guide(skill)
         self.assertEqual(self.grow(skill, 199), 199)
         self.assertEqual(self.lint_strict().returncode, 0, self.lint_strict().stderr)
         self.assertEqual(self.grow(skill, 200), 200)
@@ -507,6 +560,7 @@ class SkillLengthTests(ManagerFixture):
     def test_skill_length_can_be_accepted(self):
         skill = self.skill("waived")
         self.write(skill / "references" / "guide.md")
+        self.reference_guide(skill)
         self.grow(skill, 230)
         self.write(skill / "SKILL.md",
                    (skill / "SKILL.md").read_text(encoding="utf-8").replace(
@@ -522,6 +576,10 @@ class SkillLengthTests(ManagerFixture):
     def test_battery_module_length_is_not_checked(self):
         battery = self.skill("battery")
         self.write(battery / "mode" / "method.md", "rule\n" * 250)
+        self.write(battery / "SKILL.md",
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n\n"
+                   "Read `mode/method.md`.\n")
         result = self.lint_strict()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
@@ -552,7 +610,7 @@ class LintAcceptTests(ManagerFixture):
         spec = "specialized: none\n" if specialized else ""
         self.write(root / "SKILL.md",
                    f"---\nname: hybrid\nversion: 1.0.0\n{spec}{accept_yaml}"
-                   "description: Fixture.\n---\n\n# Fixture\n")
+                   "description: Fixture.\n---\n\n# Fixture\n\nRead `mode/method.md`.\n")
         return root
 
     def test_accepted_hybrid_passes_strict_lint(self):
@@ -602,6 +660,20 @@ class LintAcceptTests(ManagerFixture):
         self.assertIn("missing specialized", result.stdout)
         self.assertNotIn("mixed composition", result.stdout)
 
+    def test_battery_rules_can_be_accepted(self):
+        root = self.skill("battery")
+        self.write(root / "mode" / "references" / "guide.md")
+        self.write(root / "SKILL.md",
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\n"
+                   "lint-accept:\n"
+                   "  battery-method: \"Mode is a reference bundle, not a method.\"\n"
+                   "  battery-reference: \"Documented inline.\"\n"
+                   "  orphan-file: \"Reference bundle is loaded by the accepted method gap.\"\n"
+                   "description: Fixture.\n---\n\n# Fixture\n")
+        result = self.cli("lint", "--strict", "--no-version", "--verbose")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("accepted findings (3)", result.stdout)
+
 
 class SyncAuditTests(ManagerFixture):
     def agent_root(self) -> Path:
@@ -637,27 +709,33 @@ class SyncAuditTests(ManagerFixture):
         self.assertEqual(self.sync_issues(), "")
 
 
-class AgentSourceTests(ManagerFixture):
+class InstructionsSourceTests(ManagerFixture):
     def test_agent_uses_relocated_source_not_stale_root_file(self):
         self.write(self.registry / "AGENTS.md", "Stale root instructions.\n")
         source = self.write(self.registry / "_Resources" / "AGENTS.md", "Current instructions.\n")
-        result = self.cli("agent", "--agents", "qoder", "--hard-copy")
+        result = self.cli("instructions", "--targets", "qoder", "--copy")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         target = Path(self.env["MANAGER_HOME"]) / ".qoder" / "agents.md"
         self.assertEqual(target.read_text(encoding="utf-8"), source.read_text(encoding="utf-8"))
 
     def test_agent_error_names_the_relocated_source(self):
         self.write(self.registry / "AGENTS.md", "Not the source anymore.\n")
-        result = self.cli("agent", "--agents", "qoder", "--hard-copy")
+        result = self.cli("instructions", "--targets", "qoder", "--copy")
         self.assertEqual(result.returncode, 1)
         self.assertIn(str(self.registry / "_Resources" / "AGENTS.md"), result.stderr)
 
     def test_agent_dry_run_reads_new_source_without_deploying(self):
         self.write(self.registry / "_Resources" / "AGENTS.md")
-        result = self.cli("agent", "--agents", "qoder", "--dry-run")
+        result = self.cli("instructions", "--targets", "qoder", "--dry-run")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("_Resources", result.stdout)
         self.assertFalse(Path(self.env["MANAGER_HOME"]).exists())
+
+    def test_legacy_agent_command_and_flags_still_work(self):
+        self.write(self.registry / "_Resources" / "AGENTS.md")
+        result = self.cli("agent", "--agents", "qoder", "--hard-copy", "--dry-run")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("_Resources", result.stdout)
 
 
 class ArgumentHintTests(ManagerFixture):
@@ -750,6 +828,241 @@ class ArgumentHintTests(ManagerFixture):
         self.assertIn("Explains README command sections", verbose.stdout)
 
 
+class DescriptionMarkupTests(ManagerFixture):
+    def described(self, value: str, accept: str | None = None) -> Path:
+        accept_yaml = ""
+        if accept is not None:
+            accept_yaml = f'lint-accept:\n  description-markup: "{accept}"\n'
+        path = self.registry / "demo" / "SKILL.md"
+        self.write(path,
+                   f"---\nname: demo\nversion: 1.0.0\nspecialized: none\n{accept_yaml}"
+                   f"description: '{value}'\n---\n\n# Fixture\n")
+        return path
+
+    def lint_strict(self) -> subprocess.CompletedProcess:
+        return self.cli("lint", "--strict", "--no-version", "--full")
+
+    def test_placeholder_tag_in_description_fails_strict_lint(self):
+        self.described("Recall a <topic> from what is present.")
+        result = self.lint_strict()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("description contains XML tags", result.stdout)
+        self.assertIn("<topic>", result.stdout)
+
+    def test_html_style_tags_in_description_fail_strict_lint(self):
+        self.described("Writes <b>bold</b> text and <docs>/pages/ files.")
+        result = self.lint_strict()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("<b>", result.stdout)
+        self.assertIn("</b>", result.stdout)
+
+    def test_curly_placeholders_pass(self):
+        self.described("Writes {docs}/pages/ files; see {topic}.")
+        result = self.lint_strict()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_plain_inequalities_are_not_tags(self):
+        self.described("Needs N >= 2; x < y and y > z in prose.")
+        result = self.lint_strict()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_description_markup_can_be_accepted(self):
+        self.described("Keeps <legacy> notation.",
+                       accept="The tag is literal syntax the loader shows verbatim.")
+        result = self.lint_strict()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        verbose = self.cli("lint", "--strict", "--no-version", "--full", "--verbose")
+        self.assertIn("description-markup", verbose.stdout)
+        self.assertIn("literal syntax", verbose.stdout)
+
+
+class OrphanFileTests(ManagerFixture):
+    """The orphan-file rule and its per-composition ownership."""
+
+    def lint(self) -> subprocess.CompletedProcess:
+        return self.cli("lint", "--strict", "--no-version", "--full")
+
+    def test_new_file_in_a_skill_is_reported_as_orphan(self):
+        skill = self.skill("solo")
+        self.write(skill / "stray-notes.md", "Nobody links here.\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("stray-notes.md", result.stdout)
+        self.assertIn("not mentioned or referenced", result.stdout)
+        self.assertIn(str(skill / "SKILL.md"), result.stdout)
+
+    def test_referenced_and_structural_files_are_not_orphans(self):
+        skill = self.skill("solo")
+        self.write(skill / "references" / "guide.md", "# Guide\n")
+        self.write(skill / "examples" / "deep" / "example.md", "# Example\n")
+        self.write(skill / "agents" / "openai.yaml", "interface:\n  display_name: Solo\n")
+        self.write(skill / "assets" / "logo.svg", "<svg/>\n")
+        self.write(skill / ".gitignore", "*.tmp\n")
+        self.write(skill / "README.md", "# Readme\n")
+        self.write(skill / "SKILL.md",
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n\n"
+                   "Read [the guide](references/guide.md); the logo lives in assets/logo.svg.\n"
+                   "More examples live in `examples/`.\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertNotIn("not mentioned or referenced", result.stdout)
+
+    def test_battery_module_orphan_is_attributed_to_that_module(self):
+        battery = self.skill("battery")
+        self.write(battery / "mode" / "method.md", "Read `guide.md`.\n")
+        self.write(battery / "mode" / "guide.md", "# Guide\n")
+        self.write(battery / "mode" / "stray.md", "Nothing routes here.\n")
+        self.write(battery / "mode" / "references" / "stray-deep.md", "Unrouted too.\n")
+        self.write(battery / "SKILL.md",
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n\nRead `mode/`.\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        rows = [line for line in result.stdout.splitlines()
+                if "stray.md" in line or "stray-deep.md" in line]
+        self.assertEqual(len(rows), 2, result.stdout)
+        for row in rows:
+            self.assertIn("battery/mode", row)
+            self.assertIn(str(battery / "mode" / "method.md"), row)
+            self.assertNotIn(str(battery / "SKILL.md"), row)
+
+    def test_meta_child_orphan_belongs_to_the_child_not_the_parent(self):
+        outer = self.skill("outer")
+        child = self.skill("outer/child")
+        self.write(child / "stray.txt", "Nothing routes here.\n")
+        self.write(child / "references" / "stray-deep.md", "Unrouted too.\n")
+        self.write(outer / "SKILL.md",
+                   "---\nname: outer\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n\nRead `child/`.\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        rows = [line for line in result.stdout.splitlines()
+                if "stray.txt" in line or "stray-deep.md" in line]
+        self.assertEqual(len(rows), 2, result.stdout)
+        for row in rows:
+            self.assertIn("child", row)
+            self.assertIn(str(child / "SKILL.md"), row)
+            self.assertNotIn(str(outer / "SKILL.md"), row)
+
+    def test_orphan_file_can_be_accepted(self):
+        skill = self.skill("solo")
+        self.write(skill / "stray.md", "Kept deliberately.\n")
+        self.write(skill / "SKILL.md",
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   'lint-accept:\n  orphan-file: "Fixture kept on purpose."\n'
+                   "description: Fixture description.\n---\n\n# Fixture\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertNotIn("not mentioned or referenced", result.stdout)
+        verbose = self.cli("lint", "--strict", "--no-version", "--full", "--verbose")
+        self.assertIn("orphan-file", verbose.stdout)
+        self.assertIn("kept on purpose", verbose.stdout)
+
+
+class AbsolutePathTests(ManagerFixture):
+    """The absolute-path rule: machine paths must be relative or self-resolving."""
+
+    def lint(self) -> subprocess.CompletedProcess:
+        return self.cli("lint", "--strict", "--no-version", "--full")
+
+    def test_drive_path_is_reported(self):
+        skill = self.skill("solo")
+        self.write(skill / "SKILL.md",
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n\n"
+                   "Open `C:\\Users\\me\\notes.md`.\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("absolute path", result.stdout)
+        self.assertIn("C:\\Users\\me\\notes.md", result.stdout)
+        self.assertIn(str(skill / "SKILL.md"), result.stdout)
+
+    def test_posix_home_and_temp_paths_are_reported(self):
+        skill = self.skill("solo")
+        self.write(skill / "SKILL.md",
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n\n"
+                   "Reads `/home/me/project/data.json` and `/tmp/session/events.json`.\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("/home/me/project/data.json", result.stdout)
+        self.assertIn("/tmp/session/events.json", result.stdout)
+
+    def test_smart_relative_and_system_paths_pass(self):
+        skill = self.skill("solo")
+        self.write(skill / "references" / "guide.md", "# Guide\n")
+        self.write(skill / "SKILL.md",
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n\n"
+                   "Use `%APPDATA%\\app\\config.json`, `$HOME/.config/app`, `~/notes.md`, "
+                   "`references/guide.md`, and `/etc/hosts`.\n\n"
+                   "A URL https://example.com/home/page is not a filesystem path.\n\n"
+                   "```bash\n#!/bin/bash\n```\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertNotIn("absolute path", result.stdout)
+
+    def test_placeholders_and_bare_roots_are_not_reported(self):
+        skill = self.skill("solo")
+        self.write(skill / "SKILL.md",
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n\n"
+                   "Matches `/home/[A-Za-z]`, `/Users/[A-Za-z]`, and `/tmp/`; "
+                   "bare roots such as `/home` and `/tmp` are not paths here.\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertNotIn("absolute path", result.stdout)
+
+    def test_battery_module_path_is_attributed_to_that_module(self):
+        battery = self.skill("battery")
+        self.write(battery / "mode" / "method.md", "Read `guide.md`.\n")
+        self.write(battery / "mode" / "guide.md", "Store under `C:\\Users\\me\\data`.\n")
+        self.write(battery / "SKILL.md",
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n\nRead `mode/`.\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        rows = [line for line in result.stdout.splitlines() if "absolute path" in line]
+        self.assertEqual(len(rows), 1, result.stdout)
+        self.assertIn("battery/mode", rows[0])
+        self.assertIn(str(battery / "mode" / "method.md"), rows[0])
+        self.assertNotIn(str(battery / "SKILL.md"), rows[0])
+
+    def test_meta_child_path_belongs_to_the_child(self):
+        outer = self.skill("outer")
+        child = self.skill("outer/child")
+        self.write(child / "references" / "guide.md", "Store under `C:\\Users\\me`.\n")
+        self.write(child / "SKILL.md",
+                   "---\nname: child\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n\n"
+                   "Read `references/guide.md`.\n")
+        self.write(outer / "SKILL.md",
+                   "---\nname: outer\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n\nRead `child/`.\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        rows = [line for line in result.stdout.splitlines() if "absolute path" in line]
+        self.assertEqual(len(rows), 1, result.stdout)
+        self.assertIn("child", rows[0])
+        self.assertIn(str(child / "SKILL.md"), rows[0])
+        self.assertNotIn(str(outer / "SKILL.md"), rows[0])
+
+    def test_absolute_path_can_be_accepted(self):
+        skill = self.skill("solo")
+        self.write(skill / "SKILL.md",
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   'lint-accept:\n  absolute-path: "Anti-example of a rejected path."\n'
+                   "description: Fixture description.\n---\n\n# Fixture\n\n"
+                   "Never write `C:\\Users\\me\\data.json`.\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertNotIn("absolute path", result.stdout)
+        verbose = self.cli("lint", "--strict", "--no-version", "--full", "--verbose")
+        self.assertIn("absolute-path", verbose.stdout)
+        self.assertIn("Anti-example", verbose.stdout)
+
+
 class SkillRemoveTests(ManagerFixture):
     def _use_sandbox_env(self) -> None:
         """Point the in-process manager helpers at the sandbox db/home."""
@@ -776,12 +1089,12 @@ class SkillRemoveTests(ManagerFixture):
 
     def test_remove_uninstalls_agent_link_without_touching_source(self):
         source = self.skill("solo")
-        result = self.cli("skill", "solo", "--agents", "qoder", "-l")
+        result = self.cli("skill", "solo", "--targets", "qoder", "-l")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         link = Path(self.env["MANAGER_HOME"]) / ".qoder" / "skills" / "solo"
         self.assertTrue(manager.is_link_like(link))
         self.assertIn("solo", self._lock_data())
-        result = self.cli("skill", "-U", "solo", "--agents", "qoder")
+        result = self.cli("skill", "-U", "solo", "--targets", "qoder")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertFalse(link.exists() or manager.is_link_like(link))
         self.assertTrue((source / "SKILL.md").is_file())
@@ -791,7 +1104,7 @@ class SkillRemoveTests(ManagerFixture):
         self._use_sandbox_env()
         source = self.skill("solo")
         destination = self.root / "project"
-        result = self.cli("skill", "solo", "--into", str(destination), "--hard-copy")
+        result = self.cli("skill", "solo", "--into", str(destination), "--copy")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         target = destination / "solo"
         self.assertTrue(target.is_dir() and not manager.is_link_like(target))
@@ -833,7 +1146,7 @@ class SkillRemoveTests(ManagerFixture):
     def test_remove_protects_registry_sources_and_dry_run_is_inert(self):
         source = self.skill("solo")
         destination = self.root / "project"
-        self.cli("skill", "solo", "--into", str(destination), "--hard-copy")
+        self.cli("skill", "solo", "--into", str(destination), "--copy")
         result = self.cli("skill", "-U", "solo", "--into", str(destination), "--dry-run")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("would remove copy", result.stdout)
@@ -850,7 +1163,7 @@ class SkillRemoveTests(ManagerFixture):
 
     def test_remove_accepts_multiple_names_in_one_call(self):
         destination = self.root / "project"
-        for name, mode in (("one", []), ("two", []), ("three", ["--hard-copy"])):
+        for name, mode in (("one", []), ("two", []), ("three", ["--copy"])):
             self.skill(name)
             result = self.cli("skill", name, "--into", str(destination), *mode)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -935,15 +1248,15 @@ class SkillResolutionTests(ManagerFixture):
 
     def test_remove_of_a_typo_only_suggests_never_uninstalls(self):
         self.skill("Groups/Code/update")
-        result = self.cli("skill", "-U", "updte", "--agents", "qoder")
+        result = self.cli("skill", "-U", "updte", "--targets", "qoder")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("not installed anywhere", result.stderr)
         self.assertIn("did you mean update", result.stderr)
 
 
-class AgentsTableTests(ManagerFixture):
+class TargetsTableTests(ManagerFixture):
     def _table(self) -> dict:
-        result = self.cli("agents", "--json")
+        result = self.cli("targets", "--json")
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout)
 
@@ -954,28 +1267,28 @@ class AgentsTableTests(ManagerFixture):
         self.assertEqual(table["qoder"]["skill_dir"], ".qoder/skills")
         self.assertEqual(table["qoder"]["origin"], "seed")
         # seeding is idempotent: a second call does not duplicate or reset
-        self.cli("agents", "--json")
+        self.cli("targets", "--json")
         self.assertEqual(sorted(self._table()), sorted(table))
 
     def test_deploy_uses_registered_locations_not_the_builtin_paths(self):
         source = self.skill("solo")
         custom = self.root / "elsewhere" / "skills"
-        result = self.cli("agents", "--set", "toolmy", "--skill-dir", str(custom))
+        result = self.cli("targets", "--register", "toolmy", "--skills-dir", str(custom))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self._table()["toolmy"]["origin"], "user")
-        result = self.cli("skill", "solo", "--agents", "toolmy")
+        result = self.cli("skill", "solo", "--targets", "toolmy")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertTrue((custom / "solo" / "SKILL.md").is_file())
 
     def test_update_with_differing_values_errors_unless_override(self):
         other = self.root / "second"
-        self.cli("agents", "--set", "toolmy", "--skill-dir", str(self.root / "first"))
-        result = self.cli("agents", "--set", "toolmy", "--skill-dir", str(other))
+        self.cli("targets", "--register", "toolmy", "--skills-dir", str(self.root / "first"))
+        result = self.cli("targets", "--register", "toolmy", "--skills-dir", str(other))
         self.assertEqual(result.returncode, 1)
         self.assertIn("conflict", result.stdout + result.stderr)
-        self.assertIn("--override", result.stdout + result.stderr)
+        self.assertIn("--force", result.stdout + result.stderr)
         self.assertNotIn(str(other), self._table()["toolmy"]["skill_dir"])
-        result = self.cli("agents", "--set", "toolmy", "--skill-dir", str(other), "--override")
+        result = self.cli("targets", "--register", "toolmy", "--skills-dir", str(other), "--force")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("updated", result.stdout)
         self.assertEqual(self._table()["toolmy"]["skill_dir"].replace("\\", "/"),
@@ -983,50 +1296,50 @@ class AgentsTableTests(ManagerFixture):
 
     def test_sharing_another_agents_skill_dir_errors_unless_override(self):
         shared = (self.root / "shared").as_posix()
-        self.cli("agents", "--set", "first", "--skill-dir", str(self.root / "shared"))
-        result = self.cli("agents", "--set", "second", "--skill-dir", str(self.root / "shared"))
+        self.cli("targets", "--register", "first", "--skills-dir", str(self.root / "shared"))
+        result = self.cli("targets", "--register", "second", "--skills-dir", str(self.root / "shared"))
         self.assertEqual(result.returncode, 1)
-        self.assertIn("already belongs to agent 'first'", result.stdout + result.stderr)
-        result = self.cli("agents", "--set", "second", "--skill-dir", str(self.root / "shared"),
-                          "--override")
+        self.assertIn("already belongs to target 'first'", result.stdout + result.stderr)
+        result = self.cli("targets", "--register", "second", "--skills-dir", str(self.root / "shared"),
+                          "--force")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("second", self._table())
 
     def test_removed_default_stays_removed_and_rejects_deployment(self):
         self.skill("solo")
-        result = self.cli("agents", "--remove", "qoder")
+        result = self.cli("targets", "--unregister", "qoder")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertNotIn("qoder", self._table())
-        result = self.cli("agents", "--json")  # any command triggers connect + re-seed
+        result = self.cli("targets", "--json")  # any command triggers connect + re-seed
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertNotIn("qoder", self._table())
-        result = self.cli("skill", "solo", "--agents", "qoder")
+        result = self.cli("skill", "solo", "--targets", "qoder")
         self.assertEqual(result.returncode, 1)
-        self.assertIn("unknown agent", result.stdout + result.stderr)
+        self.assertIn("unknown target", result.stdout + result.stderr)
 
     def test_reregistering_a_tombstone_restores_use(self):
-        self.cli("agents", "--remove", "qoder")
+        self.cli("targets", "--unregister", "qoder")
         custom = self.root / "revived"
-        result = self.cli("agents", "--set", "qoder", "--skill-dir", str(custom))
+        result = self.cli("targets", "--register", "qoder", "--skills-dir", str(custom))
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("re-registered", result.stdout)
         self.skill("solo")
-        result = self.cli("skill", "solo", "--agents", "qoder")
+        result = self.cli("skill", "solo", "--targets", "qoder")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertTrue((custom / "solo" / "SKILL.md").is_file())
 
     def test_unknown_agent_error_lists_registered_names_with_hint(self):
         self.skill("solo")
-        result = self.cli("skill", "solo", "--agents", "ghost")
+        result = self.cli("skill", "solo", "--targets", "ghost")
         self.assertEqual(result.returncode, 1)
         out = result.stdout + result.stderr
-        self.assertIn("unknown agent(s): ghost", out)
+        self.assertIn("unknown target(s): ghost", out)
         self.assertIn("qoder", out)
-        self.assertIn("agents --set", out)
+        self.assertIn("targets --register", out)
 
     def test_aliases_resolve_through_the_table(self):
         self.skill("solo")
-        result = self.cli("skill", "solo", "--agents", "claude-code")
+        result = self.cli("skill", "solo", "--targets", "claude-code")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         link = Path(self.env["MANAGER_HOME"]) / ".claude" / "skills" / "solo"
         self.assertTrue(link.exists() or manager.is_link_like(link))
@@ -1035,21 +1348,21 @@ class AgentsTableTests(ManagerFixture):
 class ClaimTests(ManagerFixture):
     def _agent(self, name: str) -> Path:
         directory = self.root / f"{name}-skills"
-        result = self.cli("agents", "--set", name, "--skill-dir", str(directory))
+        result = self.cli("targets", "--register", name, "--skills-dir", str(directory))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return directory
 
     def _install(self, name: str, agent: str, *mode: str) -> None:
         self.skill(name)
-        result = self.cli("skill", name, "--agents", agent, *mode)
+        result = self.cli("skill", name, "--targets", agent, *mode)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_agents_inventory_lists_installed_skills(self):
+    def test_targets_inventory_lists_installed_skills(self):
         xag = self._agent("xag")
         self._install("solo", "xag")
         handmade = xag / "handmade"
         self.write(handmade / "SKILL.md", "# mine\n")
-        result = self.cli("agents", "--inventory", "--json")
+        result = self.cli("targets", "--inventory", "--json")
         self.assertEqual(result.returncode, 0, result.stderr)
         data = json.loads(result.stdout)
         skills = {s["name"]: s for s in data["xag"]["skills"]}
@@ -1074,7 +1387,7 @@ class ClaimTests(ManagerFixture):
     def test_claim_override_replaces_shared_and_prunes_extras(self):
         xag, yag = self._agent("xag"), self._agent("yag")
         self._install("one", "xag")
-        self._install("extra", "yag", "--hard-copy")     # managed extra must go
+        self._install("extra", "yag", "--copy")     # managed extra must go
         result = self.cli("claim", "xag", "yag")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("removed copy", result.stdout)
@@ -1123,7 +1436,7 @@ class ClaimTests(ManagerFixture):
 class InteractiveTests(ManagerFixture):
     def _agent(self, name: str) -> Path:
         directory = self.root / f"{name}-skills"
-        result = self.cli("agents", "--set", name, "--skill-dir", str(directory))
+        result = self.cli("targets", "--register", name, "--skills-dir", str(directory))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return directory
 
@@ -1165,7 +1478,7 @@ class InteractiveTests(ManagerFixture):
     def test_interactive_installs_checked_skill(self):
         xag = self._agent("xag")
         self._seed(xag)
-        result = self._run("3\ndone\ny\n", "--agents", "xag")
+        result = self._run("3\ndone\ny\n", "--targets", "xag")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("1 install", result.stdout)
         self.assertTrue((xag / "cc" / "SKILL.md").is_file())
@@ -1174,9 +1487,9 @@ class InteractiveTests(ManagerFixture):
     def test_interactive_uninstalls_deselected_skill(self):
         xag = self._agent("xag")
         self._seed(xag)
-        result = self.cli("skill", "aa", "--agents", "xag")
+        result = self.cli("skill", "aa", "--targets", "xag")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        result = self._run("1\ndone\ny\n", "--agents", "xag")
+        result = self._run("1\ndone\ny\n", "--targets", "xag")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("1 uninstall", result.stdout)
         self.assertFalse((xag / "aa").exists())
@@ -1185,18 +1498,18 @@ class InteractiveTests(ManagerFixture):
     def test_interactive_confirmation_gates_everything(self):
         xag = self._agent("xag")
         self._seed(xag)
-        result = self._run("3\ndone\nn\n", "--agents", "xag")
+        result = self._run("3\ndone\nn\n", "--targets", "xag")
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertIn("declined; nothing changed", result.stdout)
         self.assertFalse((xag / "cc").exists())
-        result = self._run("3\nquit\n", "--agents", "xag")
+        result = self._run("3\nquit\n", "--targets", "xag")
         self.assertIn("cancelled; nothing changed", result.stdout)
         self.assertFalse((xag / "cc").exists())
 
     def test_interactive_dry_run_shows_plan_without_touching(self):
         xag = self._agent("xag")
         self._seed(xag)
-        result = self._run("3\ndone\n", "--agents", "xag", "--dry-run")
+        result = self._run("3\ndone\n", "--targets", "xag", "--dry-run")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("1 install", result.stdout)
         self.assertIn("dry-run", result.stdout)
@@ -1227,7 +1540,7 @@ class InteractiveTests(ManagerFixture):
         self._seed(xag)
         handmade = xag / "handmade"
         self.write(handmade / "SKILL.md", "# mine\n")
-        result = self._run("done\ny\n", "--agents", "xag")
+        result = self._run("done\ny\n", "--targets", "xag")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("nothing to change", result.stdout)
         self.assertTrue((handmade / "SKILL.md").is_file())
@@ -1253,7 +1566,7 @@ class RemoteTests(ManagerFixture):
 
     def _agent(self, name: str) -> Path:
         directory = self.root / f"{name}-skills"
-        result = self.cli("agents", "--set", name, "--skill-dir", str(directory))
+        result = self.cli("targets", "--register", name, "--skills-dir", str(directory))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return directory
 
@@ -1262,7 +1575,7 @@ class RemoteTests(ManagerFixture):
 
     def test_skill_remote_registers_fetches_and_links(self):
         repo, xag = self._remote_repo("remalpha", "rembeta"), self._agent("xag")
-        result = self.cli("skill", "--remote", str(repo), "remalpha", "--agents", "xag")
+        result = self.cli("skill", "--remote", str(repo), "remalpha", "--targets", "xag")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertTrue(manager.is_link_like(xag / "remalpha"))
         self.assertTrue(manager.same_path(xag / "remalpha", self._cache() / "remalpha"))
@@ -1271,7 +1584,7 @@ class RemoteTests(ManagerFixture):
 
     def test_skill_remote_multi_skill_repo_without_names_shows_candidates(self):
         repo, xag = self._remote_repo("remalpha", "rembeta"), self._agent("xag")
-        result = self.cli("skill", "--remote", str(repo), "--agents", "xag")
+        result = self.cli("skill", "--remote", str(repo), "--targets", "xag")
         self.assertEqual(result.returncode, 1)
         output = result.stdout + result.stderr
         self.assertIn("rembeta", output)
@@ -1279,14 +1592,14 @@ class RemoteTests(ManagerFixture):
 
     def test_skill_remote_single_skill_repo_needs_no_name(self):
         repo, xag = self._remote_repo("only"), self._agent("xag")
-        result = self.cli("skill", "--remote", str(repo), "--agents", "xag")
+        result = self.cli("skill", "--remote", str(repo), "--targets", "xag")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertTrue((xag / "only" / "SKILL.md").is_file())
 
     def test_remote_update_reflects_new_commits(self):
         repo = self._remote_repo("remalpha")
         self._agent("xag")
-        result = self.cli("skill", "--remote", str(repo), "--agents", "xag")
+        result = self.cli("skill", "--remote", str(repo), "--targets", "xag")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         (repo / "remalpha" / "SKILL.md").write_text(
             (repo / "remalpha" / "SKILL.md").read_text(encoding="utf-8") + "\nMARKER\n",
@@ -1299,7 +1612,7 @@ class RemoteTests(ManagerFixture):
 
     def test_remote_remove_deletes_cache_and_warns_of_dangling_links(self):
         repo, xag = self._remote_repo("remalpha"), self._agent("xag")
-        self.cli("skill", "--remote", str(repo), "remalpha", "--agents", "xag")
+        self.cli("skill", "--remote", str(repo), "remalpha", "--targets", "xag")
         result = self.cli("remote", "--remove", "remote-repo")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertFalse(self._cache().exists())
@@ -1308,7 +1621,7 @@ class RemoteTests(ManagerFixture):
     def test_report_and_find_and_lint_see_remotes_only_with_flag(self):
         repo = self._remote_repo("remalpha")
         self._agent("xag")
-        result = self.cli("skill", "--remote", str(repo), "remalpha", "--agents", "xag")
+        result = self.cli("skill", "--remote", str(repo), "remalpha", "--targets", "xag")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertNotIn("remalpha", json.dumps(self.report()))
         data = self.report("--remote")
@@ -1331,7 +1644,7 @@ class RemoteTests(ManagerFixture):
 
     def test_skill_remote_unknown_name_lists_available(self):
         repo, xag = self._remote_repo("remalpha", "rembeta"), self._agent("xag")
-        result = self.cli("skill", "--remote", str(repo), "nope", "--agents", "xag")
+        result = self.cli("skill", "--remote", str(repo), "nope", "--targets", "xag")
         self.assertEqual(result.returncode, 1)
         output = result.stdout + result.stderr
         self.assertIn("not a skill in remote", output)
@@ -1352,6 +1665,141 @@ class RemoteTests(ManagerFixture):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         listing = self.cli("remote", "--json")
         self.assertEqual(json.loads(listing.stdout)["shared"]["url"], str(repo_two))
+
+
+class UpstreamTests(ManagerFixture):
+    def _git(self, cwd: Path, *args: str) -> None:
+        proc = subprocess.run(["git", "-C", str(cwd), "-c", "user.name=t",
+                               "-c", "user.email=t@t", *args],
+                              env=self.env, capture_output=True, text=True,
+                              encoding="utf-8", timeout=60)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def _remote_repo(self, *skill_names: str) -> Path:
+        repo = self.root / "remote-repo"
+        for name in skill_names:
+            self.skill(name, base=repo)
+        repo.mkdir(parents=True, exist_ok=True)
+        self._git(repo, "init", "-q", "-b", "main")
+        self._git(repo, "add", "-A")
+        self._git(repo, "commit", "-qm", "init")
+        return repo
+
+    def _agent(self, name: str) -> Path:
+        directory = self.root / f"{name}-skills"
+        result = self.cli("targets", "--register", name, "--skills-dir", str(directory))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return directory
+
+    def _downloaded(self, directory: Path, name: str, text: str = "Downloaded copy.") -> Path:
+        path = directory / name
+        self.write(path / "SKILL.md",
+                   f"---\nname: {name}\nversion: 0.9.0\ndescription: {text}\n---\n\n# {name}\n")
+        return path
+
+    def _status(self, *args: str, offline: bool = True) -> list[dict]:
+        flags = ("--offline",) if offline else ()
+        result = self.cli("upstream", "--status", *flags, "--json", *args)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return json.loads(result.stdout)["upstream"]
+
+    def test_link_records_provenance_and_surfaces_it_everywhere(self):
+        repo, xag = self._remote_repo("alpha", "beta"), self._agent("xag")
+        local = self._downloaded(xag, "alpha")
+        self.skill("alpha")  # registry copy for report
+        result = self.cli("upstream", "--link", "alpha", "--remote", str(repo),
+                          "--into", str(local))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("linked", result.stdout)
+
+        row = self._status()[0]
+        self.assertEqual((row["skill"], row["url"], row["local"]),
+                         ("alpha", str(repo), str(local)))
+        self.assertEqual((row["upstream"], row["local_kind"]), ("current", "copy"))
+        self.assertEqual(row["local_state"], "clean")
+
+        inv = json.loads(self.cli("targets", "--inventory", "--json").stdout)
+        self.assertEqual(inv["xag"]["skills"][0]["upstream"], str(repo))
+        found = self.cli("find", "alpha", "--full")
+        self.assertEqual(found.returncode, 0, found.stdout + found.stderr)
+        self.assertIn(str(repo), found.stdout)
+        report = self.report()
+        report_row = next(r for r in report["skills"] if r["name"] == "alpha")
+        self.assertEqual(report_row["upstream"], str(repo))
+
+    def test_update_pulls_new_commits_into_the_local_copy(self):
+        repo, xag = self._remote_repo("alpha"), self._agent("xag")
+        local = self._downloaded(xag, "alpha")
+        self.cli("upstream", "--link", "alpha", "--remote", str(repo), "--into", str(local))
+        (repo / "alpha" / "SKILL.md").write_text(
+            (repo / "alpha" / "SKILL.md").read_text(encoding="utf-8") + "\nMARKER\n",
+            encoding="utf-8")
+        self._git(repo, "commit", "-qam", "bump")
+
+        self.assertEqual(self._status(offline=False)[0]["upstream"], "changed")
+        result = self.cli("upstream", "--update", "alpha")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("MARKER", (local / "SKILL.md").read_text(encoding="utf-8"))
+        self.assertEqual(self._status()[0]["upstream"], "current")
+
+    def test_update_blocks_a_locally_modified_copy_until_forced(self):
+        repo, xag = self._remote_repo("alpha"), self._agent("xag")
+        local = self._downloaded(xag, "alpha")
+        self.cli("upstream", "--link", "alpha", "--remote", str(repo), "--into", str(local))
+        (local / "SKILL.md").write_text(
+            (local / "SKILL.md").read_text(encoding="utf-8") + "\nLOCAL-EDIT\n",
+            encoding="utf-8")
+        (repo / "alpha" / "SKILL.md").write_text(
+            (repo / "alpha" / "SKILL.md").read_text(encoding="utf-8") + "\nUPSTREAM-EDIT\n",
+            encoding="utf-8")
+        self._git(repo, "commit", "-qam", "bump")
+
+        result = self.cli("upstream", "--update", "alpha", "--full")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("modified", result.stdout)
+        self.assertNotIn("UPSTREAM-EDIT", (local / "SKILL.md").read_text(encoding="utf-8"))
+
+        result = self.cli("upstream", "--update", "alpha", "--force")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        text = (local / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("UPSTREAM-EDIT", text)
+        self.assertNotIn("LOCAL-EDIT", text)
+        backups = list(Path(self.env["MANAGER_HOME"]).glob("upstream-update-backup-*.zip"))
+        self.assertEqual(len(backups), 1)
+
+    def test_link_uses_subpath_and_reports_unknown_skills(self):
+        repo = self.root / "sub-repo"
+        self.skill("skills/alpha", base=repo)
+        self._git(repo, "init", "-q", "-b", "main")
+        self._git(repo, "add", "-A")
+        self._git(repo, "commit", "-qm", "init")
+        xag = self._agent("xag")
+        local = self._downloaded(xag, "alpha")
+
+        result = self.cli("upstream", "--link", "nope", "--remote", str(repo),
+                          "--path", "skills", "--into", str(local))
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("not a skill in remote", result.stdout + result.stderr)
+        self.assertIn("alpha", result.stdout + result.stderr)
+
+        result = self.cli("upstream", "--link", "alpha", "--remote", str(repo),
+                          "--path", "skills", "--into", str(local))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        row = self._status()[0]
+        self.assertEqual(row["skill_dir"], "skills/alpha")
+        self.assertEqual(row["subpath"], "skills")
+
+    def test_unlink_forgets_the_record_without_touching_files(self):
+        repo, xag = self._remote_repo("alpha"), self._agent("xag")
+        local = self._downloaded(xag, "alpha")
+        self.cli("upstream", "--link", "alpha", "--remote", str(repo), "--into", str(local))
+        result = self.cli("upstream", "--unlink", "alpha")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("unlinked", result.stdout)
+        self.assertEqual(self._status(), [])
+        self.assertTrue((local / "SKILL.md").is_file())
+        result = self.cli("upstream", "--unlink", "alpha")
+        self.assertEqual(result.returncode, 1)
 
 
 if __name__ == "__main__":

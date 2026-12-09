@@ -1,9 +1,9 @@
 ---
 name: architecture
-version: 2.5.1
+version: 2.6.1
 author: Amr
 specialized: none
-description: Orchestrates and drafts an application's complete technical architecture documentation suite across 12 pillars - language conventions, error handling contracts, visual UI/interaction, accessibility and sensory adaptation, display/notation architecture, relational/SQL data modeling, plugin and settings extensibility under the Open/Closed Principle, cross-platform multi-device mechanics, seams and third-party boundaries (the date-don't-marry doctrine - vendor sealing, utility/usability taxonomy, composition ladders, the two walls, component ownership transfer), media handling, testing architecture (lanes, fixtures, No-String Rule, conformance tests), and gates architecture (enforcement ladder, tier budgets, baselines, agent-proof checks); interviews for scope, mandates live version research, and invokes each sub-pillar to author binding specifications into <docs>/ or <docs>/architecture/.
+description: Orchestrates and drafts an application's complete technical architecture documentation suite across 12 pillars - language conventions, error handling contracts, visual UI/interaction, accessibility and sensory adaptation, display/notation architecture, relational/SQL data modeling, plugin and settings extensibility under the Open/Closed Principle, cross-platform multi-device mechanics, seams and third-party boundaries (the date-don't-marry doctrine - vendor sealing, utility/usability taxonomy, composition ladders, the two walls, component ownership transfer), media handling, testing architecture (lanes, fixtures, No-String Rule, conformance tests), and gates architecture (enforcement ladder, tier budgets, baselines, agent-proof checks); interviews for scope, mandates live version research, and invokes each sub-pillar to author binding specifications into {docs}/ or {docs}/architecture/.
 argument-hint: "<project root or app name>"
 ---
 
@@ -15,7 +15,7 @@ The **architecture** skill provides a unified, production-grade framework for es
 
 Rather than dividing into fragmented independent tools, **architecture** serves as the single unified authority. Its internal sub-directories (`language/`, `error/`, `ui/`, `accessibility/`, `display/`, `db/`, `plugin/`, `cross-platform/`, `seams/`, `media/`, `testing/`, and `gates/`) provide modular, self-contained reference guides, templates, and polyglot examples that are invoked selectively based on project needs.
 
-The pillars are internal modules, not independent skills. `accessibility/`, `display/`, `plugin/`, `media/`, `seams/`, `testing/`, and `gates/` each carry a `method.md` with that pillar's workflow; read it first when routing there. The other pillars are driven directly from this file through their `references/`, `assets/`, and `examples/`. The full discovery-interview scripts live in `references/discovery-interview.md`; consult it whenever a step's questions fire.
+The pillars are internal modules, not independent skills. Every pillar folder carries a `method.md` with that pillar's workflow; read it first when routing there, then open only the references, templates, and examples its method names. The full discovery-interview scripts live in `references/discovery-interview.md`; consult it whenever a step's questions fire.
 
 ---
 

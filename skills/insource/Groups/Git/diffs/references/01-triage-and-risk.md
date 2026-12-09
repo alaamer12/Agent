@@ -35,7 +35,7 @@ When the diff is regenerated output, the information is the **generator input ch
 ```bash
 git diff --dirstat=files,10 <range>           # where the mass is
 git diff --stat -M -C <range>                 # names + churn, one screen
-git diff -O /tmp/order.txt <range>            # your paths first: tests, manifest, core
+git diff -O order.txt <range>            # your paths first: tests, manifest, core
 git diff <range> -- ':(exclude)*lock*' ':(exclude)dist/**' ':(exclude)vendor/**'
 git diff --numstat -M <range> | sort -k1,1nr  # biggest additions first
 git diff <range> -- '*.py'                    # one language at a time

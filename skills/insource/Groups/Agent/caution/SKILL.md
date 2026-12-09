@@ -170,7 +170,7 @@ running it on every input costs almost nothing; the card is the only expensive p
 | finding vulnerabilities in code or config | `security-scan`, `antipattern` |
 | the user wants their own thinking attacked | `grill-me` |
 | deciding the engineering approach yourself | `dtb` (it already asks before irreversible calls) |
-| writing the incident after it happened | `document` → its postmortem child (an accepted risk you disclosed is evidence for §17) |
+| writing the incident after it happened | `document` → its postmortem method (an accepted risk you disclosed is evidence for §17) |
 | documenting a change that removed a guard | `diffs`, `commit` — state the accepted risk in the message |
 | settling a performance or cost claim with numbers | `benchmark` |
 

@@ -54,22 +54,22 @@ only way to see the moment, because you cannot wait for it twice.
 
 ```bat
 :: always-on crash dumps for a service (set this up before the incident)
-reg add "HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\<app.exe>" /v DumpFolder /t REG_EXPAND_SZ /d C:\dumps /f
+reg add "HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\<app.exe>" /v DumpFolder /t REG_EXPAND_SZ /d "%USERPROFILE%\dumps" /f
 reg add "HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\<app.exe>" /v DumpType /t REG_DWORD /d 2 /f
-procdump -ma -e 1 -w <app.exe> C:\dumps\      :: -e 1 first-chance, -w wait for the process
-procdump -ma -c 90 -s 5 <pid> C:\dumps\       :: CPU > 90% for 5 s — catches hangs, not just crashes
+procdump -ma -e 1 -w <app.exe> "%USERPROFILE%\dumps\"      :: -e 1 first-chance, -w wait for the process
+procdump -ma -c 90 -s 5 <pid> "%USERPROFILE%\dumps\"       :: CPU > 90% for 5 s — catches hangs, not just crashes
 
 :: time travel: record once, replay forever
-ttd.exe -out C:\traces\run01.run <app.exe> <args>
-ttd.exe -out C:\traces\attach.run -attach <pid>
-windbg -z C:\dumps\crash.dmp -c "!analyze -v; ~*k; q"
-windbg -z C:\traces\run01.run                  :: then step backwards (g-, p, t) to the corrupting write
+ttd.exe -out "%USERPROFILE%\traces\run01.run" <app.exe> <args>
+ttd.exe -out "%USERPROFILE%\traces\attach.run" -attach <pid>
+windbg -z "%USERPROFILE%\dumps\crash.dmp" -c "!analyze -v; ~*k; q"
+windbg -z "%USERPROFILE%\traces\run01.run"                  :: then step backwards (g-, p, t) to the corrupting write
 
 :: the "it corrupts something later" setup
 gflags /p /enable <app.exe> /full              :: PageHeap — crash at the free, near the corruption
 appverif -enable Heaps Handles Locks -for <app.exe>
 verifier /standard /driver <driver>.sys        :: driver leftovers
-wpr -start CPU -start DiskIO -filemode && wpr -stop C:\traces\session.etl   :: ETW, open in WPA
+wpr -start CPU -start DiskIO -filemode && wpr -stop "%USERPROFILE%\traces\session.etl"   :: ETW, open in WPA
 ```
 
 Traps: TTD traces reach gigabytes and cover user-mode only — record a short window, not a day. PageHeap

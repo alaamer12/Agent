@@ -1,0 +1,9 @@
+# pylintrc.bugfree : Python enforcement for BUILTIN FUNCTIONS.
+# `bad-builtin` flags calls to the listed builtins. It does NOT flag methods (`s.lower()`).
+# For methods write a small custom checker (astroid `visit_call` on Attribute names taken from
+# your ratified guarded set) or use Semgrep. Names below are examples.
+[MAIN]
+load-plugins=pylint.extensions.bad_builtin
+
+[BAD-BUILTIN]
+bad-functions=float,round

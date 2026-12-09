@@ -1,0 +1,22 @@
+# ruff.bugfree.toml : Python enforcement.
+# Merge into pyproject.toml under [tool.ruff.lint] / [tool.ruff.lint.flake8-tidy-imports.banned-api].
+#
+# WHAT RUFF CAN DO: ban module-level functions/attributes by fully qualified name, and it resolves
+# aliases (`from datetime import datetime as dt; dt.now()` is caught).
+# WHAT RUFF CANNOT DO: ban a METHOD on a value (`s.lower()`, `s.strip()`): `"str.lower"` below
+# does nothing. For methods use Semgrep (semgrep.bugfree.yaml) or a guard per
+# references/guard-script-spec.md.
+# All messages and names are examples.
+[lint]
+select = ["TID251"]          # banned-api
+
+[lint.flake8-tidy-imports.banned-api]
+"time.time".msg            = "Bugfree: hidden clock read. Inject `now` (see CONTRACTS.md)."
+"datetime.datetime.now".msg = "Bugfree: hidden clock read. Inject `now`."
+"datetime.datetime.utcnow".msg = "Bugfree: naive clock read. Inject an aware `now`."
+# Restrict to non-owner code with per-file-ignores (owners may call these):
+[lint.per-file-ignores]
+"**/conventions/**" = ["TID251"]
+"**/primitives/**" = ["TID251"]   # e.g. primitives/instant owns clock/time access
+"**/shorthands/**" = ["TID251"]
+"**/business/**" = ["TID251"]

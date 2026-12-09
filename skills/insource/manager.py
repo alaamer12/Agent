@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Unified skill and agent manager for the insource registry.
+"""Unified skill and target manager for the insource registry.
 
 Commands
 --------
     python manager.py skill <name> ...     link/copy skills (default command)
     python manager.py interactive          checklist TUI: pick which skills stay installed
-    python manager.py agent                deploy _Resources/AGENTS.md to agent configs
-    python manager.py lint                 validate SKILL.md descriptions and sync
+    python manager.py instructions         deploy _Resources/AGENTS.md to target instruction files
+    python manager.py targets              list or register code-agent locations
+    python manager.py lint                 validate metadata, orphan files, and sync
     python manager.py viber                install every skill the Viber lifecycle uses
     python manager.py crossreference       discover directed mentions between skills
+    python manager.py upstream             track the git repo a local skill came from
 
 The default command is ``skill``, so ``python manager.py avatar`` and
 ``python manager.py skill avatar`` are equivalent.
@@ -20,22 +22,26 @@ and a name that matches two folders is reported with both instead of guessed.
 A single clear typo (``updte``) is corrected with a printed note; otherwise the
 closest names are offered.
 
-Skills link into each agent's global skill directory by default. ``--into``
-redirects them into a local project instead. ``--hard-copy`` copies instead of
+Skills link into each target's global skill directory by default. ``--into``
+redirects them into a local project instead. ``--copy`` copies instead of
 linking and records a source path plus fingerprints so every later run can
 report whether the copy is still in sync.
 
 Examples
 --------
     python manager.py skill avatar
-    python manager.py avatar mine --agents opencode,gemini
+    python manager.py avatar mine --targets opencode,gemini
     python manager.py skill --all --lock
     python manager.py skill avatar --into ./my-project
-    python manager.py skill avatar --into ./my-project --hard-copy
+    python manager.py skill avatar --into ./my-project --copy
     python manager.py skill --refresh
-    python manager.py agent --hard-copy --agents claude,opencode
+    python manager.py instructions --copy --targets claude,opencode
+    python manager.py targets --register claude --skills-dir ~/.claude/skills
     python manager.py lint --strict
-    python manager.py viber --into ./my-project --hard-copy
+    python manager.py viber --into ./my-project --copy
+
+The legacy command names ``agent`` and ``agents`` still work as aliases for
+``instructions`` and ``targets``.
 """
 
 from __future__ import annotations
@@ -61,7 +67,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Literal, Sequence
 from urllib.parse import unquote
 
-__version__ = "2.14.0"
+__version__ = "2.16.0"
 
 # ---------------------------------------------------------------------------
 # optional dependencies
@@ -117,11 +123,15 @@ SPECIALIZED_ALIASES = {
     ".net": "dotnet", "csharp": "c#",
 }
 LINT_RULE_IDS = {
-    "mixed-composition", "frontmatter", "version", "specialized",
+    "mixed-composition", "battery-method", "battery-reference",
+    "frontmatter", "version", "specialized",
     "name", "name-mismatch", "duplicate-name",
-    "description", "description-multiline", "description-length",
-    "skill-length", "argument-hint",
+    "description", "description-multiline", "description-markup", "description-length",
+    "skill-length", "argument-hint", "orphan-file", "absolute-path",
 }
+# Descriptions are metadata consumed as plain text. Angle-bracket markup (real
+# XML tags and <placeholder> forms alike) is rejected; use {placeholder}.
+DESCRIPTION_TAG_RE = re.compile(r"</?[A-Za-z][A-Za-z0-9:._-]*(?:\s[^<>]*?)?/?>")
 INITIAL_VERSION = "1.0.0"
 # Typo tolerance for skill names: close enough to act on, never when another
 # name is nearly as plausible. Ratios are difflib.SequenceMatcher values on
@@ -143,6 +153,33 @@ SKILL_SUPPORT_DIRS = {"reference", "references", "examples", "assets", "scripts"
                       "research", "docs", "tests", "evals", "fixtures", "data", "resources", "legacy"}
 SKILL_TYPES = {"skill": "Skill", "meta-skill": "Meta-Skill", "battery-skill": "Battery-Skill"}
 MIGRATION_AGENTS = {"qoder", "gemini"}
+# Orphan-file lint: files that no other document in their owning scope names.
+ORPHAN_ROOT_DOCS = {"readme.md", "readme.txt", "license", "license.md", "license.txt",
+                    "notice", "notice.md", "modifications.md", "third_party_notices.md",
+                    "changelog.md", "changes.md", "contributing.md",
+                    "code_of_conduct.md", "security.md"}
+ORPHAN_TEXT_SUFFIXES = REFERENCE_SUFFIXES | {
+    ".json", ".yaml", ".yml", ".toml", ".ini", ".cfg", ".conf", ".py", ".js", ".ts",
+    ".jsx", ".tsx", ".sh", ".ps1", ".bat", ".cmd", ".html", ".htm", ".css", ".scss",
+    ".xml", ".csv", ".svg",
+}
+ORPHAN_MAX_BYTES = 512 * 1024
+# Absolute-path lint: machine-specific paths must be relative or self-resolving.
+# A drive path and a UNC share always qualify; a POSIX path qualifies only when
+# it starts at a location that belongs to one machine (home, temp, mount, ...),
+# so conventional system paths such as /etc/hosts are left alone.
+ABS_PATH_ROOTS = ("home", "Users", "root", "tmp", "mnt", "media", "Volumes",
+                  "private", "scratch", "Applications")
+ABS_PATH_START = r"(?<![\w:/\\>])"
+ABS_PATH_BAD_FIRST = frozenset("\\/[{($*?^|+@.")
+ABS_PATH_META = frozenset("()[]{}*?+^|")
+ABS_PATH_DRIVE_RE = re.compile(
+    ABS_PATH_START + r"[A-Za-z]:[\\/]([^\s\"'`<>|,;)\]]*)")
+ABS_PATH_UNC_RE = re.compile(
+    ABS_PATH_START + r"\\\\[A-Za-z0-9._-]{2,}\\[A-Za-z0-9._$-][^\s\"'`<>|,;)\]]*")
+ABS_PATH_POSIX_RE = re.compile(
+    ABS_PATH_START + r"/(?:" + "|".join(ABS_PATH_ROOTS) + r")"
+    r"(/[^\s\"'`<>|,;)\]]*)?")
 
 AGENT_SKILL_SUBDIRS: dict[str, Path] = {
     "qoder": Path(".qoder") / "skills",
@@ -173,7 +210,9 @@ ALIASES = {
 }
 
 REGISTRY = Path(__file__).resolve().parent
-COMMANDS = {"skill", "agent", "agents", "claim", "remote", "interactive", "lint", "viber", "report", "find", "crossreference"}
+COMMAND_ALIASES = {"agent": "instructions", "agents": "targets"}
+COMMANDS = {"skill", "instructions", "agent", "targets", "agents", "claim", "remote",
+            "upstream", "interactive", "lint", "viber", "report", "find", "crossreference"}
 
 
 class ManagerError(Exception):
@@ -537,7 +576,7 @@ def _infer_column_kind(header: str) -> ColumnKind:
     if low in {"type", "kind", "mode", "origin", "section", "rule", "phase", "version"}:
         return "type"
     if low in {
-        "skill", "agent", "remote", "from", "to", "entry", "parent",
+        "skill", "agent", "target", "remote", "from", "to", "entry", "parent",
         "where", "setting", "ambiguous name",
     }:
         return "name"
@@ -1008,8 +1047,8 @@ def _agent_path(raw: str) -> Path:
 
 
 def agents_all(*, include_removed: bool = False) -> dict[str, dict[str, Any]]:
-    """The agents table as {name: {skill_dir, md_paths, origin}}; removal
-    tombstones are hidden unless asked for."""
+    """The targets table (stored as the agents table) as {name:
+    {skill_dir, md_paths, origin}}; removal tombstones are hidden unless asked for."""
     global _AGENTS_CACHE
     if _AGENTS_CACHE is None:
         conn = db_connect()
@@ -1034,21 +1073,113 @@ def agents_all(*, include_removed: bool = False) -> dict[str, dict[str, Any]]:
     return {n: r for n, r in _AGENTS_CACHE.items() if r["origin"] != "removed"}
 
 
+_AGENT_ALIASES_CACHE: dict[str, str] | None = None
+
+
+def agent_aliases_all() -> dict[str, str]:
+    """User-defined target aliases as {alias: target name}."""
+    global _AGENT_ALIASES_CACHE
+    if _AGENT_ALIASES_CACHE is None:
+        conn = db_connect()
+        try:
+            rows = conn.execute(
+                "SELECT alias, target FROM agent_aliases ORDER BY alias"
+            ).fetchall()
+        finally:
+            conn.close()
+        _AGENT_ALIASES_CACHE = {alias: target for alias, target in rows}
+    return dict(_AGENT_ALIASES_CACHE)
+
+
 def _agents_cache_clear() -> None:
-    global _AGENTS_CACHE
+    global _AGENTS_CACHE, _AGENT_ALIASES_CACHE
     _AGENTS_CACHE = None
+    _AGENT_ALIASES_CACHE = None
 
 
 def agent_names() -> list[str]:
     return list(agents_all())
 
 
+def resolve_target_name(item: str) -> str | None:
+    """Resolve a --targets/claim token to a canonical target name: built-in
+    alias, target name, then user alias. None when nothing matches."""
+    name = ALIASES.get(item, item)
+    if name in agents_all():
+        return name
+    target = agent_aliases_all().get(item)
+    if target is not None and target in agents_all():
+        return target
+    return None
+
+
+def agent_alias_set(alias: str, target: str) -> tuple[str, str]:
+    """Point alias at target. The alias must be unused: not a target name,
+    not another alias, not a built-in alias key, not a command name."""
+    alias = alias.strip().lower()
+    target = target.strip().lower()
+    if not AGENT_NAME_RE.match(alias):
+        raise ManagerError(
+            f"invalid alias '{alias}': lowercase letters, digits, dot, dash, "
+            f"underscore, starting alphanumeric, max 32 characters"
+        )
+    visible = agents_all()
+    if target not in visible:
+        raise ManagerError(
+            f"unknown target '{target}' (known: {', '.join(agent_names()) or 'none'})"
+        )
+    if alias in visible:
+        raise ManagerError(
+            f"'{alias}' is already a target name; an alias cannot shadow it"
+        )
+    aliases = agent_aliases_all()
+    if alias in aliases:
+        if aliases[alias] == target:
+            return "unchanged", f"'{alias}' -> '{target}'"
+        raise ManagerError(
+            f"alias '{alias}' already points to '{aliases[alias]}'; "
+            f"remove it first with `targets --unalias {alias}`"
+        )
+    if alias in ALIASES or alias in COMMANDS:
+        raise ManagerError(f"'{alias}' is already used as a built-in alias or command name")
+    conn = db_connect()
+    try:
+        conn.execute(
+            "INSERT INTO agent_aliases (alias, target, created_at) VALUES (?, ?, ?)",
+            (alias, target, datetime.now().isoformat(timespec="seconds")),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+    _agents_cache_clear()
+    return "added", f"'{alias}' -> '{target}'"
+
+
+def agent_alias_remove(alias: str) -> str:
+    alias = alias.strip().lower()
+    aliases = agent_aliases_all()
+    if alias not in aliases:
+        raise ManagerError(
+            f"alias '{alias}' is not defined (known: "
+            f"{', '.join(aliases) or 'none'})"
+        )
+    conn = db_connect()
+    try:
+        conn.execute("DELETE FROM agent_aliases WHERE alias = ?", (alias,))
+        conn.commit()
+    finally:
+        conn.close()
+    _agents_cache_clear()
+    return f"'{alias}' -> '{aliases[alias]}'"
+
+
+
 def agent_skill_dir(agent: str) -> Path:
     row = agents_all().get(agent)
     if row is None or not row["skill_dir"]:
         raise ManagerError(
-            f"agent '{agent}' is not registered in the agents table; add it with "
-            f"`manager.py agents --set {agent} --skill-dir PATH`"
+            f"target '{agent}' is not registered in the targets table; add it with "
+            f"`manager.py targets --register {agent} --skills-dir PATH`"
         )
     return _agent_path(row["skill_dir"])
 
@@ -1057,8 +1188,8 @@ def agent_md_targets(agent: str) -> list[Path]:
     row = agents_all().get(agent)
     if row is None:
         raise ManagerError(
-            f"agent '{agent}' is not registered in the agents table; add it with "
-            f"`manager.py agents --set {agent} --skill-dir PATH`"
+            f"target '{agent}' is not registered in the targets table; add it with "
+            f"`manager.py targets --register {agent} --skills-dir PATH`"
         )
     return [_agent_path(rel) for rel in row["md_paths"]]
 
@@ -1073,14 +1204,20 @@ def _store_agent_path(raw: str) -> str:
 
 def agents_set(name: str, *, skill_dir: str | None = None,
                md_paths: Sequence[str] | None = None, override: bool = False) -> tuple[str, str]:
-    """Register or update one agents row. Returns (status, detail).
-    Conflicts - a differing existing row or another agent owning the same
-    skill dir - raise ManagerError unless override is set."""
+    """Register or update one targets row. Returns (status, detail).
+    Conflicts - a differing existing row or another target owning the same
+    skill dir - raise ManagerError unless force is set."""
     name = name.strip().lower()
     if not AGENT_NAME_RE.match(name):
         raise ManagerError(
-            f"invalid agent name '{name}': lowercase letters, digits, dot, dash, "
+            f"invalid target name '{name}': lowercase letters, digits, dot, dash, "
             f"underscore, starting alphanumeric, max 32 characters"
+        )
+    alias_owner = agent_aliases_all().get(name)
+    if alias_owner is not None:
+        raise ManagerError(
+            f"'{name}' is an alias for target '{alias_owner}'; remove it first "
+            f"with `targets --unalias {name}`"
         )
     all_rows = agents_all(include_removed=True)
     visible = agents_all()
@@ -1089,15 +1226,15 @@ def agents_set(name: str, *, skill_dir: str | None = None,
     new_skill = _store_agent_path(skill_dir) if skill_dir else None
     new_mds = [_store_agent_path(p) for p in md_paths] if md_paths else None
     if new_skill is None and new_mds is None:
-        raise ManagerError("agents --set needs at least --skill-dir or --md-path")
+        raise ManagerError("targets --register needs at least --skills-dir or --instructions")
     if tombstoned and new_skill is None:
-        raise ManagerError(f"agent '{name}' was removed; re-registering needs --skill-dir")
+        raise ManagerError(f"target '{name}' was removed; re-registering needs --skills-dir")
     if new_skill:
         clash = next((n for n, r in visible.items() if n != name and r["skill_dir"] == new_skill), None)
         if clash and not override:
             raise ManagerError(
-                f"conflict: the skill dir '{new_skill}' already belongs to agent '{clash}'. "
-                f"Pass --override to let '{name}' share it."
+                f"conflict: the skill dir '{new_skill}' already belongs to target '{clash}'. "
+                f"Pass --force to let '{name}' share it."
             )
     final_skill = new_skill or (existing["skill_dir"] if existing else "")
     final_mds = new_mds if new_mds is not None else (existing["md_paths"] if existing else [])
@@ -1106,9 +1243,9 @@ def agents_set(name: str, *, skill_dir: str | None = None,
             return "unchanged", f"skill: {final_skill}; md: {', '.join(final_mds) or 'none'}"
         if not override:
             raise ManagerError(
-                f"conflict: agent '{name}' is already registered as skill '{existing['skill_dir']}'"
+                f"conflict: target '{name}' is already registered as skill '{existing['skill_dir']}'"
                 f", md [{', '.join(existing['md_paths']) or 'none'}]; the given values differ. "
-                f"Pass --override to replace them."
+                f"Pass --force to replace them."
             )
     conn = db_connect()
     try:
@@ -1128,12 +1265,12 @@ def agents_set(name: str, *, skill_dir: str | None = None,
 
 
 def agents_remove(name: str) -> str:
-    """Remove an agent. Seeded defaults become tombstones so they never
+    """Remove a target. Seeded defaults become tombstones so they never
     re-seed behind the user; user-registered rows are deleted outright."""
     name = name.strip().lower()
     if name not in agents_all():
         raise ManagerError(
-            f"agent '{name}' is not in the agents table (known: "
+            f"target '{name}' is not in the targets table (known: "
             f"{', '.join(agent_names()) or 'none'})"
         )
     conn = db_connect()
@@ -1153,34 +1290,60 @@ def agents_remove(name: str) -> str:
     return "tombstoned" if name in AGENT_SKILL_SUBDIRS else "deleted"
 
 
-def cmd_agents(args: argparse.Namespace) -> int:
+def cmd_targets(args: argparse.Namespace) -> int:
     if getattr(args, "inventory", False):
-        return cmd_agents_inventory(args)
-    if args.set and args.remove:
-        raise ManagerError("--set and --remove are exclusive")
-    if args.remove:
-        kind = agents_remove(args.remove)
-        display_info(f"[agents] '{args.remove}' {kind} (deployments on disk were not touched)")
-    if args.set:
-        status, detail = agents_set(args.set, skill_dir=args.skill_dir,
-                                    md_paths=args.md_path, override=args.override)
-        display_info(f"[agents] {status} '{args.set}' - {detail}")
+        return cmd_targets_inventory(args)
+    if args.register and args.unregister:
+        raise ManagerError("--register and --unregister are exclusive")
+    if args.alias and args.unalias:
+        raise ManagerError("--alias and --unalias are exclusive")
+    if args.unregister:
+        kind = agents_remove(args.unregister)
+        display_info(f"[targets] '{args.unregister}' {kind} (deployments on disk were not touched)")
+    if args.register:
+        status, detail = agents_set(args.register, skill_dir=args.skills_dir,
+                                    md_paths=args.instructions, override=args.force)
+        display_info(f"[targets] {status} '{args.register}' - {detail}")
+    if args.alias:
+        alias, target = args.alias
+        status, detail = agent_alias_set(alias, target)
+        display_info(f"[targets] alias {status} {detail}")
+    if args.unalias:
+        detail = agent_alias_remove(args.unalias)
+        display_info(f"[targets] alias removed {detail}")
     if args.json:
-        print(json.dumps(agents_all(), ensure_ascii=False, indent=2))
+        rows = agents_all()
+        by_target: dict[str, list[str]] = {}
+        for alias, target in agent_aliases_all().items():
+            by_target.setdefault(target, []).append(alias)
+        for name, row in rows.items():
+            row = dict(row)
+            row["aliases"] = sorted(by_target.get(name, []))
+            rows[name] = row
+        print(json.dumps({"targets": rows, "aliases": agent_aliases_all()},
+                         ensure_ascii=False, indent=2))
         return 0
-    if not (args.set or args.remove or args.list):
-        display_info("no action given; showing the table (see --help for --set/--remove)")
-    rows = [[name, r["skill_dir"], " | ".join(r["md_paths"]) or "-", r["origin"]]
+    if not (args.register or args.unregister or args.list or args.alias or args.unalias):
+        display_info("no action given; showing the table (see --help for --register/--unregister)")
+    aliases_by_target: dict[str, list[str]] = {}
+    for alias, target in agent_aliases_all().items():
+        aliases_by_target.setdefault(target, []).append(alias)
+    rows = [[name, r["skill_dir"], " | ".join(r["md_paths"]) or "-", r["origin"],
+             ", ".join(sorted(aliases_by_target.get(name, []))) or "-"]
             for name, r in sorted(agents_all(include_removed=True).items())]
-    display_table(["Agent", "Skill dir", "Instruction files", "Origin"], rows,
-                  title=f"{len([r for r in rows if r[3] != 'removed'])} agents (agents table)",
+    display_table(["Target", "Skills dir", "Instruction files", "Origin", "Aliases"], rows,
+                  title=f"{len([r for r in rows if r[3] != 'removed'])} targets (targets table)",
                   always=True)
     return 0
 
 
-def agent_skill_inventory(directory: Path, registry: Path) -> list[dict[str, Any]]:
-    """Installed skills in one agent directory: name, kind, source.
-    Links resolve; managed hard copies carry their record's origin."""
+def agent_skill_inventory(directory: Path, registry: Path,
+                          upstream: dict[str, dict[str, Any]] | None = None) -> list[dict[str, Any]]:
+    """Installed skills in one target directory: name, kind, source.
+    Links resolve; managed hard copies carry their record's origin; linked
+    skills also carry the upstream repo URL."""
+    if upstream is None:
+        upstream = upstream_all()
     out: list[dict[str, Any]] = []
     try:
         entries = sorted(directory.iterdir(), key=lambda p: p.name.lower())
@@ -1189,50 +1352,64 @@ def agent_skill_inventory(directory: Path, registry: Path) -> list[dict[str, Any
     for entry in entries:
         if entry.name.startswith("."):
             continue
+        item: dict[str, Any] | None = None
         if is_link_like(entry):
             kind = "symlink" if entry.is_symlink() else "junction"
             if not has_skill(entry):
                 kind = "broken-link"
-            out.append({"name": entry.name, "kind": kind,
-                        "source": os.path.realpath(entry)})
+            item = {"name": entry.name, "kind": kind,
+                    "source": os.path.realpath(entry)}
         elif entry.is_dir() and has_skill(entry):
             rec = get_record(registry, entry)
-            out.append({"name": entry.name,
-                        "kind": "managed-copy" if rec else "unmanaged-dir",
-                        "source": rec.source if rec else str(entry)})
+            item = {"name": entry.name,
+                    "kind": "managed-copy" if rec else "unmanaged-dir",
+                    "source": rec.source if rec else str(entry)}
+        if item is not None:
+            link = upstream.get(entry.name)
+            if link is not None:
+                item["upstream"] = link["url"]
+            out.append(item)
     return out
 
 
-def cmd_agents_inventory(args: argparse.Namespace) -> int:
+def cmd_targets_inventory(args: argparse.Namespace) -> int:
     registry = (args.registry or REGISTRY).expanduser().resolve()
+    upstream = upstream_all()
     data = {}
     rows: list[list[str]] = []
     for name in agent_names():
         directory = agent_skill_dir(name)
-        items = agent_skill_inventory(directory, registry)
+        items = agent_skill_inventory(directory, registry, upstream)
         data[name] = {"dir": str(directory), "skills": items}
         if not directory.is_dir():
-            rows.append([name, "-", "-", "dir absent"])
+            rows.append([name, "-", "-", "dir absent", "-"])
             continue
         if not items:
-            rows.append([name, "-", "-", "no skills installed"])
+            rows.append([name, "-", "-", "no skills installed", "-"])
         for item in items:
-            rows.append([name, item["name"], item["kind"], item["source"]])
+            rows.append([name, item["name"], item["kind"], item["source"],
+                         item.get("upstream", "-")])
     if args.json:
         print(json.dumps(data, ensure_ascii=False, indent=2))
         return 0
     total = sum(len(v["skills"]) for v in data.values())
-    display_table(["Agent", "Skill", "Kind", "Source"], rows,
-                  title=f"agent inventory ({len(data)} agents, {total} installed skills)",
+    headers = ["Target", "Skill", "Kind", "Source"]
+    if any(item.get("upstream") for v in data.values() for item in v["skills"]):
+        headers.append("Upstream")
+    else:
+        rows = [row[:4] for row in rows]
+    display_table(headers, rows,
+                  title=f"target inventory ({len(data)} targets, {total} installed skills)",
                   always=True)
     return 0
 
 
 def resolve_agent_dir(raw: str) -> tuple[Path, str]:
-    """An agents-table name, or a direct folder path."""
+    """A targets-table name (or alias), or a direct folder path."""
     name = raw.strip().lower()
-    if name in agents_all():
-        return agent_skill_dir(name), name
+    resolved = resolve_target_name(name)
+    if resolved is not None:
+        return agent_skill_dir(resolved), resolved
     path = Path(raw).expanduser().absolute()
     return path, f"path:{path.as_posix()}"
 
@@ -1565,8 +1742,13 @@ def cmd_remote(args: argparse.Namespace) -> int:
         remove_checkout_tree(remote_checkout(info))
         display_info(f"[remote] '{args.remove}' unregistered and its manager-owned cache deleted")
         if victims:
-            display_warn("agent links still point into the removed cache: "
+            display_warn("target links still point into the removed cache: "
                          + ", ".join(victims) + " - re-point with `skill --remote` or clean with `skill -U`")
+        linked = sorted(row["skill"] for row in upstream_all().values()
+                        if row["remote"] == args.remove)
+        if linked:
+            display_warn("upstream links still reference this remote: " + ", ".join(linked)
+                         + " - relink them or forget them with `upstream --unlink NAME`")
         return 0
     if args.update:
         targets = args.names or sorted(remotes_all())
@@ -1604,6 +1786,412 @@ def cmd_remote(args: argparse.Namespace) -> int:
         display_info("no remotes registered; add one with `manager.py remote --add URL` "
                      "or install directly: `manager.py skill --remote URL`")
     return 0
+
+
+# ---------------------------------------------------------------------------
+# upstream provenance: which git repo a locally installed skill came from
+# ---------------------------------------------------------------------------
+
+
+def upstream_all() -> dict[str, dict[str, Any]]:
+    conn = db_connect()
+    try:
+        rows = conn.execute(
+            "SELECT skill, url, remote, subpath, skill_dir, ref, head, local, "
+            "local_fp, upstream_fp, linked_at, checked_at FROM upstream ORDER BY skill"
+        ).fetchall()
+    finally:
+        conn.close()
+    keys = ["skill", "url", "remote", "subpath", "skill_dir", "ref", "head",
+            "local", "local_fp", "upstream_fp", "linked_at", "checked_at"]
+    return {row[0]: dict(zip(keys, row)) for row in rows}
+
+
+def upstream_get(name: str) -> dict[str, Any] | None:
+    key = name.strip()
+    rows = upstream_all()
+    if key in rows:
+        return rows[key]
+    folded = key.casefold()
+    for skill, row in rows.items():
+        if skill.casefold() == folded:
+            return row
+    return None
+
+
+def upstream_upsert(entry: dict[str, Any]) -> None:
+    """Insert or re-point one skill's provenance. The original linked_at is
+    kept on updates so it keeps meaning 'first linked'."""
+    now = datetime.now().isoformat(timespec="seconds")
+    conn = db_connect()
+    try:
+        conn.execute(
+            "INSERT INTO upstream (skill, url, remote, subpath, skill_dir, ref, head, "
+            "local, local_fp, upstream_fp, linked_at, checked_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+            "ON CONFLICT(skill) DO UPDATE SET url = excluded.url, "
+            "remote = excluded.remote, subpath = excluded.subpath, "
+            "skill_dir = excluded.skill_dir, ref = excluded.ref, head = excluded.head, "
+            "local = excluded.local, local_fp = excluded.local_fp, "
+            "upstream_fp = excluded.upstream_fp, checked_at = excluded.checked_at",
+            (entry["skill"], entry["url"], entry["remote"], entry.get("subpath", ""),
+             entry.get("skill_dir", ""), entry.get("ref", ""), entry.get("head", ""),
+             entry.get("local", ""), entry.get("local_fp", ""),
+             entry.get("upstream_fp", ""), now, now),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def upstream_touch(skill: str, head: str, upstream_fp: str, local_fp: str) -> None:
+    conn = db_connect()
+    try:
+        conn.execute(
+            "UPDATE upstream SET head = ?, upstream_fp = ?, local_fp = ?, checked_at = ? "
+            "WHERE skill = ?",
+            (head, upstream_fp, local_fp, datetime.now().isoformat(timespec="seconds"), skill),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def upstream_delete(name: str) -> dict[str, Any]:
+    row = upstream_get(name)
+    if row is None:
+        known = ", ".join(sorted(upstream_all())) or "none"
+        raise ManagerError(f"no upstream linked to '{name}' (linked: {known})")
+    conn = db_connect()
+    try:
+        conn.execute("DELETE FROM upstream WHERE skill = ?", (row["skill"],))
+        conn.commit()
+    finally:
+        conn.close()
+    return row
+
+
+def upstream_remote(url: str, subpath: str = "", ref: str = "",
+                    name: str | None = None, force: bool = False) -> dict[str, Any]:
+    """Register (or reuse) and fetch the remote that backs a link."""
+    rname = (name or derive_remote_name(url, subpath)).strip().lower()
+    remote_upsert(rname, url, subpath, ref, force=force)
+    info = remote_get(rname)
+    status, detail = remote_fetch(info)
+    if status == "failed":
+        raise ManagerError(f"remote fetch failed for '{rname}': {detail}")
+    display_info(f"[remote] '{rname}': {status} ({detail})")
+    return remote_get(rname)
+
+
+def upstream_skill_dir_in_remote(info: dict[str, Any], skill: str) -> Path | None:
+    dirs = remote_skill_dirs(info)
+    for directory in dirs:
+        if directory.name == skill:
+            return directory
+    folded = [directory for directory in dirs if directory.name.casefold() == skill.casefold()]
+    return folded[0] if len(folded) == 1 else None
+
+
+def find_local_skill(skill: str, registry: Path, into: str | None = None) -> Path | None:
+    """Locate the local copy a link refers to. --into names the skill folder or
+    its parent; otherwise installed copies win over the registry source, and a
+    real copy wins over a link so updates have something to write into."""
+    if into:
+        base = Path(into).expanduser().absolute()
+        for candidate in (base / skill, base):
+            if (candidate.exists() or is_link_like(candidate)) and has_skill(candidate) \
+                    and candidate.name == skill:
+                return candidate
+        raise ManagerError(f"--into '{into}' does not contain a skill named '{skill}'")
+    found: list[Path] = []
+    for agent in agent_names():
+        path = agent_skill_dir(agent) / skill
+        if (path.exists() or is_link_like(path)) and has_skill(path):
+            found.append(path)
+    for entry in load_installs(registry).get("into", {}).values():
+        path = Path(entry.get("target", ""))
+        if path.name == skill and (path.exists() or is_link_like(path)) and has_skill(path):
+            found.append(path)
+    try:
+        path = resolve_skill(skill, Path.cwd(), registry)
+        if has_skill(path):
+            found.append(path)
+    except ManagerError:
+        pass
+    if not found:
+        return None
+    real = [path for path in found if not is_link_like(path)]
+    return (real or found)[0]
+
+
+def _upstream_local_state(row: dict[str, Any]) -> tuple[str, bool]:
+    """(kind, modified) for the recorded local copy."""
+    if not row["local"]:
+        return "unrecorded", False
+    local = Path(row["local"])
+    if is_link_like(local):
+        return "link", False
+    if not (local.exists() or local.is_file()):
+        return "missing", False
+    current = fingerprint_path(local)
+    modified = bool(current and row["local_fp"] and current[0] != row["local_fp"])
+    return "copy", modified
+
+
+def _upstream_check(row: dict[str, Any], info: dict[str, Any] | None, *,
+                    fetch_status: str | None = None) -> dict[str, Any]:
+    """Compare one link's recorded state with the checkout and the local copy."""
+    result: dict[str, Any] = {"upstream": "unknown", "local_kind": "unrecorded",
+                              "local_state": "unrecorded", "note": ""}
+    if info is None:
+        result["note"] = "remote entry missing; relink with --link"
+        return result
+    if fetch_status == "failed":
+        result["note"] = "fetch failed; showing recorded state"
+    upstream_dir = remote_checkout(info) / row["skill_dir"] if row["skill_dir"] \
+        else remote_checkout(info)
+    current = fingerprint_path(upstream_dir) if upstream_dir.exists() else None
+    if current is None:
+        result["note"] = (result["note"] + "; " if result["note"] else "") + \
+            "skill folder missing in checkout"
+    elif row["upstream_fp"]:
+        result["upstream"] = "current" if current[0] == row["upstream_fp"] else "changed"
+    kind, modified = _upstream_local_state(row)
+    result["local_kind"] = kind
+    result["local_state"] = "modified" if modified else ("clean" if kind == "copy" else kind)
+    if kind == "link" and result["upstream"] == "changed":
+        result["note"] = (result["note"] + "; " if result["note"] else "") + \
+            "link follows the cache; run update to record the new head"
+    elif kind == "copy" and modified:
+        result["note"] = (result["note"] + "; " if result["note"] else "") + \
+            "local edits detected; update needs --force"
+    return result
+
+
+def _fetch_for_links(names: Sequence[str]) -> tuple[dict[str, str], dict[str, int]]:
+    """Fetch each distinct remote once. Returns ({remote: status}, failures)."""
+    statuses: dict[str, str] = {}
+    failures: dict[str, int] = {}
+    for name in names:
+        row = upstream_get(name)
+        if row is None or row["remote"] in statuses:
+            continue
+        info = remote_get(row["remote"])
+        if info is None:
+            statuses[row["remote"]] = "missing"
+            failures[row["remote"]] = 1
+            continue
+        status, _detail = remote_fetch(info)
+        statuses[row["remote"]] = status
+        if status == "failed":
+            failures[row["remote"]] = 1
+    return statuses, failures
+
+
+def cmd_upstream(args: argparse.Namespace, registry: Path) -> int:
+    actions = [bool(args.link), bool(args.unlink), bool(args.update), bool(args.status)]
+    if sum(actions) > 1:
+        raise ManagerError("--link, --unlink, --update and --status are exclusive")
+    if args.link:
+        return cmd_upstream_link(args, registry)
+    if args.unlink:
+        return cmd_upstream_unlink(args)
+    if args.update:
+        return cmd_upstream_update(args, registry)
+    return cmd_upstream_status(args, registry)
+
+
+def cmd_upstream_link(args: argparse.Namespace, registry: Path) -> int:
+    if not args.remote:
+        raise ManagerError("--link needs --remote URL: the git repo the skill came from")
+    skill = Path(args.link.rstrip("/\\")).name
+    if not skill:
+        raise ManagerError("--link needs a skill name")
+    info = upstream_remote(args.remote, args.path or "", args.ref or "",
+                           args.name, force=args.force)
+    upstream_dir = upstream_skill_dir_in_remote(info, skill)
+    if upstream_dir is None:
+        available = ", ".join(sorted(d.name for d in remote_skill_dirs(info))) or "none"
+        raise ManagerError(f"'{skill}' is not a skill in remote '{info['name']}' "
+                           f"(available: {available})")
+    local = find_local_skill(skill, registry, args.into)
+    upstream_print = fingerprint_path(upstream_dir)
+    local_print = fingerprint_path(local) if local else None
+    entry = {
+        "skill": skill,
+        "url": info["url"],
+        "remote": info["name"],
+        "subpath": info["subpath"] or "",
+        "skill_dir": upstream_dir.relative_to(remote_checkout(info)).as_posix(),
+        "ref": info["ref"] or "",
+        "head": info["head"] or "",
+        "local": str(local) if local else "",
+        "local_fp": local_print[0] if local_print else "",
+        "upstream_fp": upstream_print[0] if upstream_print else "",
+    }
+    upstream_upsert(entry)
+    rows = [[skill, info["url"], info["ref"] or "-",
+             str(local) if local else "not found (metadata only)",
+             "linked" if local else "recorded"]]
+    if args.json:
+        print(json.dumps(entry, ensure_ascii=False, indent=2))
+        return 0
+    display_table(["Skill", "Upstream", "Ref", "Local copy", "Status"], rows,
+                  title=f"upstream linked: {skill}", always=True)
+    if local is None:
+        display_warn(f"no local copy of '{skill}' was found; the provenance is recorded, "
+                     "and `upstream --status` will still check the repo. Pass --into PATH "
+                     "next time to point at a specific folder.")
+    return 0
+
+
+def cmd_upstream_unlink(args: argparse.Namespace) -> int:
+    row = upstream_delete(args.unlink)
+    display_info(f"[upstream] unlinked '{row['skill']}' (files on disk were not touched)")
+    return 0
+
+
+def cmd_upstream_status(args: argparse.Namespace, registry: Path) -> int:
+    rows = upstream_all()
+    names = [Path(raw.rstrip("/\\")).name for raw in args.skills] or sorted(rows)
+    failures = 0
+    if args.skills:
+        unknown = [name for name in names if upstream_get(name) is None]
+        for name in unknown:
+            display_error(f"no upstream linked to '{name}'")
+        failures += len(unknown)
+        names = [name for name in names if upstream_get(name) is not None]
+    fetch_status: dict[str, str] = {}
+    if not args.offline and names:
+        fetch_status, fetch_failures = _fetch_for_links(names)
+        failures += len(fetch_failures)
+    data: list[dict[str, Any]] = []
+    table: list[list[str]] = []
+    for name in names:
+        row = upstream_get(name)
+        if row is None:
+            continue
+        info = remote_get(row["remote"])
+        state = _upstream_check(row, info, fetch_status=fetch_status.get(row["remote"]))
+        item = {**row, **state}
+        data.append(item)
+        table.append([row["skill"], row["url"], row["ref"] or "-",
+                      row["local"] or "-", state["local_state"], state["upstream"],
+                      state["note"] or "-"])
+    if args.json:
+        print(json.dumps({"upstream": data}, ensure_ascii=False, indent=2))
+        return 1 if failures else 0
+    display_table(["Skill", "Upstream", "Ref", "Local copy", "Local state",
+                   "Upstream state", "Note"], table,
+                  title=f"upstream status ({len(table)} linked skill(s))", always=True)
+    if not data:
+        display_info("no skills linked to an upstream repo; attach one with "
+                     "`manager.py upstream --link NAME --remote URL`")
+    return 1 if failures else 0
+
+
+def cmd_upstream_update(args: argparse.Namespace, registry: Path) -> int:
+    rows = upstream_all()
+    if args.all or not args.skills:
+        names = sorted(rows)
+    else:
+        names = [Path(raw.rstrip("/\\")).name for raw in args.skills]
+        for name in names:
+            if upstream_get(name) is None:
+                raise ManagerError(f"no upstream linked to '{name}' "
+                                   f"(linked: {', '.join(sorted(rows)) or 'none'})")
+    if not names:
+        display_info("no skills are linked to an upstream repo; nothing to update")
+        return 0
+    fetched: dict[str, tuple[str, str]] = {}
+    table: list[list[str]] = []
+    records: list[dict[str, Any]] = []
+    failures = 0
+
+    def report(status: str, detail: str, head: str = "-") -> None:
+        records.append({"skill": row["skill"], "url": row["url"], "head": head,
+                        "status": status, "detail": detail})
+        table.append([row["skill"], row["url"], head, status, detail])
+
+    for name in names:
+        row = upstream_get(name)
+        info = remote_get(row["remote"])
+        if info is None:
+            report("failed", "remote entry missing; relink with --link")
+            failures += 1
+            continue
+        if info["name"] not in fetched:
+            fetched[info["name"]] = remote_fetch(info)
+        fstatus, fdetail = fetched[info["name"]]
+        if fstatus == "failed":
+            report("failed", fdetail)
+            failures += 1
+            continue
+        info = remote_get(info["name"]) or info
+        upstream_dir = remote_checkout(info) / row["skill_dir"] if row["skill_dir"] \
+            else remote_checkout(info)
+        upstream_print = fingerprint_path(upstream_dir)
+        if upstream_print is None:
+            report("failed", "skill folder missing in the checkout")
+            failures += 1
+            continue
+        head = info["head"] or row["head"]
+        if not row["local"]:
+            report("recorded", "no local copy; upstream baseline refreshed", head)
+            upstream_touch(row["skill"], head, upstream_print[0], "")
+            continue
+        local = Path(row["local"])
+        if is_link_like(local):
+            if is_under(Path(os.path.realpath(local)), remote_checkout(info)):
+                upstream_touch(row["skill"], head, upstream_print[0], upstream_print[0])
+                report("current", "link follows the refreshed cache", head)
+            else:
+                report("skipped",
+                       f"link points outside this remote ({os.path.realpath(local)})", head)
+                failures += 1
+            continue
+        if not local.exists():
+            report("skipped",
+                   "recorded local copy is missing; relink with --link --into PATH", head)
+            failures += 1
+            continue
+        local_print = fingerprint_path(local)
+        modified = bool(local_print and row["local_fp"] and local_print[0] != row["local_fp"])
+        if modified and not args.force:
+            report("skipped",
+                   "local copy was modified; use --force to overwrite (backed up first)", head)
+            failures += 1
+            continue
+        if is_under(local, registry) and not args.force:
+            report("skipped", "local copy is a registry source; use --force to overwrite it", head)
+            failures += 1
+            continue
+        if args.dry_run:
+            report("would update", f"copy {upstream_print[1]} file(s) into {local}", head)
+            continue
+        backup = None
+        if not args.no_backup:
+            backup = backup_dirs([local], "upstream-update-backup")
+        try:
+            remove_entry(local)
+            install_copy(upstream_dir, local)
+        except OSError as exc:
+            report("failed", str(exc), head)
+            failures += 1
+            continue
+        remember_copy(registry, local.name, upstream_dir, local)
+        upstream_touch(row["skill"], head, upstream_print[0], upstream_print[0])
+        detail = f"copied into {local}"
+        if backup is not None:
+            detail += f"; backup {backup.name}"
+        report("updated", detail, head)
+    if args.json:
+        print(json.dumps({"updated": records}, ensure_ascii=False, indent=2))
+        return 1 if failures else 0
+    display_table(["Skill", "Upstream", "Head", "Status", "Detail"], table,
+                  title="upstream update", always=True)
+    return 1 if failures else 0
 
 
 def is_reparse(path: Path) -> bool:
@@ -1728,7 +2316,9 @@ def db_connect() -> sqlite3.Connection:
             "updated_at TEXT NOT NULL, PRIMARY KEY (registry, store))"
         )
         _ensure_agents_table(conn)
+        _ensure_agent_aliases_table(conn)
         _ensure_remotes_table(conn)
+        _ensure_upstream_table(conn)
     except sqlite3.Error:
         conn.close()
         raise
@@ -1738,7 +2328,8 @@ def db_connect() -> sqlite3.Connection:
 def _ensure_agents_table(conn: sqlite3.Connection) -> None:
     """Create the agents table and seed the built-in defaults once per name.
     Rows (including removal tombstones) survive later calls, so a removed
-    default is never resurrected behind the user's back."""
+    default is never resurrected behind the user's back. The CLI calls these
+    rows "targets"; the table keeps its original name for compatibility."""
     conn.execute(
         "CREATE TABLE IF NOT EXISTS agents ("
         "name TEXT PRIMARY KEY, skill_dir TEXT NOT NULL, "
@@ -1756,12 +2347,39 @@ def _ensure_agents_table(conn: sqlite3.Connection) -> None:
     conn.commit()
 
 
+def _ensure_agent_aliases_table(conn: sqlite3.Connection) -> None:
+    """User-defined short names for targets: alias -> target name. An alias
+    may never equal a target name, another alias, a built-in alias key or a
+    command name (enforced in agent_alias_set)."""
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS agent_aliases ("
+        "alias TEXT PRIMARY KEY, target TEXT NOT NULL, created_at TEXT NOT NULL)"
+    )
+    conn.commit()
+
+
 def _ensure_remotes_table(conn: sqlite3.Connection) -> None:
     conn.execute(
         "CREATE TABLE IF NOT EXISTS remotes ("
         "name TEXT PRIMARY KEY, url TEXT NOT NULL, subpath TEXT NOT NULL DEFAULT '', "
         "ref TEXT NOT NULL DEFAULT '', head TEXT NOT NULL DEFAULT '', "
         "added_at TEXT NOT NULL, updated_at TEXT NOT NULL)"
+    )
+    conn.commit()
+
+
+def _ensure_upstream_table(conn: sqlite3.Connection) -> None:
+    """Per-skill provenance: which git repo (and folder inside it) a locally
+    installed skill came from, plus the fingerprints recorded at the last
+    sync. Keyed by the skill's folder name."""
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS upstream ("
+        "skill TEXT PRIMARY KEY, url TEXT NOT NULL, remote TEXT NOT NULL, "
+        "subpath TEXT NOT NULL DEFAULT '', skill_dir TEXT NOT NULL DEFAULT '', "
+        "ref TEXT NOT NULL DEFAULT '', head TEXT NOT NULL DEFAULT '', "
+        "local TEXT NOT NULL DEFAULT '', local_fp TEXT NOT NULL DEFAULT '', "
+        "upstream_fp TEXT NOT NULL DEFAULT '', linked_at TEXT NOT NULL, "
+        "checked_at TEXT NOT NULL)"
     )
     conn.commit()
 
@@ -2030,7 +2648,7 @@ def map_concurrent(func: Callable[[Any], Any], items: Iterable[Any], jobs: int) 
 
 @dataclass
 class SyncIssue:
-    kind: str  # "hard-copy", "link", "folder" or "agent-md"
+    kind: str  # "hard-copy", "link", "folder", "agent-md" or "unmanaged"
     skill: str
     target: str
     state: str
@@ -2116,12 +2734,16 @@ def audit_all(registry: Path, agents: Sequence[str], jobs: int) -> list[SyncIssu
         for direct in sorted(root.iterdir()):
             name = direct.name
             if not is_link_like(direct):
-                if (direct.is_dir() and name not in SKIP_NAMES and not name.startswith(".")
-                        and not has_skill(direct)):
-                    nested_skills = sorted(p.relative_to(direct).as_posix() for p in walk_skills(direct))
-                    detail = ("folder has no top-level SKILL.md"
-                              + (f"; nested skill(s) below it: {', '.join(nested_skills)}" if nested_skills else ""))
-                    add("folder", name, direct, "missing-skill", detail)
+                if (direct.is_dir() and name not in SKIP_NAMES and not name.startswith(".")):
+                    if not has_skill(direct):
+                        nested_skills = sorted(p.relative_to(direct).as_posix() for p in walk_skills(direct))
+                        detail = ("folder has no top-level SKILL.md"
+                                  + (f"; nested skill(s) below it: {', '.join(nested_skills)}" if nested_skills else ""))
+                        add("folder", name, direct, "missing-skill", detail)
+                    elif name not in known and name not in nested and name not in remote_index:
+                        add("unmanaged", name, direct, "not-in-registry",
+                            "installed skill is not in the insource inventory "
+                            "(registry, nested skills or remotes)")
                 continue
             source = known.get(name) or nested.get(name) or remote_index.get(name)
             if not direct.exists():
@@ -2132,6 +2754,9 @@ def audit_all(registry: Path, agents: Sequence[str], jobs: int) -> list[SyncIssu
                     f"points at {os.path.realpath(direct)} instead of {source}")
             elif not has_skill(direct):
                 add("link", name, direct, "missing-skill", "link target has no SKILL.md")
+            elif source is None:
+                add("unmanaged", name, direct, "not-in-registry",
+                    f"link resolves to {os.path.realpath(direct)}, which is not in the insource inventory")
         for name, per_agent in locked.items():
             if agent not in per_agent or name not in known:
                 continue
@@ -2525,15 +3150,17 @@ def parse_agents(raw: str) -> list[str]:
     result: list[str] = []
     unknown: list[str] = []
     for item in requested:
-        name = ALIASES.get(item, item)
-        if name not in agents_all():
+        name = resolve_target_name(item)
+        if name is None:
             unknown.append(item)
         elif name not in result:
             result.append(name)
     if unknown:
+        aliases = agent_aliases_all()
+        alias_note = f"; aliases: {', '.join(f'{a} -> {t}' for a, t in sorted(aliases.items()))}" if aliases else ""
         raise ManagerError(
-            f"unknown agent(s): {', '.join(unknown)}. Registered: {', '.join(available)} - "
-            f"add one with `manager.py agents --set NAME --skill-dir PATH`"
+            f"unknown target(s): {', '.join(unknown)}. Registered: {', '.join(available)}"
+            f"{alias_note} - add one with `manager.py targets --register NAME --skills-dir PATH`"
         )
     return result
 
@@ -2865,8 +3492,8 @@ def cmd_skill(args: argparse.Namespace, registry: Path, jobs: int, invoked: set[
         return 0
 
     into = resolve_into(args.into) if args.into else None
-    if into is not None and ({"-A", "--agents"} & invoked):
-        raise ManagerError("--into targets one folder; drop --agents")
+    if into is not None and ({"-T", "--targets", "-A", "--agents"} & invoked):
+        raise ManagerError("--into targets one folder; drop --targets")
 
     if args.remove:
         return cmd_skill_remove(args, registry, into)
@@ -2878,7 +3505,7 @@ def cmd_skill(args: argparse.Namespace, registry: Path, jobs: int, invoked: set[
 
     hard = bool(args.hard_copy or args.mode == "copy")
     if args.hard_copy and args.mode == "symlink" and ({"-M", "--mode"} & invoked):
-        raise ManagerError("--hard-copy and --mode symlink contradict each other")
+        raise ManagerError("--copy and --mode symlink contradict each other")
     mode = "hard-copy" if hard else "symlink"
 
     if args.remote:
@@ -2907,9 +3534,9 @@ def cmd_skill(args: argparse.Namespace, registry: Path, jobs: int, invoked: set[
     if into is not None:
         roots: list[tuple[str, Path, str | None]] = [(f"into {into}", into, None)]
         if args.lock:
-            display_warn("--lock records agent installs only; ignored with --into")
+            display_warn("--lock records target installs only; ignored with --into")
     else:
-        agents = parse_agents(args.agents)
+        agents = parse_agents(args.targets)
         roots = [(agent, agent_skill_dir(agent), agent) for agent in agents]
 
     rows: list[list[str]] = []
@@ -2950,7 +3577,7 @@ def cmd_skill(args: argparse.Namespace, registry: Path, jobs: int, invoked: set[
     display_counts(counts)
 
     if args.lock and successful and not args.dry_run and not args.remote:
-        record_locks(registry, successful, parse_agents(args.agents))
+        record_locks(registry, successful, parse_agents(args.targets))
         display_info(f"[lock] recorded {len(successful)} skill(s) into the manager database")
     return 1 if failures else 0
 
@@ -3014,7 +3641,7 @@ def remove_lock_entry(registry: Path, name: str, agent: str | None) -> None:
 
 def cmd_skill_remove(args: argparse.Namespace, registry: Path, into: Path | None) -> int:
     """Uninstall deployed skills - links, junctions and tracked hard copies -
-    from agent folders or --into. Registry sources are never touched."""
+    from target folders or --into. Registry sources are never touched."""
     if args.all:
         names = sorted(registry_skills(registry))
     else:
@@ -3031,7 +3658,7 @@ def cmd_skill_remove(args: argparse.Namespace, registry: Path, into: Path | None
     if into is not None:
         roots: list[tuple[str, Path, str | None]] = [(f"into {into}", into, None)]
     else:
-        roots = [(agent, agent_skill_dir(agent), agent) for agent in parse_agents(args.agents)]
+        roots = [(agent, agent_skill_dir(agent), agent) for agent in parse_agents(args.targets)]
 
     rows: list[list[str]] = []
     counts: Counter[str] = Counter()
@@ -3460,15 +4087,15 @@ def cmd_interactive(args: argparse.Namespace, registry: Path, jobs: int, invoked
     """Reconcile what stays installed: multi-select the skills to keep, then
     apply installs/uninstalls behind one [y/N] confirmation."""
     into = resolve_into(args.into) if args.into else None
-    if into is not None and ({"-A", "--agents"} & invoked):
-        raise ManagerError("--into targets one folder; drop --agents")
+    if into is not None and ({"-T", "--targets", "-A", "--agents"} & invoked):
+        raise ManagerError("--into targets one folder; drop --targets")
     skills = registry_skills(registry)
     if not skills:
         raise ManagerError("the registry holds no skills to pick from")
     if into is not None:
         roots: list[tuple[str, Path, str | None]] = [(f"into {into}", into, None)]
     else:
-        roots = [(agent, agent_skill_dir(agent), agent) for agent in parse_agents(args.agents)]
+        roots = [(agent, agent_skill_dir(agent), agent) for agent in parse_agents(args.targets)]
     installed: set[str] = set()
     for _label, root, _agent in roots:
         installed.update(item["name"] for item in agent_skill_inventory(root, registry))
@@ -3507,14 +4134,14 @@ def cmd_interactive(args: argparse.Namespace, registry: Path, jobs: int, invoked
     rc = 0
     if to_install:
         deploy_args = argparse.Namespace(
-            skills=to_install, all=False, agents=args.agents, lock=args.lock,
+            skills=to_install, all=False, targets=args.targets, lock=args.lock,
             refresh=False, remove=False, list=False, remote=None, into=args.into,
             hard_copy=args.hard_copy, mode=args.mode, force=args.force,
             dry_run=False)
         rc |= cmd_skill(deploy_args, registry, jobs, set())
     if to_remove:
         remove_args = argparse.Namespace(
-            skills=to_remove, all=False, agents=args.agents, dry_run=False,
+            skills=to_remove, all=False, targets=args.targets, dry_run=False,
             force=args.force, no_backup=args.no_backup)
         rc |= cmd_skill_remove(remove_args, registry, into)
     return rc
@@ -3631,7 +4258,7 @@ def cmd_refresh(args: argparse.Namespace, registry: Path, jobs: int, into: Path 
     if into is not None:
         roots: list[tuple[str, Path, str | None]] = [(f"into {into}", into, None)]
     else:
-        roots = [(agent, agent_skill_dir(agent), agent) for agent in parse_agents(args.agents)]
+        roots = [(agent, agent_skill_dir(agent), agent) for agent in parse_agents(args.targets)]
 
     if not args.no_backup and not args.dry_run:
         existing = [root for _, root, _ in roots if root.exists()]
@@ -3747,17 +4374,17 @@ def cmd_refresh(args: argparse.Namespace, registry: Path, jobs: int, into: Path 
 
 
 # ---------------------------------------------------------------------------
-# agent command
+# instructions command
 # ---------------------------------------------------------------------------
 
 
-def cmd_agent(args: argparse.Namespace, registry: Path) -> int:
+def cmd_instructions(args: argparse.Namespace, registry: Path) -> int:
     source = registry / AGENT_SOURCE
     if not source.is_file():
         raise ManagerError(f"source AGENTS.md not found at {source}")
 
     hard = bool(args.hard_copy or args.mode == "copy")
-    agents = parse_agents(args.agents)
+    agents = parse_agents(args.targets)
     rows: list[list[str]] = []
     counts: Counter[str] = Counter()
     failures = 0
@@ -3777,7 +4404,8 @@ def cmd_agent(args: argparse.Namespace, registry: Path) -> int:
             if status == "failed":
                 failures += 1
 
-    display_table(["Agent", "Target", "Status", "Detail"], rows, title="agent instructions")
+    display_table(["Target", "Instruction file", "Status", "Detail"], rows,
+                  title="instruction deployment")
     display_counts(counts)
     return 1 if failures else 0
 
@@ -3863,7 +4491,7 @@ def lint_skill_dirs(
             add(record.skill, Path(record.target), "hard-copy")
     for path in walk_skills(registry, prune=False):
         add(path.name, path, "registry")
-    roots = [(agent_skill_dir(agent), f"agent:{agent}") for agent in agent_names()]
+    roots = [(agent_skill_dir(agent), f"target:{agent}") for agent in agent_names()]
     roots.extend((root, f"into:{root}") for root in extra_roots)
     roots.extend(remote_roots)
     for root, label in roots:
@@ -4244,6 +4872,270 @@ def lint_acceptances(data: dict[str, Any] | None) -> tuple[dict[str, str], list[
     return accepted, problems
 
 
+def battery_module_findings(
+    skill_dir: Path, modules: Sequence[Path]
+) -> list[tuple[str, str]]:
+    """Lint findings for a battery's internal modules.
+
+    Two rules protect the router contract:
+
+    * ``battery-method`` - every module is a routing target and needs a
+      ``method.md`` entrypoint.
+    * ``battery-reference`` - the parent ``SKILL.md`` body must name every
+      module folder, so an agent reading the root can find the method. The
+      frontmatter description is excluded: it fires the skill, it does not
+      route within it.
+
+    Returns ``(rule id, reason)`` pairs, one entry per violated rule and module.
+    """
+    if not modules:
+        return []
+    try:
+        text = (skill_dir / "SKILL.md").read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        text = ""
+    match = FRONTMATTER_RE.match(text)
+    body = text[match.end():] if match else text
+    findings: list[tuple[str, str]] = []
+    for module in modules:
+        relative = module.relative_to(skill_dir).as_posix()
+        if not (module / "method.md").is_file():
+            findings.append((
+                "battery-method",
+                f"module '{relative}/' is missing method.md",
+            ))
+        token = re.compile(rf"(?<![\w-]){re.escape(module.name)}(?![\w-])", re.IGNORECASE)
+        if not token.search(body):
+            findings.append((
+                "battery-reference",
+                f"module '{relative}/' is not routed in SKILL.md",
+            ))
+    return findings
+
+
+def _skill_top(path: Path) -> Path:
+    """Outermost ancestor skill, so a sub-skill is judged against its whole skill.
+
+    Nested skills are addressed by their own ``SKILL.md`` but their references
+    may live in an ancestor's support folders; scanning the top tree keeps a
+    shared reference from looking orphaned.
+    """
+    top = path
+    parent = path.parent
+    while parent != parent.parent and has_skill(parent):
+        top = parent
+        parent = parent.parent
+    return top
+
+
+def _orphan_documents(root: Path) -> list[tuple[Path, str]]:
+    """Text documents that can reference a file, bounded by size and suffix."""
+    documents: list[tuple[Path, str]] = []
+    for path in iter_files(root):
+        if path.suffix.lower() not in ORPHAN_TEXT_SUFFIXES:
+            continue
+        try:
+            if path.stat().st_size > ORPHAN_MAX_BYTES:
+                continue
+            documents.append((path, path.read_text(encoding="utf-8-sig", errors="replace")))
+        except OSError:
+            continue
+    return documents
+
+
+def _orphan_exempt(path: Path, scope: Path) -> bool:
+    """Entry and navigational documents are structural, not stray content."""
+    name = path.name.casefold()
+    if path.name.startswith("."):
+        return True
+    if name in {"skill.md", "index.md", "readme.md", "method.md"}:
+        return True
+    if path.parent.name.casefold() == "agents" and name == "openai.yaml":
+        return True
+    return path.parent == scope and name in ORPHAN_ROOT_DOCS
+
+
+def _orphan_mentioned(path: Path, scope: Path, documents: Sequence[tuple[Path, str]]) -> bool:
+    """Whether any document other than the file itself names this file.
+
+    The full filename and the scope-relative path always count. A bare stem
+    counts for non-document files (scripts, images, data), where prose commonly
+    says "the logo" instead of "logo.png"; a document must be named with its
+    extension, so ordinary words cannot silence a stray Markdown file.
+
+    An ancestor folder written with a trailing slash (``references/``) routes
+    everything below it, so a bundle linked as a directory is not reported file
+    by file. The folder must be below the owner scope: a parent that routes to a
+    sub-skill or module does not excuse a stray file inside it.
+    """
+    names = {path.name.casefold(), path.relative_to(scope).as_posix().casefold()}
+    patterns = [re.compile(rf"(?<![\w.-]){re.escape(name)}(?![\w.-])", re.IGNORECASE)
+                for name in names]
+    if path.suffix.lower() not in REFERENCE_SUFFIXES and len(path.stem) >= 3:
+        patterns.append(re.compile(rf"(?<![\w.-]){re.escape(path.stem)}(?![\w.-])",
+                                   re.IGNORECASE))
+    folder = path.parent
+    while folder != scope and is_under(folder, scope):
+        relative = folder.relative_to(scope).as_posix()
+        patterns.append(re.compile(rf"(?<![\w.-]){re.escape(relative)}[/\\]",
+                                   re.IGNORECASE))
+        folder = folder.parent
+    for document, text in documents:
+        if document == path:
+            continue
+        if any(pattern.search(text) for pattern in patterns):
+            return True
+    return False
+
+
+def _skill_scopes(
+    skill_dir: Path, structure: SkillStructure
+) -> list[tuple[str, Path, tuple[Path, ...]]]:
+    """``(owner label, scope dir, excluded subtrees)`` for composition-aware lint.
+
+    A plain Skill owns every file below it, a Battery-Skill's modules own their
+    own files, and a Meta-Skill's children are excluded from the parent because
+    each child lints itself.
+    """
+    scopes: list[tuple[str, Path, tuple[Path, ...]]] = [
+        ("", skill_dir, (*structure.children, *structure.modules)),
+    ]
+    for module in structure.modules:
+        scopes.append((module.relative_to(skill_dir).as_posix(), module, ()))
+    return scopes
+
+
+def orphan_file_findings(
+    skill_dir: Path, structure: SkillStructure
+) -> list[tuple[str, Path, str]]:
+    """``(owner label, owner dir, reason)`` for files no document references.
+
+    Ownership follows composition, so a stray file is attributed to its direct
+    parent instead of the grandparent:
+
+    * a plain Skill owns every file below it;
+    * a Battery-Skill's modules own their own files (reported as ``battery/module``);
+    * a Meta-Skill owns its root files, while each child Skill is linted as its
+      own skill and owns its subtree.
+
+    Only files with no mention in the whole skill tree are reported.
+    """
+    if not skill_dir.is_dir():
+        return []
+    documents = _orphan_documents(_skill_top(skill_dir))
+    findings: list[tuple[str, Path, str]] = []
+    for owner, scope, excluded in _skill_scopes(skill_dir, structure):
+        for path in iter_files(scope):
+            if any(is_under(path, other) for other in excluded):
+                continue
+            if _orphan_exempt(path, scope) or _orphan_mentioned(path, scope, documents):
+                continue
+            findings.append((
+                owner,
+                scope,
+                f"file '{path.relative_to(scope).as_posix()}' is not mentioned or "
+                "referenced by any document in the skill",
+            ))
+    findings.sort(key=lambda item: (item[0], item[2]))
+    return findings
+
+
+def _absolute_path_tokens(line: str) -> list[str]:
+    """Absolute path tokens on one line, skipping placeholders and regex fragments."""
+    found: list[tuple[int, str]] = []
+    for pattern, kind in (
+        (ABS_PATH_DRIVE_RE, "drive"),
+        (ABS_PATH_UNC_RE, "unc"),
+        (ABS_PATH_POSIX_RE, "posix"),
+    ):
+        for match in pattern.finditer(line):
+            token = match.group(0)
+            if any(char in ABS_PATH_META for char in token):
+                continue
+            if kind == "drive":
+                rest = match.group(1)
+                if not rest or not (rest[0].isalnum() or rest[0] == "_"):
+                    continue
+            elif kind == "posix":
+                rest = match.group(1)
+                if not rest or len(rest) < 2:
+                    continue
+                segment = rest[1:].split("/", 1)[0]
+                if (not segment or segment[0] in ABS_PATH_BAD_FIRST
+                        or not any(char.isalnum() for char in segment)):
+                    continue
+            found.append((match.start(), token))
+    found.sort()
+    return [token for _start, token in found]
+
+
+def _absolute_path_hits(path: Path) -> list[tuple[int, str]]:
+    """``(line, token)`` for machine-specific paths in a text document."""
+    try:
+        if path.stat().st_size > ORPHAN_MAX_BYTES:
+            return []
+        text = path.read_text(encoding="utf-8-sig", errors="replace")
+    except OSError:
+        return []
+    hits: list[tuple[int, str]] = []
+    for number, line in enumerate(text.splitlines(), 1):
+        if line.lstrip().startswith("#!"):
+            continue
+        for token in _absolute_path_tokens(line):
+            hits.append((number, token))
+    return hits
+
+
+def absolute_path_findings(
+    skill_dir: Path, structure: SkillStructure
+) -> list[tuple[str, Path, str]]:
+    """``(owner label, owner dir, reason)`` for documents naming machine paths.
+
+    A relative path or a self-resolving variable works on every machine; a
+    drive letter, a UNC share, or a POSIX home/temp/mount path only works on the
+    one machine that wrote it. Ownership follows composition, like orphan-file.
+    """
+    if not skill_dir.is_dir():
+        return []
+    findings: list[tuple[str, Path, str]] = []
+    for owner, scope, excluded in _skill_scopes(skill_dir, structure):
+        for path in iter_files(scope):
+            if any(is_under(path, other) for other in excluded):
+                continue
+            if (path.suffix.lower() not in ORPHAN_TEXT_SUFFIXES
+                    or path.name.startswith(".")):
+                continue
+            if path.parent.name.casefold() == "agents" and path.name.casefold() == "openai.yaml":
+                continue
+            hits = _absolute_path_hits(path)
+            if not hits:
+                continue
+            first: dict[str, int] = {}
+            for line, token in hits:
+                first.setdefault(token, line)
+            shown = list(first.items())[:3]
+            detail = ", ".join(f"'{token}' (line {line})" for token, line in shown)
+            if len(first) > 3:
+                detail += f" and {len(first) - 3} more"
+            findings.append((
+                owner,
+                scope,
+                f"file '{path.relative_to(scope).as_posix()}' has absolute "
+                f"path{'s' if len(first) > 1 else ''} {detail}; use a relative path "
+                "or a self-resolving variable (%USERPROFILE%, $HOME)",
+            ))
+    findings.sort(key=lambda item: (item[0], item[2]))
+    return findings
+
+
+def _lint_entry(path: Path) -> str:
+    """The entry file shown for a lint finding: SKILL.md, module method.md, or the folder."""
+    for entry in ("SKILL.md", "method.md"):
+        if (path / entry).is_file():
+            return str(path / entry)
+    return str(path)
+
+
 def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequence[SyncIssue]) -> int:
     limit = args.max_description
     if limit <= 0:
@@ -4283,16 +5175,28 @@ def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequen
         type_counts[structure.kind] += 1
         accept, accept_problems = lint_acceptances(data)
 
-        def emit(rule: str, reason: str, length: int | None = None) -> None:
+        def emit(rule: str, reason: str, length: int | None = None,
+                 owner: Path | None = None, owner_name: str | None = None) -> None:
+            shown_name = owner_name or name
             if rule in accept:
-                accepted.append((name, label, path, reason, rule, accept[rule]))
+                accepted.append((shown_name, label, owner or path, reason, rule, accept[rule]))
             else:
-                warnings.append((name, label, path, length, reason))
+                warnings.append((shown_name, label, owner or path, length, reason))
 
         for problem in accept_problems:
             warnings.append((name, label, path, None, problem))
         for issue in structure.issues:
             emit("mixed-composition", issue)
+        if label == "registry" or label.startswith(("into:", "remote:")):
+            if structure.kind == "battery-skill":
+                for rule, reason in battery_module_findings(path, structure.modules):
+                    emit(rule, reason)
+            for owner, owner_path, reason in orphan_file_findings(path, structure):
+                emit("orphan-file", reason, owner=owner_path,
+                     owner_name=f"{name}/{owner}" if owner else None)
+            for owner, owner_path, reason in absolute_path_findings(path, structure):
+                emit("absolute-path", reason, owner=owner_path,
+                     owner_name=f"{name}/{owner}" if owner else None)
         if data is not None and not args.no_version and path not in tracked_paths:
             version = _norm_version(data.get("version"))
             if version is None or SEMVER_RE.fullmatch(version) is None:
@@ -4332,6 +5236,11 @@ def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequen
             continue
         if "\n" in description.strip() or "\r" in description.strip():
             emit("description-multiline", "description must be a single-line string")
+        tags = DESCRIPTION_TAG_RE.findall(description)
+        if tags:
+            found = ", ".join(sorted(set(tags)))
+            emit("description-markup",
+                 f"description contains XML tags ({found}); use plain text or {{placeholder}}")
         length = len(description)
         state = "over" if length > limit else "ok"
         checked_rows.append([name, skill_type, label, str(length), state, str(path)])
@@ -4360,7 +5269,7 @@ def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequen
     if warnings:
         rows = []
         for name, label, path, length, reason in warnings:
-            rows.append([name, label, str(length) if length is not None else "-", reason, str(path / "SKILL.md")])
+            rows.append([name, label, str(length) if length is not None else "-", reason, _lint_entry(path)])
         display_table(
             ["Skill", "Location", "Chars", "Issue", "Path"],
             rows,
@@ -4705,6 +5614,7 @@ def check_versions(registry: Path, jobs: int) -> tuple[list[tuple[str, str, str,
 
 def cmd_report(args: argparse.Namespace, registry: Path, jobs: int) -> int:
     roots: list[tuple[str, Path]] = [("", registry)]
+    upstream_links = upstream_all()
     if getattr(args, "remote", False):
         for info in remotes_all().values():
             root = remote_root(info)
@@ -4751,6 +5661,7 @@ def cmd_report(args: argparse.Namespace, registry: Path, jobs: int) -> int:
                 "version": ver, "files": snap["file_count"], "desc": desc_len,
                 "solo": snap["file_count"] == 1 and "SKILL.md" in snap["files"],
                 "git": skill_git_state(rel, status_map), "path": prefix + rel,
+                "upstream": upstream_links.get(path.name, {}).get("url"),
             }
             if _DISPLAY.verbose:
                 row["last_commit"] = git_last_commit(base, rel) or "-"
@@ -4774,6 +5685,10 @@ def cmd_report(args: argparse.Namespace, registry: Path, jobs: int) -> int:
     table_rows = [[r["name"], SKILL_TYPES[r["type"]], r["parent"] or "-", r["version"],
                    str(r["files"]), "yes" if r["solo"] else "-", str(r["desc"]), r["git"], r["path"]]
                   for r in rows]
+    if any(r["upstream"] for r in rows):
+        headers.append("Upstream")
+        for r, tr in zip(rows, table_rows):
+            tr.append(r["upstream"] or "-")
     if _DISPLAY.verbose:
         headers.append("Last commit")
         for r, tr in zip(rows, table_rows):
@@ -4801,6 +5716,7 @@ def cmd_find(args: argparse.Namespace, registry: Path, jobs: int) -> int:
     if removed:
         display_info(f"[installs] pruned {len(removed)} stale --into record(s)")
     locked = load_lockfile(registry).get("locked", {})
+    upstream = upstream_all()
     locations: list[tuple[str, Path]] = []
     structures: dict[Path, SkillStructure] = {}
 
@@ -4828,7 +5744,7 @@ def cmd_find(args: argparse.Namespace, registry: Path, jobs: int) -> int:
         if directory.is_dir():
             for entry in sorted(directory.iterdir()):
                 if entry.is_dir() or is_link_like(entry):
-                    add_tree(f"agent:{agent}", entry)
+                    add_tree(f"target:{agent}", entry)
     for entry in load_installs(registry).get("into", {}).values():
         add_tree("into (recorded)", Path(entry["target"]))
     if getattr(args, "remote", False):
@@ -4878,21 +5794,27 @@ def cmd_find(args: argparse.Namespace, registry: Path, jobs: int) -> int:
             if is_link_like(path):
                 link_kind = "symlink" if path.is_symlink() else "junction"
                 notes.append(f"{link_kind} -> {os.path.realpath(path)}")
-            elif label.startswith("agent:") and info.kind in SKILL_TYPES:
+            elif label.startswith("target:") and info.kind in SKILL_TYPES:
                 notes.append("hard copy")
             notes.extend(info.issues)
+            if path.name in upstream:
+                notes.append(f"upstream: {upstream[path.name]['url']}")
             shown = path.relative_to(registry).as_posix() if is_under(path, registry) else str(path)
             rows.append([label, kind, shown, "; ".join(notes)])
         if name in locked:
             rows.append(["database", "lock record", ", ".join(sorted(locked[name])),
                          "record only; not proof of a live skill"])
+        if name in upstream:
+            rows.append(["database", "upstream link", upstream[name]["url"],
+                         f"linked {upstream[name]['linked_at']}; "
+                         "`manager.py upstream --status` checks it"])
         if rows:
             found_any = True
             display_table(["Where", "Type", "Path", "Note"], rows,
                           title=f"find: {item} ({len(rows)} match(es))", always=True)
         else:
             hint = skill_suggestion_hint(item, Path.cwd(), registry)
-            display_warn(f"find: '{item}' not in the registry, agent folders, or recorded --into installs"
+            display_warn(f"find: '{item}' not in the registry, target folders, or recorded --into installs"
                          + (f" - {hint}" if hint else ""))
     return 0 if found_any else 1
 
@@ -5026,7 +5948,7 @@ def add_common(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("-v", "--verbose", action="store_true", help="show extra detail in reports")
     parser.add_argument("-C", "--no-color", action="store_true", help="plain monochrome ASCII output, disabling Rich and ANSI colors")
     parser.add_argument("-F", "--full", action="store_true", help="disable row limits and middle-truncation on long names and paths")
-    parser.add_argument("--limit", type=int, default=DEFAULT_TABLE_ROW_LIMIT, metavar="N", help=f"max rows shown per table before summarizing; 0 for unlimited (default: {DEFAULT_TABLE_ROW_LIMIT})")
+    parser.add_argument("-n", "--limit", type=int, default=DEFAULT_TABLE_ROW_LIMIT, metavar="N", help=f"max rows shown per table before summarizing; 0 for unlimited (default: {DEFAULT_TABLE_ROW_LIMIT})")
 
 
 def add_deploy_flags(parser: argparse.ArgumentParser) -> None:
@@ -5037,8 +5959,20 @@ def add_deploy_flags(parser: argparse.ArgumentParser) -> None:
 def add_mode_flag(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "-M", "--mode", choices=["symlink", "copy"], default="symlink",
-        help="legacy alias: 'copy' is the same as --hard-copy (default: symlink)",
+        help="legacy alias: 'copy' is the same as --copy (default: symlink)",
     )
+
+
+def add_hidden_alias(parser: argparse.ArgumentParser, *flags: str, dest: str,
+                     action: str | None = None, metavar: str | None = None) -> None:
+    """Register a deprecated flag that still writes to the canonical dest."""
+    kwargs: dict[str, Any] = {"dest": dest, "default": argparse.SUPPRESS,
+                              "help": argparse.SUPPRESS}
+    if action:
+        kwargs["action"] = action
+    if metavar:
+        kwargs["metavar"] = metavar
+    parser.add_argument(*flags, **kwargs)
 
 
 def _style_argparse_line(line: str, *, in_examples: bool = False) -> Any:
@@ -5118,23 +6052,45 @@ class _StyledArgumentParser(argparse.ArgumentParser):
 
     def error(self, message: str) -> None:
         self.print_usage(sys.stderr)
-        err(f"{self.prog}: error: {message}")
+        display_error(f"{self.prog}: error: {message}")
         self.exit(2)
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    """Raw description/epilog formatting plus '(default: …)' on options.
+
+    Meaningless defaults (False, None, empty string, SUPPRESS) are left out so
+    store_true flags don't all shout '(default: False)'.
+    """
+
+    def _get_help_string(self, action: argparse.Action) -> str | None:
+        if action.help and "(default" in action.help:
+            return action.help
+        if action.default in (argparse.SUPPRESS, None, False, ""):
+            return action.help
+        return super()._get_help_string(action)
+
+
+def _examples(*lines: str) -> str:
+    """Build an 'examples:' epilog block for a subcommand."""
+    return "examples:\n" + "\n".join(f"  python manager.py {line}" for line in lines)
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = _StyledArgumentParser(
         prog="manager.py",
         description="Deploy skills and agent instructions, lint and classify skills, locate installs, and discover crossreferences.",
-        formatter_class=argparse.RawDescriptionHelpFormatter,
+        formatter_class=_HelpFormatter,
         epilog=(
             "examples:\n"
             "  python manager.py skill avatar\n"
-            "  python manager.py avatar mine --agents opencode,gemini\n"
+            "  python manager.py avatar mine --targets opencode,gemini\n"
             "  python manager.py skill --all --lock\n"
-            "  python manager.py skill avatar --into ./my-project --hard-copy\n"
+            "  python manager.py skill avatar --into ./my-project --copy\n"
             "  python manager.py skill --refresh\n"
-            "  python manager.py agent --agents claude,opencode\n"
+            "  python manager.py instructions --targets claude,opencode\n"
+            "  python manager.py targets --register claude --skills-dir ~/.claude/skills\n"
+            "  python manager.py targets --alias agv gemini   # short name usable in --targets/claim\n"
             "  python manager.py lint --strict\n"
             "  python manager.py lint --readme\n"
             "  python manager.py report --sort files --reverse\n"
@@ -5146,39 +6102,55 @@ def build_parser() -> argparse.ArgumentParser:
             "  python manager.py remote --add https://github.com/acme/skills -p skills/\n"
             "  python manager.py skill --remote https://github.com/acme/skills foo bar\n"
             "  python manager.py remote --update\n"
+            "  python manager.py upstream --link foo --remote https://github.com/acme/skills\n"
+            "  python manager.py upstream --update\n"
             "  python manager.py lint --remote\n"
             "  python manager.py interactive\n"
-            "  python manager.py interactive --into ./my-project --hard-copy\n"
-            "  python manager.py viber --into ./my-project --hard-copy\n"
+            "  python manager.py interactive --into ./my-project --copy\n"
+            "  python manager.py viber --into ./my-project --copy\n"
         ),
     )
     parser.add_argument(
         "-V", "--version", action="version", version=f"%(prog)s {__version__}"
     )
-    subparsers = parser.add_subparsers(dest="command", metavar="{skill,agent,agents,claim,remote,interactive,lint,viber,report,find,crossreference}")
+    subparsers = parser.add_subparsers(dest="command", metavar="{skill,instructions,targets,claim,remote,upstream,interactive,lint,viber,report,find,crossreference}")
 
     skill = subparsers.add_parser(
         "skill",
         help="link, copy, refresh, or remove skills (default command)",
-        description="Link or copy named skills into global agent folders or a project folder; "
+        description="Link or copy named skills into global target folders or a project folder; "
                     "--remove uninstalls them from wherever they are deployed "
                     "(symlinks, junctions, tracked hard copies).",
+        formatter_class=_HelpFormatter,
+        epilog=_examples(
+            "skill avatar",
+            "avatar mine --targets opencode,gemini    # 'skill' may be omitted (default command)",
+            "skill --all --lock",
+            "skill avatar --into ./my-project --copy",
+            "skill --refresh",
+            "skill --remove avatar",
+            "skill --remote https://github.com/acme/skills foo bar",
+            "skill --list",
+        ),
     )
     add_common(skill)
     add_deploy_flags(skill)
     add_mode_flag(skill)
     skill.add_argument("skills", nargs="*", help="skill name(s) or a path to a skill directory")
     skill.add_argument("-a", "--all", action="store_true", help="every skill in the registry")
-    skill.add_argument("-A", "--agents", default="all", help="comma-separated agents or 'all'")
+    skill.add_argument("-T", "--targets", default="all", help="comma-separated targets or 'all'")
+    add_hidden_alias(skill, "-A", "--agents", dest="targets")
     skill.add_argument("-l", "--lock", action="store_true", help="record installs in the manager database")
     skill.add_argument("-R", "--refresh", action="store_true", help="repair existing and locked entries")
     skill.add_argument("-U", "--remove", action="store_true",
-                       help="uninstall named skills from agent folders (or --into): links and "
+                       help="uninstall named skills from target folders (or --into): links and "
                             "junctions are removed without touching sources, tracked hard copies "
                             "are removed (backed up first); unmanaged directories need --force; "
                             "registry sources are always protected")
-    skill.add_argument("-i", "--into", default=None, help="project folder to install into instead of agent folders")
-    skill.add_argument("-c", "--hard-copy", action="store_true", help="copy instead of link and track sync")
+    skill.add_argument("-i", "--into", default=None, help="project folder to install into instead of target folders")
+    skill.add_argument("-c", "--copy", dest="hard_copy", action="store_true",
+                       help="copy instead of link and track sync")
+    add_hidden_alias(skill, "--hard-copy", dest="hard_copy", action="store_true")
     skill.add_argument("-B", "--no-backup", action="store_true", help="skip the backup before --refresh or --remove of hard copies")
     skill.add_argument("-L", "--list", action="store_true", help="list registry skills and exit")
     skill.add_argument("-x", "--remote", metavar="URL", default=None,
@@ -5191,70 +6163,116 @@ def build_parser() -> argparse.ArgumentParser:
         help="install every skill the Viber lifecycle uses, in one shot",
         description=(
             "Link or copy the whole Viber skill set (listed in Groups/Viber/viber.json) into global "
-            "agent folders or a project folder. Same flags and behaviour as `skill`; the skill list "
+            "target folders or a project folder. Same flags and behaviour as `skill`; the skill list "
             "comes from the manifest instead of the command line."
+        ),
+        formatter_class=_HelpFormatter,
+        epilog=_examples(
+            "viber",
+            "viber --into ./my-project --copy",
+            "viber -T claude,gemini",
+            "viber --list",
         ),
     )
     add_common(viber)
     add_deploy_flags(viber)
     add_mode_flag(viber)
-    viber.add_argument("-A", "--agents", default="all", help="comma-separated agents or 'all'")
+    viber.add_argument("-T", "--targets", default="all", help="comma-separated targets or 'all'")
+    add_hidden_alias(viber, "-A", "--agents", dest="targets")
     viber.add_argument("-l", "--lock", action="store_true", help="record installs in the manager database")
-    viber.add_argument("-i", "--into", default=None, help="project folder to install into instead of agent folders")
-    viber.add_argument("-c", "--hard-copy", action="store_true", help="copy instead of link and track sync")
+    viber.add_argument("-i", "--into", default=None, help="project folder to install into instead of target folders")
+    viber.add_argument("-c", "--copy", dest="hard_copy", action="store_true",
+                       help="copy instead of link and track sync")
+    add_hidden_alias(viber, "--hard-copy", dest="hard_copy", action="store_true")
     viber.add_argument("-L", "--list", action="store_true", help="list the viber skills and where they resolve, then exit")
     viber.set_defaults(skills=[], all=False, refresh=False, no_backup=False, remove=False, remote=None)
 
-    agent = subparsers.add_parser(
-        "agent",
-        help="deploy AGENTS.md to agent configurations",
-        description=f"Link or copy the registry's {AGENT_SOURCE.as_posix()} into each selected agent's global instruction file.",
+    instructions = subparsers.add_parser(
+        "instructions",
+        help="deploy AGENTS.md into target instruction files",
+        description=f"Link or copy the registry's {AGENT_SOURCE.as_posix()} into each selected target's global instruction file.",
+        formatter_class=_HelpFormatter,
+        epilog=_examples(
+            "instructions --targets claude,opencode",
+            "instructions --copy",
+        ),
     )
-    add_common(agent)
-    add_deploy_flags(agent)
-    add_mode_flag(agent)
-    agent.add_argument("-A", "--agents", default="all", help="comma-separated agents or 'all'")
-    agent.add_argument("-c", "--hard-copy", action="store_true", help="copy instead of link and track sync")
+    add_common(instructions)
+    add_deploy_flags(instructions)
+    add_mode_flag(instructions)
+    instructions.add_argument("-T", "--targets", default="all", help="comma-separated targets or 'all'")
+    add_hidden_alias(instructions, "-A", "--agents", dest="targets")
+    instructions.add_argument("-c", "--copy", dest="hard_copy", action="store_true",
+                              help="copy instead of link and track sync")
+    add_hidden_alias(instructions, "--hard-copy", dest="hard_copy", action="store_true")
 
-    agents = subparsers.add_parser(
-        "agents",
-        help="manage the agents table: where each code agent lives",
-        description="Code-agent locations are read from the agents table, seeded once from the "
-                    "built-in defaults (qoder, junie, gemini, opencode, claude). --set registers or "
-                    "updates a row; --remove unregisters without touching deployments on disk. "
-                    "Every --agents use in skill/viber/agent reads this table.",
+    targets = subparsers.add_parser(
+        "targets",
+        help="manage the targets table: where each code agent's skills and instructions live",
+        description="Code-agent locations are read from the targets table, seeded once from the "
+                    "built-in defaults (qoder, junie, gemini, opencode, claude). --register adds or "
+                    "updates a row; --unregister removes it without touching deployments on disk. "
+                    "Every --targets use in skill/viber/instructions reads this table.",
+        formatter_class=_HelpFormatter,
+        epilog=_examples(
+            "targets",
+            "targets --register foo --skills-dir ~/.foo/skills --instructions ~/.foo/AGENTS.md",
+            "targets --unregister foo",
+            "targets --alias agv gemini",
+            "targets --unalias agv",
+            "targets --inventory",
+            "targets -J",
+        ),
     )
-    add_common(agents)
-    agents.add_argument("-s", "--set", metavar="NAME", default=None,
-                        help="register a new agent or update this one")
-    agents.add_argument("-d", "--skill-dir", default=None, metavar="PATH",
-                        help="skills folder for --set (relative paths resolve against the current folder)")
-    agents.add_argument("-m", "--md-path", action="append", default=None, metavar="PATH",
-                        help="instruction file for --set, repeatable; omit to keep existing ones on update")
-    agents.add_argument("-x", "--remove", metavar="NAME", default=None,
-                        help="unregister this agent; a seeded default stays removed (tombstone row)")
-    agents.add_argument("-O", "--override", action="store_true",
-                        help="replace differing existing values or share a skill dir despite the conflict")
-    agents.add_argument("-L", "--list", action="store_true",
-                        help="show the table explicitly (also the default with no action flag)")
-    agents.add_argument("-I", "--inventory", action="store_true",
-                        help="list the skills installed in each agent folder (name, kind, resolved source)")
-    agents.add_argument("--json", action="store_true", help="print the table as JSON")
+    add_common(targets)
+    targets.add_argument("-s", "--register", metavar="NAME", default=None,
+                         help="register a new target or update this one")
+    add_hidden_alias(targets, "--set", dest="register", metavar="NAME")
+    targets.add_argument("-d", "--skills-dir", default=None, metavar="PATH",
+                         help="skills folder for --register (relative paths resolve against the current folder)")
+    add_hidden_alias(targets, "--skill-dir", dest="skills_dir", metavar="PATH")
+    targets.add_argument("-m", "--instructions", action="append", default=None, metavar="PATH",
+                         help="instruction file for --register, repeatable; omit to keep existing ones on update")
+    add_hidden_alias(targets, "--md-path", dest="instructions", action="append", metavar="PATH")
+    targets.add_argument("-x", "--unregister", metavar="NAME", default=None,
+                         help="unregister this target; a seeded default stays removed (tombstone row)")
+    add_hidden_alias(targets, "--remove", dest="unregister", metavar="NAME")
+    targets.add_argument("--alias", nargs=2, metavar=("ALIAS", "TARGET"), default=None,
+                         help="point ALIAS at an existing target; usable anywhere a target "
+                              "name is accepted (--targets, claim). The alias must not "
+                              "already be a target name, another alias, a built-in alias "
+                              "or a command name")
+    targets.add_argument("--unalias", metavar="ALIAS", default=None,
+                         help="remove a user-defined alias")
+    targets.add_argument("-f", "--force", action="store_true",
+                         help="replace differing existing values or share a skills dir despite the conflict")
+    add_hidden_alias(targets, "-O", "--override", dest="force", action="store_true")
+    targets.add_argument("-L", "--list", action="store_true",
+                         help="show the table explicitly (also the default with no action flag)")
+    targets.add_argument("-I", "--inventory", action="store_true",
+                         help="list the skills installed in each target folder (name, kind, resolved source)")
+    targets.add_argument("-J", "--json", action="store_true", help="print the table as JSON")
 
     claim = subparsers.add_parser(
         "claim",
-        help="claim one agent's skill set into another: claim X into Y",
+        help="claim one target's skill set into another: claim X into Y",
         description="Make Y end with X's skill set. Default mode is OVERRIDE: shared "
                     "names are replaced (unmanaged folders replaced are backed up first), "
                     "missing are added, and Y's extras are removed when manager-owned "
                     "(unmanaged extras are protected unless --force). --append adds only "
                     "what Y lacks, deduped by name, and never touches existing entries. "
-                    "X and Y are agent names from the agents table or direct folder paths. "
+                    "X and Y are target names from the targets table or direct folder paths. "
                     "Deployment kind follows the source entry: links link, copies copy.",
+        formatter_class=_HelpFormatter,
+        epilog=_examples(
+            "claim claude ./skills-backup",
+            "claim claude ./skills-backup --append",
+            "claim claude ./skills-backup -d",
+        ),
     )
     add_common(claim)
-    claim.add_argument("from_agent", metavar="FROM", help="source agent name or skills folder")
-    claim.add_argument("into_agent", metavar="TO", help="destination agent name or skills folder")
+    claim.add_argument("from_agent", metavar="FROM", help="source target name or skills folder")
+    claim.add_argument("into_agent", metavar="TO", help="destination target name or skills folder")
     claim.add_argument("-a", "--append", action="store_true",
                        help="only add what the destination lacks; existing entries are kept untouched")
     claim.add_argument("-f", "--force", action="store_true",
@@ -5273,6 +6291,15 @@ def build_parser() -> argparse.ArgumentParser:
                     "re-fetches and hard-resets; --remove deletes the cache with it. --add "
                     "registers + fetches once; --update refreshes one, several or all; with no "
                     "action flag this lists the remotes table and fetched skill counts.",
+        formatter_class=_HelpFormatter,
+        epilog=_examples(
+            "remote",
+            "remote --add https://github.com/acme/skills -p skills/ -N acme -b main",
+            "remote --update",
+            "remote --update acme",
+            "remote --remove acme",
+            "remote -J",
+        ),
     )
     add_common(remote)
     remote.add_argument("-L", "--list", action="store_true",
@@ -5280,21 +6307,81 @@ def build_parser() -> argparse.ArgumentParser:
     remote.add_argument("-a", "--add", metavar="URL", default=None,
                         help="register a remote git URL (https://, ssh://, git@host:path or a "
                              "local repo path for tests) and fetch it once")
-    remote.add_argument("-n", "--name", default=None,
+    remote.add_argument("-N", "--name", default=None,
                         help="name for --add (default: derived from the URL/repo or --path slug)")
     remote.add_argument("-p", "--path", default="", metavar="SUBPATH",
                         help="path inside the repo holding the skill(s), e.g. skills/")
-    remote.add_argument("--ref", default="",
+    remote.add_argument("-b", "--ref", default="",
                         help="branch or tag to track instead of the repo's default")
     remote.add_argument("-f", "--force", action="store_true",
                         help="--add: re-point an existing name at a different URL")
     remote.add_argument("-u", "--update", action="store_true",
                         help="re-fetch; named remotes follow, all remotes without")
     remote.add_argument("-x", "--remove", metavar="NAME", default=None,
-                        help="unregister a remote and delete its manager-owned cache; agent "
+                        help="unregister a remote and delete its manager-owned cache; target "
                              "links left pointing into it are reported, not silently removed")
     remote.add_argument("names", nargs="*", help="remote name(s) for --update")
-    remote.add_argument("--json", action="store_true", help="list mode: JSON instead of a table")
+    remote.add_argument("-J", "--json", action="store_true", help="list mode: JSON instead of a table")
+
+    upstream = subparsers.add_parser(
+        "upstream",
+        help="record which git repo a local skill came from, then check or pull its updates",
+        description="Attach provenance to a skill that is already on disk: `--link NAME "
+                    "--remote URL` records the repo (and the skill folder inside it) and stores "
+                    "content fingerprints, so later `--status` can say whether the creator "
+                    "changed it and `--update` can pull those changes into the local copy. "
+                    "Repos are cloned by the same cache as `remote`; URLs accept https://, "
+                    "ssh://, git@host:path or a local repo path. With no action flag, prints "
+                    "the link table (same as --status).",
+        formatter_class=_HelpFormatter,
+        epilog=_examples(
+            "upstream",
+            "upstream --link avatar --remote https://github.com/acme/skills --path skills",
+            "upstream --link avatar --remote https://github.com/acme/skills "
+            "--into ~/.claude/skills/avatar",
+            "upstream --status",
+            "upstream --status avatar --offline",
+            "upstream --update avatar",
+            "upstream --update --all",
+            "upstream --unlink avatar",
+        ),
+    )
+    add_common(upstream)
+    upstream.add_argument("skills", nargs="*", help="skill name(s) for --status/--update")
+    upstream.add_argument("-l", "--link", metavar="NAME", default=None,
+                          help="attach upstream provenance to this local skill")
+    upstream.add_argument("-x", "--remote", metavar="URL", default=None,
+                          help="git repo URL the linked skill came from (https://, ssh://, "
+                               "git@host:path or a local repo path)")
+    upstream.add_argument("-p", "--path", default="", metavar="SUBPATH",
+                          help="--link: folder inside the repo holding the skill(s), e.g. skills/")
+    upstream.add_argument("-b", "--ref", default="",
+                          help="--link: branch or tag to track instead of the default")
+    upstream.add_argument("-N", "--name", default=None,
+                          help="--link: remote cache name (default: derived from the URL/--path)")
+    upstream.add_argument("-i", "--into", default=None, metavar="PATH",
+                          help="--link: the skill folder or its parent, when discovery would "
+                               "pick a different copy")
+    upstream.add_argument("-s", "--status", action="store_true",
+                          help="check linked skills against their repos and local copies "
+                               "(the default action)")
+    upstream.add_argument("-o", "--offline", action="store_true",
+                          help="--status: use the recorded state without fetching the remotes")
+    upstream.add_argument("-u", "--update", action="store_true",
+                          help="pull upstream changes into the recorded local copies; named "
+                               "skills follow, every linked skill without")
+    upstream.add_argument("-a", "--all", action="store_true",
+                          help="--update every linked skill")
+    upstream.add_argument("-U", "--unlink", metavar="NAME", default=None,
+                          help="forget a skill's provenance (files on disk are not touched)")
+    upstream.add_argument("-f", "--force", action="store_true",
+                          help="overwrite a locally modified copy, update a registry source, "
+                               "or re-point a conflicting remote")
+    upstream.add_argument("-B", "--no-backup", action="store_true",
+                          help="skip the automatic backup zip before overwriting a copy")
+    upstream.add_argument("-d", "--dry-run", action="store_true",
+                          help="--update: show what would change without writing")
+    upstream.add_argument("-J", "--json", action="store_true", help="emit JSON instead of a table")
 
     interactive = subparsers.add_parser(
         "interactive",
@@ -5308,28 +6395,47 @@ def build_parser() -> argparse.ArgumentParser:
                     "prompt. Uses questionary when it is installed for the coloured picker. "
                     "Skills installed that are not in the registry (hand-made, remote-only) "
                     "are never touched.",
+        formatter_class=_HelpFormatter,
+        epilog=_examples(
+            "interactive",
+            "interactive --into ./my-project --copy",
+            "interactive --no-tui",
+        ),
     )
     add_common(interactive)
     add_deploy_flags(interactive)
     add_mode_flag(interactive)
-    interactive.add_argument("-A", "--agents", default="all", help="comma-separated agents or 'all'")
+    interactive.add_argument("-T", "--targets", default="all", help="comma-separated targets or 'all'")
+    add_hidden_alias(interactive, "-A", "--agents", dest="targets")
     interactive.add_argument("-i", "--into", default=None,
-                             help="project folder to reconcile instead of agent folders")
-    interactive.add_argument("-c", "--hard-copy", action="store_true",
+                             help="project folder to reconcile instead of target folders")
+    interactive.add_argument("-c", "--copy", dest="hard_copy", action="store_true",
                              help="installs copy instead of linking")
+    add_hidden_alias(interactive, "--hard-copy", dest="hard_copy", action="store_true")
     interactive.add_argument("-l", "--lock", action="store_true",
                              help="record installs in the manager database")
     interactive.add_argument("-B", "--no-backup", action="store_true",
                              help="skip the backup zips before uninstalling hard copies")
-    interactive.add_argument("-T", "--no-tui", action="store_true",
+    interactive.add_argument("-N", "--no-tui", action="store_true",
                              help="numbered prompt instead of the arrow-key checklist")
 
     lint = subparsers.add_parser(
         "lint",
-        help="validate skill metadata and installation synchronization",
+        help="validate skill metadata, orphan files, and installation synchronization",
         description="Check all independent SKILL.md metadata, classify Skill / Meta-Skill / "
-                    "Battery-Skill, flag mixed independent/internal composition, and audit installs. "
-                    "Support folders and internal modules are not independently linted skills.",
+                    "Battery-Skill, flag mixed independent/internal composition, flag battery "
+                    "modules missing method.md or root routing, flag files no document in their "
+                    "skill references (owned by their direct module or child skill), and audit "
+                    "installs. Support folders and internal modules are not independently linted "
+                    "skills.",
+        formatter_class=_HelpFormatter,
+        epilog=_examples(
+            "lint",
+            "lint --strict --readme",
+            "lint --remote",
+            "lint -i ./my-project",
+            "lint -N",
+        ),
     )
     add_common(lint)
     lint.add_argument(
@@ -5342,15 +6448,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     lint.add_argument(
         "-S", "--strict", action="store_true",
-        help="exit 1 on metadata, composition, version, sync or README findings",
+        help="exit 1 on metadata, composition, orphan-file, version, sync or README findings",
     )
     lint.add_argument(
-        "--readme", action="store_true",
+        "-R", "--readme", action="store_true",
         help="also check README.md against the registry: counts, entries, categories, "
              "descriptions, usage, nesting, archive list and links",
     )
     lint.add_argument(
-        "--no-version", action="store_true",
+        "-N", "--no-version", action="store_true",
         help="skip skill version tracking (missing-version and unbumped-change warnings)",
     )
     lint.add_argument(
@@ -5367,27 +6473,40 @@ def build_parser() -> argparse.ArgumentParser:
                     "support folders (references, assets, scripts, etc.) do not make a battery. "
                     "Mixed composition is flagged. Per-row file counts include descendants; "
                     "the summary counts unique files. Sortable; optional JSON output.",
+        formatter_class=_HelpFormatter,
+        epilog=_examples(
+            "report",
+            "report --sort files --reverse",
+            "report techstack -J",
+            "report --remote",
+        ),
     )
     add_common(report)
     report.add_argument("skills", nargs="*", help="optional skill names to filter the report")
     report.add_argument(
-        "--sort", choices=["name", "type", "files", "desc", "version"], default="name",
+        "-s", "--sort", choices=["name", "type", "files", "desc", "version"], default="name",
         help="sort column (default: name)",
     )
-    report.add_argument("--reverse", action="store_true", help="sort descending")
-    report.add_argument("--json", action="store_true", help="emit JSON instead of a table")
+    report.add_argument("-R", "--reverse", action="store_true", help="sort descending")
+    report.add_argument("-J", "--json", action="store_true", help="emit JSON instead of a table")
     report.add_argument("-x", "--remote", action="store_true",
                         help="also report skills from every fetched remote checkout "
                              "(paths prefixed remote:<name>/)")
 
     find = subparsers.add_parser(
         "find",
-        help="locate a skill in the registry, agent folders, or recorded --into installs",
-        description="Find skills, groups and internal modules in this registry, global agent "
+        help="locate a skill in the registry, target folders, or recorded --into installs",
+        description="Find skills, groups and internal modules in this registry, global target "
                     "folders and recorded --into installs, with structural skill types. "
                     "Lock records are shown separately, not as live skills. Exit 0 when any "
                     "name or path resolves, 1 when none does. No skill files are changed; "
                     "stale --into records are pruned from the database.",
+        formatter_class=_HelpFormatter,
+        epilog=_examples(
+            "find techstack",
+            "find pages revoke --quiet",
+            "find typo --remote",
+        ),
     )
     add_common(find)
     find.add_argument(
@@ -5408,16 +6527,21 @@ def build_parser() -> argparse.ArgumentParser:
                     "Archives, resources outside skills, hidden files and links are skipped. "
                     "No database writes. Exit 1 on ambiguous targets or unreadable content; "
                     "otherwise 0, including an empty graph.",
+        formatter_class=_HelpFormatter,
+        epilog=_examples(
+            "crossreference",
+            "crossreference -J",
+        ),
     )
     add_common(crossreference)
-    crossreference.add_argument("--json", action="store_true", help="emit all evidence and scan statistics as JSON")
+    crossreference.add_argument("-J", "--json", action="store_true", help="emit all evidence and scan statistics as JSON")
 
     return parser
 
 
 VALUE_FLAGS = {
-    "-r", "--registry", "-j", "--jobs", "-A", "--agents",
-    "-i", "--into", "-m", "--max-description", "--limit",
+    "-r", "--registry", "-j", "--jobs", "-T", "--targets", "-A", "--agents",
+    "-i", "--into", "-m", "--max-description", "--limit", "-n", "-s", "-b",
 }
 
 
@@ -5446,8 +6570,8 @@ def skill_flag_labels(args: argparse.Namespace) -> list[str]:
     labels: list[str] = []
     if args.all:
         labels.append("-a/--all")
-    if args.agents != "all":
-        labels.append("-A/--agents")
+    if args.targets != "all":
+        labels.append("-T/--targets")
     if args.lock:
         labels.append("-l/--lock")
     if args.refresh:
@@ -5455,7 +6579,7 @@ def skill_flag_labels(args: argparse.Namespace) -> list[str]:
     if args.into:
         labels.append("-i/--into")
     if args.hard_copy:
-        labels.append("-c/--hard-copy")
+        labels.append("-c/--copy")
     if args.mode != "symlink":
         labels.append("-M/--mode")
     if args.no_backup:
@@ -5486,8 +6610,8 @@ def skill_settings(args: argparse.Namespace, registry: Path) -> list[tuple[str, 
         action = "all registry skills"
     else:
         action = format_list_compact(args.skills) if args.skills else "none"
-    destination = f"into {args.into}" if args.into else f"global agents ({args.agents})"
-    mode = "hard-copy" if (args.hard_copy or args.mode == "copy") else "symlink"
+    destination = f"into {args.into}" if args.into else f"global targets ({args.targets})"
+    mode = "copy" if (args.hard_copy or args.mode == "copy") else "symlink"
     rows = [
         ("Registry", str(registry)),
         ("Destination", destination),
@@ -5595,6 +6719,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     command, rest, implicit = split_command(raw)
+    command = COMMAND_ALIASES.get(command, command)
     try:
         args = parse_cli_args(parser, [command] + rest)
     except SystemExit as exc:
@@ -5620,12 +6745,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         invoked = invoked_flags(rest)
 
         # --list is a fast registry read; do not run the sync audit first.
-        if command == "agents":
-            return cmd_agents(args)
+        if command == "targets":
+            return cmd_targets(args)
         if command == "claim":
             return cmd_claim(args, registry)
         if command == "remote":
             return cmd_remote(args)
+        if command == "upstream":
+            return cmd_upstream(args, registry)
         if command == "interactive":
             return cmd_interactive(args, registry, jobs, invoked)
         if command == "skill" and args.list:
@@ -5643,19 +6770,19 @@ def main(argv: Sequence[str] | None = None) -> int:
                 flags=skill_flag_labels(args),
                 implicit=implicit,
             )
-        elif command == "agent":
+        elif command == "instructions":
             display_command_report(
-                "agent",
+                "instructions",
                 settings=[
                     ("Registry", str(registry)),
-                    ("Agents", args.agents),
+                    ("Targets", args.targets),
                     ("Source", str(registry / AGENT_SOURCE)),
-                    ("Mode", "hard-copy" if (args.hard_copy or args.mode == "copy") else "symlink"),
+                    ("Mode", "copy" if (args.hard_copy or args.mode == "copy") else "symlink"),
                 ],
                 flags=[
                     label for label, active in [
-                        ("-A/--agents", args.agents != "all"),
-                        ("-c/--hard-copy", args.hard_copy),
+                        ("-T/--targets", args.targets != "all"),
+                        ("-c/--copy", args.hard_copy),
                         ("-M/--mode", args.mode != "symlink"),
                         ("-f/--force", args.force),
                         ("-d/--dry-run", args.dry_run),
@@ -5717,8 +6844,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return cmd_skill(args, registry, jobs, invoked)
         if command == "viber":
             return cmd_viber(args, registry, jobs, invoked)
-        if command == "agent":
-            return cmd_agent(args, registry)
+        if command == "instructions":
+            return cmd_instructions(args, registry)
         return cmd_lint(args, registry, jobs, issues)
     except ManagerError as exc:
         display_error(str(exc))

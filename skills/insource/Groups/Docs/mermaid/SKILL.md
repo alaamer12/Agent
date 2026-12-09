@@ -34,6 +34,7 @@ The one test for every mark on a diagram: **does it say *what exists / how it co
 ## Files and mechanics
 
 - Every flowchart lives in its own `.mmd`; the source document keeps a heading and a one-line pointer.
+- A before/after example of the same diagram is in [`examples/before-after.md`](examples/before-after.md).
 - Escape HTML in labels: `<` → `&lt;`, `>` → `&gt;`. Raw angle brackets inside node text break or swallow labels.
 - Node **ids stay stable** across edits — labels change, ids feed the edges and `class` lines.
 - After any edit, verify mechanically:

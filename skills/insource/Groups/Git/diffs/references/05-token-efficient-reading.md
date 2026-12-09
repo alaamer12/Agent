@@ -22,18 +22,18 @@ The trap is jumping from 1 to 6 because `git diff` is one keystroke away.
 ## Addressing a hunk instead of dumping a diff
 
 ```bash
-python scripts/diff_survey.py --to-file /tmp/big.diff --range origin/main...HEAD
-python scripts/diff_survey.py --file /tmp/big.diff --hunks --match compute_totals
+python scripts/diff_survey.py --to-file big.diff --range origin/main...HEAD
+python scripts/diff_survey.py --file big.diff --hunks --match compute_totals
 #   ID   FILE              +/-   BYTES   FUNCTION / SECTION
 #   1    billing.py        1/1     149   def compute_totals(day):
 #   2    tests/x.py        1/1     157   def test_totals():
-python scripts/diff_survey.py --file /tmp/big.diff --hunk 1 --budget 4
+python scripts/diff_survey.py --file big.diff --hunk 1 --budget 4
 ```
 
 `--to-file` exists because **calling `git diff` directly can leak more than the diff**: on a Windows working tree
 with `core.autocrlf`, git prints one `warning: in the working copy of …` line per CRLF file to stderr, and a
 130-file tree produced ~15 k tokens of warnings in live testing — the same order as the answer. The script
-captures stderr, so warnings never reach context. Calling git yourself? `git diff --output=/tmp/big.diff <range>
+captures stderr, so warnings never reach context. Calling git yourself? `git diff --output=big.diff <range>
 2>/dev/null`.
 
 - `--budget KB` **refuses** to print past the budget. That refusal is the feature: it forces the narrowing step
@@ -87,7 +87,7 @@ A 900-line single hunk means the algorithm could not align the file — it is ef
 the worst option. Take one of these instead:
 
 ```bash
-git diff --diff-algorithm=histogram --output=/tmp/big2.diff <range>   # often splits it
+git diff --diff-algorithm=histogram --output=big2.diff <range>   # often splits it
 git diff --anchored='^\s*(def|class|function|export) ' -- <path>      # anchor on declarations
 git show <rev>:<path> | sed -n '40,120p'                              # just the new version's region
 git log -L :compute_totals:<path> -p                                   # the function's own history

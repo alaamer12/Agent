@@ -1,8 +1,10 @@
 ---
 name: anti-slop
-version: 1.0.2
+version: 1.0.3
 author: Amr
 specialized: none
+lint-accept:
+  battery-method: "patterns/ is the reference catalog and scouts/ holds subagent role contracts; the review procedure routes selected pattern IDs and scout roles directly, so neither folder is a routed method."
 description: Review UI and product-design quality for a page, selected routes, an application, or a repository. Use when asked to find, explain, prioritize, or guide correction of design anti-patterns using visual/contextual evidence, source inspection, or both. Routes through a 67-pattern catalog and keeps findings evidence-based; it does not infer AI authorship or treat style matches as violations.
 compatibility: Python 3.10+ is required for bundled validation and structural-scanner scripts. Browser rendering, screenshot capture, and parallel subagent support depend on the host and are optional.
 metadata:

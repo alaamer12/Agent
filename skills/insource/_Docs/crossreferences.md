@@ -25,12 +25,12 @@ Matching and ownership rules:
 
 ### Deploy the relocated instruction source
 
-The source for `manager.py agent` is [`_Resources/AGENTS.md`](../_Resources/AGENTS.md), not a root-level `AGENTS.md`. Existing destination filenames inside each agent's home configuration are unchanged.
+The source for `manager.py instructions` is [`_Resources/AGENTS.md`](../_Resources/AGENTS.md), not a root-level `AGENTS.md`. Existing destination filenames inside each target's home configuration are unchanged.
 
 ```bash
-python manager.py agent --agents qoder --dry-run
-python manager.py agent --agents qoder
-python manager.py agent --agents qoder --hard-copy
+python manager.py instructions --targets qoder --dry-run
+python manager.py instructions --targets qoder
+python manager.py instructions --targets qoder --copy
 ```
 
-The first command previews the deployment; the other two write to the selected agent's configuration. A missing `_Resources/AGENTS.md` is an error, even if a stale root-level file remains. Moving the source does not itself update previously installed instruction files or links; run `agent` for the intended targets when ready to refresh them.
+The first command previews the deployment; the other two write to the selected target's configuration. A missing `_Resources/AGENTS.md` is an error, even if a stale root-level file remains. Moving the source does not itself update previously installed instruction files or links; run `instructions` for the intended targets when ready to refresh them.

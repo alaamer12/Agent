@@ -1,0 +1,13 @@
+{
+  "_readme": "Notation profiles: ONE formatting engine, many business scenarios defined as DATA. Keys are business meanings (leaderboard_rank), not formatting recipes. Call sites pass the key, never raw options. Seven profiles come from the skill author's own project; fund_nav is an illustrative addition. Keys and field names are examples: name them for your business.",
+  "profiles": {
+    "leaderboard_rank":  { "notation": "exact_ordinal",  "decimals": 0, "typeface": "mono", "precisionFloorLocked": true,  "maxFallbackWidth": 12 },
+    "xp_counter":        { "notation": "exact_grouped",  "decimals": 0, "typeface": "mono", "precisionFloorLocked": false, "maxFallbackWidth": 16 },
+    "dashboard_summary": { "notation": "compact",        "decimals": 1, "typeface": "mono", "precisionFloorLocked": false, "maxFallbackWidth": 16 },
+    "chart_axis":        { "notation": "compact",        "decimals": 0, "typeface": "mono", "precisionFloorLocked": false, "maxFallbackWidth": 12 },
+    "percentage_change": { "notation": "signed_percent", "decimals": 1, "typeface": "mono", "precisionFloorLocked": false, "maxFallbackWidth": 12 },
+    "skill_score":       { "notation": "exact_grouped",  "decimals": 1, "typeface": "mono", "precisionFloorLocked": false, "maxFallbackWidth": 10 },
+    "countdown":         { "notation": "timer",          "decimals": 0, "typeface": "mono", "precisionFloorLocked": true,  "maxFallbackWidth": 8 },
+    "fund_nav":          { "notation": "exact_grouped",  "decimals": 4, "typeface": "mono", "precisionFloorLocked": true,  "maxFallbackWidth": null }
+  }
+}

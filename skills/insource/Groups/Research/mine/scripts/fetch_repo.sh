@@ -38,8 +38,8 @@
 #
 # Examples:
 #   ./fetch_repo.sh --verify https://github.com/zed-industries/zed
-#   ./fetch_repo.sh --dest /home/claude/mine-work/zed https://github.com/zed-industries/zed
-#   ./fetch_repo.sh --dest /home/claude/mine-work/zed --depth 50 https://github.com/zed-industries/zed
+#   ./fetch_repo.sh --dest "$HOME/mine-work/zed" https://github.com/zed-industries/zed
+#   ./fetch_repo.sh --dest "$HOME/mine-work/zed" --depth 50 https://github.com/zed-industries/zed
 #
 # Exit codes:
 #   0  success (repo verified reachable, or clone succeeded)
@@ -174,13 +174,13 @@ CLONE_ARGS+=("$REPO_URL" "$DEST")
 
 echo "Cloning $REPO_URL -> $DEST ..." >&2
 
-if "${CLONE_ARGS[@]}" 2>/tmp/fetch_repo_stderr.$$; then
-  rm -f /tmp/fetch_repo_stderr.$$
+if "${CLONE_ARGS[@]}" 2>"${TMPDIR:-/tmp}/fetch_repo_stderr.$$"; then
+  rm -f "${TMPDIR:-/tmp}/fetch_repo_stderr.$$"
   emit_json "cloned" "$REPO_URL" "$DEST" "Repository cloned successfully."
   exit 0
 else
-  clone_stderr="$(cat /tmp/fetch_repo_stderr.$$ 2>/dev/null || true)"
-  rm -f /tmp/fetch_repo_stderr.$$
+  clone_stderr="$(cat "${TMPDIR:-/tmp}/fetch_repo_stderr.$$" 2>/dev/null || true)"
+  rm -f "${TMPDIR:-/tmp}/fetch_repo_stderr.$$"
   # Distinguish "repo doesn't exist" from other failures where possible,
   # since the caller (the mining agent) should handle these differently —
   # a not-found repo means swap the candidate; a network/auth failure on

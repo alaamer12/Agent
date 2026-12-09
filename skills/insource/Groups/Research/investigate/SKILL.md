@@ -144,7 +144,7 @@ Transform manual investigative trials into a standalone, production-ready utilit
 
 ```bash
 # Standard project-scoped search across thousands of files
-python C:\Users\amrmu\.junie\skills\investigate\scripts\search.py --path "C:\Users\amrmu\.junie\sessions" --term "UNITS.md" --filter-path "MostaqlK" --sort date --reverse
+python scripts/search.py --path "~/.junie/sessions" --term "UNITS.md" --filter-path "MostaqlK" --sort date --reverse
 
 # Regex search on binary/parquet/text files with limit
 python C:\Users\amrmu\.junie\skills\investigate\scripts\search.py --path ./data --term "error_[0-9]+" --regex --limit 15

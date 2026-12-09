@@ -10,9 +10,9 @@
 
 Surgical extraction — read ONE function out of a huge diff without loading the diff:
 
-  git diff --output=/tmp/big.diff <range>            # the diff never enters context
-  python scripts/diff_survey.py --file /tmp/big.diff --hunks --match compute_totals
-  python scripts/diff_survey.py --file /tmp/big.diff --hunk 7,9 --budget 8
+  git diff --output=big.diff <range>            # the diff never enters context
+  python scripts/diff_survey.py --file big.diff --hunks --match compute_totals
+  python scripts/diff_survey.py --file big.diff --hunk 7,9 --budget 8
 
   python scripts/diff_survey.py                              # self-test (14 checks)
 

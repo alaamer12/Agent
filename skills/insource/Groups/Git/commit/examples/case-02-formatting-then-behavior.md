@@ -13,10 +13,10 @@ git diff --stat src/pricing.js            # 612 +-: almost all whitespace
 git add -p src/pricing.js                 # select ONLY the 4 behavior hunks -> stage the fix
 # prompts: y/n/s/e/q  - 's' splits a hunk, 'e' hand-edits the selection when 's' is not enough
 git stash push --keep-index -- src/pricing.js   # park the formatting, keep the staged fix
-git commit -F /tmp/fix-msg                 # commit 1 = the behavior change only
+git commit -F fix-msg                 # commit 1 = the behavior change only
 git stash pop
 git diff --stat src/pricing.js            # now formatting-only, as expected
-git add src/pricing.js && git commit -F /tmp/style-msg   # commit 2 = the reformat
+git add src/pricing.js && git commit -F style-msg   # commit 2 = the reformat
 ```
 
 In a shared worktree, skip the `stash` step (it can collide with another agent's edits): stage the fix, commit

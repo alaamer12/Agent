@@ -115,7 +115,7 @@ from the agenda and ask whether to take it. The agenda is the user's to reorder.
 | Cataloging units that already exist so work reuses them | `units-md` |
 | Inventorying the system's architectural components | `system-md` |
 | Reorganizing or splitting documentation that exists | `document` |
-| Interviewing for a document type with its own method | `document` (its postmortem child) |
+| Interviewing for a document type with its own method | `document` (its postmortem method) |
 
 ## Independent Operation
 

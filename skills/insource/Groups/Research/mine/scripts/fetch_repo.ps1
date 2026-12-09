@@ -46,10 +46,10 @@
     ./fetch_repo.ps1 -Verify https://github.com/zed-industries/zed
 
 .EXAMPLE
-    ./fetch_repo.ps1 -Dest C:\mine-work\zed https://github.com/zed-industries/zed
+    ./fetch_repo.ps1 -Dest $env:USERPROFILE\mine-work\zed https://github.com/zed-industries/zed
 
 .EXAMPLE
-    ./fetch_repo.ps1 -Dest C:\mine-work\zed -Depth 50 https://github.com/zed-industries/zed
+    ./fetch_repo.ps1 -Dest $env:USERPROFILE\mine-work\zed -Depth 50 https://github.com/zed-industries/zed
 
 .NOTES
     Exit codes (identical to fetch_repo.sh):

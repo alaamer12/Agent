@@ -3,6 +3,8 @@ name: revoke
 version: 1.1.0
 author: Amr
 specialized: none
+lint-accept:
+  absolute-path: "Revocation examples show identifiers being redacted; the paths are the subject, not guidance."
 description: 'Revoke an artifact’s links to a specific project, person, customer or deployment while preserving its substance. Use before sharing reports, specs, configs, logs or screenshots: identify specific data (names, IDs, endpoints, secrets, dates, paths), apply [redact] [pseudonymize] [generalize] [aggregate] [keep] using one substitution map, then verify leaks, metadata and argument integrity. If nothing identifies the origin, make no changes and ship byte-identical with a clean report. Cosmetic rewording is editing, not revocation. Modes: /revoke partially masks values (A****) for owner-view screens, never secrets; /revoke image covers visible identifiers with opaque blocks (never blur) and strips metadata. Stack-neutral and identity-neutral. Never conceal wrongdoing, evade legal holds, remove safety notices or erase accountability. Always preserve the original.'
 when_to_use: The user asks to sanitise, redact, anonymise, de-identify, genericise or "remove anything that identifies our project/customer" from a document, passage, config, log, screenshot, image or case study before sharing or reusing it. Also /revoke, /revoke partial (owner-recognition masks), /revoke image (pixel-level redaction of a picture).
 argument-hint: "[artifact or path] + [where it is going] | partial: [values] + [who will see them] | image: [image path] (+ regions, else revoke all visible identity)"

@@ -168,7 +168,7 @@ reference.
   at a real directory the server process can read; see
   `references/server-architecture.md`.
 - **ngrok `start` never returns a URL** — check
-  `/tmp/display-to-user-ngrok.log` (ngrok's own output) for the actual
+  the `display-to-user-ngrok.log` file in the system temp directory (ngrok's own output) for the actual
   failure, e.g. the free-plan limit of one online agent session at a time —
   an old tunnel from a previous run may still be registered.
 - **Icons look wrong / tree looks broken** — this almost always means a

@@ -13,7 +13,7 @@ Metrics provide objective evidence. They never settle the question alone.
 ## Principles
 
 1. **Use what exists.** Run `scripts/detect_tooling.py` and prefer installed analyzers, the project's own lint/type configs, and standard tools. Write a custom script only for a narrow question no tool answers (for example counting a specific suppression pattern), and keep it throwaway.
-2. **Read-only.** No autofix flags, no config edits, scratch output under `/tmp/antipattern/`.
+2. **Read-only.** No autofix flags, no config edits, scratch output under `"${TMPDIR:-/tmp}/antipattern/"`.
 3. **Choose metrics that fit the language and the candidate pattern.** Do not collect every metric.
 4. **Relative before absolute.** Compare a unit against the project's own distribution (outliers above roughly the 95th percentile) and cite published guidance only as a secondary reference. Fixed thresholds copied from blog posts mislead.
 5. **Separate fact from reading.** Every significant finding states the measurement, the interpretation, and the uncertainty separately.
@@ -23,7 +23,7 @@ Metrics provide objective evidence. They never settle the question alone.
 1. `python scripts/detect_tooling.py <root>`: languages, manifests, analyzers available and missing.
 2. Run the relevant installed tools on the in-scope paths only, excluding vendored, generated, and build output.
 3. If a needed tool is missing, install it in an isolated environment outside the repo (venv or temp prefix) when network access exists. If it does not, say so and fall back to narrower checks or manual inspection.
-4. Save raw outputs in `/tmp/antipattern/` and summarize in the findings.
+4. Save raw outputs in `"${TMPDIR:-/tmp}/antipattern/"` and summarize in the findings.
 5. Cross-check at least the top findings by reading the code. A tool can flag generated code, tests, or intentional design.
 
 ## Tool matrix
@@ -61,7 +61,7 @@ For each significant finding keep three labelled parts:
 Measured:      lizard on app/services/order_service.py: process_order = 212 LoC, CCN 38 (project p95 CCN = 11).
 Interpreted:   Probably mixes validation, pricing and persistence (read lines 40-210).
 Uncertainty:   Medium. Git blame shows hand-written over 14 commits; no generated header.
-Reproduce:     lizard app/ -l python --csv > /tmp/antipattern/lizard.csv   (lizard 1.17, 2026-10-26)
+Reproduce:     lizard app/ -l python --csv > "${TMPDIR:-/tmp}/antipattern/lizard.csv"   (lizard 1.17, 2026-10-26)
 ```
 
 ## Limitations

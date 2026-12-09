@@ -13,7 +13,7 @@ This catalog uses three composition types. **A skill's entrypoint is its own `SK
 | Change tracking | `manager.py lint` compares file hashes per skill; inside a battery every module edit reports as a change to the battery. |
 | Installation | Junctions/install records reference `SKILL.md` directories. A battery installs as one unit; each meta-child needs its own install to be invocable — nesting does not install. |
 | What an agent loads | Only the invoked `SKILL.md` plus what it routes to. A router entrypoint stays short ([skill-length.md](skill-length.md)); depth lives behind links (progressive disclosure). |
-| Lint scope | Description cap, `specialized`, `name`/folder match, command/mode `argument-hint` ([argument-hint.md](argument-hint.md)), and link checks apply per entrypoint; modules inherit the battery's metadata. |
+| Lint scope | Description cap, `specialized`, `name`/folder match, command/mode `argument-hint` ([argument-hint.md](argument-hint.md)), and link checks apply per entrypoint; modules inherit the battery's metadata. `orphan-file` ownership follows the entrypoints: a module owns its files, a child owns its subtree ([orphan-files.md](orphan-files.md)). |
 
 | Type | Root entrypoint | Functional children | Independent skill boundaries |
 |---|---|---|---|
@@ -60,6 +60,13 @@ battery-skill/
 ```
 
 The router's `description:` absorbs every method's triggers — the battery is the only thing an agent can match on, so a user phrasing that belongs to one method must fire the parent. Internal methods do not receive independent catalog rows, versions, or installation records; change tracking belongs to the containing skill. Links between files inside one battery use relative paths freely; links across skills never do (installed junctions break them — the rule lives in [specialization.md](specialization.md)).
+
+Every module must be a real routing target, and lint enforces both halves:
+
+- **`method.md` entrypoint** (`battery-method`): every module folder carries a `method.md`. A folder with only `references/`, `examples/`, or `README.md` is still a module by structure, so it must gain the entrypoint or move under a support folder.
+- **Root reference** (`battery-reference`): the parent `SKILL.md` body names every module folder at least once (case-insensitive name token). The frontmatter `description` does not count — it fires the skill, it does not route within it.
+
+Both findings are waivable with `lint-accept` when a folder is intentionally a reference bundle rather than a method; see [lint-accept.md](lint-accept.md).
 
 Examples: [`animation`](../animation/SKILL.md) routes `life`, `ascii`, and `svg` methods behind the single `/animation` address; [`design`](../design/SKILL.md) contains `design-md`, `playfile`, `prototype`, and `calibrate`; [`pages`](../Groups/Design/pages/SKILL.md) contains `main`, `secondary`, and `complementary`; [`typing`](../typing/SKILL.md) contains `harden` and `tiers`.
 
@@ -112,7 +119,7 @@ python manager.py lint --strict --verbose
 python -m unittest discover -s _Test
 ```
 
-`report` includes nested independent skills, type, parent, and composition evidence (`children`, `modules`, and `issues` in JSON). Internal modules are not independent report rows. Per-skill file counts include descendants, while the summary counts unique files to avoid counting a meta-child's files twice. `find` uses the same classification across the registry, agent folders, and recorded `--into` installations. `lint` checks actual skill entrypoints and flags mixed structures; `--strict` makes findings fail the command.
+`report` includes nested independent skills, type, parent, and composition evidence (`children`, `modules`, and `issues` in JSON). Internal modules are not independent report rows. Per-skill file counts include descendants, while the summary counts unique files to avoid counting a meta-child's files twice. `find` uses the same classification across the registry, target folders, and recorded `--into` installations. `lint` checks actual skill entrypoints, flags mixed structures and battery modules missing `method.md` or root routing; `--strict` makes findings fail the command.
 
 ## Author tag
 

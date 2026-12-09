@@ -136,7 +136,7 @@ note. `--pad-color` flattens alpha (iOS marketing icon requires it).
 
 ```bash
 python scripts/og_image.py --title "Ship releases without fear" --subtitle "platform docs" \
-    --bg "#0F172A" --logo logo.png --font "C:/Windows/Fonts/arialbd.ttf" --out og.png
+    --bg "#0F172A" --logo logo.png --font "fonts/arialbd.ttf" --out og.png
 python scripts/og_image.py --title "..." --bg cover.jpg --out og.jpg
 ```
 

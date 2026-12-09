@@ -32,6 +32,7 @@ import argparse
 import os
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 import urllib.error
@@ -71,7 +72,7 @@ def main():
         print(f"ERROR: {root} is not a directory", file=sys.stderr)
         sys.exit(1)
 
-    log_path = "/tmp/display-to-user-server.log"
+    log_path = os.path.join(tempfile.gettempdir(), "display-to-user-server.log")
     with open(log_path, "w") as log_file:
         server_proc = subprocess.Popen(
             [sys.executable, SERVER_PY, "--root", root, "--port", str(args.port)],

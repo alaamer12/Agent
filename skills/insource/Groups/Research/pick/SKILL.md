@@ -48,7 +48,7 @@ same fields, and propose a row. Never silently stretch a near row to fit.
 ## The refresh loop (how the catalog grows)
 
 Time-boxed: ~10 minutes. Start a background counter writing remaining seconds to
-`/tmp/pick-loop-remaining.txt` (one line, integer; write `DONE` to `/tmp/pick-loop-state.txt`
+`"${TMPDIR:-/tmp}/pick-loop-remaining.txt"` (one line, integer; write `DONE` to `"${TMPDIR:-/tmp}/pick-loop-state.txt"`
 at zero). Loop until the file says `DONE`:
 
 1. **Read the current records** — `data.csv` full, plus `/pick categories` census for gaps.

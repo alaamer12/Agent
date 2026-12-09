@@ -18,7 +18,7 @@ One job: **identify, investigate, recommend, document.**
 
 - Allowed: read files, run analyzers read-only, search the web, ask the user, write the report and the anti-pattern spec.
 - Not allowed: fix or refactor code, change dependencies or project config, enforce the rules (lint rules, CI gates, hooks), alter application behavior.
-- Run analyzers without autofix flags. Keep scratch output outside the repository (e.g. `/tmp/antipattern/`).
+- Run analyzers without autofix flags. Keep scratch output outside the repository (e.g. `"${TMPDIR:-/tmp}/antipattern/"`).
 - **Never reproduce a secret.** For a suspected credential, name the location and the type; keep the value out of
   the report, the spec, and any search query. Web searches use pattern concepts, not code excerpts or details that
   identify the project.

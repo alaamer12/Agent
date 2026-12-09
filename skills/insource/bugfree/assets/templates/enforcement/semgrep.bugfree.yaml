@@ -1,0 +1,31 @@
+# semgrep.bugfree.yaml : method-level enforcement across languages.
+# Generate the pattern lists from your ratified guarded set (references/guard-script-spec.md, Step 7)
+# rather than maintaining them by hand. `$X.method(...)` is receiver-blind; use `pattern-inside` or
+# metavariable-type rules if noise is high. Exclude owner folders with --exclude or `paths.exclude`.
+#   run: semgrep --config semgrep.bugfree.yaml --exclude '**/primitives/**' src
+rules:
+  - id: bugfree-text-case-python
+    languages: [python]
+    severity: WARNING
+    message: "Bugfree: inline case-folding/trim. Use the project's text helper (see CONTRACTS.md)."
+    pattern-either:
+      - pattern: $X.lower(...)
+      - pattern: $X.upper(...)
+      - pattern: $X.casefold(...)
+      - pattern: $X.strip(...)
+  - id: bugfree-text-case-typescript
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: "Bugfree: inline case-folding/trim. Use the project's text helper (see CONTRACTS.md)."
+    pattern-either:
+      - pattern: $X.toLowerCase(...)
+      - pattern: $X.toUpperCase(...)
+      - pattern: $X.trim(...)
+  # Add one rule per ratified decision and per language: go ($X ... strings.ToLower(...)), kotlin, java,
+  # ruby, csharp, ... Semgrep supports many languages; check its docs for the exact pattern syntax.
+paths:
+  exclude:
+    - "**/conventions/**"
+    - "**/primitives/**"
+    - "**/shorthands/**"
+    - "**/business/**"

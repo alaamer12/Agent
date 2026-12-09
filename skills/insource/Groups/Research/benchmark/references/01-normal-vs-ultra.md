@@ -82,9 +82,9 @@ a machine left with turbo disabled changes how the *user's* next hour behaves.
 
 ```bash
 # Linux — record, change, restore
-cp /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor /tmp/gov.bak
+cp /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor "${TMPDIR:-/tmp}/gov.bak"
 echo performance | sudo tee .../scaling_governor
-cat /tmp/gov.bak | sudo tee .../scaling_governor && rm -f /tmp/*.bak
+cat "${TMPDIR:-/tmp}/gov.bak" | sudo tee .../scaling_governor && rm -f "${TMPDIR:-/tmp}"/*.bak
 sudo cpupower frequency-set -r          # restore the auto range if you set one
 
 # Windows — record, change, restore
@@ -93,7 +93,7 @@ powercfg /setactive <guid>                                 # back to it afterwar
 powercfg /query | grep -i "Maximum processor state"        # proof it is restored
 
 # macOS
-pmset -g | tee /tmp/pmset.bak ; sudo pmset -a ... ; sudo pmset -g   # diff against the backup
+pmset -g | tee "${TMPDIR:-/tmp}/pmset.bak" ; sudo pmset -a ... ; sudo pmset -g   # diff against the backup
 ```
 
 Per-process settings (affinity, priority, `GOMAXPROCS`, `gc.disable()`, JIT tiers) die with the process and need

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Interactive Diagram</title>
+
+  <!-- Fixed UI & Canvas Styles -->
+  <link rel="stylesheet" href="./core/diagram-engine.css" />
+
+  <!-- AntV X6 & jsPDF (with fallback CDNs) -->
+  <script src="https://cdn.jsdelivr.net/npm/@antv/x6@1.34.13/dist/x6.js"
+          onerror="this.onerror=null;this.src='https://unpkg.com/@antv/x6@1.34.13/dist/x6.js'"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+          onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'"></script>
+
+  <!-- Reusable Diagram Engine -->
+  <script src="./core/diagram-engine.js"></script>
+</head>
+<body>
+  <script>
+    // 1. (Optional) Define any custom objects or lines you need
+    defineObject('start-point', {
+      base: 'circle',
+      width: 34,
+      fill: '#10b981',
+      stroke: '#059669',
+      resizable: false
+    });
+
+    defineObject('custom-dashed-line', {
+      kind: 'line',
+      dashed: true,
+      stroke: '#64748b',
+      targetArrow: 'open'
+    });
+
+    // 2. Render the diagram (all UI, toolbox, zoom, undo/redo, export are automatic!)
+    createDiagram({
+      title: 'My New Diagram',
+      exportName: 'my-new-diagram',
+      containers: [
+        // { id: 'c1', type: 'swimlane', title: 'Lane 1', x: 40, y: 40, width: 380, height: 480 }
+      ],
+      nodes: [
+        { id: 'n1', type: 'start-point', x: 220, y: 80, tag: '<<start>>' },
+        { id: 'n2', type: 'process', x: 147, y: 170, title: 'Step 1', subtitle: '(Double-click to edit)' },
+        { id: 'n3', type: 'decision', x: 185, y: 280, title: 'Valid?' },
+        { id: 'n4', type: 'end', x: 220, y: 430, tag: '<<done>>' }
+      ],
+      lines: [
+        { from: 'n1', to: 'n2', type: 'solid' },
+        { from: 'n2', to: 'n3', type: 'custom-dashed-line', label: '{data}' },
+        { from: 'n3', to: 'n4', type: 'solid', stroke: '#10b981', label: '[yes]' }
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -23,14 +23,16 @@ Usage:
 """
 import argparse
 import json
+import os
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 import urllib.error
 
 NGROK_API = "http://127.0.0.1:4040/api/tunnels"
-PIDFILE = "/tmp/display-to-user-ngrok.pid"
+PIDFILE = os.path.join(tempfile.gettempdir(), "display-to-user-ngrok.pid")
 
 
 def ngrok_installed():
@@ -109,7 +111,7 @@ def cmd_start(port, region=None, subdomain=None, extra_args=None):
     if extra_args:
         cmd += extra_args
 
-    log_path = "/tmp/display-to-user-ngrok.log"
+    log_path = os.path.join(tempfile.gettempdir(), "display-to-user-ngrok.log")
     with open(log_path, "w") as log_file:
         proc = subprocess.Popen(
             cmd,

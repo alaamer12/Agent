@@ -1,9 +1,29 @@
-# Reference implementation diff (Kabrha monorepo) - LOOKUP ONLY
+# Reference implementation diff (Kabrha monorepo) - SINGLE-INSTANCE APPENDIX
 
-This is the real diff of a completed run of this workflow (116 files, +5425/-932). Use it to see
-*what a finished result looks like* per file role. Names (Kabrha, SNDUK, KABRHA_ENV, Capacitor app ids)
-are project-specific: map each file to its role in the target repo, do not copy names or values.
-Roles are summarized in `worked-example.md`; read that first.
+> **This is evidence, not a template.** The raw diff records one completed run built with
+> TypeScript/Node/Bun, a Nuxt SSR app, a Vite single-page app, a Capacitor mobile shell and a
+> Cloudflare Worker. It is deliberately kept as one historical instance. Read the role map in
+> `worked-example.md` first, and the language-neutral contracts in `core-module.md`; use
+> `polyglot-implementations.md` for other ecosystems. Map every file here to its role in the target
+> repo. Never copy names, frameworks, prefixes, library choices or values.
+
+This is the real diff of a completed run of this workflow (116 files, +5425/-932). Names (Kabrha,
+SNDUK, KABRHA_ENV, Capacitor app ids) are project-specific. The stack is project-specific too.
+
+## Read it in another stack
+
+| What you see here | The role it plays | Equivalents elsewhere |
+|---|---|---|
+| `process.env` / `import.meta.env` | direct config access | `os.environ`, `os.Getenv`, `System.getenv`, `Environment.GetEnvironmentVariable`, `env::var` |
+| `VITE_*`, `NUXT_PUBLIC_*` | public/build-time exposure channel | bundler prefix, SSR serializer, generated constants, `--dart-define` |
+| `capacitor.config.ts` | mobile build fragment | Gradle properties, xcconfig/plist, Expo config, Flutter defines |
+| `wrangler.toml` | edge environment blocks | serverless.yml, vercel.json, Lambda/Azure config |
+| `turbo.json` | build-cache input list | Nx, Bazel, Gradle/Maven, Cargo, Docker/CI cache |
+| Zod + `@t3-oss` | validation/factory wrapper | Pydantic, go-playground/validator, FluentValidation, serde + validator |
+| Vitest/Playwright | test/conformance harness | pytest, `go test`, JUnit/xUnit, Rust test harness |
+
+Map the role, then use the target stack's mechanism. The contracts are in `core-module.md`; the
+cross-language examples are in `polyglot-implementations.md`.
 
 ## Contents
 - Summary by wave (table)

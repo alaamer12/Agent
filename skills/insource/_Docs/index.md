@@ -8,8 +8,10 @@ The catalog data split out of [README.md](../README.md) on 2026-11-16. The READM
 | [specialization.md](specialization.md) | The `specialized` frontmatter: meaning, naming conventions, and how to add a specialized skill to a battery. |
 | [lint-accept.md](lint-accept.md) | `lint-accept` frontmatter: waiving an intentional lint finding with a recorded reason, rule ids, behavior. |
 | [argument-hint.md](argument-hint.md) | The command/mode → `argument-hint` declaration rule: what the detector counts, what it ignores, how to waive a misfire. |
+| [orphan-files.md](orphan-files.md) | The `orphan-file` rule: what counts as a reference, how ownership follows Skill/Battery/Meta composition, and what is structurally exempt. |
 | [skill-length.md](skill-length.md) | The under-200-lines `SKILL.md` rule, the solo-file exemption, and the `report` solo flag. |
-| [crossreferences.md](crossreferences.md) | `manager.py crossreference` (skill-to-skill mention graph) and `manager.py agent` (deploying `_Resources/AGENTS.md`). |
+| [crossreferences.md](crossreferences.md) | `manager.py crossreference` (skill-to-skill mention graph) and `manager.py instructions` (deploying `_Resources/AGENTS.md`). |
+| [upstream.md](upstream.md) | `upstream`: record the git repo a local skill came from, check for creator changes, and pull them into the copy. |
 | [quick-index.md](quick-index.md) | Quick Index: one bullet per top-level skill, grouped by category. |
 | [skill-details.md](skill-details.md) | Skill Details: path, description, use-case, usage, parent/sub-skills per skill, nested skills included. |
 | [archive.md](archive.md) | Archived skills under `_Archive/`, kept for reference, not linked or synced. |

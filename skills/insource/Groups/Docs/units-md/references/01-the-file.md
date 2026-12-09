@@ -21,7 +21,7 @@ index. It is not the record.
 | Field | Required | What it prevents |
 |---|---|---|
 | **Purpose** | yes | one line, the responsibility. "Various HTTP helpers" prevents nothing |
-| **Where** | yes | the project-root-relative path (or a few, comma-separated) that exists today. `src/net/http.py`, not `http stuff` and not `C:\repo\...` |
+| **Where** | yes | the project-root-relative path (or a few, comma-separated) that exists today. `src/net/http.py`, not `http stuff` and not `<repo>/...` |
 | **Status** | yes | one of `active`, `deprecated`, `experimental`, `pending`, `unknown` |
 | **Verified** | yes | the ISO date this claim was last checked against the code |
 | **Depends on** | optional | unit ids, not free text. Makes the graph checkable and cycles visible |

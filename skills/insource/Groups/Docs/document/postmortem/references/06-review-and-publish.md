@@ -1,6 +1,6 @@
 # Review, then publish — the review contract and the enforce-list
 
-Read before publishing a postmortem. The entrypoint (`../SKILL.md`) points here for everything that happens
+Read before publishing a postmortem. The entrypoint (`../method.md`) points here for everything that happens
 after the document is written.
 
 ## Review, then publish

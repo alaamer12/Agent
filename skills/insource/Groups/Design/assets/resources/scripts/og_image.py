@@ -20,9 +20,9 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
+WINDIR = os.environ.get("WINDIR") or os.environ.get("SystemRoot") or ""
 CANDIDATE_FONTS = [
-    r"C:\Windows\Fonts\segoeuib.ttf",
-    r"C:\Windows\Fonts\arialbd.ttf",
+    *(os.path.join(WINDIR, "Fonts", name) for name in ("segoeuib.ttf", "arialbd.ttf") if WINDIR),
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
 ]

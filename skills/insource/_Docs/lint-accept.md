@@ -20,6 +20,8 @@ The reason is required and non-empty: an acceptance is a recorded decision, not 
 | Rule id | Finding it waives |
 |---|---|
 | `mixed-composition` | Independent sub-skills and internal modules in one parent (the hybrid case) |
+| `battery-method` | A battery module folder has no `method.md` entrypoint ([skill-types.md](skill-types.md)) |
+| `battery-reference` | A battery module folder is never named in the parent `SKILL.md` body ([skill-types.md](skill-types.md)) |
 | `frontmatter` | Missing / unreadable / invalid YAML frontmatter |
 | `version` | Missing or invalid `version` on a non-tracked skill |
 | `specialized` | Missing, invalid, multi-value, or non-canonical `specialized` |
@@ -28,9 +30,11 @@ The reason is required and non-empty: an acceptance is a recorded decision, not 
 | `duplicate-name` | Another registry skill already uses this `name` |
 | `description` | Missing description |
 | `description-multiline` | Description is not a single line |
+| `description-markup` | Description contains XML/HTML tags or `<placeholder>` markup; use plain text or `{placeholder}` |
 | `description-length` | Description over the character limit |
 | `skill-length` | `SKILL.md` at or over 200 lines in a skill that has other files ([skill-length.md](skill-length.md)) |
 | `argument-hint` | Skill shows commands/modes by structural evidence yet declares no `argument-hint` ([argument-hint.md](argument-hint.md)) |
+| `orphan-file` | A file is not mentioned or referenced anywhere in its owning skill ([orphan-files.md](orphan-files.md)) |
 
 **Behavior:**
 

@@ -5,7 +5,7 @@
 # Usage:
 #   bash merge_lab.sh                 # all synthetic scenarios
 #   bash merge_lab.sh --filter S1     # only ids starting S1
-#   SNDUK=/tmp/merge-lab/snduk bash merge_lab.sh --filter R
+#   SNDUK="${TMPDIR:-/tmp}/merge-lab/snduk" bash merge_lab.sh --filter R
 # Exit 0 when every executed scenario passed.
 
 set -u

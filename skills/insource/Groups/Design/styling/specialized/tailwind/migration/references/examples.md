@@ -674,8 +674,8 @@ npx @tailwindcss/upgrade
 
 # 5. read the diff — it touched package.json, config files, and templates
 git diff --stat
-git diff > /tmp/tailwind-upgrade.diff
-less /tmp/tailwind-upgrade.diff
+git diff > tailwind-upgrade.diff
+less tailwind-upgrade.diff
 
 # 6. fresh install (dependency swap happened in package.json)
 rm -rf node_modules package-lock.json

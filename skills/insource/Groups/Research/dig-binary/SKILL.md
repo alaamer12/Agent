@@ -55,7 +55,7 @@ Analyze the underlying instructions, metadata, or serialized structures without 
 1. **Bytecode & Constant Pools**:
    - In JVM `.class` files, extract UTF-8 string tables and constants:
      ```bash
-     python C:\Users\amrmu\.junie\skills\dig-binary\scripts\inspect.py <jar_or_class> -e "<ClassName>.class"
+     python scripts/inspect.py <jar_or_class> -e "<ClassName>.class"
      ```
    - Identify enum definitions and error reasons (e.g., `NOT_FOUND`, `EXPIRED`, `ALREADY_USED`, `ACTIVATIONS_LIMIT_REACHED`).
    - Inspect Kotlin serialization descriptors (`<Class>$$serializer.class`) to discover exact JSON field mappings.
@@ -71,14 +71,14 @@ Reverse engineer network communications and data schemas:
 1. **Reconstruct API Endpoints & Routes**:
    - Extract URL literals and route patterns:
      ```bash
-     python C:\Users\amrmu\.junie\skills\dig-binary\scripts\inspect.py <target_path> -u
+     python scripts/inspect.py <target_path> -u
      ```
    - Map route fragments (e.g., `/api/trial/activate`, `/v1/chat`) to discovered proxy/backend hosts.
 2. **Reconstruct Payloads & Authentication**:
    - Identify expected `Content-Type` (JSON, Protobuf, multipart), `User-Agent`, and auth headers (`Bearer <token>`, `X-Api-Key`).
    - Decode JWT tokens for inspection of claims and scopes:
      ```bash
-     python C:\Users\amrmu\.junie\skills\dig-binary\scripts\inspect.py dummy -j "<jwt_token>"
+     python scripts/inspect.py dummy -j "<jwt_token>"
      ```
 3. **Inspect Local Persistence**:
    - Inspect SQLite database schemas (`sqlite3 <db> ".schema"`) or LevelDB key-value stores to uncover cached states, offline queues, and session credentials.

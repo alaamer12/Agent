@@ -1,0 +1,32 @@
+# guard-config.yaml : the OUTPUT of the ratification step (Step 3 of references/guard-script-spec.md).
+# The guard reads this; nothing is hard-coded in the script. Every name below is an example.
+
+languages: [typescript]          # [python] [go] [kotlin] ... whatever the repo uses
+owners:                          # the HELPER package: raw language calls are allowed inside it,
+  - conventions                  # feature code outside it is what the guard checks
+  - primitives
+  - shorthands
+  - business
+skip:                            # never scanned
+  - node_modules
+  - dist
+  - __generated__
+allow_marker: "bugfree-allow:"   # a reason is mandatory; the guard lists every use for review
+
+decisions:                       # decision -> names RATIFIED as guarded (captured by reflection, then confirmed)
+  text-normalize: [trim, toLowerCase, toUpperCase, normalize]
+  number-format:  [toFixed, toLocaleString]
+free_functions:
+  number-parse:   [parseFloat, parseInt]
+qualified:
+  clock:          [Date.now]
+
+ignored:                         # ratified as inert, with a reason
+  - { name: includes, reason: "structural read; search goes through textIncludes" }
+undecided_review_by: "2026-03-01"   # revisit the families the user postponed
+
+exceptions:                      # deliberate, reviewed
+  - { path: "src/legacy/slug.ts", names: [toLowerCase], reason: "ASCII-only by construction; migrating in TICKET-123" }
+
+ratchet:
+  baseline_hits: 41              # CI fails if hits > baseline; lower it as you migrate

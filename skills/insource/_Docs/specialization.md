@@ -30,7 +30,7 @@ Rules:
 - **Name the umbrella technology, not its toolkit.** A Tailwind skill that recommends `cva` or `clsx` is `specialized: tailwind`; helper libraries used *inside* that technology are not listed.
 - **One value.** A comma list such as `specialized: react-native, expo` is accepted, but lint warns on it: a skill should focus on one technology. Split the skill, or name the technology that actually owns the rules.
 - **Format.** Lowercase, no spaces: letters, digits, and `-`, `.`, `+`, `#` (for example `react-native`, `next.js`, `c#`). Blank values, `general`, `n/a`, or YAML lists are invalid; general skills use exactly `none`.
-- **Where it applies.** Required on every independent skill's `SKILL.md` in this registry: plain skills, Meta-Skill parents, and each Meta-Skill child. Battery-Skill modules (`method.md` or no file) carry no frontmatter and inherit the battery's value. Skills installed into agent folders from other sources are not checked.
+- **Where it applies.** Required on every independent skill's `SKILL.md` in this registry: plain skills, Meta-Skill parents, and each Meta-Skill child. Battery-Skill modules (`method.md` or no file) carry no frontmatter and inherit the battery's value. Skills installed into target folders from other sources are not checked.
 
 `python manager.py lint` reports a missing, invalid, multi-value, or non-canonical `specialized` as a skill warning; `lint --strict` fails on it.
 
