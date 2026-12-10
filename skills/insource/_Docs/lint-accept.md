@@ -35,6 +35,7 @@ The reason is required and non-empty: an acceptance is a recorded decision, not 
 | `skill-length` | `SKILL.md` at or over 200 lines in a skill that has other files ([skill-length.md](skill-length.md)) |
 | `argument-hint` | Skill shows commands/modes by structural evidence yet declares no `argument-hint` ([argument-hint.md](argument-hint.md)) |
 | `orphan-file` | A file is not mentioned or referenced anywhere in its owning skill ([orphan-files.md](orphan-files.md)) |
+| `absolute-path` | A document names a machine-specific drive, UNC, home, temp or mount path instead of a relative or self-resolving path ([absolute-paths.md](absolute-paths.md)) |
 
 **Behavior:**
 

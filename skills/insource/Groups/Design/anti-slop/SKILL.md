@@ -1,6 +1,6 @@
 ---
 name: anti-slop
-version: 1.0.3
+version: 1.0.4
 author: Amr
 specialized: none
 lint-accept:

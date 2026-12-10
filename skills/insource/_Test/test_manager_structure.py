@@ -989,6 +989,17 @@ class AbsolutePathTests(ManagerFixture):
         self.assertIn("/home/me/project/data.json", result.stdout)
         self.assertIn("/tmp/session/events.json", result.stdout)
 
+    def test_unc_and_forward_slash_drive_paths_are_reported(self):
+        skill = self.skill("solo")
+        self.write(skill / "SKILL.md",
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n\n"
+                   "Copy `\\\\build-server\\drop\\app.zip` and `C:/Windows/Fonts/arial.ttf`.\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("\\\\build-server\\drop\\app.zip", result.stdout)
+        self.assertIn("C:/Windows/Fonts/arial.ttf", result.stdout)
+
     def test_smart_relative_and_system_paths_pass(self):
         skill = self.skill("solo")
         self.write(skill / "references" / "guide.md", "# Guide\n")

@@ -1,6 +1,6 @@
 ---
 name: investigate
-version: 1.0.2
+version: 1.0.3
 author: Amr
 specialized: none
 description: Investigate local files, codebases, datasets, and external Agent Skills. Use for high-precision searches across heterogeneous formats, diagnosing unfamiliar architectures, inspecting or comparing Skills from SkillsMP, GitHub, and other public sources, temporarily using or remixing external Skills, and synthesizing evidence into structured reports. Does not install external Skills unless explicitly requested.
@@ -147,8 +147,8 @@ Transform manual investigative trials into a standalone, production-ready utilit
 python scripts/search.py --path "~/.junie/sessions" --term "UNITS.md" --filter-path "MostaqlK" --sort date --reverse
 
 # Regex search on binary/parquet/text files with limit
-python C:\Users\amrmu\.junie\skills\investigate\scripts\search.py --path ./data --term "error_[0-9]+" --regex --limit 15
+python scripts/search.py --path ./data --term "error_[0-9]+" --regex --limit 15
 
 # Search specifically inside sqlite and archives with snippets
-python C:\Users\amrmu\.junie\skills\investigate\scripts\search.py --path ./artifacts --term "user_session" --ext .sqlite,.db,.jar,.zip
+python scripts/search.py --path ./artifacts --term "user_session" --ext .sqlite,.db,.jar,.zip
 ```

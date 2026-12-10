@@ -7,7 +7,7 @@ Commands
     python manager.py interactive          checklist TUI: pick which skills stay installed
     python manager.py instructions         deploy _Resources/AGENTS.md to target instruction files
     python manager.py targets              list or register code-agent locations
-    python manager.py lint                 validate metadata, orphan files, and sync
+    python manager.py lint                 validate metadata, orphan files, absolute paths, and sync
     python manager.py viber                install every skill the Viber lifecycle uses
     python manager.py crossreference       discover directed mentions between skills
     python manager.py upstream             track the git repo a local skill came from
@@ -67,7 +67,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Literal, Sequence
 from urllib.parse import unquote
 
-__version__ = "2.16.0"
+__version__ = "2.17.0"
 
 # ---------------------------------------------------------------------------
 # optional dependencies
@@ -6421,13 +6421,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     lint = subparsers.add_parser(
         "lint",
-        help="validate skill metadata, orphan files, and installation synchronization",
+        help="validate skill metadata, orphan files, absolute paths, and installation synchronization",
         description="Check all independent SKILL.md metadata, classify Skill / Meta-Skill / "
                     "Battery-Skill, flag mixed independent/internal composition, flag battery "
                     "modules missing method.md or root routing, flag files no document in their "
-                    "skill references (owned by their direct module or child skill), and audit "
-                    "installs. Support folders and internal modules are not independently linted "
-                    "skills.",
+                    "skill references (owned by their direct module or child skill), flag "
+                    "machine-specific absolute paths in skill documents, and audit installs. "
+                    "Support folders and internal modules are not independently linted skills.",
         formatter_class=_HelpFormatter,
         epilog=_examples(
             "lint",
@@ -6448,7 +6448,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     lint.add_argument(
         "-S", "--strict", action="store_true",
-        help="exit 1 on metadata, composition, orphan-file, version, sync or README findings",
+        help="exit 1 on metadata, composition, orphan-file, absolute-path, version, sync or README findings",
     )
     lint.add_argument(
         "-R", "--readme", action="store_true",

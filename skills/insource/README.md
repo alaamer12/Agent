@@ -18,6 +18,7 @@ Full map: [`_Docs/index.md`](_Docs/index.md).
 | [skill-length.md](_Docs/skill-length.md) | `SKILL.md` must stay under 200 lines unless it is the skill's only file; the `report` solo flag |
 | [argument-hint.md](_Docs/argument-hint.md) | Skills that present commands or modes must declare `argument-hint`; what the detector counts and ignores |
 | [orphan-files.md](_Docs/orphan-files.md) | `orphan-file`: a file no document in its skill mentions, owned by the direct module or child skill |
+| [absolute-paths.md](_Docs/absolute-paths.md) | `absolute-path`: a drive, UNC, home, temp or mount path that only resolves on one machine; use a relative or `%VAR%`/`$VAR` path |
 | [crossreferences.md](_Docs/crossreferences.md) | `crossreference` (skill mention graph) and `instructions` (instruction deployment) |
 | [upstream.md](_Docs/upstream.md) | `upstream`: record the git repo a local skill came from, check for creator changes, and pull them into the copy |
 | [quick-index.md](_Docs/quick-index.md) | One bullet per top-level skill, grouped by category |
@@ -28,7 +29,7 @@ Full map: [`_Docs/index.md`](_Docs/index.md).
 
 ```bash
 python manager.py lint --strict --readme   # registry vs README + _Docs must match
-python manager.py lint                    # metadata + orphan-file reachability (a file no document names) + sync issues
+python manager.py lint                    # metadata + orphan-file + absolute-path + sync issues
 python manager.py report --sort type       # per-skill inventory
 python manager.py find <name>              # where a skill exists: inventory, targets, installs
 python manager.py skill <name>...           # install one or more skills into the target folders

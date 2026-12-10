@@ -1,6 +1,6 @@
 ---
 name: tailwind
-version: 1.0.1
+version: 1.0.2
 author: Amr
 specialized: tailwind
 description: 'Tailwind CSS v4 (v3-compatible), one battery, six modules: design-system (token scales, oklch/P3, theme namespaces), config (CSS-first directives @theme/@source/@plugin/@utility/@custom-variant, @apply/@layer/@reference scoped-style fix), migration (v3-to-v4 decision, audit-codemod-verify, single breaking-change catalog, traps and shims), dynamic-classes (runtime bg-${x}-500 never generates: four ranked fixes, @source inline grammar), utility-soup (3-use extraction, component-vs-@apply, prettier/eslint sorting, clsx/twMerge), validator (cross-module review rules, v3/v4 detection, advisory CI). The router picks ONE module and reads only its method.md. Triggers: Tailwind setup or @theme tokens, v3 to v4 upgrade, classes work in dev but not production, safelist or @source inline, too many utility classes one line, Cannot apply unknown utility class, tailwind-merge, audit or review a Tailwind codebase. Not for general styling architecture (styling build/retrofit levels).'

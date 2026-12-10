@@ -1,6 +1,6 @@
 ---
 name: pick
-version: 1.0.2
+version: 1.0.3
 author: Amr
 specialized: none
 description: "Pick the right PRODUCTION library for a development task instead of hand-rolling it - answers lookup questions from data.csv, a verified catalog across UI pieces, TypeScript correctness, data layer, backend runtime, testing, tooling and CLI. Core stance: a maintained production library beats self-implementation for anything an agent would otherwise build twice (vaul for bottom sheets instead of a DIY sheet; typia/zod for narrowing-validating instead of type gymnastics). Recommends one library with task, why, when_not, and alternatives; records only what was verified against npm/docs, never memory. Triggers: pick a library for X, what should I use for toasts/bottom sheets/drag-drop/validation/jobs, is there a library for this, don't hand-roll this, /pick. Not for deciding a tech stack (techstack), nor for inventing new categories the catalog does not cover without saying so."

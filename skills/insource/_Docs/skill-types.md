@@ -13,7 +13,7 @@ This catalog uses three composition types. **A skill's entrypoint is its own `SK
 | Change tracking | `manager.py lint` compares file hashes per skill; inside a battery every module edit reports as a change to the battery. |
 | Installation | Junctions/install records reference `SKILL.md` directories. A battery installs as one unit; each meta-child needs its own install to be invocable — nesting does not install. |
 | What an agent loads | Only the invoked `SKILL.md` plus what it routes to. A router entrypoint stays short ([skill-length.md](skill-length.md)); depth lives behind links (progressive disclosure). |
-| Lint scope | Description cap, `specialized`, `name`/folder match, command/mode `argument-hint` ([argument-hint.md](argument-hint.md)), and link checks apply per entrypoint; modules inherit the battery's metadata. `orphan-file` ownership follows the entrypoints: a module owns its files, a child owns its subtree ([orphan-files.md](orphan-files.md)). |
+| Lint scope | Description cap, `specialized`, `name`/folder match, command/mode `argument-hint` ([argument-hint.md](argument-hint.md)), and link checks apply per entrypoint; modules inherit the battery's metadata. `orphan-file` and `absolute-path` ownership follows the entrypoints: a module owns its files, a child owns its subtree ([orphan-files.md](orphan-files.md), [absolute-paths.md](absolute-paths.md)). |
 
 | Type | Root entrypoint | Functional children | Independent skill boundaries |
 |---|---|---|---|

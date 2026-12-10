@@ -1,6 +1,6 @@
 ---
 name: assets
-version: 3.0.2
+version: 3.0.3
 author: Amr
 specialized: none
 description: >-
