@@ -1,6 +1,7 @@
 ---
 name: design-taste-frontend
 version: 1.0.3
+state: stable
 author:
 specialized: none
 description: >-

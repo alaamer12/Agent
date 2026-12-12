@@ -2,6 +2,7 @@
 name: openbackgrounds
 description: Reconstruction kit for 50 animated backgrounds - aurora ribbons, galaxy spiral, particle waves, flow fields, raymarched crystals, metaballs, fluid ripples, wire globes, radar sweeps, film grain. Use when asked to build, recreate, port, match, or choose an animated background for a hero section, landing page, app shell, or preview gallery. Contains descriptive per-scene references, technique-family guides, exact parameters, palettes, a host lifecycle contract, and a Playwright visual verifier. Text and posters only - no source code.
 version: 1.0.0
+state: archive
 ---
 
 # OpenBackgrounds

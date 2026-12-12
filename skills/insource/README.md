@@ -14,11 +14,14 @@ Full map: [`_Docs/index.md`](_Docs/index.md).
 |---|---|
 | [skill-types.md](_Docs/skill-types.md) | Meta-Skill / Battery-Skill / Skill composition types and how the manager inspects them |
 | [specialization.md](_Docs/specialization.md) | The `specialized` frontmatter, naming conventions, adding a specialized skill to a battery |
+| [skill-state.md](_Docs/skill-state.md) | The `state` frontmatter: `stable` / `experimental` / `deprecated` / `archive`, Archive-folder consistency, and why state is not SemVer |
+| [derived.md](_Docs/derived.md) | The optional `derived` key: record the skill a specialized skill came from (`derived: topology`) |
 | [lint-accept.md](_Docs/lint-accept.md) | Waiving an intentional lint finding with a recorded reason |
 | [skill-length.md](_Docs/skill-length.md) | `SKILL.md` must stay under 200 lines unless it is the skill's only file; the `report` solo flag |
 | [argument-hint.md](_Docs/argument-hint.md) | Skills that present commands or modes must declare `argument-hint`; what the detector counts and ignores |
 | [orphan-files.md](_Docs/orphan-files.md) | `orphan-file`: a file no document in its skill mentions, owned by the direct module or child skill |
 | [absolute-paths.md](_Docs/absolute-paths.md) | `absolute-path`: a drive, UNC, home, temp or mount path that only resolves on one machine; use a relative or `%VAR%`/`$VAR` path |
+| [single-language.md](_Docs/single-language.md) | `single-language`: a `specialized: none` skill whose labeled code fences all share one language family — add polyglot examples or declare the binding |
 | [crossreferences.md](_Docs/crossreferences.md) | `crossreference` (skill mention graph) and `instructions` (instruction deployment) |
 | [upstream.md](_Docs/upstream.md) | `upstream`: record the git repo a local skill came from, check for creator changes, and pull them into the copy |
 | [quick-index.md](_Docs/quick-index.md) | One bullet per top-level skill, grouped by category |
@@ -29,7 +32,7 @@ Full map: [`_Docs/index.md`](_Docs/index.md).
 
 ```bash
 python manager.py lint --strict --readme   # registry vs README + _Docs must match
-python manager.py lint                    # metadata + orphan-file + absolute-path + sync issues
+python manager.py lint                    # metadata + state/derived + orphan-file + absolute-path + sync issues
 python manager.py report --sort type       # per-skill inventory
 python manager.py find <name>              # where a skill exists: inventory, targets, installs
 python manager.py skill <name>...           # install one or more skills into the target folders
@@ -59,5 +62,7 @@ python manager.py instructions --targets qoder  # deploy _Resources/AGENTS.md in
 ```
 
 Skill names match by bare folder name at any depth: `python manager.py skill update` reaches `Groups/Code/update`, and a path tail (`Code/update`) works too. The current folder wins over the registry; when two folders share a name the candidates are listed instead of guessed. A single clear typo (`updte`) is corrected with a printed note, and `find`, `report` and `--remove` print a "did you mean" hint when nothing matches.
+
+`find` lookup ignores case and separator style, accepts a registry path tail, and hints over the same names it searched, so internal modules and group folders count (`find seam` finds `seams`). Prefix, suffix, contiguous-substring and per-token typo matches beat fuzzy similarity to a different word (`find search` puts `search-deeply` first; `find deep` and `find serch` still reach it). Archived skills appear with an `archive` label and a retired note. The `skill` command explains a near-miss internal module or group folder instead of suggesting an unrelated skill.
 
 To add or move a skill, update the catalog data in `_Docs/` (regenerate or edit `quick-index.md` / `skill-details.md` / `archive.md`), then verify with `lint --strict --readme`.

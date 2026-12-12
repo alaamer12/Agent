@@ -1,5 +1,6 @@
 ---
 name: bugfree
+state: stable
 description: Bugfree is a language-agnostic defensive coding discipline that removes a class of silent bugs by making every micro-decision (trim/case-fold, null vs empty vs omitted, number/date/money formatting, plurals, fallback glyphs, canonical forms of codes, "stale vs missing", formulas with a rule) exactly once in a named single-origin helper, or one engine plus a table of business-scenario profiles, instead of inline in many files. Use whenever the user mentions "bugfree", or when writing, reviewing, refactoring or auditing code in ANY language that repeats small operations inline (trim/lower, parseFloat/float(), toFixed/round, clock reads, `x == null || x == ""`, manual plurals), when logic must be shared between files, services, apps or platforms, when null/empty/omitted semantics are unclear, or when designing format/normalize helpers or business functions like formatNAV. Trigger even without the word "bugfree" when the user describes drift ("file A does it differently than file B").
 ---
 

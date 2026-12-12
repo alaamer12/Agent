@@ -6,6 +6,7 @@ Every independent skill in this registry declares, next to `name` and `version`,
 ---
 name: scss
 version: 1.0.0
+state: stable
 specialized: scss
 description: ...
 ---
@@ -15,6 +16,7 @@ description: ...
 ---
 name: dtb
 version: 1.0.0
+state: stable
 specialized: none
 description: ...
 ---
@@ -33,6 +35,8 @@ Rules:
 - **Where it applies.** Required on every independent skill's `SKILL.md` in this registry: plain skills, Meta-Skill parents, and each Meta-Skill child. Battery-Skill modules (`method.md` or no file) carry no frontmatter and inherit the battery's value. Skills installed into target folders from other sources are not checked.
 
 `python manager.py lint` reports a missing, invalid, multi-value, or non-canonical `specialized` as a skill warning; `lint --strict` fails on it.
+
+A different axis records provenance: `derived` names the skill a specialized skill came from (for example `steering-topology` from `topology`), never a technology. See [derived.md](derived.md).
 
 ### Naming conventions for `specialized` values
 

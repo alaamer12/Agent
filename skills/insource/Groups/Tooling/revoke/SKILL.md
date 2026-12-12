@@ -1,6 +1,7 @@
 ---
 name: revoke
 version: 1.1.1
+state: stable
 author: Amr
 specialized: none
 lint-accept:

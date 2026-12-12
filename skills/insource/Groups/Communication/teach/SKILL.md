@@ -1,6 +1,7 @@
 ---
 name: teach
 version: 1.0.0
+state: stable
 specialized: none
 description: Teach the user a new skill or concept, within this workspace.
 disable-model-invocation: true

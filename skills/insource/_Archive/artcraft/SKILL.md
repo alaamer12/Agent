@@ -1,5 +1,6 @@
 ---
 name: artcraft
+state: archive
 description: General skill for working with ArtCraft's family of open-source, agent-drivable design apps (Rust alternatives to vendor-locked tools) on Windows and Linux. Use when asked to use an ArtCraft app, design UIs (login screens, landing pages, mobile/desktop frames) with these apps, discover and drive their CLI/MCP command surfaces, fetch their docs, build or play prototypes with animations, export designs to code (CSS/HTML/React/SwiftUI/Compose/Leptos), or turn rendered frames into MP4/GIF via ffmpeg.
 ---
 

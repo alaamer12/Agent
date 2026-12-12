@@ -33,6 +33,7 @@ class ManagerFixture(unittest.TestCase):
         version_field = "version: 1.0.0\n" if version else ""
         specialized_field = "" if specialized is None else f"specialized: {specialized}\n"
         self.write(path / "SKILL.md", f"---\nname: {path.name}\n{version_field}{specialized_field}"
+                   "state: stable\n"
                    "description: Instructions for the fixture.\n---\n\n# Fixture\n")
         return path
 
@@ -87,7 +88,7 @@ class SkillStructureTests(ManagerFixture):
         battery = self.skill("battery")
         self.write(battery / "mode" / "references" / "guide.md")
         self.write(battery / "SKILL.md",
-                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Read `mode/`.\n")
         result = self.cli("lint", "--strict", "--no-version")
@@ -106,7 +107,7 @@ class SkillStructureTests(ManagerFixture):
         battery = self.skill("battery")
         self.write(battery / "mode" / "method.md")
         self.write(battery / "SKILL.md",
-                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "description: Mention mode in the description only.\n---\n\n# Fixture\n")
         result = self.cli("lint", "--strict", "--no-version")
         self.assertEqual(result.returncode, 1, result.stderr)
@@ -117,7 +118,7 @@ class SkillStructureTests(ManagerFixture):
         self.write(battery / "first" / "method.md")
         self.write(battery / "second" / "method.md")
         self.write(battery / "SKILL.md",
-                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Read `first/method.md` or `second/method.md`.\n")
         result = self.cli("lint", "--strict", "--no-version", "--verbose")
@@ -177,7 +178,7 @@ class SkillStructureTests(ManagerFixture):
         root = self.skill("battery")
         self.write(root / "mode" / "method.md", "No YAML needed for a module.\n")
         self.write(root / "SKILL.md",
-                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Read `mode/method.md`.\n")
         result = self.cli("lint", "--strict", "--no-version", "--verbose")
@@ -564,8 +565,8 @@ class SkillLengthTests(ManagerFixture):
         self.grow(skill, 230)
         self.write(skill / "SKILL.md",
                    (skill / "SKILL.md").read_text(encoding="utf-8").replace(
-                       "specialized: none\n",
-                       "specialized: none\nlint-accept:\n"
+                       "specialized: none\nstate: stable\n",
+                       "specialized: none\nstate: stable\nlint-accept:\n"
                        '  skill-length: "Reference tables are the payload."\n'))
         result = self.lint_strict()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -577,7 +578,7 @@ class SkillLengthTests(ManagerFixture):
         battery = self.skill("battery")
         self.write(battery / "mode" / "method.md", "rule\n" * 250)
         self.write(battery / "SKILL.md",
-                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Read `mode/method.md`.\n")
         result = self.lint_strict()
@@ -609,7 +610,7 @@ class LintAcceptTests(ManagerFixture):
         self.write(root / "mode" / "method.md")
         spec = "specialized: none\n" if specialized else ""
         self.write(root / "SKILL.md",
-                   f"---\nname: hybrid\nversion: 1.0.0\n{spec}{accept_yaml}"
+                   f"---\nname: hybrid\nversion: 1.0.0\n{spec}state: stable\n{accept_yaml}"
                    "description: Fixture.\n---\n\n# Fixture\n\nRead `mode/method.md`.\n")
         return root
 
@@ -664,7 +665,7 @@ class LintAcceptTests(ManagerFixture):
         root = self.skill("battery")
         self.write(root / "mode" / "references" / "guide.md")
         self.write(root / "SKILL.md",
-                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "lint-accept:\n"
                    "  battery-method: \"Mode is a reference bundle, not a method.\"\n"
                    "  battery-reference: \"Documented inline.\"\n"
@@ -741,7 +742,7 @@ class InstructionsSourceTests(ManagerFixture):
 class ArgumentHintTests(ManagerFixture):
     def surface(self, name: str, body: str, *, hint: str | None = None,
                 accept: bool = False) -> Path:
-        fm = ("---\n" f"name: {name}\n" "version: 1.0.0\n" "specialized: none\n"
+        fm = ("---\n" f"name: {name}\n" "version: 1.0.0\n" "specialized: none\nstate: stable\n"
               "description: Fixture description.\n")
         if accept:
             fm += ('lint-accept:\n'
@@ -835,7 +836,7 @@ class DescriptionMarkupTests(ManagerFixture):
             accept_yaml = f'lint-accept:\n  description-markup: "{accept}"\n'
         path = self.registry / "demo" / "SKILL.md"
         self.write(path,
-                   f"---\nname: demo\nversion: 1.0.0\nspecialized: none\n{accept_yaml}"
+                   f"---\nname: demo\nversion: 1.0.0\nspecialized: none\nstate: stable\n{accept_yaml}"
                    f"description: '{value}'\n---\n\n# Fixture\n")
         return path
 
@@ -900,7 +901,7 @@ class OrphanFileTests(ManagerFixture):
         self.write(skill / ".gitignore", "*.tmp\n")
         self.write(skill / "README.md", "# Readme\n")
         self.write(skill / "SKILL.md",
-                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Read [the guide](references/guide.md); the logo lives in assets/logo.svg.\n"
                    "More examples live in `examples/`.\n")
@@ -915,7 +916,7 @@ class OrphanFileTests(ManagerFixture):
         self.write(battery / "mode" / "stray.md", "Nothing routes here.\n")
         self.write(battery / "mode" / "references" / "stray-deep.md", "Unrouted too.\n")
         self.write(battery / "SKILL.md",
-                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\nRead `mode/`.\n")
         result = self.lint()
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
@@ -933,7 +934,7 @@ class OrphanFileTests(ManagerFixture):
         self.write(child / "stray.txt", "Nothing routes here.\n")
         self.write(child / "references" / "stray-deep.md", "Unrouted too.\n")
         self.write(outer / "SKILL.md",
-                   "---\nname: outer\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: outer\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\nRead `child/`.\n")
         result = self.lint()
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
@@ -949,7 +950,7 @@ class OrphanFileTests(ManagerFixture):
         skill = self.skill("solo")
         self.write(skill / "stray.md", "Kept deliberately.\n")
         self.write(skill / "SKILL.md",
-                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    'lint-accept:\n  orphan-file: "Fixture kept on purpose."\n'
                    "description: Fixture description.\n---\n\n# Fixture\n")
         result = self.lint()
@@ -969,7 +970,7 @@ class AbsolutePathTests(ManagerFixture):
     def test_drive_path_is_reported(self):
         skill = self.skill("solo")
         self.write(skill / "SKILL.md",
-                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Open `C:\\Users\\me\\notes.md`.\n")
         result = self.lint()
@@ -981,7 +982,7 @@ class AbsolutePathTests(ManagerFixture):
     def test_posix_home_and_temp_paths_are_reported(self):
         skill = self.skill("solo")
         self.write(skill / "SKILL.md",
-                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Reads `/home/me/project/data.json` and `/tmp/session/events.json`.\n")
         result = self.lint()
@@ -992,7 +993,7 @@ class AbsolutePathTests(ManagerFixture):
     def test_unc_and_forward_slash_drive_paths_are_reported(self):
         skill = self.skill("solo")
         self.write(skill / "SKILL.md",
-                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Copy `\\\\build-server\\drop\\app.zip` and `C:/Windows/Fonts/arial.ttf`.\n")
         result = self.lint()
@@ -1004,7 +1005,7 @@ class AbsolutePathTests(ManagerFixture):
         skill = self.skill("solo")
         self.write(skill / "references" / "guide.md", "# Guide\n")
         self.write(skill / "SKILL.md",
-                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Use `%APPDATA%\\app\\config.json`, `$HOME/.config/app`, `~/notes.md`, "
                    "`references/guide.md`, and `/etc/hosts`.\n\n"
@@ -1017,7 +1018,7 @@ class AbsolutePathTests(ManagerFixture):
     def test_placeholders_and_bare_roots_are_not_reported(self):
         skill = self.skill("solo")
         self.write(skill / "SKILL.md",
-                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Matches `/home/[A-Za-z]`, `/Users/[A-Za-z]`, and `/tmp/`; "
                    "bare roots such as `/home` and `/tmp` are not paths here.\n")
@@ -1030,7 +1031,7 @@ class AbsolutePathTests(ManagerFixture):
         self.write(battery / "mode" / "method.md", "Read `guide.md`.\n")
         self.write(battery / "mode" / "guide.md", "Store under `C:\\Users\\me\\data`.\n")
         self.write(battery / "SKILL.md",
-                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\nRead `mode/`.\n")
         result = self.lint()
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
@@ -1045,11 +1046,11 @@ class AbsolutePathTests(ManagerFixture):
         child = self.skill("outer/child")
         self.write(child / "references" / "guide.md", "Store under `C:\\Users\\me`.\n")
         self.write(child / "SKILL.md",
-                   "---\nname: child\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: child\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Read `references/guide.md`.\n")
         self.write(outer / "SKILL.md",
-                   "---\nname: outer\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: outer\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\nRead `child/`.\n")
         result = self.lint()
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
@@ -1062,7 +1063,7 @@ class AbsolutePathTests(ManagerFixture):
     def test_absolute_path_can_be_accepted(self):
         skill = self.skill("solo")
         self.write(skill / "SKILL.md",
-                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
                    'lint-accept:\n  absolute-path: "Anti-example of a rejected path."\n'
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Never write `C:\\Users\\me\\data.json`.\n")
@@ -1072,6 +1073,155 @@ class AbsolutePathTests(ManagerFixture):
         verbose = self.cli("lint", "--strict", "--no-version", "--full", "--verbose")
         self.assertIn("absolute-path", verbose.stdout)
         self.assertIn("Anti-example", verbose.stdout)
+
+
+class SkillStateTests(ManagerFixture):
+    """The state rule: lifecycle status, independent from SemVer."""
+
+    def lint(self) -> subprocess.CompletedProcess:
+        return self.cli("lint", "--strict", "--no-version", "--full")
+
+    def test_missing_state_is_reported(self):
+        skill = self.skill("solo")
+        self.write(skill / "SKILL.md",
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("missing state", result.stdout)
+        self.assertIn(str(skill / "SKILL.md"), result.stdout)
+
+    def test_invalid_state_is_reported(self):
+        skill = self.skill("solo")
+        self.write(skill / "SKILL.md",
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: preview\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("invalid state 'preview'", result.stdout)
+
+    def test_lifecycle_states_pass(self):
+        skill = self.skill("solo")
+        for value in ("stable", "experimental", "deprecated"):
+            self.write(skill / "SKILL.md",
+                       f"---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: {value}\n"
+                       "description: Fixture description.\n---\n\n# Fixture\n")
+            result = self.lint()
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_archive_folder_requires_archive_state(self):
+        self.skill("_Archive/old")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("under an Archive folder", result.stdout)
+        self.assertIn("state: archive", result.stdout)
+
+    def test_nested_archive_folder_is_checked_too(self):
+        self.skill("Groups/demo/Archive/old")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("under an Archive folder", result.stdout)
+
+    def test_archive_state_inside_archive_folder_passes(self):
+        skill = self.skill("_Archive/old")
+        self.write(skill / "SKILL.md",
+                   "---\nname: old\nversion: 1.0.0\nspecialized: none\nstate: archive\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_archive_state_outside_archive_folder_is_reported(self):
+        skill = self.skill("solo")
+        self.write(skill / "SKILL.md",
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: archive\n"
+                   "description: Fixture description.\n---\n\n# Fixture\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("outside an Archive folder", result.stdout)
+
+    def test_state_can_be_accepted(self):
+        skill = self.skill("solo")
+        self.write(skill / "SKILL.md",
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: preview\n"
+                   'lint-accept:\n  state: "Preview stage recorded elsewhere."\n'
+                   "description: Fixture description.\n---\n\n# Fixture\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        verbose = self.cli("lint", "--strict", "--no-version", "--full", "--verbose")
+        self.assertIn("state", verbose.stdout)
+        self.assertIn("Preview stage recorded elsewhere.", verbose.stdout)
+
+    def test_state_and_derived_are_version_neutral(self):
+        path = self.skill("solo") / "SKILL.md"
+        base = ("---\nname: solo\nversion: 1.0.0\nstate: stable\n"
+                "description: Fixture description.\n---\n\n# Fixture\n")
+        tagged = base.replace("state: stable\n", "state: deprecated\nderived: other\n")
+        self.assertEqual(manager.version_neutral_text(path, base),
+                         manager.version_neutral_text(path, tagged))
+        changed = base.replace("# Fixture", "# Fixture changed")
+        self.assertNotEqual(manager.version_neutral_text(path, base),
+                            manager.version_neutral_text(path, changed))
+
+
+class DerivedSkillTests(ManagerFixture):
+    """The derived key: provenance without composition or version coupling."""
+
+    def lint(self) -> subprocess.CompletedProcess:
+        return self.cli("lint", "--strict", "--no-version", "--full")
+
+    def make(self, name: str, derived: str | None) -> Path:
+        skill = self.skill(name)
+        field = "" if derived is None else f"derived: {derived}\n"
+        self.write(skill / "SKILL.md",
+                   f"---\nname: {skill.name}\nversion: 1.0.0\nspecialized: none\n"
+                   f"state: stable\n{field}"
+                   "description: Fixture description.\n---\n\n# Fixture\n")
+        return skill
+
+    def test_known_source_passes(self):
+        self.skill("topology")
+        self.make("steering-topology", "topology")
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_unknown_source_is_reported(self):
+        self.make("steering-topology", "missing-skill")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("derived source 'missing-skill' is not a known skill", result.stdout)
+
+    def test_self_reference_is_reported(self):
+        self.make("steering-topology", "steering-topology")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("not the skill itself", result.stdout)
+
+    def test_empty_or_absent_source_is_allowed(self):
+        self.skill("topology")
+        self.make("absent", None)
+        self.make("blank", '""')
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_non_scalar_source_is_reported(self):
+        self.skill("topology")
+        self.make("steering-topology", "[topology]")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("invalid derived", result.stdout)
+
+    def test_derived_can_be_accepted(self):
+        self.make("steering-topology", "missing-skill")
+        skill = self.registry / "steering-topology" / "SKILL.md"
+        self.write(skill, skill.read_text(encoding="utf-8").replace(
+            "state: stable\n",
+            "state: stable\n"
+            'lint-accept:\n  derived: "Source is supplied by an external collection."\n'))
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        verbose = self.cli("lint", "--strict", "--no-version", "--full", "--verbose")
+        self.assertIn("derived", verbose.stdout)
+        self.assertIn("external collection", verbose.stdout)
 
 
 class SkillRemoveTests(ManagerFixture):
@@ -1256,6 +1406,104 @@ class SkillResolutionTests(ManagerFixture):
         result = self.cli("find", "updte")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("did you mean update", result.stderr)
+
+    def test_find_suggests_a_nearby_module_name_not_an_unrelated_skill(self):
+        battery = self.skill("Groups/Architecture/architecture")
+        self.write(battery / "seams" / "method.md")
+        self.skill("Groups/Docs/idea-md")
+        result = self.cli("find", "seam")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("did you mean seams", result.stderr)
+        self.assertNotIn("idea-md", result.stderr)
+
+    def test_skill_command_explains_a_mistyped_module_name(self):
+        battery = self.skill("Groups/Architecture/architecture")
+        self.write(battery / "seams" / "method.md")
+        self.skill("Groups/Docs/idea-md")
+        with self.assertRaises(manager.ManagerError) as raised:
+            manager.resolve_skill("seam", self.root, self.registry)
+        message = str(raised.exception)
+        self.assertIn("internal module 'seams'", message)
+        self.assertIn("architecture", message)
+        self.assertNotIn("idea-md", message)
+
+    def test_skill_command_explains_a_mistyped_group_name(self):
+        self.skill("Groups/Communication/commit")
+        self.skill("Groups/Agent/caution")
+        with self.assertRaises(manager.ManagerError) as raised:
+            manager.resolve_skill("Communictaion", self.root, self.registry)
+        message = str(raised.exception)
+        self.assertIn("group folder 'Communication'", message)
+        self.assertNotIn("commit", message)
+        self.assertNotIn("caution", message)
+
+    def test_find_suggests_meta_parents_and_children(self):
+        self.skill("Groups/Design/styling")
+        self.skill("Groups/Design/styling/daisyui")
+        self.assertIn("did you mean styling", self.cli("find", "stylng").stderr)
+        self.assertIn("did you mean daisyui", self.cli("find", "daisyu").stderr)
+
+    def test_find_suggests_modules_of_meta_children(self):
+        self.skill("Groups/Design/styling")
+        child = self.skill("Groups/Design/styling/daisyui")
+        self.write(child / "components" / "method.md")
+        self.assertIn("did you mean components", self.cli("find", "componnts").stderr)
+
+    def test_find_prefers_a_name_prefix_over_fuzzy_matches(self):
+        self.skill("Groups/Research/search-deeply")
+        self.skill("Groups/Teaching/teach")
+        result = self.cli("find", "search")
+        hint = result.stderr.split("did you mean", 1)[-1].strip()
+        self.assertTrue(hint.startswith("search-deeply"), hint)
+
+    def test_find_also_matches_a_name_suffix(self):
+        self.skill("Groups/Research/search-deeply")
+        self.assertIn("did you mean search-deeply", self.cli("find", "deeply").stderr)
+
+    def test_find_suggests_a_mid_name_substring(self):
+        self.skill("Groups/Research/search-deeply")
+        self.skill("Groups/Teaching/deep-audit")
+        result = self.cli("find", "deep")
+        self.assertIn("deep-audit", result.stderr)
+        self.assertIn("search-deeply", result.stderr)
+
+    def test_find_tolerates_a_typo_inside_a_compound_name(self):
+        self.skill("Groups/Research/search-deeply")
+        self.skill("Groups/Teaching/teach")
+        for query in ("serch", "deebly"):
+            self.assertIn("did you mean search-deeply", self.cli("find", query).stderr)
+
+    def test_find_ignores_case_and_separator_style(self):
+        self.skill("Groups/Research/search-deeply")
+        for query in ("Search-Deeply", "search_deeply", "search deeply"):
+            result = self.cli("find", query)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("search-deeply", result.stdout)
+
+    def test_find_matches_a_registry_path_tail(self):
+        self.skill("Groups/Research/search-deeply")
+        result = self.cli("find", "Research/search-deeply")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("search-deeply", result.stdout)
+
+    def test_find_shows_an_archived_skill_with_its_status(self):
+        self.skill("_Archive/retired")
+        result = self.cli("find", "retired")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("archive", result.stdout)
+        self.assertIn("archived; not linked or synced", result.stdout)
+
+    def test_find_hints_prefer_live_names_over_archived_ones(self):
+        self.skill("_Archive/stateful")
+        self.skill("Groups/Agent/states")
+        result = self.cli("find", "state")
+        self.assertIn("states", result.stderr)
+        self.assertNotIn("stateful", result.stderr)
+
+    def test_find_labels_an_archived_hint_when_nothing_live_is_close(self):
+        self.skill("_Archive/openbackgrounds")
+        result = self.cli("find", "openbackground")
+        self.assertIn("openbackgrounds (archived)", result.stderr)
 
     def test_remove_of_a_typo_only_suggests_never_uninstalls(self):
         self.skill("Groups/Code/update")

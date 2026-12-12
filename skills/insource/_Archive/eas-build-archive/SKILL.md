@@ -1,5 +1,6 @@
 ---
 name: eas-build-archive
+state: archive
 description: Diagnose and shrink what `eas build` uploads for Expo and React Native projects. Use when an EAS Build archive is unexpectedly large or slow, when a build fails with a Gradle/CocoaPods or toolchain version mismatch that works locally, when a custom dev client throws "Cannot find native module", when secrets or generated folders may be reaching the build service, or whenever `.easignore` or `.gitignore` behaviour for EAS needs explaining.
 ---
 

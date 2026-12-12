@@ -1,6 +1,7 @@
 ---
 name: persona
 version: 1.1.0
+state: stable
 author: Amr
 specialized: none
 description: >

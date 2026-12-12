@@ -1,6 +1,7 @@
 ---
 name: config
 version: 1.0.0
+state: stable
 specialized: daisyui
 description: Configuration options for daisyUI 5
 ---

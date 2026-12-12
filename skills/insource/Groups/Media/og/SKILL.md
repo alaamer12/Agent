@@ -1,6 +1,7 @@
 ---
 name: og
 version: 1.0.0
+state: stable
 author: Amr
 specialized: none
 description: >-

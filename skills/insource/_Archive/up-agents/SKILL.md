@@ -1,5 +1,6 @@
 ---
 name: up-agents
+state: archive
 description: >-
   Launch staggered parallel worker subagents plus a delayed reviewer agent.
   Use when the user says up-agents, up agents, up-agents N + 1, spawn workers,

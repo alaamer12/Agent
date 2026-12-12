@@ -1,6 +1,7 @@
 ---
 name: crosscheck
 version: 1.0.3
+state: stable
 author: Amr
 specialized: none
 description: 'Cross-check a task, codebase, or research question by blind orthogonal discovery: dispatch N isolated subagents (N >= 2), each engineered with a distinct cognitive lens - empirical/pattern-scanning, structural/behavioral, adversarial, product-pragmatist - none of them seeing the others'' findings, hypotheses, or methods, then synthesize the reports into one reconciled document. Every finding is labelled by how it was found: consensus (corroborated by independent lenses), solitary (visible to only one lens), conflict (scouts disagree, tie broken by direct inspection), or dismissed (candidate proven a false positive). Use for "crosscheck this", multi-agent discovery, exhaustive audits where anchoring and shared blind spots are the risk, layer-violation or invariant sweeps, and when the orthogonal-scout agents are dispatched. Phase 0 pauses to disambiguate scope with the user first. Writes .repertoire/findings/{topic}-findings.md; scout reports stay in .repertoire/agents/ unless --cleanup.'

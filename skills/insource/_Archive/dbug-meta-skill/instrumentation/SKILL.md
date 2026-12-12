@@ -1,5 +1,6 @@
 ---
 name: dbug-instrumentation
+state: archive
 description: 'Controlled observation and artifact discipline during a debug session — use the moment you feel the urge to add a console.log, write a scratch check script, or "just quickly query the DB": routes debug output through a dev-only, scope-gated facility instead of scattered prints, keeps every throwaway script in .debugging/tmp/, and runs the end-of-session lifecycle (promote reusable tools to .debugging/instruments/, record significant bugs in .debugging/bugs/, delete the rest) so debugging leaves capability behind instead of cruft.'
 ---
 

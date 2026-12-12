@@ -1,0 +1,33 @@
+{
+  "schema": "principles-contract.v1",
+  "domain_dirs": ["domain", "entities"],
+  "core_dirs": ["domain", "entities", "application", "use-cases", "use_cases", "usecases", "interactors"],
+  "event_store_hints": ["event_store", "event-store", "eventstore"],
+  "max_interface_methods": 7,
+  "max_ocp_switch_branches": 4,
+  "max_inheritance_depth": 2,
+  "max_boolean_flag_params": 1,
+  "max_raw_primitive_params": 4,
+  "max_demeter_hops": 3,
+  "vendor_names": [
+    "acme", "stripe", "paypal", "lemonsqueezy", "openai", "anthropic", "gemini",
+    "slack", "twilio", "sendgrid", "zeptomail", "aws", "gcp", "azure", "postgres", "mysql", "pocketbase"
+  ],
+  "checks": {
+    "no_mutable_global_state_in_core": true,
+    "no_in_place_domain_mutation": true,
+    "no_ocp_type_dispatch_sprawl": true,
+    "no_lsp_not_implemented_stub": true,
+    "no_lsp_subtype_or_vendor_special_casing": true,
+    "no_isp_fat_interface": true,
+    "no_dip_volatile_concrete_inheritance": true,
+    "no_dip_speculative_stable_abstraction": true,
+    "no_event_sourcing_crud_overkill": true,
+    "no_deep_inheritance_hierarchy": true,
+    "no_law_of_demeter_trainwreck": true,
+    "no_boolean_flag_wrong_abstraction": true,
+    "no_cqs_query_side_effect": true,
+    "no_validate_without_parse_primitive_obsession": true
+  },
+  "ignore_rules": []
+}

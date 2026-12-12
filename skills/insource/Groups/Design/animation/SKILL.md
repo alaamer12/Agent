@@ -1,6 +1,7 @@
 ---
 name: animation
 version: 2.0.1
+state: stable
 author: Amr
 specialized: none
 description: 'Animation battery — a router over three internal methods. Routes any motion request to the method that holds the functionality: `life` (UI motion — micro/component/transition: hover and press feedback, entrances and exits, view/page/route transitions, stagger and sequence choreography, scroll, gestures and springs, onboarding intros, discovery, review, debugging, matching a recording), `ascii` (character/terminal motion — ASCII intro or loader, image/video to ASCII, plasma and wave fields, per-glyph cascades, Three.js AsciiEffect), `svg` (25 named SVG/logo animation styles — chrome-liquid, draw-fill, elastic-entrance, neon, unroll and 20 more, with light/dark variants). Use when the user asks for animation, motion, transitions, a page or route to move, an animated logo, a retro/ASCII effect, or wants an interface to "feel alive", even if no one says the word animate. Adds no rules of its own; the performing method owns those. Out of domain: static visual quality, state galleries, mockup fidelity, real video.'

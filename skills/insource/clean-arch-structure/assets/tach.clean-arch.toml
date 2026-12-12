@@ -1,0 +1,39 @@
+# Gauge Tach (Rust-powered Python module boundary & strict public-interface enforcement)
+# Install: pip install tach  |  Run: tach check
+source_roots = ["src"]
+exact = true
+forbid_circular_dependencies = true
+
+[[modules]]
+path = "shared.kernel"
+depends_on = []
+
+[[modules]]
+path = "orders"
+depends_on = ["shared.kernel"]
+strict = true
+
+[[modules]]
+path = "billing"
+depends_on = ["shared.kernel", "orders"]
+strict = true
+
+[[modules]]
+path = "plugins.slack"
+depends_on = ["shared.kernel", "orders"]
+
+[[modules]]
+path = "delivery.http"
+depends_on = ["shared.kernel", "orders", "billing"]
+
+[[modules]]
+path = "main"
+depends_on = ["shared.kernel", "orders", "billing", "plugins.slack", "delivery.http"]
+
+[[interfaces]]
+from = ["orders"]
+expose = ["api\\..*"]
+
+[[interfaces]]
+from = ["billing"]
+expose = ["api\\..*"]

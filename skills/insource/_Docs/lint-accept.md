@@ -6,6 +6,7 @@ Sometimes a skill intentionally breaks a lint rule and should stay that way — 
 ---
 name: architecture
 version: 2.0.0
+state: stable
 specialized: none
 lint-accept:
   mixed-composition: "Intentional hybrid: accessibility/display/plugin are independent pillars; the other five are internal methods. Keep as-is."
@@ -25,6 +26,8 @@ The reason is required and non-empty: an acceptance is a recorded decision, not 
 | `frontmatter` | Missing / unreadable / invalid YAML frontmatter |
 | `version` | Missing or invalid `version` on a non-tracked skill |
 | `specialized` | Missing, invalid, multi-value, or non-canonical `specialized` |
+| `state` | Missing/invalid `state`, an Archive-folder skill not marked `archive`, or `archive` outside an Archive folder ([skill-state.md](skill-state.md)) |
+| `derived` | Invalid/unknown/self-referential `derived` source ([derived.md](derived.md)) |
 | `name` | Missing or invalid `name` |
 | `name-mismatch` | `name` does not match the folder name |
 | `duplicate-name` | Another registry skill already uses this `name` |
@@ -36,6 +39,7 @@ The reason is required and non-empty: an acceptance is a recorded decision, not 
 | `argument-hint` | Skill shows commands/modes by structural evidence yet declares no `argument-hint` ([argument-hint.md](argument-hint.md)) |
 | `orphan-file` | A file is not mentioned or referenced anywhere in its owning skill ([orphan-files.md](orphan-files.md)) |
 | `absolute-path` | A document names a machine-specific drive, UNC, home, temp or mount path instead of a relative or self-resolving path ([absolute-paths.md](absolute-paths.md)) |
+| `single-language` | A `specialized: none` skill's labeled code fences all share one language family ([single-language.md](single-language.md)) |
 
 **Behavior:**
 

@@ -38,7 +38,7 @@ Before starting the 6 interview rounds in `02-interview-guide.md`, the agent sho
 - **Standard sections needing decisions:** Which of the 19 sections have unresolved choices.
 - **Repo-specific anomalies/gaps spotted:** Conflicts or unique traits found in the repo (e.g., multiple lockfiles, monorepo packages with mixed versions, concurrent agent markers, custom codegen steps) that need a decision.
 - **Ask the user upfront:** *"Here are the core areas I need to ask about based on your repo, plus [X] project-specific areas I spotted. Do you want to cover all of them, skip any, or add a specific concern before Round 1?"*
-- **Never skip Round 6:** Q21 (question mode and always-ask decisions) and Q26 (Voice per surface and written reflection) are explicit user choices, even when the user says the agent already knows their style.
+- **Never skip Round 6:** Q21 (question mode and always-ask decisions) and Q26 (Voice per surface, written reflection, and the rulebook's writing mode) are explicit user choices, even when the user says the agent already knows their style.
 
 ### 2. Deepening Specific Sections Where `02-interview-guide.md` Is Currently Thin
 *(Applying the Research-Before-Asking rule to the sections that need broader horizons)*

@@ -67,7 +67,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Literal, Sequence
 from urllib.parse import unquote
 
-__version__ = "2.17.0"
+__version__ = "2.19.0"
 
 # ---------------------------------------------------------------------------
 # optional dependencies
@@ -124,11 +124,17 @@ SPECIALIZED_ALIASES = {
 }
 LINT_RULE_IDS = {
     "mixed-composition", "battery-method", "battery-reference",
-    "frontmatter", "version", "specialized",
+    "frontmatter", "version", "specialized", "state", "derived",
     "name", "name-mismatch", "duplicate-name",
     "description", "description-multiline", "description-markup", "description-length",
     "skill-length", "argument-hint", "orphan-file", "absolute-path",
+    "single-language",
 }
+# Lifecycle status declared by the `state` frontmatter key. Stability is not
+# SemVer: a version tracks content change, while state tracks whether the skill
+# should be used at all. Archive-folder skills always declare `archive`.
+SKILL_STATES = ("stable", "experimental", "deprecated", "archive")
+ARCHIVE_DIR_NAMES = {"archive", "_archive"}
 # Descriptions are metadata consumed as plain text. Angle-bracket markup (real
 # XML tags and <placeholder> forms alike) is rejected; use {placeholder}.
 DESCRIPTION_TAG_RE = re.compile(r"</?[A-Za-z][A-Za-z0-9:._-]*(?:\s[^<>]*?)?/?>")
@@ -141,6 +147,25 @@ TYPO_AUTOFIX_MARGIN = 0.10
 TYPO_SUGGEST_RATIO = 0.60
 TYPO_SUGGEST_SPREAD = 0.15
 TYPO_SUGGEST_LIMIT = 5
+# A typed prefix of a longer name (``search`` -> ``search-deeply``) is a
+# stronger signal than fuzzy similarity to a different word (``Research``),
+# so affix matches score from a high base instead of relying on the shared
+# characters' proportion alone. A contiguous substring (``deep`` ->
+# ``search-deeply``) is weaker than a prefix but still stronger than a fuzzy
+# match. Short queries skip the boost so ``a`` does not crown every name.
+TYPO_AFFIX_MIN = 3
+TYPO_SUBSTRING_MIN = 4
+TYPO_PREFIX_BASE = 0.85
+TYPO_PREFIX_BONUS = 0.15
+TYPO_SUBSTRING_BASE = 0.78
+TYPO_SUBSTRING_BONUS = 0.17
+# A typo inside one token of a compound name (``serch`` -> ``search-deeply``)
+# is invisible to a whole-name comparison, so also compare against each
+# separator-delimited token. The small penalty keeps a whole-name match ahead
+# of a perfect token match, and weak token overlap is ignored.
+TYPO_TOKEN_MIN_KEY = 3
+TYPO_TOKEN_MIN_RATIO = 0.75
+TYPO_TOKEN_PENALTY = 0.95
 DB_APP_DIR = "insource-manager"
 DB_FILE_NAME = "manager.db"
 LEGACY_STORE_FILES = {"copies": "manager-copies.json", "lock": "skills-lock.json",
@@ -164,6 +189,49 @@ ORPHAN_TEXT_SUFFIXES = REFERENCE_SUFFIXES | {
     ".xml", ".csv", ".svg",
 }
 ORPHAN_MAX_BYTES = 512 * 1024
+# Single-language lint: a `specialized: none` skill whose labeled code fences
+# all land in one language family may have forgotten to generalize (see the
+# polyglot skill). Markup, data, diagram and output fences never count, and
+# unlabeled fences are ignored because their language cannot be proven.
+SINGLE_LANGUAGE_MIN_BLOCKS = 3
+_CODE_FENCE_FAMILIES: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("typescript", ("ts", "tsx", "typescript", "mts", "cts")),
+    ("javascript", ("js", "jsx", "javascript", "mjs", "cjs", "node", "nodejs")),
+    ("python", ("py", "py2", "py3", "python", "python2", "python3")),
+    ("go", ("go", "golang")),
+    ("rust", ("rs", "rust")),
+    ("java", ("java",)),
+    ("kotlin", ("kt", "kts", "kotlin")),
+    ("csharp", ("cs", "csharp", "c#")),
+    ("fsharp", ("fs", "fsi", "fsx", "fsharp")),
+    ("cpp", ("cpp", "c++", "cc", "cxx", "objective-c", "objc", "mm")),
+    ("c", ("c",)),
+    ("ruby", ("rb", "ruby")),
+    ("php", ("php",)),
+    ("swift", ("swift",)),
+    ("dart", ("dart",)),
+    ("scala", ("scala", "sc")),
+    ("elixir", ("ex", "exs", "elixir")),
+    ("lua", ("lua",)),
+    ("r", ("r", "rscript")),
+    ("julia", ("jl", "julia")),
+    ("haskell", ("hs", "lhs", "haskell")),
+    ("perl", ("pl", "pm", "perl")),
+    ("groovy", ("groovy",)),
+    ("sql", ("sql", "plsql", "tsql", "mysql", "pgsql", "sqlite")),
+    ("shell", ("bash", "sh", "zsh", "fish", "shell", "shellscript",
+               "powershell", "pwsh", "cmd", "bat", "batch",
+               "nu", "xonsh", "elvish")),
+    ("css", ("css", "scss", "sass", "less", "stylus")),
+)
+CODE_FENCE_LANGUAGES = {token: family for family, tokens in _CODE_FENCE_FAMILIES
+                        for token in tokens}
+CODE_FENCE_RE = re.compile(
+    r"^[ \t]*(?P<mark>`{3,}|~{3,})[ \t]*(?P<info>[^\n]*)\r?\n(?P<body>.*?)"
+    r"^[ \t]*(?P=mark)[ \t]*$",
+    re.M | re.S,
+)
+CODE_FENCE_INFO_RE = re.compile(r"[A-Za-z0-9_+#.-]+")
 # Absolute-path lint: machine-specific paths must be relative or self-resolving.
 # A drive path and a UNC share always qualify; a POSIX path qualifies only when
 # it starts at a location that belongs to one machine (home, temp, mount, ...),
@@ -2899,6 +2967,43 @@ def skill_name_key(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", name.strip().lower())
 
 
+def skill_name_similarity(key: str, candidate: str) -> float:
+    """How likely ``candidate`` is what the normalized query ``key`` meant.
+
+    A full prefix of a longer name (``search`` -> ``search-deeply``) is the
+    strongest signal after an exact key match, even when it shares only part
+    of the name. A contiguous substring (``deep`` -> ``search-deeply``) is
+    weaker but still beats an unrelated fuzzy match. Everything else keeps the
+    raw character-overlap ratio.
+    """
+    candidate_key = skill_name_key(candidate)
+    if not candidate_key:
+        return 0.0
+    ratio = difflib.SequenceMatcher(None, key, candidate_key).ratio()
+    if len(key) >= TYPO_TOKEN_MIN_KEY:
+        tokens = [skill_name_key(part)
+                  for part in re.split(r"[^A-Za-z0-9]+", candidate) if part]
+        token_ratio = max(
+            (difflib.SequenceMatcher(None, key, token).ratio() for token in tokens),
+            default=0.0,
+        )
+        if token_ratio >= TYPO_TOKEN_MIN_RATIO:
+            ratio = max(ratio, token_ratio * TYPO_TOKEN_PENALTY)
+    if len(key) < TYPO_AFFIX_MIN or len(candidate_key) <= len(key):
+        return ratio
+    coverage = len(key) / len(candidate_key)
+    if candidate_key.startswith(key):
+        ratio = max(ratio, TYPO_PREFIX_BASE + TYPO_PREFIX_BONUS * coverage)
+    elif len(key) >= TYPO_SUBSTRING_MIN and key in candidate_key:
+        ratio = max(ratio, TYPO_SUBSTRING_BASE + TYPO_SUBSTRING_BONUS * coverage)
+    return ratio
+
+
+def skill_query_segments(raw: str) -> list[str]:
+    """Path segments of a user query, ignoring empty and current-dir parts."""
+    return [part for part in re.split(r"[\\/]+", raw.strip()) if part not in ("", ".")]
+
+
 def _relative_label(path: Path, *roots: Path) -> str:
     """The shortest readable label for ``path``: root-relative, else absolute."""
     for root in roots:
@@ -2946,19 +3051,42 @@ class SkillSuggestion:
     ratio: float
 
 
-def rank_skill_suggestions(
-    raw: str, cwd: Path, registry_root: Path
-) -> list[SkillSuggestion]:
-    """Plausible skills for a mistyped name, best match first.
+def rank_name_suggestions(raw: str, names: Iterable[str]) -> list[tuple[str, float]]:
+    """Names close to ``raw``, best match first.
 
-    Compares the last path segment (``Groups/Cdoe/update`` -> ``update``)
-    against every skill visible from the CWD and the registry, dropping names
-    that are merely far-fetched and keeping the few near the best match.
+    Shared by every suggestion surface: compares the last path segment
+    (``Groups/Cdoe/update`` -> ``update``) with each candidate, drops names
+    that are merely far-fetched, and keeps the few near the best match.
     """
     leaf = Path(raw.strip()).name or raw.strip()
     key = skill_name_key(leaf)
     if not key:
         return []
+    scored: list[tuple[str, float]] = []
+    seen: set[str] = set()
+    for name in names:
+        if name in seen:
+            continue
+        seen.add(name)
+        ratio = skill_name_similarity(key, name)
+        if ratio >= TYPO_SUGGEST_RATIO:
+            scored.append((name, ratio))
+    scored.sort(key=lambda item: (-item[1], item[0]))
+    if not scored:
+        return []
+    floor = scored[0][1] - TYPO_SUGGEST_SPREAD
+    return [item for item in scored if item[1] >= floor][:TYPO_SUGGEST_LIMIT]
+
+
+def rank_skill_suggestions(
+    raw: str, cwd: Path, registry_root: Path
+) -> list[SkillSuggestion]:
+    """Plausible skills for a mistyped name, best match first.
+
+    Compares the last path segment against every skill visible from the CWD
+    and the registry. Only deployable skills are offered: internal modules and
+    group folders are not install targets.
+    """
     catalog: dict[str, Path] = {}
     roots = [cwd] if same_path(cwd, registry_root) else [cwd, registry_root]
     for root in roots:
@@ -2966,20 +3094,8 @@ def rank_skill_suggestions(
             continue
         for path in walk_skills(root, prune=False):
             catalog.setdefault(path.name, path)
-    scored = [
-        SkillSuggestion(
-            name,
-            path,
-            difflib.SequenceMatcher(None, key, skill_name_key(name)).ratio(),
-        )
-        for name, path in catalog.items()
-    ]
-    scored = [item for item in scored if item.ratio >= TYPO_SUGGEST_RATIO]
-    scored.sort(key=lambda item: (-item.ratio, item.name))
-    if not scored:
-        return []
-    floor = scored[0].ratio - TYPO_SUGGEST_SPREAD
-    return [item for item in scored if item.ratio >= floor][:TYPO_SUGGEST_LIMIT]
+    return [SkillSuggestion(name, catalog[name], ratio)
+            for name, ratio in rank_name_suggestions(raw, catalog)]
 
 
 def repair_skill_name(raw: str, cwd: Path, registry_root: Path) -> SkillSuggestion | None:
@@ -3006,6 +3122,32 @@ def skill_suggestion_hint(raw: str, cwd: Path, registry_root: Path) -> str:
         return ""
     names = ", ".join(item.name for item in suggestions)
     return f"did you mean {names}?"
+
+
+def location_suggestion_hint(
+    raw: str, locations: Iterable[tuple[str, Path]],
+    extra_names: Iterable[str] = (),
+) -> str:
+    """A ``did you mean ...`` hint from everything a location scan found.
+
+    ``find`` searches skills, internal modules, group folders, target folders,
+    recorded installs, lock records and upstream links, so its suggestions must
+    cover the same names - an internal module such as ``seams`` is a real match
+    even though it is not a deployable skill.
+    """
+    names = [path.name for _label, path in locations]
+    names.extend(extra_names)
+    ranked = rank_name_suggestions(raw, names)
+    if not ranked:
+        return ""
+    archive_only = ({path.name for label, path in locations if label == "archive"}
+                    - {path.name for label, path in locations if label != "archive"}
+                    - set(extra_names))
+    live = [item for item in ranked if item[0] not in archive_only]
+    if live:
+        return f"did you mean {', '.join(name for name, _ratio in live)}?"
+    return (f"did you mean "
+            f"{', '.join(f'{name} (archived)' for name, _ratio in ranked)}?")
 
 
 def explain_missing_skill(name: str, cwd: Path, registry_root: Path) -> str | None:
@@ -3075,6 +3217,50 @@ def diagnose_missing_skill(name: str, cwd: Path, registry_root: Path) -> str:
     return f"no skill named '{name}' found in {cwd} or the registry {registry_root}"
 
 
+def nearest_container_suggestion(
+    name: str, cwd: Path, registry_root: Path
+) -> tuple[str, Path, Path | None, float] | None:
+    """The container a mistyped name most likely meant.
+
+    Returns ``(kind, path, owner, ratio)`` where kind is ``module`` (owner is
+    the parent skill) or ``group`` (owner is None). Modules and group folders
+    are not deployable skills, so they never appear in the skill suggestion
+    catalog. Without this lookup a near-miss such as ``seam`` for ``seams``
+    falls through to whichever unrelated skill scores highest.
+    """
+    key = skill_name_key(name)
+    if not key:
+        return None
+    roots: list[Path] = []
+    for root in (cwd, registry_root):
+        if root and root.is_dir() and not any(same_path(root, r) for r in roots):
+            roots.append(root)
+    best: tuple[str, Path, Path | None, float] | None = None
+    seen_groups: set[str] = set()
+    for root in roots:
+        for skill_path in walk_skills(root, prune=False):
+            candidates: list[tuple[str, Path, Path | None]] = [
+                ("module", module, skill_path)
+                for module in inspect_directory(skill_path).modules
+            ]
+            for parent in skill_path.parents:
+                if parent == root or not is_under(parent, root):
+                    break
+                if (has_skill(parent) or parent.name in SKIP_NAMES
+                        or parent.name.startswith(".")):
+                    continue
+                key_path = os.path.normcase(os.path.abspath(parent))
+                if key_path not in seen_groups:
+                    seen_groups.add(key_path)
+                    candidates.append(("group", parent, None))
+            for kind, path, owner in candidates:
+                ratio = skill_name_similarity(key, path.name)
+                if (ratio >= TYPO_SUGGEST_RATIO
+                        and (best is None or ratio > best[3])):
+                    best = (kind, path, owner, ratio)
+    return best
+
+
 def resolve_skill(name: str, cwd: Path, registry_root: Path) -> Path:
     """Turn a user-typed skill reference into a skill directory.
 
@@ -3125,6 +3311,28 @@ def resolve_skill(name: str, cwd: Path, registry_root: Path) -> Path:
             f"({_relative_label(repaired.path, cwd, registry_root)})"
         )
         return repaired.path.resolve()
+
+    # A near-miss module or group folder is a better answer than an unrelated
+    # deployable skill.
+    container = nearest_container_suggestion(raw, cwd, registry_root)
+    if container is not None:
+        kind, container_path, owner, ratio = container
+        best_skill = rank_skill_suggestions(raw, cwd, registry_root)
+        best_ratio = best_skill[0].ratio if best_skill else 0.0
+        if ratio - best_ratio >= TYPO_SUGGEST_SPREAD:
+            if kind == "module":
+                raise ManagerError(
+                    f"no skill named '{raw}'. Did you mean the internal module "
+                    f"'{container_path.name}' of the '{owner.name}' battery-skill?\n"
+                    f"Deploy the parent skill instead: 'manager.py skill {owner.name}'"
+                )
+            count = len(inspect_directory(container_path).children)
+            raise ManagerError(
+                f"no skill named '{raw}'. Did you mean the group folder "
+                f"'{container_path.name}'? It holds {count} skill(s), not one "
+                f"deployable skill.\n"
+                f"Run 'manager.py find {container_path.name}' to inspect them."
+            )
 
     suggestions = rank_skill_suggestions(raw, cwd, registry_root)
     if suggestions:
@@ -4472,6 +4680,27 @@ def read_frontmatter(path: Path) -> tuple[dict[str, Any] | None, str | None]:
     return (parsed, None) if parsed else (None, "frontmatter is empty or unparsable")
 
 
+# `state` and `derived` are status/provenance metadata, not content. The version
+# tracker strips them before hashing SKILL.md so changing a lifecycle state never
+# looks like an unbumped content edit (see _Docs/skill-state.md).
+VERSION_NEUTRAL_LINE_RE = re.compile(r"^(?:state|derived)[ \t]*:.*(?:\r?\n|$)", re.M)
+
+
+def version_neutral_text(path: Path, text: str) -> str:
+    """SKILL.md text with the version-neutral frontmatter keys removed."""
+    if path.name != "SKILL.md":
+        return text
+    match = FRONTMATTER_RE.match(text)
+    if not match:
+        return text
+    raw = match.group(1)
+    stripped = VERSION_NEUTRAL_LINE_RE.sub("", raw)
+    if stripped == raw:
+        return text
+    start, end = match.span(1)
+    return text[:start] + stripped + text[end:]
+
+
 def lint_skill_dirs(
     registry: Path,
     extra_roots: Sequence[Path],
@@ -4839,6 +5068,85 @@ def specialized_problem(data: dict[str, Any]) -> str | None:
     return None
 
 
+def in_archive_folder(path: Path) -> bool:
+    """True when any path segment is an Archive folder (`Archive` or `_Archive`)."""
+    return any(part.casefold() in ARCHIVE_DIR_NAMES for part in path.parts)
+
+
+def state_problem(data: dict[str, Any], archived: bool) -> str | None:
+    """Validate the `state` key; Archive-folder skills must declare `archive`."""
+    expected = ", ".join(SKILL_STATES)
+    if "state" not in data or data["state"] is None:
+        example = "archive" if archived else "stable"
+        return f"missing state (one of {expected}); use {example} here"
+    value = data["state"]
+    if not isinstance(value, str) or value.strip() not in SKILL_STATES:
+        return f"invalid state {value!r} (expected one of {expected})"
+    state = value.strip()
+    if archived and state != "archive":
+        return (f"state '{state}' under an Archive folder; archived skills must "
+                "declare state: archive")
+    if not archived and state == "archive":
+        return ("state 'archive' outside an Archive folder; move the skill under "
+                "_Archive/ or mark it deprecated instead")
+    return None
+
+
+DERIVED_NAME_RE = re.compile(r"[a-z0-9][a-z0-9-]*")
+
+
+def derived_problem(data: dict[str, Any], own_name: str,
+                    known_names: set[str]) -> str | None:
+    """Validate the optional `derived` key: one known source skill, never self."""
+    raw = data.get("derived")
+    if raw is None or (isinstance(raw, str) and not raw.strip()):
+        return None
+    if not isinstance(raw, str):
+        return f"invalid derived {raw!r} (one source skill name, or leave it empty)"
+    source = raw.strip()
+    if not DERIVED_NAME_RE.fullmatch(source):
+        return f"invalid derived {source!r} (one lowercase source skill name)"
+    if source == own_name:
+        return "derived must name another skill, not the skill itself"
+    if source not in known_names:
+        return f"derived source {source!r} is not a known skill"
+    return None
+
+
+def archive_roots(root: Path) -> list[Path]:
+    """Archive folders anywhere under the registry, matched case-insensitively."""
+    found: list[Path] = []
+    skip = SKIP_NAMES | {"_Docs", "_Test", "_Scripts"}
+    for dirpath, dirnames, _files in os.walk(root):
+        keep: list[str] = []
+        for name in dirnames:
+            if name.casefold() in ARCHIVE_DIR_NAMES:
+                found.append(Path(dirpath) / name)
+            elif name not in skip and not name.startswith("."):
+                keep.append(name)
+        dirnames[:] = keep
+    return sorted(found)
+
+
+def archive_state_findings(registry: Path) -> list[tuple[Path, dict[str, Any], str]]:
+    """State findings for archived skills, which normal lint deliberately skips."""
+    findings: list[tuple[Path, dict[str, Any], str]] = []
+    seen: set[str] = set()
+    for root in archive_roots(registry):
+        for path in walk_skills(root, prune=False):
+            key = os.path.normcase(os.path.realpath(path))
+            if key in seen:
+                continue
+            seen.add(key)
+            data, _error = read_frontmatter(path / "SKILL.md")
+            if data is None:
+                continue
+            problem = state_problem(data, archived=True)
+            if problem:
+                findings.append((path, data, problem))
+    return findings
+
+
 def skill_size(path: Path) -> tuple[int, bool]:
     """SKILL.md line count and whether the skill is nothing but that file."""
     try:
@@ -5128,6 +5436,66 @@ def absolute_path_findings(
     return findings
 
 
+def _fence_language(info: str) -> str | None:
+    """Language family named by a fence info string, or None when uncounted.
+
+    The first recognizable token wins, so ``python linenos``, ``{.ts .numbered}``
+    and ``c++`` all resolve. Markup, data, diagram, output and unlabeled fences
+    resolve to None: they are not paradigm examples, or their language cannot
+    be proven.
+    """
+    for token in CODE_FENCE_INFO_RE.findall(info):
+        token = token.lstrip(".").lower()
+        stem = token.split(".", 1)[0]
+        for candidate in (token, stem, stem.rstrip("0123456789")):
+            family = CODE_FENCE_LANGUAGES.get(candidate)
+            if family:
+                return family
+    return None
+
+
+def single_language_findings(
+    skill_dir: Path, structure: SkillStructure
+) -> list[str]:
+    """``single-language`` reasons: a general skill mono-lingual in its examples.
+
+    Only the skill's own documents count: nested skills (Meta-Skill children)
+    are linted as skills in their own right, while Battery-Skill modules stay
+    inside the parent's tree and share its ``specialized`` value. The finding
+    fires when at least ``SINGLE_LANGUAGE_MIN_BLOCKS`` labeled code fences all
+    land in one language family — the shape the polyglot skill warns against
+    for a skill that declares ``specialized: none``.
+    """
+    if not skill_dir.is_dir():
+        return []
+    excluded = tuple(structure.children)
+    counts: Counter[str] = Counter()
+    for path in iter_files(skill_dir):
+        if path.suffix.lower() not in {".md", ".mdx"}:
+            continue
+        if any(is_under(path, child) for child in excluded):
+            continue
+        try:
+            if path.stat().st_size > ORPHAN_MAX_BYTES:
+                continue
+            text = path.read_text(encoding="utf-8-sig", errors="replace")
+        except OSError:
+            continue
+        for match in CODE_FENCE_RE.finditer(text):
+            family = _fence_language(match.group("info"))
+            if family:
+                counts[family] += 1
+    total = sum(counts.values())
+    if total < SINGLE_LANGUAGE_MIN_BLOCKS or len(counts) != 1:
+        return []
+    family = next(iter(counts))
+    return [
+        f"all {total} labeled code blocks are {family} while the skill declares "
+        "specialized: none; add polyglot examples across paradigm families or "
+        "declare the technology binding (see the polyglot skill)"
+    ]
+
+
 def _lint_entry(path: Path) -> str:
     """The entry file shown for a lint finding: SKILL.md, module method.md, or the folder."""
     for entry in ("SKILL.md", "method.md"):
@@ -5154,6 +5522,7 @@ def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequen
     skills = lint_skill_dirs(registry, extra_roots, records, remote_roots)
     if not skills:
         display_warn(f"no SKILL.md files found in {registry} or the configured skill folders")
+    registry_skill_names = {name for name, _path, label in skills if label == "registry"}
 
     frontmatters = map_concurrent(
         lambda item: read_frontmatter(item[1] / "SKILL.md"), skills, jobs
@@ -5205,10 +5574,17 @@ def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequen
             emit("frontmatter", error or "missing frontmatter")
             checked_rows.append([name, skill_type, label, "missing", "missing", str(path)])
             continue
+        state_issue = state_problem(data, in_archive_folder(path)) if label == "registry" else None
+        if state_issue:
+            emit("state", state_issue)
         if label == "registry":
             problem = specialized_problem(data)
             if problem:
                 emit("specialized", problem)
+            spec = data.get("specialized")
+            if isinstance(spec, str) and spec.strip() == SPECIALIZED_GENERAL:
+                for reason in single_language_findings(path, structure):
+                    emit("single-language", reason)
             if not solo and lines >= SKILL_LENGTH_LIMIT:
                 emit("skill-length",
                      f"SKILL.md has {lines} lines (limit {SKILL_LENGTH_LIMIT}); "
@@ -5229,6 +5605,11 @@ def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequen
                 previous = registry_names.setdefault(skill_name, path)
                 if previous != path:
                     emit("duplicate-name", f"duplicate name '{skill_name}' also at {previous}")
+        derived_issue = derived_problem(
+            data, skill_name if isinstance(skill_name, str) else path.name,
+            registry_skill_names) if label == "registry" else None
+        if derived_issue:
+            emit("derived", derived_issue)
         description = data.get("description")
         if not isinstance(description, str) or not description.strip():
             emit("description", "missing description")
@@ -5242,10 +5623,19 @@ def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequen
             emit("description-markup",
                  f"description contains XML tags ({found}); use plain text or {{placeholder}}")
         length = len(description)
-        state = "over" if length > limit else "ok"
-        checked_rows.append([name, skill_type, label, str(length), state, str(path)])
+        size_state = "over" if length > limit else "ok"
+        checked_rows.append([name, skill_type, label, str(length), size_state, str(path)])
         if length > limit:
             emit("description-length", "over limit", length)
+
+    for archived_path, archived_data, reason in archive_state_findings(registry):
+        accept, _problems = lint_acceptances(archived_data)
+        if "state" in accept:
+            accepted.append((archived_path.name, "registry", archived_path / "SKILL.md",
+                             reason, "state", accept["state"]))
+        else:
+            warnings.append((archived_path.name, "registry", archived_path / "SKILL.md",
+                             None, reason))
 
     version_warnings: list[tuple[str, str, str, str, str]] = []
     version_stats: Counter = Counter()
@@ -5428,7 +5818,19 @@ def skill_snapshot(path: Path) -> dict[str, Any]:
     files: dict[str, str] = {}
     for file_path in iter_files(path):
         rel = file_path.relative_to(path).as_posix()
-        files[rel] = hash_file(file_path) or "unreadable"
+        if rel == "SKILL.md":
+            try:
+                with file_path.open("r", encoding="utf-8", errors="replace",
+                                    newline="") as handle:
+                    text = handle.read()
+            except OSError:
+                files[rel] = "unreadable"
+                continue
+            files[rel] = hashlib.sha256(
+                version_neutral_text(file_path, text).encode("utf-8")
+            ).hexdigest()
+        else:
+            files[rel] = hash_file(file_path) or "unreadable"
     combined = hashlib.sha256(
         "\n".join(f"{rel}:{files[rel]}" for rel in sorted(files)).encode("utf-8")
     ).hexdigest()
@@ -5739,6 +6141,8 @@ def cmd_find(args: argparse.Namespace, registry: Path, jobs: int) -> int:
                 locations.append((label, parent))
 
     add_tree("registry", registry, include_root=False)
+    for archive in archive_roots(registry):
+        add_tree("archive", archive)
     for agent in agent_names():
         directory = agent_skill_dir(agent)
         if directory.is_dir():
@@ -5760,8 +6164,19 @@ def cmd_find(args: argparse.Namespace, registry: Path, jobs: int) -> int:
     for item in dict.fromkeys(args.skills):
         candidate = Path(os.path.abspath(Path(item).expanduser()))
         explicit = candidate.is_dir() or is_link_like(candidate)
-        name = candidate.name if explicit else item
-        matches = [(label, path) for label, path in locations if path.name == name]
+        query = candidate.name if explicit else item
+        segments = skill_query_segments(query)
+        if len(segments) == 1:
+            wanted_key = skill_name_key(segments[0])
+            matches = [(label, path) for label, path in locations
+                       if skill_name_key(path.name) == wanted_key]
+        else:
+            wanted_parts = [segment.casefold() for segment in segments]
+            matches = [
+                (label, path) for label, path in locations
+                if [part.casefold() for part in path.parts[-len(wanted_parts):]]
+                == wanted_parts
+            ]
         if explicit:
             matches.append(("path argument", candidate))
         rows: list[list[str]] = []
@@ -5796,24 +6211,27 @@ def cmd_find(args: argparse.Namespace, registry: Path, jobs: int) -> int:
                 notes.append(f"{link_kind} -> {os.path.realpath(path)}")
             elif label.startswith("target:") and info.kind in SKILL_TYPES:
                 notes.append("hard copy")
+            if label == "archive":
+                notes.append("archived; not linked or synced")
             notes.extend(info.issues)
             if path.name in upstream:
                 notes.append(f"upstream: {upstream[path.name]['url']}")
             shown = path.relative_to(registry).as_posix() if is_under(path, registry) else str(path)
             rows.append([label, kind, shown, "; ".join(notes)])
-        if name in locked:
-            rows.append(["database", "lock record", ", ".join(sorted(locked[name])),
+        leaf_key = skill_name_key(segments[-1]) if segments else ""
+        for db_name in sorted(n for n in locked if n and skill_name_key(n) == leaf_key):
+            rows.append(["database", "lock record", ", ".join(sorted(locked[db_name])),
                          "record only; not proof of a live skill"])
-        if name in upstream:
-            rows.append(["database", "upstream link", upstream[name]["url"],
-                         f"linked {upstream[name]['linked_at']}; "
+        for db_name in sorted(n for n in upstream if n and skill_name_key(n) == leaf_key):
+            rows.append(["database", "upstream link", upstream[db_name]["url"],
+                         f"linked {upstream[db_name]['linked_at']}; "
                          "`manager.py upstream --status` checks it"])
         if rows:
             found_any = True
             display_table(["Where", "Type", "Path", "Note"], rows,
                           title=f"find: {item} ({len(rows)} match(es))", always=True)
         else:
-            hint = skill_suggestion_hint(item, Path.cwd(), registry)
+            hint = location_suggestion_hint(item, locations, [*locked, *upstream])
             display_warn(f"find: '{item}' not in the registry, target folders, or recorded --into installs"
                          + (f" - {hint}" if hint else ""))
     return 0 if found_any else 1
@@ -6421,10 +6839,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     lint = subparsers.add_parser(
         "lint",
-        help="validate skill metadata, orphan files, absolute paths, and installation synchronization",
+        help="validate skill metadata, state/derived, orphan files, absolute paths, and installation synchronization",
         description="Check all independent SKILL.md metadata, classify Skill / Meta-Skill / "
                     "Battery-Skill, flag mixed independent/internal composition, flag battery "
-                    "modules missing method.md or root routing, flag files no document in their "
+                    "modules missing method.md or root routing, validate lifecycle `state` and "
+                    "derived-skill provenance, flag files no document in their "
                     "skill references (owned by their direct module or child skill), flag "
                     "machine-specific absolute paths in skill documents, and audit installs. "
                     "Support folders and internal modules are not independently linted skills.",
@@ -6448,7 +6867,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     lint.add_argument(
         "-S", "--strict", action="store_true",
-        help="exit 1 on metadata, composition, orphan-file, absolute-path, version, sync or README findings",
+        help="exit 1 on metadata, composition, state/derived, orphan-file, absolute-path, version, sync or README findings",
     )
     lint.add_argument(
         "-R", "--readme", action="store_true",
@@ -6496,9 +6915,11 @@ def build_parser() -> argparse.ArgumentParser:
     find = subparsers.add_parser(
         "find",
         help="locate a skill in the registry, target folders, or recorded --into installs",
-        description="Find skills, groups and internal modules in this registry, global target "
-                    "folders and recorded --into installs, with structural skill types. "
-                    "Lock records are shown separately, not as live skills. Exit 0 when any "
+        description="Find skills, groups, internal modules and archived skills in this "
+                    "registry, global target folders and recorded --into installs, with "
+                    "structural skill types. Names ignore case and separator style and "
+                    "accept a registry path tail; a miss prints the closest names. Lock "
+                    "records are shown separately, not as live skills. Exit 0 when any "
                     "name or path resolves, 1 when none does. No skill files are changed; "
                     "stale --into records are pruned from the database.",
         formatter_class=_HelpFormatter,

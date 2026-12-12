@@ -1,6 +1,7 @@
 ---
 name: reveal
 version: 1.0.2
+state: stable
 author: Amr
 specialized: none
 description: 'Competitive-intelligence investigation into how unique a project idea actually is: how much already exists, who built it, how well it works, and what genuinely differentiates the proposal. Splits the idea into search axes (never one query), discovers implementations across engines, code hosts, app stores, startup directories, communities, archives and native-language sources - obscure and defunct included - then investigates each competitor on ten dimensions, scores similarity 0-100 with reasons, assesses uniqueness from eight lenses, and ends in an evidence-backed landscape report with a direct verdict. Reports reality even when disappointing; never claims uniqueness from failing to find a competitor. Triggers: "/reveal", "is this idea taken/already built", "how unique is my project", "find competitors for X", "competitive landscape for X", "has anyone built this". Not a general research dig (mine), choosing between known options (thebest), a stack pick (techstack), or a codebase audit (exmaine).'

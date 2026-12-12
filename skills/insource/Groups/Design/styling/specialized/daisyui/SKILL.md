@@ -1,6 +1,7 @@
 ---
 name: daisyui
 version: 1.0.0
+state: stable
 specialized: daisyui
 description: 'Official daisyUI 5 component library for Tailwind CSS 4 — class names for 76 components, semantic colors, themes, and the component discovery protocol. Use whenever a project uses daisyUI: installing it, configuring themes, applying usage and color rules, selecting a component before writing markup. Triggers: daisyUI, daisy ui, daisyUI component, daisyUI theme, install daisyUI, semantic colors, navbar drawer modal dropdown, component class names. For plain Tailwind without daisyUI use /tailwind; for platform-neutral styling architecture use /styling. Borrowed from https://daisyui.com/SKILL.md (content verbatim; frontmatter and when-to-use lightly adapted to this registry).'
 metadata:

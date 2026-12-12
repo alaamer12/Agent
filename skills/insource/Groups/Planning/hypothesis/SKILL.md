@@ -1,6 +1,7 @@
 ---
 name: hypothesis
 version: 1.1.0
+state: stable
 author: Amr
 specialized: none
 description: Evidence-driven hypothesis work for any problem, improvement, or plan, not just performance - correctness bugs, data quality, reliability, security behavior, UX, cost, and process questions. Use when the user states a suspected cause, asks to prove or disprove a theory, reports a symptom with no known source, asks for before/after proof, asks for a plan, roadmap, or task breakdown, or wants a change justified by evidence. Turns the request into falsifiable hypotheses - readings of what is needed and explanations of what is observed - ranks them by evidence and impact, runs the cheapest experiment that can refute each one, gates both planning and implementation on approval, and verifies with identical evidence and preserved guardrails.

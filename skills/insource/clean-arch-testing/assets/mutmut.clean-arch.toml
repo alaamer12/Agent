@@ -1,0 +1,20 @@
+# Paste into pyproject.toml and run: mutmut run
+# Scoped strictly to Circle 1 (domain) and Circle 2 (application) business policy.
+
+[tool.mutmut]
+paths_to_mutate = [
+  "src/",
+]
+do_not_mutate = [
+  "**/adapters/**",
+  "**/infrastructure/**",
+  "**/main/**",
+  "**/migrations/**",
+  "**/ports.py",
+]
+tests_dir = [
+  "tests/unit/",
+  "tests/domain/",
+  "tests/application/",
+  "tests/specs/",
+]

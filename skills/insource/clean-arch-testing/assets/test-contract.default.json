@@ -1,0 +1,27 @@
+{
+  "schema": "test-contract.v1",
+  "max_mocks_per_test_file": 3,
+  "test_support_dirs": [
+    "test-support",
+    "test_support",
+    "tests/support",
+    "test/support",
+    "__mocks__",
+    "testing"
+  ],
+  "checks": {
+    "no_production_depending_on_tests": true,
+    "no_testing_api_in_prod_code": true,
+    "no_assertion_free_tests": true,
+    "no_skipped_or_disabled_tests": true,
+    "no_focused_tests": true,
+    "no_mocking_internal_core": true,
+    "no_mocking_system_under_test": true,
+    "no_excessive_mocking_in_test": true,
+    "no_private_member_testing": true,
+    "no_nondeterministic_sleeps_in_unit_tests": true,
+    "no_e2e_db_or_ui_in_core_tests": true,
+    "no_exception_swallowing_in_tests": true
+  },
+  "ignore_rules": []
+}

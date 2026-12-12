@@ -1,6 +1,7 @@
 ---
 name: update
 version: 1.0.3
+state: stable
 author: Amr
 specialized: none
 description: >-

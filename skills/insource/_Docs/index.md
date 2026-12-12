@@ -6,10 +6,13 @@ The catalog data split out of [README.md](../README.md) on 2026-11-16. The READM
 |---|---|
 | [skill-types.md](skill-types.md) | The three composition types (Meta-Skill, Battery-Skill, Skill), groups and support folders, how to inspect types. |
 | [specialization.md](specialization.md) | The `specialized` frontmatter: meaning, naming conventions, and how to add a specialized skill to a battery. |
+| [skill-state.md](skill-state.md) | The `state` frontmatter (`stable`/`experimental`/`deprecated`/`archive`), the Archive-folder rule, and why state is independent from SemVer. |
+| [derived.md](derived.md) | The optional `derived` provenance key: naming the source skill, and how it differs from `specialized` and composition. |
 | [lint-accept.md](lint-accept.md) | `lint-accept` frontmatter: waiving an intentional lint finding with a recorded reason, rule ids, behavior. |
 | [argument-hint.md](argument-hint.md) | The command/mode → `argument-hint` declaration rule: what the detector counts, what it ignores, how to waive a misfire. |
 | [orphan-files.md](orphan-files.md) | The `orphan-file` rule: what counts as a reference, how ownership follows Skill/Battery/Meta composition, and what is structurally exempt. |
 | [absolute-paths.md](absolute-paths.md) | The `absolute-path` rule: which machine-specific paths are flagged, smart paths that replace them, and the placeholder/shebang/system exemptions. |
+| [single-language.md](single-language.md) | The `single-language` rule: a `specialized: none` skill whose labeled code fences all share one language family; what counts, what never counts, and how to waive. |
 | [skill-length.md](skill-length.md) | The under-200-lines `SKILL.md` rule, the solo-file exemption, and the `report` solo flag. |
 | [crossreferences.md](crossreferences.md) | `manager.py crossreference` (skill-to-skill mention graph) and `manager.py instructions` (deploying `_Resources/AGENTS.md`). |
 | [upstream.md](upstream.md) | `upstream`: record the git repo a local skill came from, check for creator changes, and pull them into the copy. |

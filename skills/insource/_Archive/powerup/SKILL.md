@@ -1,5 +1,6 @@
 ---
 name: powerup
+state: archive
 description: Orchestrate lightweight single-purpose improvement skills (any nested directory ending in up) against an existing project. Lists available powerups, validates the user request, and independently delegates each selected powerup to a subagent via professional-subagent. Use when the user invokes /powerup or asks to powerup or apply focused ups to existing code. Never invent new powerups on the fly — only those present as nested directories ending in up. Persona and behavior live in UP.md.
 ---
 

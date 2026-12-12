@@ -1,6 +1,7 @@
 ---
 name: usage
 version: 1.0.0
+state: stable
 specialized: daisyui
 description: Usage rules that you must use with daisyUI 5
 ---

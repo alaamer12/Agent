@@ -1,5 +1,6 @@
 ---
 name: design-algorithm
+state: stable
 description: Design a bespoke algorithm, scheduler, policy or control mechanism for one specific project by reasoning from its requirements instead of recalling a textbook answer. The agent sets aside "this looks like X", states hypotheses, tests them with arithmetic and simulation, finds where the design breaks, then designs fixes with explicit guarantees. Use this skill whenever the user asks to design, plan, invent or tune an algorithm or mechanism for their own workload - scheduling, polling or refresh cadence, rate limiting, prioritisation, queueing, batching, caching or eviction policy, retry and backoff, load shedding, ranking, allocation, sync strategies - or says things like "how should this behave under load", "will this starve", "how do I avoid this collapsing at scale", "design the logic for...". Also use it when a first-draft design needs stress-testing. Do NOT use it for implementing a well-known algorithm (sorting, searching, graph traversal) or for pure code review.
 ---
 

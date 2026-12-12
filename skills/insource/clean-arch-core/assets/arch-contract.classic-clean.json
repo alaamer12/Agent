@@ -1,0 +1,42 @@
+{
+  "schema": "arch-contract.v1",
+  "mode": "classic-clean",
+  "layer_order": ["domain", "application", "adapters", "infrastructure"],
+  "core_layers": ["domain", "application"],
+  "providers_layer": "providers",
+  "layer_aliases": {
+    "domain": ["domain", "entities", "core/domain", "core/entities"],
+    "application": ["application", "use-cases", "use_cases", "usecases", "interactors"],
+    "adapters": ["adapters", "interface-adapters", "interface_adapters", "interfaces", "presentation", "delivery"],
+    "infrastructure": ["infrastructure", "infra", "frameworks", "drivers", "main", "bootstrap"],
+    "providers": ["providers", "shared/providers"]
+  },
+  "forbidden_externals": {
+    "domain": [
+      "@prisma/client", "prisma", "drizzle-orm", "typeorm", "mongoose",
+      "next", "next/", "react", "express", "fastify", "stripe", "@aws-sdk/",
+      "sqlalchemy", "sqlmodel", "fastapi", "django", "flask", "pydantic", "boto3",
+      "gorm.io/", "database/sql", "net/http",
+      "Microsoft.EntityFrameworkCore", "Microsoft.AspNetCore",
+      "org.springframework", "jakarta.persistence", "org.hibernate"
+    ],
+    "application": [
+      "@prisma/client", "prisma", "drizzle-orm", "typeorm", "mongoose",
+      "next", "next/", "react", "express", "fastify", "stripe", "@aws-sdk/",
+      "sqlalchemy", "sqlmodel", "fastapi", "django", "flask", "boto3",
+      "gorm.io/", "database/sql", "net/http",
+      "Microsoft.EntityFrameworkCore", "Microsoft.AspNetCore",
+      "org.springframework.web", "jakarta.persistence", "org.hibernate"
+    ]
+  },
+  "checks": {
+    "inward_only": true,
+    "forbid_driving_to_driven": true,
+    "check_cycles": true,
+    "forbid_ambient_globals_in_core": true,
+    "forbid_orm_web_decorators_in_core": true,
+    "forbid_transport_exceptions_in_core": true,
+    "max_core_file_lines": 350
+  },
+  "ignore_imports": []
+}

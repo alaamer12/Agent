@@ -1,5 +1,6 @@
 ---
 name: dbug-database
+state: archive
 description: Debug database-layer problems — live DB disagrees with the schema definition (schema drift), migrations to author/verify/roll forward safely, missing/duplicate/wrong rows, constraints and RLS/policy surprises, ORM-generated SQL that isn't what it looks like, slow queries and execution-plan regressions, locks/deadlocks, connection-pool exhaustion, replication-lag/stale reads. Load from the dbug router when the failing component is the database or the app's view of it. Enforces the source-of-truth rule (fix the schema files AND the live state) and transactional, non-destructive verification.
 ---
 

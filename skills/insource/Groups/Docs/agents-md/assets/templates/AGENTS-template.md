@@ -247,7 +247,7 @@ your report.
 13. VCS - <!-- section 12, compressed: the tool by name, allowed/never tiers, parked-work pattern, change identity -->
 14. GOLDEN - <!-- section 14, compressed: the rules that never bend, one clause line each -->
 15. FACTS - <!-- section 16, copied or pointed: verified facts WIN OVER your training memory -->
-16. VOICE - <!-- section 18, compressed: the register the agent speaks AND writes in; reports inherit it -->
+16. VOICE - <!-- section 18, compressed: the register the agent speaks AND writes in; the chosen writing mode governs how these clauses are phrased; reports inherit it -->
 17. SYNC - <!-- section 19, compressed: if your edit touches a block's meaning, update every linked location in the same change -->
 
 TASK-SPECIFIC DOCS: <!-- master fills this -->
@@ -382,7 +382,7 @@ silently rots.
 | A version policy changes (scheme, bump rule or who, a site, an attachment) | 3 - version.md, same change |
 | Verification contradicted a training/prior belief (a library DOES support the thing, an API is NOT deprecated) | 16 - append the dated fact bullet in the same change; the paragraph itself is fixed text |
 | A finished task revealed a step that should have been mandatory (or one proved noise) | 17 - add/remove the ritual bullet for its phase; the guide paragraph stays fixed |
-| The user changed how the agent should talk or write (the chosen register, the user's own voice, the written reflection) | 18 - the mode line **and regenerate the block's VOICE clause** |
+| The user changed how the agent should talk or write (the chosen register, the user's own voice, the written reflection, the writing mode) | 18 - the mode line **and regenerate the block's VOICE clause**; a writing-mode change also rephrases obligation lines across the file |
 | A synced block's meaning changed (one side edited), or a new multi-home content was discovered | 19 - that block's whole table in the same change: every linked location updated, moved anchors re-anchored; if it is the version number's homes, section 3's pointer stays |
 | The user changes how they want to be asked (Exact/Broad/both, the critical-question list) | 13 — the mode, its named Exact decisions, and the pre-anonymous rule |
 | A new reusable component area appears, or the units index moves | 4 |
@@ -590,7 +590,8 @@ would assume**. The rules are fixed:
 
 ## 18. Voice
 
-<!-- HOW THE AGENT TALKS, WHOSE REGISTER IT MATCHES, AND HOW VOICE SPLITS ACROSS SURFACES.
+<!-- HOW THE AGENT TALKS, WHOSE REGISTER IT MATCHES, HOW VOICE SPLITS ACROSS SURFACES, AND HOW THE
+     RULEBOOK'S OWN OBLIGATION LINES ARE WRITTEN (the writing mode).
      The agent MAY carry several voices: one for replying to the user, another for PUBLIC documents
      (README, release notes, help), another for INTERNAL writing (decision records, reports, how-to
      docs) - a single voice everywhere is a valid choice, but it must be CHOSEN, not defaulted by
@@ -610,8 +611,14 @@ would assume**. The rules are fixed:
   lectures past them -->
 - **Written reflection:** no surface speaks off-script - every document and artifact the agent
   writes takes the register of its surface row; nothing falls back to an ungoverned default voice.
+- **Writing mode (the rulebook's own prose):** how the obligations themselves are phrased, across
+  every section and the subagent block - [imperative] (commands: "you must", "do X", "never Y",
+  "do not", "mandatory" - the recommended mode for a rulebook, since every line IS an obligation)
+  / [descriptive] (obligations stated as facts: "the agent reads X before Y") / [mixed] (named
+  per section). The choice is written here; a rule that breaks the chosen mode is a style defect.
 - <!-- Q26 must be answered or explicitly deferred in Round 6. Until then, keep any neutral draft voice
-  explicitly provisional; never infer surface registers from the user's chat brevity. -->
+  explicitly provisional; never infer surface registers or the writing mode from the user's chat
+  brevity. -->
 
 ## 19. Sync Blocks
 

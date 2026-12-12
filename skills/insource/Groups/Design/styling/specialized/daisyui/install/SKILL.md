@@ -1,6 +1,7 @@
 ---
 name: install
 version: 1.0.0
+state: stable
 specialized: daisyui
 description: Installation instructions for daisyUI 5
 ---

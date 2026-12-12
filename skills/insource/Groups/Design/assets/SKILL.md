@@ -1,6 +1,7 @@
 ---
 name: assets
 version: 3.0.3
+state: stable
 author: Amr
 specialized: none
 description: >-

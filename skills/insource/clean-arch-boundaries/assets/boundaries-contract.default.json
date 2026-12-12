@@ -1,0 +1,30 @@
+{
+  "schema": "boundaries-contract.v1",
+  "services_roots": ["services", "microservices", "apps"],
+  "source_roots": ["src", "app", "internal", "packages", "modules"],
+  "main_dirs": ["main", "bootstrap", "composition", "cmd"],
+  "config_dirs": ["config", "settings"],
+  "domain_dirs": ["domain", "entities"],
+  "application_dirs": ["application", "use-cases", "use_cases", "usecases", "interactors"],
+  "db_dirs": ["db", "database", "persistence", "prisma", "drizzle", "repositories", "sql", "storage"],
+  "shared_models_dirs": ["shared-models", "shared_models", "common-models", "common_models", "shared-entities"],
+  "min_files_for_internal_clean_check": 5,
+  "nano_service_max_files": 2,
+  "checks": {
+    "no_hardcoded_service_uri": true,
+    "no_partial_boundary_backchannel": true,
+    "no_shared_database_across_services": true,
+    "no_shared_domain_model_across_services": true,
+    "no_chatty_network_call_in_loop": true,
+    "no_unbounded_sync_service_call": true,
+    "no_sync_service_cycle": true,
+    "no_threads_as_architectural_boundary": true,
+    "no_service_without_internal_clean_boundaries": true,
+    "no_premature_nano_service_sprawl": true,
+    "no_decoupling_theater_untyped_bus": true,
+    "no_event_chaining_pinball": true,
+    "no_hidden_connascence_of_meaning": true,
+    "no_over_indirection_shallow_boundary": true
+  },
+  "ignore_rules": []
+}

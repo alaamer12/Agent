@@ -169,7 +169,7 @@ Disclose an unanswered decision in the same turn it is discovered: what is unkno
 Pending (Drafting) — <question>. Blocks: <claims or paths>. Discovered: <step>. Close before: Draft [DR] completion.
 ```
 
-Never write a bare `pending - not assumed`, `TBD`, or placeholder. Keep the marker out of imperative rule prose; it is a visible non-rule until resolved. When Viber is active, link the matching `memory.md` question.
+Never write a bare `pending - not assumed`, `TBD`, or placeholder. Keep the marker out of rule prose; it is a visible non-rule until resolved. When Viber is active, link the matching `memory.md` question.
 
 Before declaring the file or Draft [DR] finished, close every marker through `close-topics`, replace it with the decided rule, and update the memory ledger. Any unresolved marker means draft-incomplete, not done.
 

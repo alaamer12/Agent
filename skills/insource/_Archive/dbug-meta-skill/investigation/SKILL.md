@@ -1,5 +1,6 @@
 ---
 name: dbug-investigation
+state: archive
 description: 'The core reasoning engine of dbug — use for the actual investigation of any bug: classify the problem, decide what to ask the user, gather and rank evidence, map the pipeline, run the hypothesis loop, use Git forensics when it "worked before", locate the first invalid state, design a root-cause fix that is minimal but complete across layers, and escalate honestly when blocked. Load this from dbug/SKILL.md on essentially every debugging task; the domain skills (backend, database, frontend, production) supply the domain moves, this skill supplies the process.'
 ---
 

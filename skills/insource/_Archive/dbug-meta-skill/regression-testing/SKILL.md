@@ -1,5 +1,6 @@
 ---
 name: dbug-regression-testing
+state: archive
 description: 'Turn every real bug into a permanent regression test — use when a failure is confirmed and about to be fixed (or was just fixed and has no test). Drives the fail → fix → pass loop, picks the lowest test layer that actually exercises the broken path, and decides honestly when a test is NOT reasonable (needs disproportionate infrastructure, lives only in production, is inherently flaky) so verification happens another way. The core dbug idea: "every bug is a chance to test."'
 ---
 

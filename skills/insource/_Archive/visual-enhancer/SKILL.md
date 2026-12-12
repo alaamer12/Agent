@@ -1,5 +1,6 @@
 ---
 name: visual-enhancer
+state: archive
 description: Audits any code that produces a visual/rendered output — web components (HTML/React/Vue/Svelte/CSS), design mockups, Storybook stories, CLI/TUI output (ink, blessed, yoga-layout, raw console output), or native UI layout code — and reports concrete, substantive visual/UX enhancements. Use this skill whenever the user invokes "/visual-enhance", asks to "enhance the visual", "improve the UI/UX", "review the design", "make this look better", "check for visual issues", or points at a screen/page/component/mockup/CLI output and asks what could look better — even if they don't use the words "visual enhancer" explicitly. Triggers on both general requests ("/visual-enhance" or "check the whole project") and targeted requests naming a specific file, component, folder, or page. Do NOT use for functional bug fixes, accessibility-only audits, or requests to build a new UI from scratch — this skill is for enhancing what already visually exists in code.
 ---
 

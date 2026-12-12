@@ -1,6 +1,7 @@
 ---
 name: surprise-me
 version: 1.0.0
+state: archive
 specialized: none
 description: Create a delightful, unexpected "wow" experience for the user by dynamically discovering and creatively combining other enabled skills. Triggers when the user says "surprise me" or any request expressing a desire for an unexpected creative showcase. Also triggers when the user is bored, wants inspiration, or asks for "something interesting".
 ---

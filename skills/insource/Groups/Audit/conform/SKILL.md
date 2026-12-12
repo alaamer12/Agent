@@ -1,6 +1,7 @@
 ---
 name: conform
 version: 1.0.1
+state: stable
 author: Amr
 specialized: none
 description: 'Audit live project documentation for direct contradictions, cross-layer contract mismatches, scope conflicts, duplicate drift, and stale decisions. Build an evidence-linked Agreement Matrix, distinguish real conflicts from different scopes or history, ask the user when intent or authority is unclear, and reconcile affected facets jointly instead of picking a single winner. Use for "find contradictions", "check these docs agree", architecture consistency audits such as errors versus typing, after separate sessions change a decision, or /conform. Default audit is read-only; fix requires an approved reconciliation plan.'

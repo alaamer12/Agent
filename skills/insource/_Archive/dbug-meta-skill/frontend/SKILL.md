@@ -1,5 +1,6 @@
 ---
 name: dbug-frontend
+state: archive
 description: 'Debug browser/client-side problems — UI shows wrong/empty/stale data, a click does nothing or the wrong thing, console errors, requests that look wrong in the Network tab, state that diverges from what the server sent, unexpected re-renders, or "works locally but not in the browser" — use whenever the observable failure lives in the client. The browser itself is the debugging instrument: DevTools tour, console-execution isolation, network-first triage, state-vs-render split.'
 ---
 

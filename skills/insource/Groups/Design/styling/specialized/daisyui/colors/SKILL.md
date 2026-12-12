@@ -1,6 +1,7 @@
 ---
 name: colors
 version: 1.0.0
+state: stable
 specialized: daisyui
 description: Color rules that you must use with daisyUI 5
 ---

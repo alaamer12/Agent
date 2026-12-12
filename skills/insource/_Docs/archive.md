@@ -1,6 +1,6 @@
 ## Archive
 
-Skills under `_Archive/` are kept for reference and are not linked or synced by `manager.py`.
+Skills under `_Archive/` are kept for reference and are not linked or synced by `manager.py`. Every archived `SKILL.md` declares `state: archive`, and `manager.py lint` checks that even though it skips the rest of archived metadata ([skill-state.md](skill-state.md)).
 
 - [artcraft](../_Archive/artcraft/SKILL.md) — General skill for working with ArtCraft's family of open-source, agent-drivable design apps (Rust alternatives to vendor-locked tools) on Windows and Linux.…
 - [building-fonts-from-svg](../_Archive/building-fonts-from-svg/SKILL.md) — Builds installable TrueType fonts (.ttf, plus .woff/.woff2) in Python from SVG glyph drawings using fontTools and skia-pathops, including generating stylized…

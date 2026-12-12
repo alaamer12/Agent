@@ -1,5 +1,6 @@
 ---
 name: dbug-backend
+state: archive
 description: Debug a backend service when the symptom lives in server-side behaviour — API/route returns wrong or errors, middleware/auth/DI surprises, background jobs/queues/workers, timeouts, connection pools, retries, environment/config not loading, module/workspace resolution failing in a monorepo, or "is it our code or the database/third party?" Load this from the dbug router whenever the failing component is a server, service, CLI, worker, or its configuration. Provides the request-lifecycle model, layer-attribution method, the isolated-harness technique, and scratch-environment guardrails (env discovery, monorepo path resolution, non-destructive testing).
 ---
 

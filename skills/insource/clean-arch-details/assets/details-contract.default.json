@@ -1,0 +1,38 @@
+{
+  "schema": "details-contract.v1",
+  "core_dirs": ["domain", "entities", "application", "use-cases", "use_cases", "usecases", "software"],
+  "adapter_dirs": ["adapters", "interface-adapters", "delivery", "plugins", "hal", "osal", "pal", "firmware"],
+  "main_dirs": ["main", "bootstrap", "composition", "cmd"],
+  "config_dirs": ["config", "settings"],
+  "spike_dirs": ["spikes", "spike", "prototypes", "experiments"],
+  "llm_adapter_dirs": ["adapters/llm", "adapters/ai", "ai-adapter", "llm-adapter"],
+  "max_adapter_files_per_vendor": 2,
+  "max_function_lines": 70,
+  "deliberate_marriages": [
+    {
+      "vendor": "react",
+      "adr": "docs/adr/0001-marry-react-in-ui-shell.md",
+      "allowed_paths": ["apps/web/ui/", "src/delivery/ui/"],
+      "rationale": "UI interaction layer intentionally married to React; business logic remains strictly in Circle 1/2."
+    }
+  ],
+  "checks": {
+    "no_database_or_orm_in_core": true,
+    "no_web_or_ui_delivery_in_core": true,
+    "no_framework_inheritance_or_decorators_in_core": true,
+    "no_accidental_framework_marriage": true,
+    "no_service_locator_or_di_container_in_core": true,
+    "no_scattered_composition_outside_main": true,
+    "no_scattered_env_or_platform_conditionals": true,
+    "no_embedded_hardware_or_os_leak_in_software": true,
+    "no_raw_llm_or_vendor_sdk_sprawl": true,
+    "no_main_imported_by_app": true,
+    "no_unbounded_recursion": true,
+    "no_unbounded_loops": true,
+    "no_unbounded_dynamic_alloc_or_eval": true,
+    "no_unchecked_errors_or_warning_suppressions": true,
+    "no_oversized_unverifiable_function": true,
+    "no_spike_code_imported_by_production": true
+  },
+  "ignore_rules": []
+}

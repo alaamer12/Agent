@@ -1,5 +1,6 @@
 ---
 name: dbug-production
+state: archive
 description: 'Debug what you cannot reproduce at the desk — production-only failures, intermittent ("once a day"), only-under-load, only-one-customer/tenant, crash-after-N-hours, and heisenbugs that vanish when observed; plus concurrency investigation (races, deadlocks, interleaving reconstruction) and resource-growth analysis (memory/FD/connection-pool leaks). Load when reproduction is the problem itself. Method: mitigate-if-bleeding, characterize into measurable conditions, observability before intervention, low-probe-effect measurement, environment differential.'
 ---
 

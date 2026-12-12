@@ -1,5 +1,6 @@
 ---
 name: dashboard
+state: stable
 description: Build calm, production-grade admin and analytics dashboards using a reusable collapsible-rail shell, 1-column full-width tonal zone stack, smooth UI easing, and synchronized ApexCharts animations. Use whenever the user asks to design, scaffold, prototype, or build a dashboard, admin panel, analytics console, KPI view, reporting interface, or data-heavy web app, or wants an HTML/React dashboard with charts, tables, and polished motion.
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: typing
 version: 1.2.0
+state: stable
 author: Amr
 specialized: none
 description: 'Type-hinting experience, one skill, two levels: harden (the general craft - brands for raw types, creation points, boundary checks, compiler-first rejection, the literal-vs-enum tie-breaker, overloads/overrides/dispatch/wrappers, weak-type holes (any-holes, bare containers, exhaustiveness), validation/DB constraints) and tiers (the opt-in three-tier architecture - primitives, brands, shapes - with its conversion path). The router picks ONE level and reads only its method.md. Default to harden; tiers only when the project or user chose it (detect primitives/, brands/, shapes/ or the word tiers) - never impose it. Triggers: improve/tighten/audit types, stringly-typed code, branded/NewType/opaque types, literal vs enum, overload/override/dispatch, wrapper typing, validate config or API contracts, make wrong values an error, type-up, tier-up, tiered types, adopt the tier architecture. Golden rule: reuse existing types, never reinvent them. Tier means type-system tiers only, never architecture layers.'

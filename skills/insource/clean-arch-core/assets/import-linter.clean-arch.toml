@@ -1,0 +1,68 @@
+# Paste into pyproject.toml and run: lint-imports
+# Requires: import-linter >= 2.10 (Python 3.11+)
+
+[tool.importlinter]
+root_package = "app"
+# Keep false so stealth `if TYPE_CHECKING:` leaks inside domain/ are caught too
+exclude_type_checking_imports = false
+
+[[tool.importlinter.contracts]]
+name = "Clean Architecture inward layers per feature slice"
+type = "layers"
+containers = [
+  "app.orders",
+  "app.billing",
+]
+layers = [
+  "adapters",
+  "application",
+  "domain",
+]
+exhaustive = true
+broken_contract_guidance = """
+Dependency Rule violation: inner layers may not import outer layers (adapters -> application -> domain only).
+Define a typing.Protocol port in application/ports.py and implement it in adapters/.
+If you created an undeclared folder (like utils/), move the code into the proper layer.
+"""
+
+[[tool.importlinter.contracts]]
+name = "Core policy stays framework-free"
+type = "forbidden"
+source_modules = [
+  "app.*.domain",
+  "app.*.application",
+]
+forbidden_modules = [
+  "fastapi",
+  "starlette",
+  "django",
+  "flask",
+  "sqlalchemy",
+  "sqlmodel",
+  "pydantic",
+  "stripe",
+  "boto3",
+  "redis",
+  "httpx",
+  "requests",
+]
+broken_contract_guidance = """
+Core domain and application layers must stay free of web frameworks, ORMs, and vendor SDKs.
+Keep ORM models and SDK clients private inside adapters/, translate to plain frozen dataclasses/errors,
+and invert dependencies via a typing.Protocol port owned by application/.
+"""
+
+[[tool.importlinter.contracts]]
+name = "Driving adapters must not bypass application to reach DB adapters"
+type = "forbidden"
+source_modules = [
+  "app.*.adapters.http",
+  "app.*.adapters.cli",
+]
+forbidden_modules = [
+  "app.*.adapters.db",
+  "app.*.adapters.persistence",
+]
+broken_contract_guidance = """
+HTTP/CLI driving adapters must call an application Use Case or Query Handler rather than importing DB adapters directly.
+"""
