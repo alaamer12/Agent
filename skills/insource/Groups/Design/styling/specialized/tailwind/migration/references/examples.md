@@ -11,8 +11,8 @@ omits.
 v3 — PostCSS chain + the trio:
 
 ```bash
-npm install -D tailwindcss@^3.4 postcss autoprefixer
-npx tailwindcss init -p
+bun add -d tailwindcss@^3.4 postcss autoprefixer
+bunx tailwindcss init -p
 ```
 
 ```js
@@ -32,7 +32,7 @@ export default {
 v4 — one PostCSS plugin, nothing else:
 
 ```bash
-npm install tailwindcss @tailwindcss/postcss
+bun add tailwindcss @tailwindcss/postcss
 ```
 
 ```js
@@ -51,7 +51,7 @@ v4 with Vite (preferred for greenfield Vite/React/Vue; delete `postcss.config.js
 only consumer):
 
 ```bash
-npm install tailwindcss @tailwindcss/vite
+bun add tailwindcss @tailwindcss/vite
 ```
 
 ```ts
@@ -65,8 +65,8 @@ export default defineConfig({ plugins: [tailwindcss()] })
 Standalone CLI:
 
 ```bash
-npx tailwindcss -i ./src/in.css -o ./dist/out.css --watch       # v3
-npx @tailwindcss/cli -i ./src/in.css -o ./dist/out.css --watch  # v4
+bunx tailwindcss -i ./src/in.css -o ./dist/out.css --watch       # v3
+bunx @tailwindcss/cli -i ./src/in.css -o ./dist/out.css --watch  # v4
 ```
 
 ## 2. Full config translation — `tailwind.config.js` → `@theme` stylesheet
@@ -670,7 +670,7 @@ git checkout -b chore/tailwind-v4
 node --version                   # >= 20.0.0, else: nvm use 20
 
 # 4. run the codemod
-npx @tailwindcss/upgrade
+bunx @tailwindcss/upgrade
 
 # 5. read the diff — it touched package.json, config files, and templates
 git diff --stat
@@ -679,10 +679,10 @@ less tailwind-upgrade.diff
 
 # 6. fresh install (dependency swap happened in package.json)
 rm -rf node_modules package-lock.json
-npm install
+bun install
 
 # 7. verify
-npm run build
+bun run build
 ```
 
 What to look for while reading the diff: scale renames (`shadow-sm`→`shadow-xs`), bang flips
@@ -807,7 +807,7 @@ echo "Audit complete."
 Production-bundle spot check (previously-safelisted classes must survive tree-shaking):
 
 ```bash
-npm run build
+bun run build
 grep -c "bg-red-500\|bg-blue-500" dist/assets/*.css
 ```
 
@@ -815,7 +815,7 @@ grep -c "bg-red-500\|bg-blue-500" dist/assets/*.css
 
 ```bash
 # pre-merge baseline (on the v3 commit)
-npx playwright test --project=visual --update-snapshots
+bunx playwright test --project=visual --update-snapshots
 git add tests/snapshots
 git commit -m "chore: visual baseline pre v4 upgrade"
 
@@ -823,7 +823,7 @@ git commit -m "chore: visual baseline pre v4 upgrade"
 git merge chore/tailwind-v4
 
 # post-merge diff
-npx playwright test --project=visual
+bunx playwright test --project=visual
 ```
 
 Every diff is either intentional (a §3 default-color shift) or a bug — inspect each file Playwright

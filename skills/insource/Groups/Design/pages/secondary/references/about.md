@@ -7,7 +7,7 @@ story is the most invented paragraph on the web, and this skill does not invent 
 ## Must include
 
 1. **What the product is, one sentence** - the same substance the README's first line carries
-   (`readme-md` rules: purpose, not stack).
+   (`repo-files` readme method: purpose, not stack).
 2. **Who operates it** - the team or solo builder, named as they want to be named; the operating
    entity links to `legal-notice.md`.
 3. **Why it exists** - ONLY what the operator states; an inferred founding story gets the

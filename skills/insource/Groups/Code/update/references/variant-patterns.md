@@ -1,6 +1,6 @@
 # Variant patterns: how one concept hides in a codebase
 
-Read this when `scripts/sweep.py` (or the dependency-free fallbacks `scripts/sweep.sh` / `scripts/sweep.ps1`) finds less than you expect, or when the project mixes several ecosystems. A single concept is rarely spelled one way. Every language, framework, and layer has its own naming rules, so the same idea shows up in several spellings at once.
+Read this when `scripts/sweep.py` finds less than you expect, or when the project mixes several ecosystems. A single concept is rarely spelled one way. Every language, framework, and layer has its own naming rules, so the same idea shows up in several spellings at once.
 
 > **Illustrative, not exhaustive.** The languages, tables, and examples here are starting points. If the project uses a stack not listed, work out its naming conventions the same way: ask "how would this ecosystem spell a two-word concept in a type, a field, a constant, a file, a URL, and a config key?" A hybrid or unlisted convention is always in scope.
 
@@ -86,7 +86,7 @@ Use this as a checklist of places to look. Skip layers the project does not have
 
 ## Things text search cannot see
 
-`sweep.py` and its shell fallbacks read text. None of them will find:
+`sweep.py` reads text. None of them will find:
 
 - **Constructed strings.** A name built at runtime from parts (`prefix + "_status"`, string templates, reflection, dynamic dispatch). Search for where the parts are defined.
 - **Generated or compiled output** in build directories. These are excluded on purpose. Confirm they are regenerated, not hand-edited.

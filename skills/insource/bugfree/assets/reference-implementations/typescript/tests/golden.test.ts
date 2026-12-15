@@ -1,7 +1,7 @@
 /**
  * golden.test.ts : runs the language-neutral vectors against the TypeScript helpers.
  * Other platforms (Swift/Kotlin/Python) write a ~30-line runner that loads the SAME JSON.
- *   run: npx tsx --test tests/golden.test.ts
+ *   run: bunx tsx --test tests/golden.test.ts
  */
 import test from "node:test";
 import assert from "node:assert/strict";

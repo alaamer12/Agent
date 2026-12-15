@@ -230,8 +230,8 @@ commits.
 **Fix:** check in CI, fix on the developer's machine:
 
 ```yaml
-- run: npm run format:check
-- run: npm run lint          # no --fix
+- run: bun run format:check
+- run: bun run lint          # no --fix
 ```
 
 ```json

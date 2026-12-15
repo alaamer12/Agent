@@ -10,7 +10,7 @@ pacing implies, so a scene cannot silently ship as one frozen block.
   python3 scripts/scaffold.py video-spec.json --project <dir>
   python3 scripts/scaffold.py video-spec.json --project <dir> --dry-run
 
-Run `npx hyperframes init <dir>` first — init owns hyperframes.json, meta.json
+Run `bunx hyperframes init <dir>` first — init owns hyperframes.json, meta.json
 and package.json, and this script never touches them.
 """
 from __future__ import annotations
@@ -468,10 +468,10 @@ def main() -> int:
         raise SystemExit(f"spec not found: {path}")
     project = args.project.expanduser().resolve()
     if not project.is_dir():
-        raise SystemExit(f"{project} does not exist — run `npx hyperframes init {project.name}` first")
+        raise SystemExit(f"{project} does not exist — run `bunx hyperframes init {project.name}` first")
     if not (project / "hyperframes.json").is_file():
         raise SystemExit(f"{project} has no hyperframes.json — that is init's file, not this script's; "
-                         f"run `npx hyperframes init` in it first")
+                         f"run `bunx hyperframes init` in it first")
 
     spec = json.loads(path.read_text())
     files = build(spec, project, args.dry_run)
@@ -498,8 +498,8 @@ def main() -> int:
         print(f"  kept  {target.relative_to(project)} (exists; --force to overwrite)")
     print()
     print("Next:")
-    print("  npx hyperframes lint .          # 0 errors before authoring")
-    print("  npx hyperframes check . --json  # runtime, layout, motion, contrast")
+    print("  bunx hyperframes lint .          # 0 errors before authoring")
+    print("  bunx hyperframes check . --json  # runtime, layout, motion, contrast")
     print("  python3 scripts/spec.py video-spec.json   # the arrival budget to fill in")
     return 0
 

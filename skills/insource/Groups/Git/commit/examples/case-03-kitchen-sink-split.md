@@ -21,7 +21,7 @@ git status --short
 | A. search suggestions | `src/search/index.ts`, `src/search/ranking.ts` | `feat` | - |
 | B. session refresh fix | `src/auth/session.ts` | `fix` | - |
 | C. lint toolchain bump | `package.json`, `package-lock.json` | `chore(deps)` | - |
-| D. CI npm cache | `.github/workflows/ci.yml` | `ci` | C (cache key uses the new lockfile hash) |
+| D. CI dep cache | `.github/workflows/ci.yml` | `ci` | C (cache key uses the new lockfile hash) |
 | E. scratch | `scripts/tmp-bench.ts`, `src/search/notes.md` | **do not commit** | - |
 
 Order: C → D is the only dependency-driven pair; A and B are independent, so they go in whichever order the

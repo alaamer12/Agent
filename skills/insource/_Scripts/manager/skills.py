@@ -456,6 +456,31 @@ def resolve_skill(name: str, cwd: Path, registry_root: Path) -> Path:
                 f"Pass more of the path (for example 'Groups/Code/update') to pick one."
             )
 
+    # Archived skills stay invisible to the active registry (SKIP_NAMES prunes
+    # _Archive/Archive from walk_skills), but they remain installable on
+    # demand: an exact name/path-tail match inside the archive resolves here,
+    # ahead of typo repair and fuzzy suggestions. Active skills always win —
+    # the archive is only consulted after every active root missed.
+    for archive in (registry_root / name for name in ("_Archive", "Archive")):
+        if not archive.is_dir():
+            continue
+        matches = skill_suffix_matches(raw, archive)
+        if len(matches) == 1:
+            display_info(
+                f"'{matches[0].name}' is archived "
+                f"({_relative_label(matches[0], registry_root)}) — resolving from the archive"
+            )
+            return matches[0].resolve()
+        if len(matches) > 1:
+            listing = "\n  ".join(
+                _relative_label(path, registry_root, cwd) for path in matches
+            )
+            raise ManagerError(
+                f"'{raw}' matches {len(matches)} archived skills:\n  {listing}\n"
+                f"Pass more of the path (for example '_Archive/{matches[0].name}') "
+                f"to pick one."
+            )
+
     # A real folder that is not deployable (group, battery module, no SKILL.md)
     # already has a precise explanation; that beats a typo suggestion.
     reason = explain_missing_skill(raw, cwd, registry_root)

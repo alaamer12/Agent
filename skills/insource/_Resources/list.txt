@@ -27,7 +27,7 @@ architeture
 commiments-md
 glossary-md
 idea-md
-readme-md
+repo-files
 steering
 system-md
 units-md

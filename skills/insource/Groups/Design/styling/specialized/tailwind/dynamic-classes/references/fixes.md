@@ -341,15 +341,15 @@ fi
 echo "OK: no dynamic class interpolation found."
 ```
 
-Run it in CI before `npm run build`; it catches the class of bug the dev server cannot show.
+Run it in CI before `bun run build`; it catches the class of bug the dev server cannot show.
 
 Reproduce the production condition on purpose:
 
 ```bash
 # Vite / Astro
-npm run build && npm run preview
+bun run build && bun run preview
 # Next
-npm run build && npm start
+bun run build && bun run start
 ```
 
 The dev server's HMR re-scan is what hid the failure; a built artifact has no such second chance. If

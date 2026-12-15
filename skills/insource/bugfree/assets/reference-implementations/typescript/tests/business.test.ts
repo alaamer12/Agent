@@ -1,5 +1,5 @@
 /** Business layer tests.
- *   run: npx tsx --test tests/business.test.ts
+ *   run: bunx tsx --test tests/business.test.ts
  */
 import test from "node:test";
 import assert from "node:assert/strict";

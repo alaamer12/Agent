@@ -63,7 +63,7 @@ Name the directory after the task, not the tool, and let the ledger connect dire
 git worktree add -B agent/login ../proj-login main
 cd ../proj-login
 cp ../proj-login/.env.example .env.local         # never copy a real .env with secrets
-npm ci                                            # deps are per working tree; disk cost multiplies
+bun install --frozen-lockfile                                            # deps are per working tree; disk cost multiplies
 ```
 
 | Hazard | Symptom | Fix |

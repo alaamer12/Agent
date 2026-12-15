@@ -2,7 +2,7 @@
 
 ## 1. What Is a Component? (Ch. 12 + Simon Brown Synthesis)
 
-- **Uncle Bob (Ch. 12):** Components are the **granule of deployment** (JARs, DLLs, Gems, npm workspace packages, Python wheels, Rust crates, Go modules) that retain the ability to be independently deployed and independently developed.
+- **Uncle Bob (Ch. 12):** Components are the **granule of deployment** (JARs, DLLs, Gems, JS/TS workspace packages, Python wheels, Rust crates, Go modules) that retain the ability to be independently deployed and independently developed.
 - **Simon Brown (Ch. 34):** Even inside a single-binary monolith, a component is a **cohesive grouping of related functionality behind a clean narrow interface** (C4 Component) that serves as a stepping stone to independent deployables if/when needed.
 
 **Core Question of Chapter 13:** *Which classes/modules belong inside the same component, and which MUST be split apart?*

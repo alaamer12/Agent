@@ -1,30 +1,101 @@
 {
   "schema": "structure-contract.v1",
-  "source_roots": ["src", "app", "internal", "packages", "modules"],
-  "shared_dirs": ["shared", "kernel", "shared-kernel"],
-  "non_volatile_components": ["shared", "kernel", "shared-kernel"],
-  "plugin_dirs": ["plugins", "extensions", "integrations", "delivery", "cli"],
-  "composition_dirs": ["main", "bootstrap", "cmd", "composition"],
-  "delivery_dirs": ["web", "http", "routes", "api", "controllers", "actions", "delivery", "pages"],
-  "persistence_dirs": ["db", "database", "persistence", "prisma", "drizzle", "repositories", "sql", "storage"],
+  "source_roots": [
+    "src",
+    "app",
+    "internal",
+    "packages",
+    "modules"
+  ],
+  "shared_dirs": [
+    "shared",
+    "kernel",
+    "shared-kernel"
+  ],
+  "non_volatile_components": [
+    "shared",
+    "kernel",
+    "shared-kernel"
+  ],
+  "plugin_dirs": [
+    "plugins",
+    "extensions",
+    "integrations",
+    "delivery",
+    "cli"
+  ],
+  "composition_dirs": [
+    "main",
+    "bootstrap",
+    "cmd",
+    "composition"
+  ],
+  "delivery_dirs": [
+    "web",
+    "http",
+    "routes",
+    "api",
+    "controllers",
+    "actions",
+    "delivery",
+    "pages"
+  ],
+  "persistence_dirs": [
+    "db",
+    "database",
+    "persistence",
+    "prisma",
+    "drizzle",
+    "repositories",
+    "sql",
+    "storage"
+  ],
   "tech_bucket_dirs": [
-    "controllers", "models", "views", "services", "repositories",
-    "dtos", "handlers", "managers", "entities", "presenters"
+    "controllers",
+    "models",
+    "views",
+    "services",
+    "repositories",
+    "dtos",
+    "handlers",
+    "managers",
+    "entities",
+    "presenters"
   ],
-  "dumping_ground_dirs": ["utils", "util", "helpers", "helper", "misc", "common"],
+  "dumping_ground_dirs": [
+    "utils",
+    "util",
+    "helpers",
+    "helper",
+    "misc",
+    "common"
+  ],
   "public_facade_names": [
-    "public.ts", "public.tsx", "public.js", "api.ts", "api.tsx", "api.js",
-    "index.ts", "index.tsx", "index.js",
-    "api.py", "public.py", "__init__.py",
-    "lib.rs", "mod.rs"
+    "public.ts",
+    "public.tsx",
+    "public.js",
+    "api.ts",
+    "api.tsx",
+    "api.js",
+    "index.ts",
+    "index.tsx",
+    "index.js",
+    "api.py",
+    "public.py",
+    "__init__.py",
+    "lib.rs",
+    "mod.rs",
+    "api.go",
+    "public.go",
+    "component.go"
   ],
-  "max_unencapsulated_export_ratio": 0.70,
+  "max_unencapsulated_export_ratio": 0.7,
   "min_files_for_encapsulation_check": 4,
   "sdp_tolerance": 0.15,
   "zone_of_uselessness_min_abstractness": 0.75,
   "zone_of_uselessness_min_instability": 0.75,
   "zone_of_pain_max_abstractness": 0.15,
-  "zone_of_pain_max_instability": 0.20,
+  "zone_of_pain_max_instability": 0.2,
   "zone_of_pain_min_fan_in": 2,
   "checks": {
     "no_tech_bucket_screaming_violation": true,

@@ -125,7 +125,7 @@ performs the deep mining."
 | `examples/distillation-excerpt.md` | Shows the tone/shape of a real Phase 4 **read-mining** output (free-form synthesis) | Unclear what "free-form distillation" should look like |
 | `examples/run-mining-excerpt.md` | Shows the shape of a Phase 4 **run-mining** output — score table, ranked verdict, "when you'd pick the other one" | Unclear how a tested comparison should read |
 | `examples/case-mining-excerpt.md` | Shows the shape of a Phase 4 **case-mining** output — coverage lead, per-case cards with attested/derived/inferred markers, the dedup that collapses a padded count to the honest one | Unclear how a case catalog should read |
-| `scripts/fetch_repo.sh` (Linux/macOS) / `scripts/fetch_repo.ps1` (Windows) | Verify and clone GitHub repos — codebase-source tasks only | Phase 1 link verification, Phase 2 reaching a codebase source |
+| `scripts/fetch_repo.py` | Verify and clone GitHub repos — codebase-source tasks only | Phase 1 link verification, Phase 2 reaching a codebase source |
 
 Pick the fetch-repo script matching the shell/OS actually in use in this
 environment; both take equivalent flags and produce the same JSON output
@@ -153,11 +153,8 @@ Case-mining needs no bundled script either — its machinery is the scenario-spa
 enumeration and the per-case evidence, and it reaches its attesting sources with
 the tools read-mining already uses (`references/case-mining.md`).
 
-**Verification status:** `fetch_repo.sh` has been run against real GitHub
-repositories (verify success/failure, clone success/failure, destination
-conflicts) and its behavior confirmed directly. `fetch_repo.ps1` is a
-faithful line-by-line port of the same logic but has not been executed
-against a real PowerShell environment — no PowerShell interpreter was
-available to test it while building this skill. Treat its exact behavior
-as unconfirmed until it's actually been run once in a real Windows/
-PowerShell environment.
+**Verification status:** `fetch_repo.py` (the portable Python port that
+replaced the former `fetch_repo.sh`/`fetch_repo.ps1` pair) has been run
+against real GitHub repositories — `--verify` success/failure paths and a
+real `--dest` clone — and its JSON output and exit codes confirmed
+directly.

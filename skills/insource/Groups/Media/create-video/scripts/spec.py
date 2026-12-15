@@ -354,11 +354,11 @@ def render_markdown(spec: dict, derived: dict, errors: list, warnings: list) -> 
         out.append("the claim there is that it holds position.")
         out.append("")
         out.append("```bash")
-        out.append("npx hyperframes check . --json --at-transitions")
+        out.append("bunx hyperframes check . --json --at-transitions")
         for scene in checks:
             a, b = window(scene)
             out.append(f"# scene {scene['index']} — expect {scene['promise']['expect']}")
-            out.append(f"npx hyperframes snapshot . --at {a:.2f},{b:.2f} --no-end -o snapshots/scene-{scene['index']:02d}")
+            out.append(f"bunx hyperframes snapshot . --at {a:.2f},{b:.2f} --no-end -o snapshots/scene-{scene['index']:02d}")
             out.append(f"python3 {Path(__file__).resolve().parent / 'motion.py'} "
                        f"snapshots/scene-{scene['index']:02d}/frame-00-at-{a:.2f}s.png "
                        f"snapshots/scene-{scene['index']:02d}/frame-01-at-{b:.2f}s.png")

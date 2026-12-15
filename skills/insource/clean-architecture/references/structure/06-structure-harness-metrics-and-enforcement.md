@@ -66,7 +66,7 @@ Enforces all **12 rules**:
 - **TypeScript:** `assets/structure/sheriff.clean-arch.config.ts` (Softarc Sheriff module encapsulation + tag rules) + `package.json` `"exports"` in monorepos.
 - **Python:** `assets/structure/tach.clean-arch.toml` (Rust-powered Gauge Tach strict interfaces) + `ArchUnitPython` for $I/A/D$ metrics in pytest.
 - **Java / Kotlin:** `assets/structure/spring-modulith-verify.java` + `assets/structure/archunit-component-metrics.java` (built-in Robert C. Martin $I/A/D$ + Herbert Dowalil Visibility + `FreezingArchRule`!).
-- **Automatic Hooks:** `assets/structure/hooks/claude-posttooluse-structure-hook.json` and `assets/structure/hooks/pre-commit-structure-check.sh`.
+- **Automatic Hooks:** `assets/structure/hooks/claude-posttooluse-structure-hook.json` and `assets/structure/hooks/pre-commit-structure-check.py`.
 
 ---
 

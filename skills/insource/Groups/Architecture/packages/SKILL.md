@@ -151,7 +151,7 @@ can't see.
 2. **No tool for it — resolve latest externally, never from memory.**
    context7 if installed (version-matched docs arrive with the number, which
    step 4 needs) → else **the registry itself is the search**: one call each
-   (`npm view`, `pip index`, Go module proxy `@latest`, `cargo search`,
+   (`bun info`, `pip index`, Go module proxy `@latest`, `cargo search`,
    NuGet/Maven/rubygems/hex APIs). A remembered version is not evidence.
 3. **Always the before/after report BEFORE applying.** Per dependency:
    current vs latest, grouped **patch / minor / major**, each row naming

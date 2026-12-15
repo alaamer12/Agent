@@ -39,7 +39,7 @@ Verification executes the project; it does not modify it.
 - **Read-only on source.** No edits to make a check pass; if you must temporarily change something to test
   (a config toggle, a test fixture), revert it and say so in the report.
 - **Isolated environments.** Install dependencies into the project's own environment (`[venv]`,
-  `[npm ci]`-style local installs, containers) - never pollute the machine to verify someone else's repo.
+  `[bun install --frozen-lockfile]`-style local installs, containers) - never pollute the machine to verify someone else's repo.
 - **No destructive runs on real state.** Do not point a fresh migration, seed, or delete-flow test at real
   data; use a scratch database/data directory, or mark the outcome UNVERIFIED.
 - **Bounded time.** Set a budget for the sweep (builds and app launches can crawl). When it runs out, report

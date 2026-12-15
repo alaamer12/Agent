@@ -6,7 +6,7 @@ how to drive each layer, what was live-tested, and worked answers.
 ## Layer 1 — package managers
 
 The value of this layer is that it resolves **through the project's own
-config**: `npm config get registry`, `.npmrc` mirrors/private scopes, pip's
+config**: registry settings in `.npmrc`/`bunfig.toml` (mirrors, private scopes), pip's
 index-url, Go's `GOPROXY`, NuGet sources. "The registry" and "what this
 project resolves" are different questions; layer 1 answers the second.
 
@@ -14,7 +14,7 @@ Detection is a probe, not an assumption:
 
 ```bash
 command -v npm bun pip cargo go dotnet gem composer    # which exist
-npm view sass version                                   # then ask
+bun info sass version                                   # then ask
 ```
 
 Live-tested on the workshop machine (2026-11-16), against the same packages
@@ -23,7 +23,7 @@ layer 3 resolved — agreement was exact (`sass 1.108.2`, `@ionic/core 9.0.11`,
 
 | Tool | Test | Result |
 |---|---|---|
-| npm | `npm view sass version`, `dist-tags`, `time` | works; dist-tags showed `sass` ships `rc`/`test` tags — the trap made visible |
+| npm | `bun info sass version`, `dist-tags`, `time` | works; dist-tags showed `sass` ships `rc`/`test` tags — the trap made visible |
 | bun | `bun pm view sass version` | works; same numbers |
 | pip | `pip index versions weasyprint` | works; prints `weasyprint (70.0)` with available versions in parens, prereleases hidden unless `--pre`; command is flagged experimental — shape can change |
 | dotnet | `dotnet package search Newtonsoft.Json --exact-match --format json` | works; returns **every** version as separate entries — sort and filter stable client-side; no dates in this output |
@@ -34,7 +34,7 @@ layer 3 resolved — agreement was exact (`sass 1.108.2`, `@ionic/core 9.0.11`,
 
 Rules when using layer 1:
 - A headline number from a PM is a **dist-tag, not a proven stable** — for a
-  stable claim get the version list (`npm view <p> versions --json`,
+  stable claim get the version list (`bun info <p> versions --json`,
   `dotnet package search ... --format json`) and filter with
   `references/dialects.md`'s grammar, or cross-confirm with layer 3.
 - Never install, update, or authenticate from this layer. Read-only queries.
@@ -91,8 +91,7 @@ exists to kill.
 
 ## Worked run: "is Ionic still v8?" (end-to-end evidence)
 
-1. Layer 1 (npm, no ionic project here so public registry): `npm view
-   @ionic/core version` → `9.0.11`; `dist-tags` shows `next: 8.0.0-rc.2` —
+1. Layer 1 (npm, no ionic project here so public registry): `bun info @ionic/core version` → `9.0.11`; `dist-tags` shows `next: 8.0.0-rc.2` —
    stale tag, ignored after filtering.
 2. Layer 3 `resolve npm:@ionic/core`: latest STABLE `9.0.11` (2026-11-11);
    newest `9.0.12-nightly.20261116` flagged PRERELEASE-NEWEST.

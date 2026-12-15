@@ -35,8 +35,34 @@ LINT_RULE_IDS = {
     "name", "name-mismatch", "duplicate-name", "folder-name",
     "description", "description-multiline", "description-markup", "description-length",
     "skill-length", "argument-hint", "orphan-file", "absolute-path",
-    "single-language",
+    "single-language", "package-manager", "portable-scripts",
 }
+# `npm`/`npx` are banned *commands* in this registry: package work goes through
+# bun/bunx. The match is deliberately narrow so legitimate mentions survive:
+# `npx` is always a command runner, while `npm` only counts when followed by a
+# real subcommand — that keeps `cdn.jsdelivr.net/npm/...` URLs, `"npm"` icon
+# names, `npm registry`/`npm packages` prose and `npm_config` identifiers out.
+NPM_SUBCOMMANDS = (
+    "access", "add", "adduser", "a", "audit", "bugs", "cache", "ci", "clean",
+    "completion", "config", "create", "dedupe", "deprecate", "diff", "dist-tag",
+    "docs", "doctor", "edit", "exec", "explain", "explore", "find", "fund",
+    "get", "hash", "help", "h", "home", "i", "info", "init", "install", "issues",
+    "la", "link", "list", "ll", "ln", "login", "logout", "ls", "org", "outdated",
+    "owner", "pack", "ping", "pkg", "prefix", "profile", "prune", "publish",
+    "query", "rb", "rebuild", "repo", "restart", "root", "run", "run-script",
+    "s", "sbom", "search", "set", "shrinkwrap", "star", "stars", "start", "stop",
+    "t", "team", "test", "token", "u", "un", "uninstall", "unlink", "unpublish",
+    "unstar", "up", "update", "upgrade", "version", "view", "whoami", "x",
+    "workspace", "workspaces", "y",
+)
+PACKAGE_MANAGER_RE = re.compile(
+    r"\bnpx(?=\s+[@\w./])|\bnpm(?=\s+(?:" + "|".join(NPM_SUBCOMMANDS) + r")\b)",
+    re.IGNORECASE,
+)
+# POSIX shell scripts only run on Unix-likes; skills must ship portable
+# scripts (Python/JavaScript) instead. `.ps1`/`.bat`/`.cmd` are the Windows
+# mirror of the same problem and are banned for the same reason.
+SHELL_SCRIPT_SUFFIXES = {".sh", ".bash", ".zsh", ".fish", ".ps1", ".bat", ".cmd"}
 SKILL_FOLDER_NAME_RE = re.compile(r"[a-z]+(-[a-z]+)*")
 GROUP_FOLDER_NAME_RE = re.compile(r"[A-Z][a-z]+")
 # Lifecycle status declared by the `state` frontmatter key. Stability is not

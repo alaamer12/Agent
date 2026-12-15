@@ -22,7 +22,7 @@ Build test architectures where **tests hide internal structure behind a Testing 
 5. **Immutable Oracle Separation (2026 Anti-Reward-Hacking Law):**
    - **Zone 1 (Locked Spec Tests):** Behavioral tests talking to Circle 1 Core or Uncle Bob's Testing API. Cryptographically locked via `.test-lock.json` + `PreToolUse` hard-block hook during implementation and refactoring.
    - **Zone 2 (Isolated Test Infrastructure):** Testing API, Test Data Builders, and **Contract-Verified In-Memory Fakes** (each Fake shares ONE Ring 3 Contract Suite with the real DB/vendor adapter to kill Fake Drift).
-   - **Zone 3 (Independent Fault-Proofing):** Property-Based Tests (Hypothesis / `fast-check`) + targeted diff-scoped Mutation Testing + optional Holdout Tests outside the agent's workspace to defeat hardcoded fixture cheating.
+   - **Zone 3 (Independent Fault-Proofing):** Property-Based Tests (e.g. Hypothesis / `fast-check` / `proptest` / `rapid` - or your stack's equivalent) + targeted diff-scoped Mutation Testing + optional Holdout Tests outside the agent's workspace to defeat hardcoded fixture cheating.
 
 ## Deterministic Decision Tree (Pick Exactly One Ring & Double Strategy)
 
@@ -113,7 +113,7 @@ Finish with the **Inferential Semantic Review** (`references/testing/05-immutabl
 
 - **Uncle Bob Ch. 4 Falsifiability, Ch. 28 Test Boundary & Divergent Evolution, Khorikov 4 Pillars, 4-Ring Portfolio:** `references/testing/01-uncle-bob-test-boundary-and-falsifiability.md`
 - **Uncle Bob Ch. 28 Testing API (Superset + Superpowers + Security Isolation) & ALL 4 Ch. 23 Humble Object Boundaries:** `references/testing/02-testing-api-superpowers-and-humble-objects.md`
-- **Managed vs. Unmanaged Dependencies, 5 Test Doubles, Contract-Verified Fakes (TS/Py/Go/C#), Testcontainers & WireMock:** `references/testing/03-fakes-contracts-and-boundary-doubles.md`
+- **Managed vs. Unmanaged Dependencies, 5 Test Doubles, Contract-Verified Fakes (TS/Py/Go/Rust/C#), Testcontainers & WireMock:** `references/testing/03-fakes-contracts-and-boundary-doubles.md`
 - **2025-2026 Reward-Hacking Evidence, 10 AI Test-Cheating & Slop Anti-Patterns, Honest Failure Protocol, PBT, Targeted Mutation (Meta ACH), Holdout Suites, CRAP Score & Failure-Mode Table:** `references/testing/04-ai-agent-reward-hacking-and-test-slop.md`
 - **5-State Verification State Machine, `test_harness.py` (`map`/`lock`/`verify-lock`/`check`/`audit-diff`), `pre_tool_test_guard.py` Hard-Block Hook, Dual-Agent Pattern & Inferential Rubric:** `references/testing/05-immutable-test-lock-and-dual-sensor-harness.md`
 - **Starter contracts, mutation configs, hard-block hooks, and runnable self-test/eval suite:** `assets/testing/` and `evals/testing/`

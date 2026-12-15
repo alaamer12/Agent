@@ -11,7 +11,7 @@ makes diffs stable and merge conflicts on class strings rare.
 ### Install and requirements
 
 ```bash
-npm install -D prettier prettier-plugin-tailwindcss
+bun add -d prettier prettier-plugin-tailwindcss
 ```
 
 - Prettier v3 or newer (as of plugin v0.5.x).
@@ -134,7 +134,7 @@ tokens, and contradictions the formatter happily keeps.
 ### Install
 
 ```bash
-npm install -D eslint eslint-plugin-tailwindcss
+bun add -d eslint eslint-plugin-tailwindcss
 ```
 
 ### Legacy config (`.eslintrc`, ESLint < v9)
@@ -391,9 +391,9 @@ more lines.
 Workflow:
 
 ```yaml
-- run: npm install
-- run: npm run lint
-- run: npm run format:check
+- run: bun install
+- run: bun run lint
+- run: bun run format:check
 ```
 
 ALWAYS `--check` in CI, never `--write`/`--fix`: auto-fixing in CI hides developer-side mistakes and

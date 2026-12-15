@@ -174,7 +174,7 @@ direct-URL + refresh correctness. Simplest-suitable wins:
 
 | Setup | When |
 |---|---|
-| **Starter `serve.mjs`** (zero deps, Node ≥ 18) | Default. Route map + statics + query-preserving rewrites in ~100 lines; `npm start` runs it. Automatically maps `/funds` → `pages/funds.html` (single app) or `/<app>/<page>` → `apps/<app>/pages/<page>.html` (multi-app). |
+| **Starter `serve.mjs`** (zero deps, Node ≥ 18) | Default. Route map + statics + query-preserving rewrites in ~100 lines; `bun run start` runs it. Automatically maps `/funds` → `pages/funds.html` (single app) or `/<app>/<page>` → `apps/<app>/pages/<page>.html` (multi-app). |
 | Vite (dev server + build) | Only if the project genuinely needs HMR, TS, or a bundler — an added dependency must be justified, not assumed. |
 | Any host with rewrite rules (Netlify/nginx/`_redirects`) | When deploying; mirror the starter's route table — `/funds /pages/funds.html 200` style. |
 

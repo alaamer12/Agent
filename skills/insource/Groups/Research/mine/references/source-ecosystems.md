@@ -86,7 +86,7 @@ generalizes from. Summary of the six:
 - **Candidate:** a repo (or a product's 2–3 repos).
 - **Discovery:** GitHub search with real qualifiers (`stars:>N`, `language:`,
   `pushed:>`), awesome-lists, cross-referenced against a second list.
-- **Reach:** local clone (`scripts/fetch_repo.sh`) → else recursive tree API +
+- **Reach:** local clone (`scripts/fetch_repo.py`) → else recursive tree API +
   targeted raw fetches, in that order of preference; disk budget decides.
 - **Census:** files, code bytes/LOC, language split, top-level directory map,
   contributors, age.
@@ -217,7 +217,7 @@ problem, not one project.
 - **Discovery:** registry search plus reverse dependency listings; GitHub
   topic search; the download charts (`npm` trends, `pypistats`, crates.io
   downloads).
-- **Reach:** `npm view <pkg> --json`, `https://pypi.org/pypi/<pkg>/json`,
+- **Reach:** `bun info <pkg> --json`, `https://pypi.org/pypi/<pkg>/json`,
   `https://crates.io/api/v1/crates/<name>` — all `unverified in this
   environment`; the point is that a registry API is usually one request, and
   the real artifact is on the registry tarball or in the linked repo.

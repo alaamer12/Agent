@@ -73,7 +73,7 @@ Negative constraints contain the highest signal for AI coding agents. Every `DES
 ### 5. Strict Separation of Design from Implementation
 Keep `DESIGN.md` focused on visual tokens, layout rules, and component property contracts:
 - **Allowed**: CSS variable mappings, token scales, container max-widths, elevation definitions, component anatomy.
-- **Forbidden**: Framework setup code (e.g. `npm install`), API endpoint logic, database queries, deployment scripts.
+- **Forbidden**: Framework setup code (e.g. `bun install`), API endpoint logic, database queries, deployment scripts.
 
 ### 6. Single Source of Truth in Repository
 The generated `DESIGN.md` belongs at the repository root (`./DESIGN.md`) or in `docs/DESIGN.md`. All future UI generation, frontend agents, and code reviews must cite it directly.

@@ -854,6 +854,83 @@ def single_language_findings(
         "declare the technology binding (see the polyglot skill)"
     ]
 
+def package_manager_findings(skill_dir: Path) -> list[tuple[str, str]]:
+    """``(relative file, reason)`` for files still using npm/npx commands.
+
+    Every text file in the skill folder is scanned — the ban covers scripts,
+    references and assets, not just SKILL.md. One finding per file lists the
+    offending line numbers so the report stays compact.
+    """
+    if not skill_dir.is_dir():
+        return []
+    findings: list[tuple[str, str]] = []
+    for path in iter_files(skill_dir):
+        if path.suffix.lower() not in ORPHAN_TEXT_SUFFIXES:
+            continue
+        try:
+            if path.stat().st_size > ORPHAN_MAX_BYTES:
+                continue
+            text = path.read_text(encoding="utf-8-sig", errors="replace")
+        except OSError:
+            continue
+        hits: list[str] = []
+        for lineno, line in enumerate(text.splitlines(), 1):
+            tokens = {m.group(0).lower() for m in PACKAGE_MANAGER_RE.finditer(line)}
+            if tokens:
+                hits.append(f"{lineno}({'/'.join(sorted(tokens))})")
+        if hits:
+            shown = ", ".join(hits[:8])
+            extra = f" +{len(hits) - 8} more" if len(hits) > 8 else ""
+            rel = path.relative_to(skill_dir).as_posix()
+            findings.append((
+                rel,
+                f"{rel} uses npm/npx at line(s) {shown}{extra}; "
+                "use bun/bunx instead",
+            ))
+    return findings
+
+def portable_script_findings(skill_dir: Path) -> list[tuple[str, str]]:
+    """``(relative file, reason)`` for platform-locked script files.
+
+    POSIX shell scripts do not run on Windows and Windows script hosts do not
+    run on POSIX — a skill that ships either locks its audience to one OS.
+    Portable scripts (Python, JavaScript/TypeScript run through bun) are the
+    fix; the finding names the file so it can be ported or removed.
+    """
+    if not skill_dir.is_dir():
+        return []
+    findings: list[tuple[str, str]] = []
+    for path in iter_files(skill_dir):
+        if path.suffix.lower() not in SHELL_SCRIPT_SUFFIXES:
+            continue
+        rel = path.relative_to(skill_dir).as_posix()
+        findings.append((
+            rel,
+            f"{rel} is a platform-specific script ({path.suffix}); "
+            "port it to a portable script (Python or JavaScript via bun) "
+            "or remove it",
+        ))
+    return findings
+
+LINT_ENV_PREFIX = "MANAGER_LINT_"
+LINT_ENV_OFF_VALUES = {"0", "false", "off", "no", "disable", "disabled"}
+
+def lint_disabled_rules() -> set[str]:
+    """Rule ids disabled through per-rule env vars: MANAGER_LINT_<RULE>=0.
+
+    The env name is the rule id uppercased with '-' -> '_', e.g. the
+    `orphan-file` rule is toggled by MANAGER_LINT_ORPHAN_FILE and
+    `folder-name` by MANAGER_LINT_FOLDER_NAME. A rule is off only when the
+    variable is set to an explicit off value (0/false/off/no/disable/
+    disabled); unset or any other value keeps the default (enabled).
+    """
+    disabled: set[str] = set()
+    for rule in LINT_RULE_IDS:
+        raw = os.environ.get(LINT_ENV_PREFIX + rule.upper().replace("-", "_"))
+        if raw is not None and raw.strip().lower() in LINT_ENV_OFF_VALUES:
+            disabled.add(rule)
+    return disabled
+
 def _lint_entry(path: Path) -> str:
     """The entry file shown for a lint finding: SKILL.md, module method.md, or the folder."""
     for entry in ("SKILL.md", "method.md"):
@@ -876,6 +953,8 @@ def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequen
                 display_warn(f"remote '{info['name']}' is not fetched yet; skipped "
                              "(run `manager.py remote --update`)")
     records = list(load_records(registry).values())
+    disabled_rules = lint_disabled_rules()
+    suppressed: Counter[str] = Counter()
     skills = lint_skill_dirs(registry, extra_roots, records, remote_roots)
     if not skills:
         display_warn(f"no SKILL.md files found in {registry} or the configured skill folders")
@@ -903,6 +982,9 @@ def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequen
 
         def emit(rule: str, reason: str, length: int | None = None,
                  owner: Path | None = None, owner_name: str | None = None) -> None:
+            if rule in disabled_rules:
+                suppressed[rule] += 1
+                return
             shown_name = owner_name or name
             if rule in accept:
                 accepted.append((shown_name, label, owner or path, reason, rule, accept[rule]))
@@ -923,6 +1005,10 @@ def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequen
             for owner, owner_path, reason in absolute_path_findings(path, structure):
                 emit("absolute-path", reason, owner=owner_path,
                      owner_name=f"{name}/{owner}" if owner else None)
+            for rel, reason in package_manager_findings(path):
+                emit("package-manager", reason)
+            for rel, reason in portable_script_findings(path):
+                emit("portable-scripts", reason)
         if data is not None and not args.no_version and path not in tracked_paths:
             version = _norm_version(data.get("version"))
             if version is None or SEMVER_RE.fullmatch(version) is None:
@@ -998,6 +1084,9 @@ def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequen
             emit("description-length", "over limit", length)
 
     for archived_path, archived_data, reason in archive_state_findings(registry):
+        if "state" in disabled_rules:
+            suppressed["state"] += 1
+            continue
         accept, _problems = lint_acceptances(archived_data)
         if "state" in accept:
             accepted.append((archived_path.name, "registry", archived_path / "SKILL.md",
@@ -1008,7 +1097,7 @@ def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequen
 
     version_warnings: list[tuple[str, str, str, str, str]] = []
     version_stats: Counter = Counter()
-    if not args.no_version:
+    if not args.no_version and "version" not in disabled_rules:
         version_warnings, version_stats = check_versions(registry, jobs)
 
     if version_warnings:
@@ -1078,6 +1167,10 @@ def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequen
         ("Accepted findings", str(len(accepted))),
         ("Synchronization issues", str(len(issues))),
     ]
+    if disabled_rules:
+        summary.append(("Disabled lint rules",
+                        ", ".join(sorted(disabled_rules))))
+        summary.append(("Findings suppressed", str(sum(suppressed.values()))))
     if args.readme:
         summary.append(("README issues", str(len(readme_issues))))
     if not args.no_version:
@@ -1111,8 +1204,10 @@ from .constants import (
     ORPHAN_MAX_BYTES,
     ORPHAN_ROOT_DOCS,
     ORPHAN_TEXT_SUFFIXES,
+    PACKAGE_MANAGER_RE,
     REFERENCE_SUFFIXES,
     SEMVER_RE,
+    SHELL_SCRIPT_SUFFIXES,
     SINGLE_LANGUAGE_MIN_BLOCKS,
     SKILL_FOLDER_NAME_RE,
     SKILL_LENGTH_LIMIT,

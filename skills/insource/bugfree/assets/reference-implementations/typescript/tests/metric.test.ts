@@ -1,6 +1,6 @@
 /**
  * metric.test.ts : notation-profile engine; loads the SAME profile table and vectors as Python.
- *   run: npx tsx --test tests/metric.test.ts
+ *   run: bunx tsx --test tests/metric.test.ts
  */
 import test from "node:test";
 import assert from "node:assert/strict";

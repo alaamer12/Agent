@@ -268,7 +268,7 @@ the win; shrinking the string was never the goal.
 }
 ```
 
-`npx prettier --write src/` then sorts every class string in attributes, in those calls, and inside
+`bunx prettier --write src/` then sorts every class string in attributes, in those calls, and inside
 the listed design-system attributes. Run the one-off normalisation commit alone, never mixed into a
 feature branch: otherwise every file in the diff looks touched.
 

@@ -32,7 +32,7 @@ binary is a skip, not an error:
 
 | Tool | Query | What it answers |
 |---|---|---|
-| `npm` | `npm view <pkg> version` / `versions --json` / `dist-tags` / `time` | dist-tag latest, full list, publish dates |
+| `npm` | `bun info <pkg> version` / `versions --json` / `dist-tags` / `time` | dist-tag latest, full list, publish dates |
 | `bun` | `bun pm view <pkg> version` | same registry, project config |
 | `pip` | `pip index versions <pkg>` | latest stable (prereleases excluded) |
 | `dotnet` | `dotnet package search <pkg> --exact-match --format json` | every NuGet version — filter stable yourself |

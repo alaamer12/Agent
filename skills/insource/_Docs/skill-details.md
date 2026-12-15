@@ -720,13 +720,6 @@
 
 ---
 
-#### `readme-md`
-
-- **Path:** [`Groups/Docs/readme-md/SKILL.md`](../Groups/Docs/readme-md/SKILL.md)
-- **Description:** Create, review, and update professional README files grounded in the actual project, never in assumptions or nonexistent features. Use when asked to write, fix, or refresh a README or project introduction. It inspects real sources (manifests, entry points, scripts, tests) before writing, separates implemented from planned, identifies the primary audience and picks a project-appropriate structure, asks the README voice/style (minimal / engineering / deep-DX / showcase / hybrid) with facts identical in any veoice, writes motivation without fabricated origin stories, uses only real commands verified against project config, refuses to fabricate badges/links/screenshots, offers motivation-phrasing options when positioning is open, asks only about intent-dependent decisions, and honestly reports what was tested vs reviewed. Preserves useful existing structure when updating; targeted edits; respects git state; draft mode. Triggers: readme, write/update the readme, README is outdated, document this project/repo.
-
----
-
 #### `steering`
 
 - **Path:** [`Groups/Docs/steering/SKILL.md`](../Groups/Docs/steering/SKILL.md)
@@ -778,7 +771,7 @@
 #### `merge`
 
 - **Path:** [`Groups/Git/merge/SKILL.md`](../Groups/Git/merge/SKILL.md)
-- **Description:** Merge any two histories safely - merge, rebase, cherry-pick, revert-of-merge, recovery - verified by scripts/merge_lab.sh (47 scenarios plus real replays). Answers 'which side is correct' via a 12-step procedure: correctness = merge base + both intents, union-of-intents default, tests as arbiter, incompatible intents escalated. Preflights integrations with git merge-tree (worktree untouched). Captures nested multi-base blocks (>2 candidates) via scripts/conflict_blocks.py. Covers file-vs-directory, case-collision, submodule and LFS-pointer conflict classes. Silent-destruction catalog (-X ours/theirs invert under rebase; merge=union duplicates with exit 0; merge-revert is not un-merge; rerere keeps the index unmerged; --cc evil-merge triage) and nine-rung ladder for formatted-vs-minified content. Use for conflicted merges, lockfile/JSON/i18n conflicts, bad rebase or cherry-pick recovery, force-push decisions, auditing merge commits. Not branch strategy (branch), commit prose (commit), diff review (diffs).
+- **Description:** Merge any two histories safely - merge, rebase, cherry-pick, revert-of-merge, recovery - verified by scripts/merge_lab.py (47 scenarios plus real replays). Answers 'which side is correct' via a 12-step procedure: correctness = merge base + both intents, union-of-intents default, tests as arbiter, incompatible intents escalated. Preflights integrations with git merge-tree (worktree untouched). Captures nested multi-base blocks (>2 candidates) via scripts/conflict_blocks.py. Covers file-vs-directory, case-collision, submodule and LFS-pointer conflict classes. Silent-destruction catalog (-X ours/theirs invert under rebase; merge=union duplicates with exit 0; merge-revert is not un-merge; rerere keeps the index unmerged; --cc evil-merge triage) and nine-rung ladder for formatted-vs-minified content. Use for conflicted merges, lockfile/JSON/i18n conflicts, bad rebase or cherry-pick recovery, force-push decisions, auditing merge commits. Not branch strategy (branch), commit prose (commit), diff review (diffs).
 - **Use-case:** Two lines of development must become one - resolving a conflict, doing or undoing a merge/rebase/cherry-pick, deciding which side of a both-ahead conflict is correct, merging formatted-vs-minified or generated files, or auditing a merge commit that looks wrong.
 - **Usage:** `/merge [resolve|choose|rebase|cherry-pick|recover|audit|ladder|lab] <refs or situation>`
 
@@ -1107,6 +1100,14 @@
 - **Path:** [`full-access-mode/SKILL.md`](../full-access-mode/SKILL.md)
 - **Description:** Grants the agent full autonomous execution authority to accomplish a goal end-to-end without stopping for routine permission prompts. Use when the user invokes /full-access-mode, enables full access or autonomous mode, or tells the agent to do whatever it takes to unblock a task such as downloading external binaries, installing tools, creating test credentials for end-to-end testing, spinning up services, or resolving environment blockers independently. Do not use for read-only reviews, brainstorming, or requests asking for a plan before taking action. When high-authority actions are taken (system-wide or global changes such as switching the system GDK/SDK/toolchain version, OS packages or config, external binaries, credentials on external services), records each one in a Full Access Mode.md ledger; writes nothing when only routine project-local work happened.
 - **Usage:** `/full-access-mode [task or goal to execute autonomously]`
+
+---
+
+#### `repo-files`
+
+- **Path:** [`repo-files/SKILL.md`](../repo-files/SKILL.md)
+- **Description:** Repository-files battery — a router over two internal methods. Routes any standard repo file request to the method that owns it: `readme` (README.md — evidence-grounded project introductions: real inspection before writing, audience-first structure, verified commands, no fabricated badges or claims) and `conventions` (LICENSE, NOTICE, CITATION.cff, AUTHORS/CONTRIBUTORS, CHANGELOG, SECURITY.md, security.txt, CODEOWNERS, GOVERNANCE, MAINTAINERS, CONTRIBUTING, CODE_OF_CONDUCT, SUPPORT, issue/PR/discussion templates, ACCESSIBILITY, FUNDING.yml, ARCHITECTURE, ROADMAP, .editorconfig, .mailmap, .gitignore, .gitattributes — evidence-gated against template bloat, host path precedence respected). Use for repo health or community files, open-source setup, convention-file audits, README creation or refresh. Not AGENTS.md (agents-md), full architecture suites (architecture), or code changes.
+- **Usage:** `/repo-files [readme|conventions] <file-or-audit>`
 
 ---
 

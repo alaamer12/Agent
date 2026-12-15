@@ -15,8 +15,8 @@
   </div>
   <ol class="ui-pipe__steps">
     <li class="ui-pipe__step is-done" data-step="checkout"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/ui/icons/git.svg" alt=""></span><span class="ui-pipe__nm">Checkout</span></span><code class="ui-pipe__cmd">git fetch --depth 1</code><span class="ui-pipe__time" data-time>4s</span><span class="ui-pipe__bar"><i></i></span></li>
-    <li class="ui-pipe__step is-done" data-step="install"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/ui/icons/npm.svg" alt=""></span><span class="ui-pipe__nm">Install</span></span><code class="ui-pipe__cmd">npm ci</code><span class="ui-pipe__time" data-time>38s</span><span class="ui-pipe__bar"><i></i></span></li>
-    <li class="ui-pipe__step is-run" data-step="test" style="--k:0.6"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/ui/icons/nodejs.svg" alt=""></span><span class="ui-pipe__nm">Test</span></span><code class="ui-pipe__cmd">npm test</code><span class="ui-pipe__time" data-time="1m 06s">40s</span><span class="ui-pipe__bar"><i></i></span></li>
+    <li class="ui-pipe__step is-done" data-step="install"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/ui/icons/npm.svg" alt=""></span><span class="ui-pipe__nm">Install</span></span><code class="ui-pipe__cmd">bun install --frozen-lockfile</code><span class="ui-pipe__time" data-time>38s</span><span class="ui-pipe__bar"><i></i></span></li>
+    <li class="ui-pipe__step is-run" data-step="test" style="--k:0.6"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/ui/icons/nodejs.svg" alt=""></span><span class="ui-pipe__nm">Test</span></span><code class="ui-pipe__cmd">bun run test</code><span class="ui-pipe__time" data-time="1m 06s">40s</span><span class="ui-pipe__bar"><i></i></span></li>
     <li class="ui-pipe__step" data-step="build"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/ui/icons/docker.svg" alt=""></span><span class="ui-pipe__nm">Build</span></span><code class="ui-pipe__cmd">docker build .</code><span class="ui-pipe__time" data-time="1m 12s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
     <li class="ui-pipe__step" data-step="deploy"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/ui/icons/kubernetes.svg" alt=""></span><span class="ui-pipe__nm">Deploy</span></span><code class="ui-pipe__cmd">kubectl apply</code><span class="ui-pipe__time" data-time="41s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
   </ol>
@@ -24,15 +24,15 @@
     <span class="ui-pipe__line" data-step="checkout"><b>$</b>git fetch --depth 1 origin main</span>
     <span class="ui-pipe__line" data-step="checkout">From harbor/api: branch main -&gt; FETCH_HEAD</span>
     <span class="ui-pipe__line" data-step="checkout">HEAD is now at a3f9c1e Retry with backoff</span>
-    <span class="ui-pipe__line" data-step="install"><b>$</b>npm ci</span>
+    <span class="ui-pipe__line" data-step="install"><b>$</b>bun install --frozen-lockfile</span>
     <span class="ui-pipe__line" data-step="install">added 812 packages in 6s</span>
     <span class="ui-pipe__line" data-step="install">found 0 vulnerabilities</span>
-    <span class="ui-pipe__line is-on" data-step="test"><b>$</b>npm test</span>
+    <span class="ui-pipe__line is-on" data-step="test"><b>$</b>bun run test</span>
     <span class="ui-pipe__line is-on" data-step="test">webhooks/retry.test: 14 passed</span>
     <span class="ui-pipe__line is-on" data-step="test">queue/backoff.test: 9 passed</span>
     <span class="ui-pipe__line" data-step="build"><b>$</b>docker build -t api:a3f9c1e .</span>
     <span class="ui-pipe__line" data-step="build">#7 [3/6] COPY src/ (412 files)</span>
-    <span class="ui-pipe__line" data-step="build">#8 [4/6] RUN npm run build</span>
+    <span class="ui-pipe__line" data-step="build">#8 [4/6] RUN bun run build</span>
     <span class="ui-pipe__line" data-step="deploy"><b>$</b>kubectl apply -f deploy.yaml</span>
     <span class="ui-pipe__line" data-step="deploy">deployment/api rolled out to 3 pods</span>
     <span class="ui-pipe__line" data-step="deploy">health check passed on 3 of 3</span>

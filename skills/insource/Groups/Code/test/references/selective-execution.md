@@ -14,7 +14,7 @@ Any developer (or CI job) must be able to run a meaningful subset of the suite w
 
 When a wrapper is needed:
 
-- Provide a single entry point (`./test`, `test.sh`, `test.ps1`, `npm test`, etc.).
+- Provide a single entry point (`./test`, `test.sh`, `test.ps1`, `bun run test`, etc.).
 - Accept simple category names: `unit`, `integration`, `e2e`, `slow`, `property`, `auth`, …
 - Default (no arguments) runs the fast suite.
 - Document the commands in the project README or CONTRIBUTING.

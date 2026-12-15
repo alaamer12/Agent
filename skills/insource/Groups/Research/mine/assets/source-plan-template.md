@@ -200,8 +200,8 @@ field entirely for read- or run-mining runs. See `references/case-mining.md` →
   Every URL must be checked before this plan is shown to the user — no
   4xx/5xx, and it must actually resolve to the claimed source (not a
   redirect to an unrelated page, a dead fork, an archived placeholder,
-  etc.). For codebase sources, use scripts/fetch_repo.sh --verify (or
-  fetch_repo.ps1 -Verify). For visual/design or other non-repo sources,
+  etc.). For codebase sources, use scripts/fetch_repo.py --verify. For
+  visual/design or other non-repo sources,
   fetch the URL directly and confirm it resolves to the claimed content.
   Mark status accordingly; don't include a candidate whose link doesn't
   verify — find a replacement instead.

@@ -2,7 +2,7 @@
 
 The inventory skills system of this workshop — a collection of modular Agent Skills developed by **Amr**. Each skill provides specialized domain instructions, operational workflows, patterns, and best practices for agents; [`manager.py`](manager.py) inventories, lints, versions, and installs them.
 
-Total active skills: **134** — 7 standalone at the repository root and the rest organized under 12 topic groups. 33 archived skills are catalogued in [`_Docs/archive.md`](_Docs/archive.md).
+Total active skills: **134** — 8 standalone at the repository root and the rest organized under 12 topic groups. 33 archived skills are catalogued in [`_Docs/archive.md`](_Docs/archive.md).
 
 > **Refactored 2026-11-16.** This README used to carry the whole catalog (≈1,400 lines). It has been refactored into a slim entry point, and almost all of its data now lives in [`_Docs/`](_Docs/index.md) as separate files. Nothing was dropped — every section moved; the catalog data (Quick Index, Skill Details, Archive) was regenerated fresh from the skills on disk. `manager.py lint --readme` follows the split layout and checks these files against the registry.
 
@@ -16,12 +16,14 @@ Full map: [`_Docs/index.md`](_Docs/index.md).
 | [specialization.md](_Docs/specialization.md) | The `specialized` frontmatter, naming conventions, adding a specialized skill to a battery |
 | [skill-state.md](_Docs/skill-state.md) | The `state` frontmatter: `stable` / `experimental` / `deprecated` / `archive`, Archive-folder consistency, and why state is not SemVer |
 | [derived.md](_Docs/derived.md) | The optional `derived` key: record the skill a specialized skill came from (`derived: topology`) |
-| [lint-accept.md](_Docs/lint-accept.md) | Waiving an intentional lint finding with a recorded reason |
+| [lint-accept.md](_Docs/lint-accept.md) | Waiving an intentional lint finding, and disabling rules per-run via `MANAGER_LINT_<RULE>` env vars |
 | [skill-length.md](_Docs/skill-length.md) | `SKILL.md` must stay under 200 lines unless it is the skill's only file; the `report` solo flag |
 | [argument-hint.md](_Docs/argument-hint.md) | Skills that present commands or modes must declare `argument-hint`; what the detector counts and ignores |
 | [orphan-files.md](_Docs/orphan-files.md) | `orphan-file`: a file no document in its skill mentions, owned by the direct module or child skill |
 | [absolute-paths.md](_Docs/absolute-paths.md) | `absolute-path`: a drive, UNC, home, temp or mount path that only resolves on one machine; use a relative or `%VAR%`/`$VAR` path |
 | [single-language.md](_Docs/single-language.md) | `single-language`: a `specialized: none` skill whose labeled code fences all share one language family — add polyglot examples or declare the binding |
+| [package-manager.md](_Docs/package-manager.md) | `package-manager`: no `npm`/`npx` in any skill file — commands go through `bun`/`bunx` |
+| [portable-scripts.md](_Docs/portable-scripts.md) | `portable-scripts`: no `.sh`/`.ps1`/`.bat` script files — port to Python or JavaScript via bun |
 | [crossreferences.md](_Docs/crossreferences.md) | `crossreference` (skill mention graph) and `instructions` (instruction deployment) |
 | [upstream.md](_Docs/upstream.md) | `upstream`: record the git repo a local skill came from, check for creator changes, and pull them into the copy |
 | [quick-index.md](_Docs/quick-index.md) | One bullet per top-level skill, grouped by category |
@@ -33,6 +35,7 @@ Full map: [`_Docs/index.md`](_Docs/index.md).
 ```bash
 python manager.py lint --strict --readme   # registry vs README + _Docs must match
 python manager.py lint                    # metadata + state/derived + orphan-file + absolute-path + sync issues
+# MANAGER_LINT_<RULE>=0 disables a lint rule for that run, e.g. MANAGER_LINT_ORPHAN_FILE=0
 python manager.py report --sort type       # per-skill inventory
 python manager.py find <name>              # where a skill exists: inventory, targets, installs
 python manager.py skill <name>...           # install one or more skills into the target folders

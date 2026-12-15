@@ -1,5 +1,5 @@
 /** Shorthands layer tests.
- *   run: npx tsx --test tests/shorthands.test.ts
+ *   run: bunx tsx --test tests/shorthands.test.ts
  */
 import test from "node:test";
 import assert from "node:assert/strict";

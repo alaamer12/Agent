@@ -120,7 +120,7 @@ that never happened).
   reach bound in exactly the way "read 15 of 32,818 files" is — state it.
 - **Vintage** (the sixth census field, and run-mining needs it for a different
   reason than read-mining does): last release date and last commit date for every
-  contender, with how you got them (`npm view <pkg> time.modified`, the registry's
+  contender, with how you got them (`bun info <pkg> time.modified`, the registry's
   `time` map, `git log -1 --format=%ad`). You measure behavior today, so a
   candidate's *result* can't go stale — but its **maintenance** can, and an
   abandoned winner is a materially different recommendation from a current one at

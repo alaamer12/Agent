@@ -80,17 +80,18 @@ Every failure prints `Location`, `Rule`, `Problem`, and a concrete **`Fix`** rem
 
 Use `arch_harness.py` immediately as the universal default. For permanent CI hardening in single-stack repos, adopt the stack-native gate in `assets/core/`:
 
-- **TypeScript / JavaScript:** Copy `assets/core/dependency-cruiser.clean-arch.cjs` -> `.dependency-cruiser.cjs` and run `npx depcruise src --config .dependency-cruiser.cjs` (with `tsPreCompilationDeps: true`).
+- **TypeScript / JavaScript:** Copy `assets/core/dependency-cruiser.clean-arch.cjs` -> `.dependency-cruiser.cjs` and run `bunx depcruise src --config .dependency-cruiser.cjs` (with `tsPreCompilationDeps: true`).
 - **Python:** Append `assets/core/import-linter.clean-arch.toml` to `pyproject.toml` and run `lint-imports` (includes `broken_contract_guidance` remediation prompts and `exhaustive = true`).
 - **Go:** Combine native `internal/` visibility with `golangci-lint` `depguard` rules blocking `database/sql`, `net/http`, `gorm.io/`, and web frameworks from `**/domain/**` and `**/application/**`.
 - **C# (.NET) / Java / Kotlin:** Encode layer dependency assertions directly in unit tests using `NetArchTest` / `ArchUnit` so `dotnet test` / `mvn test` enforces the Dependency Rule on every build.
+- **Rust / C / C++:** Use Cargo's crate/workspace DAG plus `cargo-deny`/`cargo-machete` or module-visibility rules (`pub(crate)`), and for C/C++ a lightweight import/include-graph check (e.g. `include-what-you-use`, `cppcheck --enable=all`, or a small script over `#include` edges) enforcing the same inward-only rule. For stacks without a listed tool, `arch_harness.py` remains the universal gate - these are convenience reinforcements, not requirements.
 
 ### Zero-Forgetfulness Hooks (`assets/core/hooks/`)
 
 Because agents can forget to run manual CLI checks during long sessions, wire automatic execution:
 
 - **Claude Code / Agent Hook:** Adapt `assets/core/hooks/claude-posttooluse-hook.json` so every file write automatically runs `arch_harness.py check --changed-only` and feeds violations right back into the agent loop.
-- **Git Pre-Commit Hook:** Copy `assets/core/hooks/pre-commit-arch-check.sh` to `.git/hooks/pre-commit` (or register it in `pre-commit` / `husky`).
+- **Git Pre-Commit Hook:** Copy `assets/core/hooks/pre-commit-arch-check.py` to `.git/hooks/pre-commit` (or register it in `pre-commit` / `husky`).
 
 ---
 

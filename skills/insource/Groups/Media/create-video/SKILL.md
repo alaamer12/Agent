@@ -101,9 +101,9 @@ the render testable: `references/spec-template.md`.
 ## 3. Scaffold the project
 
 ```bash
-npx hyperframes init <project>          # owns hyperframes.json, meta.json, package.json
+bunx hyperframes init <project>          # owns hyperframes.json, meta.json, package.json
 python3 scripts/scaffold.py <project>/video-spec.json --project <project>
-npx hyperframes lint .                  # 0 errors before authoring anything
+bunx hyperframes lint .                  # 0 errors before authoring anything
 ```
 
 `scaffold.py` writes the structure in `references/project-layout.md`, pre-cut into
@@ -111,7 +111,7 @@ arrival slots; it refuses to run without `hyperframes.json` and never overwrites
 `index.html` without `--force`.
 
 If music drives the cut, detect the grid now — pacing against a beat grid, not a
-guess: `npx hyperframes beats <project>`.
+guess: `bunx hyperframes beats <project>`.
 
 ## 4. Fill the scenes
 
@@ -143,7 +143,7 @@ it or name it in the handoff. An unmentioned warning is a defect shipped on purp
 ## 7. Deliver
 
 ```bash
-npx hyperframes render . -o renders/master.mp4 -f <fps> -q delivery
+bunx hyperframes render . -o renders/master.mp4 -f <fps> -q delivery
 ```
 
 One master, N derivatives, each from the composition rather than from a transcode.

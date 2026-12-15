@@ -103,7 +103,7 @@ Check the 6-point rubric in `references/structure/06-structure-harness-metrics-a
 
 ### Step 5: Steer (Lock Into Compiler & Hooks)
 
-Install `assets/structure/hooks/claude-posttooluse-structure-hook.json` or `assets/structure/hooks/pre-commit-structure-check.sh` plus your stack's native encapsulation config (`assets/structure/sheriff.clean-arch.config.ts`, `assets/structure/tach.clean-arch.toml`, `assets/structure/spring-modulith-verify.java`, `assets/structure/archunit-component-metrics.java`).
+Install `assets/structure/hooks/claude-posttooluse-structure-hook.json` or `assets/structure/hooks/pre-commit-structure-check.py` plus your stack's native encapsulation config - the shipped examples cover TS (`sheriff.clean-arch.config.ts`), Python (`tach.clean-arch.toml`), and JVM (`spring-modulith-verify.java`, `archunit-component-metrics.java`); for other stacks substitute the equivalent mechanism (see `references/structure/04-*.md` §3) or rely on `structure_harness.py` alone.
 
 ## Anti-Rationalization Table (Hard Stops)
 

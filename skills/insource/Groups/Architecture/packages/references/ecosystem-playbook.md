@@ -28,14 +28,13 @@ across ecosystems).
   side-effect imports; native runtime stubs (react-native-*) — **runtime-only
   failure class**; `@types/*` consumed via tsconfig; peer deps; postinstall
   codegen (`prisma generate`).
-- **Native unused detection (typical):** `knip`, `depcheck`, `npx
-  npm-check`-class tools; workspace-aware ones for monorepos. *(Verify which
+- **Native unused detection (typical):** `knip`, `depcheck`, `bunx npm-check`-class tools; workspace-aware ones for monorepos. *(Verify which
   are current before relying on one.)*
 - **Updaters (verified in-repo: `bun install`):** `bun update --latest`,
-  `pnpm outdated` / `pnpm update --latest`, `npx npm-check-updates [-u]`
-  [--target minor], Expo: `npx expo install --check` / `--fix` (SDK-pinned —
-  the coordinated-updater example), `npx expo fix`.
-- **Registry query:** `npm view <pkg> version` / `… versions --json`.
+  `pnpm outdated` / `pnpm update --latest`, `bunx npm-check-updates [-u]`
+  [--target minor], Expo: `bunx expo install --check` / `--fix` (SDK-pinned —
+  the coordinated-updater example), `bunx expo fix`.
+- **Registry query:** `bun info <pkg> version` / `… versions --json`.
 - **Verify chain:** `bun install` → `bun run typecheck` per workspace →
   build (`turbo`/task runner) → tests → device/emulator runtime for
   native-stub removals.

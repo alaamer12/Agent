@@ -1,5 +1,5 @@
 ~/hacker-vibes
-npm run look-cool
+bun run look-cool
 <CYBER/>
 FEATURES
 DOCS

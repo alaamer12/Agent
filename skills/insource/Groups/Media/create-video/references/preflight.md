@@ -16,7 +16,7 @@ of this skill would dead-end, so proceeding would fake progress, not make it.
    "video skills usually exist."
 2. **Missing → stop with the exact fix, then offer to run it:**
    ```bash
-   npx skills add https://github.com/heygen-com/hyperframes --skill hyperframes-animation
+   bunx skills add https://github.com/heygen-com/hyperframes --skill hyperframes-animation
    # or: bunx skills add https://github.com/heygen-com/hyperframes --skill hyperframes-animation
    ```
    That command installs from the HyperFrames repo; installing the full set

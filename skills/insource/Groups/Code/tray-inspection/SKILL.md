@@ -4,6 +4,8 @@ version: 1.0.2
 state: stable
 author: Amr
 specialized: win32
+lint-accept:
+  portable-scripts: "Windows-only by design (specialized: win32): the scripts drive Win32 tray APIs that have no portable equivalent."
 description: Comprehensive workflow and Win32 inspection procedures for Windows system tray items, including listing active tray icons, reading explorer toolbar memory, extracting native HICON bitmaps/PNGs, capturing high-DPI tray snips, and diagnosing tray state or badging issues.
 ---
 

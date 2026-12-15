@@ -13,7 +13,7 @@ that file or from re-rendering the same composition — never from transcoding a
 derivative.
 
 ```bash
-npx hyperframes render . -o renders/master.mp4 -f <spec fps> -q delivery
+bunx hyperframes render . -o renders/master.mp4 -f <spec fps> -q delivery
 ```
 
 ## Derivative matrix
@@ -65,7 +65,7 @@ renders/master.mp4                                 the source of every derivativ
 
 Deliver with: the axes and runtime actually shipped, the `qa.py` result (passes,
 warnings, and any deliberate exception), the motion promises measured against
-their expectations, and the file paths. Offer `npx hyperframes publish` for a
+their expectations, and the file paths. Offer `bunx hyperframes publish` for a
 stable link — private by default — but never publish without being asked.
 
 Report axes, runtime, canvas, the `qa.py` result, arrivals measured against
@@ -75,7 +75,7 @@ Append that record to `video-spec.md`.
 ## The pre-handoff pass
 
 ```bash
-npx hyperframes check . --json --at-transitions    # valid
+bunx hyperframes check . --json --at-transitions    # valid
 python3 scripts/qa.py . --spec video-spec.json --video renders/master.mp4   # good
 ```
 

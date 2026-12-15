@@ -228,7 +228,7 @@ requirements, scope, conceptual choices, and prose tradeoffs in chat.
 > "This might be easier if I show you. Want me to open a browser tab with some mockups?"
 
 If they decline, stay in text and don't offer again unless they ask. If they accept, read
-`references/visual-companion.md` before starting `scripts/start-server.sh`.
+`references/visual-companion.md` before starting `scripts/start_server.py`.
 
 ---
 
@@ -252,4 +252,4 @@ Load these directly on demand (never dump them upfront):
 - `references/cognitive-frameworks.md` — The 8 cognitive-science ideation engines (Bisociation, Reformulation, Analogical Structure-Mapping, Constraint Manipulation, Negation/TRIZ, Abstraction Laddering, Adjacent Possible, Janusian/Dialectical) + 4-phase Deep Ideation Protocol.
 - `references/decision-and-stress-testing.md` — Double Diamond rules, First Principles decomposition, Bezos One-Way/Two-Way Door calibration, Gary Klein Pre-Mortem, Second-Order Thinking, and Steelmanning/Red-Teaming.
 - `references/builder-check-prompt.md` — Fresh-eyes builder & adversarial critic review prompt for written designs.
-- `references/visual-companion.md` — How to launch, write fragments for, and manage the local browser Visual Companion (`scripts/start-server.sh`, `stop-server.sh`, `server.cjs`, `frame-template.html`, `helper.js`).
+- `references/visual-companion.md` — How to launch, write fragments for, and manage the local browser Visual Companion (`scripts/start_server.py`, `stop_server.py`, `server.cjs`, `frame-template.html`, `helper.js`).

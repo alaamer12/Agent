@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """imgery_lab.py -- verification harness for the imgery (media) pillar.
 
-Like merge_lab.sh for git, but against the live web: every measured claim the
+Like merge_lab.py for git, but against the live web: every measured claim the
 pillar's doctrine makes -- official asset URLs, byte sizes, SVG anatomy,
 versionless-CDN ghosting, facade scale, thumbnail traps, CORS behavior -- is
 re-probed here against the actual vendor endpoints. Structural claims (a file

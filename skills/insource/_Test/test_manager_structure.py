@@ -659,6 +659,121 @@ class FolderNameLintTests(ManagerFixture):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
+class LintEnvToggleTests(ManagerFixture):
+    def lint(self) -> subprocess.CompletedProcess:
+        return self.cli("lint", "--strict", "--no-version")
+
+    def test_env_var_disables_rule(self):
+        self.skill("skill2")
+        self.env["MANAGER_LINT_FOLDER_NAME"] = "0"
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Disabled lint rules", result.stdout)
+        self.assertIn("folder-name", result.stdout)
+        self.assertIn("Findings suppressed", result.stdout)
+
+    def test_off_values_are_case_insensitive(self):
+        self.skill("skill2")
+        for value in ("0", "false", "OFF", "no", "disabled"):
+            with self.subTest(value=value):
+                self.env["MANAGER_LINT_FOLDER_NAME"] = value
+                result = self.lint()
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.env.pop("MANAGER_LINT_FOLDER_NAME")
+
+    def test_unset_or_non_off_value_keeps_rule_enabled(self):
+        self.skill("skill2")
+        for value in ("1", "yes", ""):
+            with self.subTest(value=value):
+                self.env["MANAGER_LINT_FOLDER_NAME"] = value
+                result = self.lint()
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn("skill folder", result.stdout)
+        self.env.pop("MANAGER_LINT_FOLDER_NAME")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+
+    def test_only_named_rule_is_disabled(self):
+        self.skill("skill2")
+        self.env["MANAGER_LINT_ORPHAN_FILE"] = "0"
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("skill folder", result.stdout)
+
+
+class PackageManagerLintTests(ManagerFixture):
+    def lint(self) -> subprocess.CompletedProcess:
+        return self.cli("lint", "--strict", "--no-version")
+
+    def skill_with_doc(self, text: str) -> Path:
+        skill = self.skill("tool")
+        self.write(skill / "references" / "setup.md", text)
+        self.write(skill / "SKILL.md",
+                   "---\nname: tool\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "description: Instructions for the fixture.\n---\n\n# Fixture\n\n"
+                   "Read `references/setup.md`.\n")
+        return skill
+
+    def test_npm_and_npx_in_skill_files_fail(self):
+        self.skill_with_doc("# Setup\n\nRun `npm install` then `npx vite`.\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("bunx", result.stdout)
+
+    def test_bun_commands_pass(self):
+        self.skill_with_doc("# Setup\n\nRun `bun install` then `bunx vite`.\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_similar_tokens_do_not_match(self):
+        self.skill_with_doc(
+            "# Setup\n\nSee https://registry.npmjs.com and `pnpm add`.\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_env_var_disables_rule(self):
+        self.skill_with_doc("# Setup\n\nRun `npm install`.\n")
+        self.env["MANAGER_LINT_PACKAGE_MANAGER"] = "0"
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+class PortableScriptsLintTests(ManagerFixture):
+    def lint(self) -> subprocess.CompletedProcess:
+        return self.cli("lint", "--strict", "--no-version")
+
+    def skill_with_script(self, name: str, text: str = "#!/bin/sh\necho hi\n") -> Path:
+        skill = self.skill("tool")
+        self.write(skill / "scripts" / name, text)
+        self.write(skill / "SKILL.md",
+                   "---\nname: tool\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "description: Instructions for the fixture.\n---\n\n# Fixture\n\n"
+                   f"Run `scripts/{name}` as needed.\n")
+        return skill
+
+    def test_shell_script_fails(self):
+        self.skill_with_script("setup.sh")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("or remove it", result.stdout)
+
+    def test_windows_script_host_fails(self):
+        self.skill_with_script("setup.ps1", "Write-Output hi\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+
+    def test_portable_script_passes(self):
+        self.skill_with_script("setup.py", "print('hi')\n")
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_env_var_disables_rule(self):
+        self.skill_with_script("setup.sh")
+        self.env["MANAGER_LINT_PORTABLE_SCRIPTS"] = "0"
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
 class LintAcceptTests(ManagerFixture):
     def hybrid(self, accept_yaml: str = "", *, specialized: bool = True) -> Path:
         root = self.skill("hybrid")
@@ -2115,6 +2230,23 @@ class UpstreamTests(ManagerFixture):
         self.assertTrue((local / "SKILL.md").is_file())
         result = self.cli("upstream", "--unlink", "alpha")
         self.assertEqual(result.returncode, 1)
+
+
+class ArchivedSkillResolutionTests(ManagerFixture):
+    def test_archived_skill_resolves_by_bare_name(self):
+        archived = self.skill("_Archive/fatal")
+        resolved = manager.resolve_skill("fatal", self.root, self.registry)
+        self.assertEqual(resolved, archived.resolve())
+
+    def test_active_skill_wins_over_archived_namesake(self):
+        active = self.skill("Groups/Code/fatal")
+        self.skill("_Archive/fatal")
+        resolved = manager.resolve_skill("fatal", self.root, self.registry)
+        self.assertEqual(resolved, active.resolve())
+
+    def test_unknown_name_still_fails(self):
+        with self.assertRaises(manager.ManagerError):
+            manager.resolve_skill("nosuchskill", self.root, self.registry)
 
 
 if __name__ == "__main__":

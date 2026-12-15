@@ -99,7 +99,7 @@ controlled conditions. They answer different questions and both are legitimate
   | Need | Example option (use whatever the stack has) |
   |---|---|
   | a Python sandbox | `[python -m venv .venv-bench]`, `[uv venv]`, `[poetry]`, `[conda create -p ./.conda-bench]` |
-  | a Node sandbox | `[npm ci --prefix ./.bench-node]`, a temp dir with its own `package.json`, `[pnpm]` isolated store |
+  | a Node sandbox | `[bun install --cwd ./.bench-node --frozen-lockfile]`, a temp dir with its own `package.json`, `[pnpm]` isolated store |
   | Ruby / PHP / Java / .NET / Go / Rust | `[bundle config set --local path vendor/bundle]`, `[composer install --working-dir]`, `[maven -Dmaven.repo.local]`, `[nuget restore -PackagesDirectory]`, `[go mod vendor]`, a temp `[cargo new]` |
   | a system service or tool with no isolation story | a container, a VM, or `[nix develop]` / `[devshell]` |
 

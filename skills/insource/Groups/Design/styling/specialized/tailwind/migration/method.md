@@ -53,7 +53,7 @@ grep the codebase; every hit is a manual conversion the codemod cannot do:
 
 ```bash
 git checkout -b chore/tailwind-v4   # clean tree, reviewable diff
-npx @tailwindcss/upgrade            # Node 20+
+bunx @tailwindcss/upgrade            # Node 20+
 ```
 
 Three phases: dependency swap (v3 + postcss-import + autoprefixer → v4 + `@tailwindcss/postcss` or
@@ -116,7 +116,7 @@ long term — they hide the behavior change from new contributors.
 
 ## 8. Verification gates
 
-1. `npm run build` exits 0 and emits CSS.
+1. `bun run build` exits 0 and emits CSS.
 2. grep output CSS for renamed selectors (`shadow-xs`, `outline-hidden`, …).
 3. Visual regression: screenshot the top pages before/after (Percy, Playwright, Chromatic); default
    color shifts WILL diff — review each, don't blanket-mask.

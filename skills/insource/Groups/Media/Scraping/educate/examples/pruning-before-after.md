@@ -24,7 +24,7 @@ If you're using npm as your package manager, simply run the following
 command in your project's root directory:
 
 ```
-npm install awesomelib
+bun add awesomelib
 ```
 
 ## Installing with Yarn

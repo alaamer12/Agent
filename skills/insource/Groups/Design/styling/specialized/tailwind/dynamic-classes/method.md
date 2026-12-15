@@ -47,8 +47,8 @@ Three mechanisms hide the bug until release:
 To see the bug honestly, build and serve the artifact:
 
 ```bash
-npm run build && npm run preview   # Vite, Astro
-npm run build && npm start         # Next
+bun run build && bun run preview   # Vite, Astro
+bun run build && bun run start         # Next
 ```
 
 If a dynamic class fails there, it fails in production. Test prod-built bundles before shipping any
@@ -266,7 +266,7 @@ People try these before finding the ranked four. Full teardown with the correct 
 | Permissive regex (`{ pattern: /.*/ }`) | megabytes of CSS |
 | Variants inside the v3 `pattern` regex | `pattern` matches base names only; matches nothing |
 | A `_safelist.jsx` demo file of literal classes | a tree-shaker drops the unused file; behaviour differs across build setups |
-| Patching `node_modules` / forking Tailwind to skip detection | dies on the next `npm install` |
+| Patching `node_modules` / forking Tailwind to skip detection | dies on the next `bun install` |
 | Inlining every style for the whole component | loses responsive/hover/focus/dark-mode and diverges from the codebase |
 | A constants-file helper that builds the name (`DYNAMIC_BG(color)`) | centralising the construction does not make it a literal token |
 
@@ -276,7 +276,7 @@ Run all five after applying a fix. Item 1 is the only one that proves anything.
 
 1. **Production build, then grep the emitted CSS** for a previously-missing selector:
    ```bash
-   npm run build && grep -c "bg-red-500" dist/assets/*.css
+   bun run build && grep -c "bg-red-500" dist/assets/*.css
    ```
    Zero matches means the fix did not land (wrong directive, wrong file, variant lost).
 2. **Toggle every prop value.** Each member of the set must produce a visible style change; click

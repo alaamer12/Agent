@@ -147,9 +147,9 @@ produce a diff.
 ## Verifying the layout
 
 ```bash
-npx hyperframes lint .        # static contract; 0 errors AND 0 warnings before authoring
-npx hyperframes check . --json --at-transitions   # runtime, layout, motion, contrast
-npx hyperframes timeline --json                   # what is actually on the timeline
+bunx hyperframes lint .        # static contract; 0 errors AND 0 warnings before authoring
+bunx hyperframes check . --json --at-transitions   # runtime, layout, motion, contrast
+bunx hyperframes timeline --json                   # what is actually on the timeline
 ```
 
 `lint` catches per-file violations; it **cannot** prove the cross-file mount

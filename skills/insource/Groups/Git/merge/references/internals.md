@@ -3,7 +3,7 @@
 Reference for reasoning during a conflict and for auditing afterward.
 Observed on git **2.46.2.windows.1** unless marked documented-only; docs
 citations are the shipped man pages of that version. Re-verify with
-`scripts/merge_lab.sh` before trusting across versions.
+`scripts/merge_lab.py` before trusting across versions.
 
 ## The 3-way model, stated mechanically
 

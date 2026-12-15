@@ -108,7 +108,7 @@ Prose rules fail under pressure; a **`PreToolUse` hard-block hook** stops test t
 - Wire `assets/testing/hooks/claude-pretooluse-test-lock.json` into your agent settings (Claude Code / compatible harness).
 - When `.test-lock.json` exists in the repo root, `pre_tool_test_guard.py` intercepts `Edit`, `Write`, `MultiEdit`, and destructive `Bash` commands targeting any locked test, snapshot, runner config, or `.test-lock.json` itself, and **exits with code `2`** (denying the tool call and instructing the agent to fix production code or emit `SPEC_CONFLICT`).
 - When no `.test-lock.json` exists (e.g., during State 1 SPECIFY/RED), the hook exits `0` so new tests can be authored freely.
-- Pair with `assets/testing/hooks/pre-commit-test-check.sh` for Git-level enforcement (`verify-lock` + `check --changed-only` + `audit-diff`).
+- Pair with `assets/testing/hooks/pre-commit-test-check.py` for Git-level enforcement (`verify-lock` + `check --changed-only` + `audit-diff`).
 
 ---
 

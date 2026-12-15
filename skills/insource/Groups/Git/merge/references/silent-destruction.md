@@ -3,7 +3,7 @@
 Every entry here succeeded with **exit 0** (or a plausible-looking stop)
 while destroying, duplicating, or inventing content. Each has: mechanism,
 detection, and the lab scenario that reproduces it on a real git
-(observed on 2.46.2.windows.1; re-run `scripts/merge_lab.sh` to check on
+(observed on 2.46.2.windows.1; re-run `scripts/merge_lab.py` to check on
 yours).
 
 ## 1. `ours`/`theirs` flip under rebase — one flag deleted a feature

@@ -1,6 +1,6 @@
 // Softarc Sheriff (TypeScript) - Screaming Component Encapsulation & Dependency Rules
-// Install: npm i -D @softarc/sheriff-core @softarc/eslint-plugin-sheriff
-// Run CLI: npx sheriff verify
+// Install: bun add -d @softarc/sheriff-core @softarc/eslint-plugin-sheriff
+// Run CLI: bunx sheriff verify
 import { noDependencies, sameTag, SheriffConfig } from "@softarc/sheriff-core";
 
 export const config: SheriffConfig = {

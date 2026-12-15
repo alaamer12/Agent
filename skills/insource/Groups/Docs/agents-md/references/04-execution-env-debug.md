@@ -34,7 +34,7 @@ node -e "console.log(require('./package.json').packageManager || 'unset')"
 grep -rhoE "(npm|pnpm|yarn|bun)( run| i|x)?" .github/workflows 2>/dev/null | sort | uniq -c | sort -rn | head
 ```
 
-The wording that works: *"Use `bun` and `bunx`. Do not run `npm install` or `yarn` - they rewrite the lockfile
+The wording that works: *"Use `bun` and `bunx`. Do not run npm or yarn package installs - they rewrite the lockfile
 and produce dependency-resolution changes unrelated to the task."* The reason prevents the agent from treating
 it as taste when it is stuck.
 

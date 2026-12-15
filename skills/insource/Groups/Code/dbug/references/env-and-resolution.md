@@ -45,7 +45,7 @@ Three universal strategies, cheapest first:
 
 **Strategy A — use a runtime that resolves workspaces natively, from the
 repo root.** Examples: Bun (`bun run .debugging/tmp/script.ts`, native
-workspace + tsconfig-path support); Node via tsx (`npx tsx ...`); Python
+workspace + tsconfig-path support); Node via tsx (`bunx tsx ...`); Python
 (`python -m` from the repo root, or packages installed editable so
 `pip`/`poetry` metadata resolves them, or `PYTHONPATH` pointed at source
 roots); Go (`go run ./path/to/cmd` from the module root — same module

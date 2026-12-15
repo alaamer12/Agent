@@ -749,8 +749,8 @@ Scan source files or a running page. Use the results locally or in CI, without s
 
 Copy
 $
-npx impeccable detect src/
-npx impeccable detect http://localhost:3000
+bunx impeccable detect src/
+bunx impeccable detect http://localhost:3000
 
 Read the detector guide.
 

@@ -87,7 +87,7 @@ For brownfield repos, use `--write-baseline .details-baseline.json` and `--basel
 
 ### Step 5: Steer (Lock Seams & Constraints Into Hooks)
 
-Register intentional marriages in `details-contract.json` (`deliberate_marriages`) and wire `assets/details/hooks/claude-posttooluse-details-hook.json` or `assets/details/hooks/pre-commit-details-check.sh`.
+Register intentional marriages in `details-contract.json` (`deliberate_marriages`) and wire `assets/details/hooks/claude-posttooluse-details-hook.json` or `assets/details/hooks/pre-commit-details-check.py`.
 
 ## Anti-Rationalization Table (Hard Stops)
 

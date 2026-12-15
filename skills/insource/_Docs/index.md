@@ -14,6 +14,8 @@ The catalog data split out of [README.md](../README.md) on 2026-11-16. The READM
 | [orphan-files.md](orphan-files.md) | The `orphan-file` rule: what counts as a reference, how ownership follows Skill/Battery/Meta composition, and what is structurally exempt. |
 | [absolute-paths.md](absolute-paths.md) | The `absolute-path` rule: which machine-specific paths are flagged, smart paths that replace them, and the placeholder/shebang/system exemptions. |
 | [single-language.md](single-language.md) | The `single-language` rule: a `specialized: none` skill whose labeled code fences all share one language family; what counts, what never counts, and how to waive. |
+| [package-manager.md](package-manager.md) | The `package-manager` rule: no `npm`/`npx` anywhere in a skill's files — use `bun`/`bunx`. |
+| [portable-scripts.md](portable-scripts.md) | The `portable-scripts` rule: no `.sh`/`.ps1`/`.bat`-style script files — port to Python or JavaScript via bun. |
 | [skill-length.md](skill-length.md) | The under-200-lines `SKILL.md` rule, the solo-file exemption, and the `report` solo flag. |
 | [crossreferences.md](crossreferences.md) | `manager.py crossreference` (skill-to-skill mention graph) and `manager.py instructions` (deploying `_Resources/AGENTS.md`). |
 | [collections.md](collections.md) | `manager.py collection`: user-defined skill bundles as JSONC files, the three create modes, and `install --into` project deploys. |

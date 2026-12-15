@@ -45,7 +45,7 @@ Repo instance: `scope` values come from the project's own maps (MuslimTube: `Doc
 | Evidence in root | Toolchain | Install / run |
 |---|---|---|
 | `bun.lockb` / `bun.lock` | Bun | `bun install`, `bunx <tool>` |
-| `package-lock.json` | npm | `npm install`, `npx <tool>` |
+| `package-lock.json` | npm | install via npm CLI, `npx <tool>` |
 | `yarn.lock` | yarn | `yarn`, `yarn dlx` |
 | `pnpm-lock.yaml` | pnpm | `pnpm`, `pnpm dlx` |
 | `Cargo.lock` / `Cargo.toml` | cargo | `cargo add` / `cargo run` (single manager - just use it) |
@@ -83,7 +83,7 @@ Only for the concerns the brief flagged: theming task -> only theming docs. For 
 ## Anti-patterns
 
 - Writing API usage from memory "because I know this one" - in ANY language.
-- Muscle-memory `npm install` / `pip install` / `cargo add` against what root evidence says.
+- Muscle-memory `npm`/`pip`/`cargo` installs against what root evidence says.
 - Mass-fetching a whole docs site for a one-symbol fix, or re-fetching when a cache exists.
 - Silently choosing among viable APIs the grounding revealed instead of asking.
 - Treating a green compile/tests as grounding: they check syntax and logic, never currentness.

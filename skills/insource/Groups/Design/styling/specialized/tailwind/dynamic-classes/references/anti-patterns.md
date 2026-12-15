@@ -149,7 +149,7 @@ came back": the dev cache kept rules the shipped source never contained.
 **Tried:** edit `node_modules`, fork Tailwind, or monkey-patch the plugin pipeline to ship unminified
 full output.
 
-**Fails because:** the patch dies on the next `npm install`, is invisible to a clean checkout, and
+**Fails because:** the patch dies on the next `bun install`, is invisible to a clean checkout, and
 lands the project on the same megabyte outcome as anti-pattern 5. It converts a one-line application
 bug into an infrastructure fork.
 

@@ -190,7 +190,7 @@ MIT
 Install Humanizer with the Skills CLI:
 
 ```bash
-npx skills add blader/humanizer --global
+bunx skills add blader/humanizer --global
 ```
 
 Leave off `--global` to install Humanizer only in the current project. Add `--agent <name>` or `--agent '*'` to choose which agents receive it, then reload their skills.

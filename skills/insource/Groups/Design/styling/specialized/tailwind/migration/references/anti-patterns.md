@@ -7,7 +7,7 @@ workflow and shims: [`../method.md`](../method.md).
 
 ## AP-1 — Trusting the codemod's silence
 
-- **Symptom:** `npx @tailwindcss/upgrade` finishes with zero errors; the deployed site has subtle
+- **Symptom:** `bunx @tailwindcss/upgrade` finishes with zero errors; the deployed site has subtle
   differences — missing borders, thin focus rings, softer shadows, invisible custom-property values.
 - **Root cause:** the codemod handles renames and syntactic flips. Default-behavior changes
   (breaking-changes §3) produce NO syntactic delta, so there is nothing for it to rewrite.
@@ -54,7 +54,7 @@ workflow and shims: [`../method.md`](../method.md).
   replacement — `@source inline("…")` — lives in CSS, not JS.
 - **Fix:** convert every pattern to brace expansion (examples §3.18; grammar:
   `../dynamic-classes/method.md`).
-- **Verify:** `npm run build` then grep the output CSS for one selector per previously-safelisted
+- **Verify:** `bun run build` then grep the output CSS for one selector per previously-safelisted
   group (examples §9 spot check).
 
 ## AP-6 — `resolveConfig()` call sites at runtime
@@ -132,7 +132,7 @@ workflow and shims: [`../method.md`](../method.md).
   stacking, v4 does not.
 - **Fix:** remove the other preprocessor as part of the upgrade; Sass partials → native `@import`
   (Oxide bundles them), Sass nesting → native CSS nesting. Not feasible right now → STAY on v3.4.
-- **Verify:** no preprocessor loaders remain in the pipeline; `npm run build` exits 0 and emits CSS
+- **Verify:** no preprocessor loaders remain in the pipeline; `bun run build` exits 0 and emits CSS
   (gate 1, [`../method.md`](../method.md) §8).
 
 ## AP-13 — Leaving the migration crutches in
@@ -166,7 +166,7 @@ workflow and shims: [`../method.md`](../method.md).
 
 ## AP-15 — Wrong Node version, or hand-migrating instead of codemod
 
-- **Symptom:** `npx @tailwindcss/upgrade` errors with a Node version requirement; or a "careful"
+- **Symptom:** `bunx @tailwindcss/upgrade` errors with a Node version requirement; or a "careful"
   manual migration ends with missed renames and mangled variant chains.
 - **Root cause:** the tool requires Node.js 20+; the sheer volume of renames and chain rewrites
   makes human migration error-prone for any non-trivial codebase.
@@ -176,7 +176,7 @@ workflow and shims: [`../method.md`](../method.md).
 
 ## AP-16 — Skipping the production gate, assuming a small codebase
 
-- **Symptom:** upgrade looks perfect in `npm run dev`; the production bundle has missing classes.
+- **Symptom:** upgrade looks perfect in `bun run dev`; the production bundle has missing classes.
   Or: "only 5 pages, the codemod will be fine" — three weeks later a designer notices borders are
   gone site-wide.
 - **Root cause:** prod builds use a different content-detection path — classes present via dev

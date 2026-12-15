@@ -158,7 +158,7 @@ def test_cryptographic_lock_and_pretooluse_hard_block() -> None:
         for bad_cmd in [
             "rm tests/specs/test_refunds.py",
             "rm -f .test-lock.json",
-            "npx vitest run -u",
+            "bunx vitest run -u",
         ]:
             p = json.dumps({"tool_name": "Bash", "tool_input": {"command": bad_cmd}})
             assert run_guard("--root", str(troot), stdin_payload=p).returncode == 2, f"Failed to block: {bad_cmd}"

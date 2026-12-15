@@ -34,7 +34,7 @@ Immediately after Scrape hands off the raw docs, go through each file and cut it
 The goal is to **maximize useful information density**, not to shrink files for its own sake:
 
 - Cut boilerplate, repeated preambles, marketing copy, and verbose scene-setting that doesn't teach the agent anything it will use later.
-- When documentation lists several alternatives (e.g. `npm install` / `yarn install` / `bun install`, or several supported ORMs, or multiple config formats), keep only the one that matches what step 2 below determines the project actually uses. Don't keep the others "just in case" — that's exactly the verbosity this step exists to remove.
+- When documentation lists several alternatives (e.g. `npm`/`yarn`/`bun` installs, or several supported ORMs, or multiple config formats), keep only the one that matches what step 2 below determines the project actually uses. Don't keep the others "just in case" — that's exactly the verbosity this step exists to remove.
 - **Never remove a note, warning, or caveat that affects correctness** — breaking changes, required peer dependencies, platform-specific gotchas, security notes, deprecation notices. If you're unsure whether something is safe to cut, keep it; the cost of a slightly larger pruned file is much lower than the cost of silently dropping the one line that would have prevented a bug.
 - Preserve code examples that are actually representative of real usage; cut redundant examples that just restate the same thing with trivial variations.
 

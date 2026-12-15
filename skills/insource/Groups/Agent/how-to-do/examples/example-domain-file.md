@@ -50,7 +50,7 @@
 - Why: the API layer resolves tables by name through this map, not by importing schema files directly. A table only in `schema/index.ts` but missing here will fail at the API layer with a confusing "table not found" error that looks unrelated to the actual cause.
 
 ##### Step 4 — Generate migration
-- Command: `npm run db:generate`
+- Command: `bun run db:generate`
 - Files:
   - `/drizzle/migrations/<generated-timestamp>_<name>.sql` — auto-generated, do not hand-edit
 - Why: —
@@ -58,7 +58,7 @@
 ##### Step 5 — Register table in seed/type layer
 - Files:
   - `/src/db/seed.ts` — add an entry to the `tableRegistry` array (even if not seeding data yet, this array drives dev-mode table reset scripts)
-  - `/src/types/generated.ts` — regenerate via `npm run types:generate`, do not hand-edit
+  - `/src/types/generated.ts` — regenerate via `bun run types:generate`, do not hand-edit
 - Why: `tableRegistry` is what `db:reset` iterates over in local dev; a table missing here silently survives resets that are supposed to wipe it, which has caused stale-data confusion before.
 
 ##### Step 6 — Seed with dummy data *(optional)*
@@ -68,8 +68,8 @@
 - Why: —
 
 **Verification:**
-- `npm run db:generate` produces a migration file with no manual edits needed afterward
-- `npm run typecheck` passes (confirms Step 5's type regeneration picked up the new table)
+- `bun run db:generate` produces a migration file with no manual edits needed afterward
+- `bun run typecheck` passes (confirms Step 5's type regeneration picked up the new table)
 - A query through the API layer against the new table resolves without a "table not found" error (confirms Step 3)
 
 ---

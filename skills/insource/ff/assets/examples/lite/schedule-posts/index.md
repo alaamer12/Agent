@@ -55,5 +55,5 @@ Lets a user pick a future time for a post; a cron job publishes due posts every 
 
 ## Verification
 
-- **Prove OFF:** `npm test -- schedule` (404 on `/posts/schedule`); `grep -r publishDue server/cron.js` finds nothing.
+- **Prove OFF:** `bun run test -- schedule` (404 on `/posts/schedule`); `grep -r publishDue server/cron.js` finds nothing.
 - **Prove ON:** run the original test after moving it back; schedule a post two minutes ahead and see it publish once.

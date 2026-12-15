@@ -1,5 +1,5 @@
 /** Primitives layer tests.
- *   run: npx tsx --test tests/primitives.test.ts
+ *   run: bunx tsx --test tests/primitives.test.ts
  */
 import test from "node:test";
 import assert from "node:assert/strict";

@@ -17,6 +17,8 @@ description: >-
   a large task needing whole-project understanding. Not a verdict run ('is this complete and
   verified?' = please-verify), not refactoring proposals, not runtime debugging.
 argument-hint: "[full | <area>]"
+lint-accept:
+  package-manager: "orientation-walkthrough.md quotes the audited project's own npm scripts verbatim; rewriting them would falsify the evidence."
 ---
 
 # Exmaine

@@ -194,10 +194,10 @@ family, since it's the verified one here:
 
 ```powershell
 bun update --latest            # bun: resolve latest across the tree (run on a branch!)
-npx expo install --check       # Expo: versions the installed SDK expects
-npx expo fix                   # Expo: repair config drift
-npx npm-check-updates          # npm-family: current vs latest, no writes (-u to write)
-npx npm-check-updates --target minor   # bounded: no majors
+bunx expo install --check       # Expo: versions the installed SDK expects
+bunx expo fix                   # Expo: repair config drift
+bunx npm-check-updates          # npm-family: current vs latest, no writes (-u to write)
+bunx npm-check-updates --target minor   # bounded: no majors
 pnpm outdated                  # pnpm
 ```
 
@@ -205,8 +205,8 @@ Registry-direct when no tool covers the package — the query *is* the search
 (one call each; equivalents exist per ecosystem in the playbook):
 
 ```powershell
-npm view <pkg> version         # latest on npm
-npm view <pkg> versions --json | tail   # full history when you need a specific one
+bun info <pkg> version         # latest on npm
+bun info <pkg> versions --json | tail   # full history when you need a specific one
 pip index versions <pkg>       # PyPI
 cargo search <pkg>             # crates.io
 go list -m <module>@latest     # Go module proxy

@@ -46,7 +46,7 @@ step, works immediately in the dev server.
 (`chart.js@4`, not `@latest`) so a CDN update between sessions does not
 silently change the output.
 
-**Node module installs** (`npm install`, `bun add`) are a last resort —
+**Node module installs** (`bun add`) are a last resort —
 they add a build step and slow down setup. Only go that route when the
 user asks for it or when the library has no usable CDN UMD/ESM bundle.
 

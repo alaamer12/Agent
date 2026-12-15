@@ -10,7 +10,7 @@ while applying these rows: [`anti-patterns.md`](anti-patterns.md).
 
 ## 1. Renamed utilities
 
-All rows in this section are auto-fixed by `npx @tailwindcss/upgrade` in literal class strings.
+All rows in this section are auto-fixed by `bunx @tailwindcss/upgrade` in literal class strings.
 
 ### 1.1 Size-scale shift (shadow / blur / radius family)
 
@@ -202,13 +202,13 @@ SILENTLY ignores `corePlugins`, `safelist`, and `separator` (see AP-4, AP-13).
 
 | Topic | v3 | v4 |
 |---|---|---|
-| Core install | `npm install -D tailwindcss postcss autoprefixer` | `npm install tailwindcss @tailwindcss/postcss` OR `@tailwindcss/vite` |
+| Core install | `bun add -d tailwindcss postcss autoprefixer` | `bun add tailwindcss @tailwindcss/postcss` OR `@tailwindcss/vite` |
 | PostCSS config | `tailwindcss: {}` + `autoprefixer: {}` (+ `postcss-import`) | `'@tailwindcss/postcss': {}` only |
 | Vite integration | via PostCSS | first-class `@tailwindcss/vite` plugin (Vite 5+); delete `postcss.config.js` if Vite was its only consumer |
 | `@import` bundling / vendor prefixes | `postcss-import` + `autoprefixer` | built into Oxide — delete both packages |
-| Standalone CLI | `npx tailwindcss -i in.css -o out.css` | `npx @tailwindcss/cli -i in.css -o out.css` |
+| Standalone CLI | `bunx tailwindcss -i in.css -o out.css` | `bunx @tailwindcss/cli -i in.css -o out.css` |
 | Sass / Less / Stylus | tolerated by the v3 PostCSS pipeline | NOT SUPPORTED — v4 is itself the preprocessor; flatten to plain CSS first (STAY trigger, `method.md` §1) |
-| Upgrade tool runtime | — | `npx @tailwindcss/upgrade` requires Node.js 20+ |
+| Upgrade tool runtime | — | `bunx @tailwindcss/upgrade` requires Node.js 20+ |
 
 ## 7. Theme token access at runtime (JS)
 
@@ -263,7 +263,7 @@ base × N → `calc(var(--spacing) * 4)`). Reference: `../config/method.md`.
 | `theme.extend.animation.<key>` | `--animate-<key>` |
 | `theme.extend.transitionTimingFunction.<key>` | `--ease-<key>` |
 
-## 10. Codemod coverage — `npx @tailwindcss/upgrade`
+## 10. Codemod coverage — `bunx @tailwindcss/upgrade`
 
 What it does mechanically:
 

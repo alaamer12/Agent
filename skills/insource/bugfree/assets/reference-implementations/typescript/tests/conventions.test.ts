@@ -1,5 +1,5 @@
 /** Conventions layer tests.
- *   run: npx tsx --test tests/conventions.test.ts
+ *   run: bunx tsx --test tests/conventions.test.ts
  */
 import test from "node:test";
 import assert from "node:assert/strict";

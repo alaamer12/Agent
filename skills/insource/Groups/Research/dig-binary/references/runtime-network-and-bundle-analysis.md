@@ -12,7 +12,7 @@ Modern desktop and CLI tools frequently embed or run on Node.js/Chromium/Electro
 - **Location**: Electron applications package code into `resources/app.asar` or `resources/app/`.
 - **Structure**: ASAR is a simple archive format containing a JSON header describing directory offsets and sizes followed by raw file concatenations.
 - **Extraction & Inspection**:
-  - Without installing `npx asar`: The header starts with 4-byte size, 4-byte JSON size, followed by directory JSON tree.
+  - Without installing `bunx asar`: The header starts with 4-byte size, 4-byte JSON size, followed by directory JSON tree.
   - Python quick extraction:
     ```python
     import json, struct

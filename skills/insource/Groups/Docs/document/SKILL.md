@@ -85,7 +85,7 @@ command exists — `/document` is the entry.
 |---|---|
 | Code, scripts, implementation artifacts | the project's own conventions |
 | Slides, spreadsheets, PDF or Word output | the dedicated format skills |
-| A new project's README | `readme-md` |
+| A new project's README | `repo-files` (readme method) |
 | Reorganizing code, modules, or source file layout | `senior-refactor` |
 | Deciding what a system *should* be | `detailsup`, `dtb` |
 | Prose review for AI-sounding writing | `humanizer` (job E rewords within the author's own voice; removing AI tells is a different goal) |

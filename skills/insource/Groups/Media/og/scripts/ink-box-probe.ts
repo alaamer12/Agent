@@ -10,7 +10,7 @@
  *   node scripts/ink-box-probe.ts --font ./fonts/brand-var.ttf --family BrandFace \
  *        --text "أرباح صافية" --text "Net profits" --text "صندوق Net profits"
  *
- * Requires: npm i @resvg/resvg-js
+ * Requires: bun add @resvg/resvg-js
  * Compare the numbers with the same strings rendered in a browser at the same size.
  */
 

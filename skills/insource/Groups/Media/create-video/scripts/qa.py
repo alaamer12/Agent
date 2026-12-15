@@ -270,7 +270,7 @@ def frame_checks(project: Path) -> list[dict]:
     shots = sorted((project / "snapshots").glob("*.png")) if (project / "snapshots").is_dir() else []
     if not shots:
         return [check("safe zones", "warn",
-                      "no snapshots/ to measure — run `npx hyperframes snapshot . --frames 9`")]
+                      "no snapshots/ to measure — run `bunx hyperframes snapshot . --frames 9`")]
     worst = max(band_ink(gray(p, 160, 90), 160, 90, 0.05) for p in shots[:6])
     label = f"{worst:.1%} ink in the outer 5% across {min(len(shots), 6)} frame(s)"
     if worst > ACTION_BAND_INK:

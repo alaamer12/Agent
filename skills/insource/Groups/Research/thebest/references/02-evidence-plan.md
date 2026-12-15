@@ -33,7 +33,7 @@ criterion explicitly.
   ~10 iterations, an hour buys 100+ and tighter gaps. Decide *before* running whether the budget allows
   resolving the closest criterion, and say which comparisons remain coarse.
 - **Isolation, always.** The benchmark skill's rule: install/measure in isolated environments (a project-local
-  `[venv]`, `[npm ci --prefix]`, a `[temp dir]`) - never pollute the machine while deciding for it.
+  `[venv]`, `[bun install --cwd]`, a `[temp dir]`) - never pollute the machine while deciding for it.
 
 ## When research is the right tool, make it current
 

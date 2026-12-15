@@ -8,11 +8,11 @@ Config (JSON)
 {
   "output_file": "shot.png",
   "cwd": ".",
-  "setup":   ["npm run build", {"command": "python -m http.server 3000", "background": true}],
+  "setup":   ["bun run build", {"command": "python -m http.server 3000", "background": true}],
   "teardown": [],
   "states": [
     {"name": "home-light",
-     "command": "npx playwright screenshot --viewport-size=1280,800 http://127.0.0.1:3000 {out}",
+     "command": "bunx playwright screenshot --viewport-size=1280,800 http://127.0.0.1:3000 {out}",
      "env": {"FORCE_THEME": "light"}},
     {"name": "home-dark", "command": "... {out}", "env": {"FORCE_THEME": "dark"}}
   ]

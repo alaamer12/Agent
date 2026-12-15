@@ -18,7 +18,7 @@ For each scene file, in order:
 3. **Fill every arrival slot the scaffold made.** The beat count is a floor, not a
    suggestion — a scene that leaves its slots empty is the failure this skill
    exists to prevent.
-4. Re-lint per scene. `npx hyperframes check . --json` after each one beats
+4. Re-lint per scene. `bunx hyperframes check . --json` after each one beats
    discovering five problems at the end.
 
 ## 5. Verify against the spec
@@ -26,8 +26,8 @@ For each scene file, in order:
 The spec is the acceptance criteria, not a mood board.
 
 ```bash
-npx hyperframes check . --json --at-transitions     # lint, runtime, layout, motion, contrast
-npx hyperframes snapshot . --at <times> --no-end -o snapshots/scene-NN
+bunx hyperframes check . --json --at-transitions     # lint, runtime, layout, motion, contrast
+bunx hyperframes snapshot . --at <times> --no-end -o snapshots/scene-NN
 python3 scripts/motion.py snapshots/scene-NN/frame-00-at-<a>.png snapshots/scene-NN/frame-01-at-<b>.png
 ```
 
@@ -38,7 +38,7 @@ something else, or as `cannot-determine`, is a bug: fix the tween, never re-labe
 the promise. If motion cannot be measured for some reason, read the two snapshots
 yourself and say you eyeballed it rather than implying it was measured.
 
-Then `npx hyperframes preview .` and watch it at real speed — timing that reads
+Then `bunx hyperframes preview .` and watch it at real speed — timing that reads
 correctly in a still is often wrong in motion. Confirm the Studio row count too:
 one decoration host, one row per scene, one caption row, audio rows. A wall of
 unlabelled rows means scene markup leaked into the root.

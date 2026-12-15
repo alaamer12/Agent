@@ -155,7 +155,7 @@ Do not paste live credentials into the document; record the finding, redact the 
 ```bash
 pytest -q tests/test_regression_<bug>.py -k <name>        # must fail on the old commit, pass on the fix
 go test -run TestRegression<Bug> -count=20 ./...          # determinism: 20 runs
-npx playwright test tests/e2e/<scenario>.spec.ts --repeat-each=5
+bunx playwright test tests/e2e/<scenario>.spec.ts --repeat-each=5
 hyperfine --warmup 3 'before' 'after'                     # performance claims with error bars
 for i in $(seq 1 1000); do (timeout 5 ./app || echo FAIL) ; done | sort | uniq -c   # soak wrapper
 ```

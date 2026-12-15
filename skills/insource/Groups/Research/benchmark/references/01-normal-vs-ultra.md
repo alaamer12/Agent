@@ -61,7 +61,7 @@ project genuinely depends on the thing being benchmarked.
 | Stack | Throwaway environment (example option) | Check it stayed clean |
 |---|---|---|
 | [Python] | `[python -m venv .venv-bench && source .venv-bench/bin/activate]`, `[uv venv .venv-bench]`, `[conda create -p ./.conda-bench]` | `git diff requirements.txt pyproject.toml uv.lock poetry.lock` → empty |
-| [Node]/[Bun] | `[npm ci --prefix ./.bench-node]`, a temp dir with its own `package.json`, `[pnpm --dir]` | `git diff package.json package-lock.json` → empty; no `npm i -g` |
+| [Node]/[Bun] | `[bun install --cwd ./.bench-node --frozen-lockfile]`, a temp dir with its own `package.json`, `[pnpm --dir]` | `git diff package.json package-lock.json` → empty; no `bun add -g` |
 | [Ruby] | `[bundle config set --local path vendor/bundle]` in a copy of the tree | `Gemfile.lock` unchanged outside the copy |
 | [PHP] | `[composer install --working-dir=bench/.]` | root `composer.lock` unchanged |
 | [Java] | `[maven -Dmaven.repo.local=./.m2-bench]`, `[gradle --project-cache-dir]` | global `~/.m2` untouched |

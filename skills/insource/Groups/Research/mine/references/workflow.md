@@ -508,10 +508,9 @@ accident.)
 Every URL in the plan must be checked before the plan is shown to the
 user — the exact check depends on source type:
 
-- **Codebase/GitHub**: use `scripts/fetch_repo.sh --verify <url>` (or
-  `scripts/fetch_repo.ps1 -Verify <url>` on Windows — same flags in
-  spirit, same exit codes, same JSON shape). It checks the repo exists
-  and is reachable (via `git ls-remote`, so it's cheap: no clone happens)
+- **Codebase/GitHub**: use `scripts/fetch_repo.py --verify <url>` — it
+  checks the repo exists and is reachable (via `git ls-remote`, so it's
+  cheap: no clone happens)
   and returns a single line of JSON (`status: "verified"` or
   `"not_found"`). Replace any candidate that comes back `not_found`
   before presenting the plan.
@@ -594,7 +593,7 @@ teaches still applies to a mining brief:
   whole conversation.
 - **Goal** — one precise sentence: mine exactly this one source, write
   its checkpoint file.
-- **How** — the exact tools allowed (`fetch_repo.sh`, DeepWiki, image
+- **How** — the exact tools allowed (`fetch_repo.py`, DeepWiki, image
   fetch), required process steps, hard boundaries (mine only this
   source; don't touch other candidates; don't start related work).
 - **Autonomy bounds** — an executor, not a decision-maker: surface any
@@ -808,9 +807,8 @@ protocol instead of re-planning:
 For each approved candidate, in order:
 
 0. **Reach the source**, using whatever the source type calls for:
-   - Codebase/GitHub: clone it locally first, using `scripts/fetch_repo.sh
-     --dest <path> <repo-url>` (or `scripts/fetch_repo.ps1 -Dest <path>
-     <repo-url>` on Windows). Mining actual file/module structure and
+   - Codebase/GitHub: clone it locally first, using `scripts/fetch_repo.py
+     --dest <path> <repo-url>`. Mining actual file/module structure and
      reading real source is far more reliable against a local checkout
      than piecing the codebase together through one-off GitHub UI/API
      fetches. Use a fresh destination per project and a shallow clone by
