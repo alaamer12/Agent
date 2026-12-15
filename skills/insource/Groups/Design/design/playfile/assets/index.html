@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<!-- playfile gallery template — index.html IS the dossier. Copy into the surface
+     folder (designs/index.html), duplicate a .screen-card per screen file, fill
+     the notes panel, and the state strips build themselves from the registry
+     in assets/states.js. No README.md required. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[App] — [Surface] Design Prototypes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Gallery chrome — neutral tokens; restyle to the product's palette. */
+  :root {
+    --pf-bg: #0f0f0f; --pf-surface: #1f1f1f; --pf-surface-hover: #272727;
+    --pf-text: #ffffff; --pf-muted: #aaaaaa; --pf-soft: #717171;
+    --pf-accent: #3ea6ff; --pf-border: #303030; --pf-on-accent: #0f0f0f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--pf-bg); color: var(--pf-text);
+    font-family: Roboto, -apple-system, "Segoe UI", sans-serif;
+    padding: 32px 20px 60px; line-height: 1.5;
+  }
+  .container { max-width: 1300px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 40px; padding-bottom: 28px; border-bottom: 1px solid var(--pf-border); }
+  .header-badge {
+    display: inline-block; background: rgba(62,166,255,.15); border: 1px solid rgba(62,166,255,.3);
+    color: var(--pf-accent); font-size: 12px; font-weight: 700; padding: 4px 12px;
+    border-radius: 9999px; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 12px;
+  }
+  h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: -.5px; margin-bottom: 10px; }
+  p.subtitle { color: var(--pf-muted); font-size: 1.05rem; max-width: 800px; margin: 0 auto 16px; }
+  .spec-link {
+    display: inline-block; background: var(--pf-surface); color: var(--pf-accent);
+    text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 16px;
+    border-radius: 8px; border: 1px solid var(--pf-border);
+  }
+  .spec-link:hover { background: var(--pf-surface-hover); }
+
+  .screens-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px; margin-bottom: 48px;
+  }
+  .screen-card {
+    background: var(--pf-surface); border-radius: 16px; border: 1px solid var(--pf-border);
+    overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0,0,0,.5); transition: transform .2s, border-color .2s;
+  }
+  .screen-card:hover { transform: translateY(-4px); border-color: var(--pf-accent); }
+
+  .preview-frame-wrapper {
+    position: relative; background: #000; height: 480px; overflow: hidden;
+    border-bottom: 1px solid var(--pf-border);
+  }
+  .preview-frame { width: 100%; height: 100%; border: none; pointer-events: none; transform-origin: top left; }
+
+  .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+  .screen-tag { font-size: 11px; font-weight: 700; color: var(--pf-accent); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+  .screen-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+  .screen-desc { font-size: 13px; color: var(--pf-muted); line-height: 1.4; margin-bottom: 16px; flex: 1; }
+  .card-actions { display: flex; gap: 8px; }
+  .btn-launch {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    background: #fff; color: #000; text-decoration: none; font-size: 13px;
+    font-weight: 600; padding: 10px; border-radius: 9999px;
+  }
+  .btn-launch:hover { background: #ddd; }
+
+  /* State strip — chips are GENERATED from the registry in assets/states.js;
+     never hand-write them (references/gallery-index.md). */
+  .state-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--pf-border); }
+  .state-strip-label { width: 100%; font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--pf-soft); margin-bottom: 2px; }
+  .state-chip {
+    background: var(--pf-surface); color: var(--pf-muted); border: 1px solid var(--pf-border);
+    font: inherit; font-size: 11px; font-weight: 500; padding: 4px 9px; border-radius: 9999px;
+    cursor: pointer; transition: background .15s, color .15s;
+  }
+  .state-chip:hover { background: var(--pf-surface-hover); color: var(--pf-text); }
+  .state-chip.active { background: #fff; color: #000; border-color: #fff; }
+
+  /* Notes panel — the gallery's Decisions / Open questions / Provenance home. */
+  .notes-panel {
+    background: var(--pf-surface); border-radius: 16px; border: 1px solid var(--pf-border);
+    padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+  }
+  .spec-block h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .spec-block p, .spec-block li { font-size: 13px; color: var(--pf-muted); line-height: 1.5; }
+  .spec-block ul { margin-top: 8px; padding-left: 18px; }
+  .spec-block li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="header-badge">[Surface kind — e.g. Mobile screens / Admin console]</div>
+    <h1>[App] — [Surface] Prototypes</h1>
+    <p class="subtitle">
+      [2-3 sentences: what these screens are, what spec they follow, what the reviewer should look at first.]
+    </p>
+    <a class="spec-link" href="[link to governing design doc, or remove]">View design spec</a>
+  </header>
+
+  <main class="screens-grid">
+
+    <!-- DUPLICATE this card per screen file. data-page = filename without .html;
+         the script below builds the preview src, the state chips and the
+         launch link from it + the registry in assets/states.js. -->
+    <div class="screen-card" data-page="home">
+      <div class="preview-frame-wrapper">
+        <iframe class="preview-frame" title="[Screen] Preview"></iframe>
+      </div>
+      <div class="card-body">
+        <span class="screen-tag">[Tab 1 • /route]</span>
+        <h2 class="screen-title">1. [Screen name]</h2>
+        <p class="screen-desc">[One-line intent: what the reviewer should notice.]</p>
+        <div class="card-actions">
+          <a class="btn-launch" target="_blank" rel="noopener">Open Screen</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- …one card per screen… -->
+
+  </main>
+
+  <div class="notes-panel">
+    <div class="spec-block">
+      <h3>Decisions</h3>
+      <ul>
+        <li><strong>[What was ruled] ([YYYY-MM-DD]).</strong> [Why.]</li>
+        <li><strong>[Decision] — REVERSED [YYYY-MM-DD], see above.</strong> [Spent decisions stay visible.]</li>
+      </ul>
+    </div>
+    <div class="spec-block">
+      <h3>Open questions</h3>
+      <ul>
+        <li>[Phrased so an answer is a decision, not a discussion.]</li>
+      </ul>
+    </div>
+    <div class="spec-block">
+      <h3>Status</h3>
+      <p><strong>Design proposal for review.</strong> All numbers, titles and stats are illustrative design data.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- The registry: page -> states. index.html reads it to build the chips;
+     each screen's states.js resolves ?state= from the same table. -->
+<script src="assets/states.js"></script>
+<script>
+(function () {
+  var TABLE = (window.PF_STATES) || {};
+
+  document.querySelectorAll(".screen-card[data-page]").forEach(function (card) {
+    var page = card.dataset.page;
+    var base = page + ".html";
+    var cfg = TABLE[page];
+    var states = cfg && cfg.states;
+    var frame = card.querySelector(".preview-frame");
+    var launch = card.querySelector(".btn-launch");
+    if (!frame || !launch) return;
+
+    function select(id) {
+      frame.src = id ? base + "?state=" + id : base;
+      card.querySelectorAll(".state-chip").forEach(function (c) {
+        c.classList.toggle("active", c.dataset.state === id);
+      });
+      launch.href = id ? base + "?state=" + id : base;
+    }
+
+    /* First paint: default screen, then chips only if the page declares states. */
+    select("");
+
+    if (!states || !Object.keys(states).length) return;
+    var strip = document.createElement("div");
+    strip.className = "state-strip";
+    var label = document.createElement("span");
+    label.className = "state-strip-label";
+    label.textContent = "States — each is a URL, not a click";
+    strip.appendChild(label);
+
+    [["", "Screen"]].concat(
+      Object.keys(states).map(function (id) { return [id, states[id].label || id]; })
+    ).forEach(function (c) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "state-chip" + (c[0] === "" ? " active" : "");
+      btn.dataset.state = c[0];
+      btn.textContent = c[1];
+      btn.title = base + (c[0] ? "?state=" + c[0] : "");
+      btn.addEventListener("click", function () { select(c[0]); });
+      strip.appendChild(btn);
+    });
+
+    /* Scale the preview to fit the fixed-height wrapper. */
+    frame.addEventListener("load", function () {
+      try {
+        var doc = frame.contentDocument;
+        var w = doc.documentElement.scrollWidth || frame.clientWidth;
+        var scale = Math.min(1, frame.clientWidth / w);
+        frame.style.transform = "scale(" + scale + ")";
+        frame.style.height = (frame.clientHeight / scale) + "px";
+      } catch (e) { /* cross-origin (file://) — leave unscaled */ }
+    });
+
+    card.querySelector(".card-body").appendChild(strip);
+  });
+
+  /* Screens may postMessage({ type: 'NAVIGATE', page: 'x' }) from inside a
+     preview iframe (tab bars etc). Route it to the frame that sent it; direct
+     opens never send it — the plain href does the navigation instead. */
+  window.addEventListener("message", function (e) {
+    if (!e.data || e.data.type !== "NAVIGATE") return;
+    try {
+      var fr = e.source && e.source.frameElement;
+      if (fr && fr.classList.contains("preview-frame") && e.data.page) {
+        fr.src = e.data.page + ".html";
+      }
+    } catch (err) { /* opaque frame — nothing to route */ }
+  });
+})();
+</script>
+</body>
+</html>

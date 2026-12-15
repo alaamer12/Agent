@@ -8,8 +8,9 @@ components        ──► ?story_id=  ──► in-page isolation     ──�
 registry          ──► /stories    ──► multi-state catalog   ──► component x state matrix
 ```
 
-**Boundary:** if what is wanted is a wave of throwaway review files — one self-contained HTML per screen,
-linked by plain hrefs, a README dossier, no shared machinery — that is `/design playfile`, not this mode.
+**Boundary:** if what is wanted is a folder of review screens — one HTML file per screen, shared
+state/feedback kits, a live `index.html` gallery driving `?state=` URLs, no build — that is
+`/design playfile`, not this mode.
 `/design prototype` is what design artifacts grow into when they must *behave like the app at scale*: the dock,
 spec-driven state trees, story catalogs and duplication guards below earn their keep exactly there.
 

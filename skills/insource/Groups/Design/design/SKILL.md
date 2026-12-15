@@ -4,7 +4,7 @@ version: 1.1.0
 state: stable
 author: Amr
 specialized: none
-description: 'Design work, one skill, five modes: design-md (author the project''s canonical DESIGN.md: machine-readable tokens + human rationale), playfile (throwaway design-review waves: self-contained linked HTML screens, URL-forced states, README dossiers), prototype (interactive URL-driven prototype system: dev dock, component stories, per-component state trees, dedup guards), calibrate (extract a North-Star reference''s full visual and interaction DNA and apply it to this project - "calibrate the /design of X to Y"), diverge (preview n genuinely different redesign directions side by side in a picker that hands back a paste-ready prompt, or prove one direction on a single file). The router picks ONE mode and reads only its method.md. Triggers: DESIGN.md, design tokens, playfile, prototype this, dev dock, stories gallery, calibrate design, design directions, show me different takes. Not for UI redesign passes, page inventories or mockup-to-device parity - those stay separate skills (denoise, pages, parity).'
+description: 'Design work, one skill, five modes: design-md (author the project''s canonical DESIGN.md: machine-readable tokens + human rationale), playfile (design-review surfaces: screen files + shared state/feedback kits + live index.html gallery driving ?state= URLs), prototype (interactive URL-driven prototype system: dev dock, component stories, per-component state trees, dedup guards), calibrate (extract a North-Star reference''s full visual and interaction DNA and apply it to this project - "calibrate the /design of X to Y"), diverge (preview n genuinely different redesign directions side by side in a picker that hands back a paste-ready prompt, or prove one direction on a single file). The router picks ONE mode and reads only its method.md. Triggers: DESIGN.md, design tokens, playfile, prototype this, dev dock, stories gallery, calibrate design, design directions, show me different takes. Not for UI redesign passes, page inventories or mockup-to-device parity - those stay separate skills (denoise, pages, parity).'
 when_to_use: The user asks to author a DESIGN.md, run a wave of linked HTML review screens, build or extend an interactive URL-driven prototype, or calibrate a project's design to a reference implementation, or preview genuinely different design directions before committing a redesign.
 argument-hint: "[design-md|playfile|prototype|calibrate|diverge] <target>"
 ---
@@ -27,10 +27,10 @@ never run two modes' machinery for a one-mode job.
 
 ## Disambiguation — the pairs that get confused
 
-- **playfile vs prototype.** A wave of proposals under review, one self-contained file per screen,
-  no tooling: `playfile`. The artifact must behave like the app at scale — dock, story catalogs,
-  deep state trees, shared modules: `prototype`. A playfile wave that graduates is rebuilt as a
-  prototype, not patched.
+- **playfile vs prototype.** Proposals under review as a folder of screen files + two shared
+  kits + a live `index.html` gallery — no build, no server: `playfile`. The artifact must behave
+  like the app at scale — dock, story catalogs, deep state trees, shared modules: `prototype`.
+  A playfile surface that graduates is rebuilt as a prototype, not patched.
 - **design-md vs calibrate.** Inventing the project's own visual contract from its product feel:
   `design-md`. Copying an *existing reference's* design DNA (colors, type, spacing, interaction)
   into this project systematically: `calibrate`. A calibrated project still ends with its own

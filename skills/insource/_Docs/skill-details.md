@@ -552,7 +552,7 @@
 #### `design`
 
 - **Path:** [`Groups/Design/design/SKILL.md`](../Groups/Design/design/SKILL.md)
-- **Description:** Design work, one skill, five modes: design-md (author the project's canonical DESIGN.md: machine-readable tokens + human rationale), playfile (throwaway design-review waves: self-contained linked HTML screens, URL-forced states, README dossiers), prototype (interactive URL-driven prototype system: dev dock, component stories, per-component state trees, dedup guards), calibrate (extract a North-Star reference's full visual and interaction DNA and apply it to this project - "calibrate the /design of X to Y"), diverge (preview n genuinely different redesign directions side by side in a picker that hands back a paste-ready prompt, or prove one direction on a single file). The router picks ONE mode and reads only its method.md. Triggers: DESIGN.md, design tokens, playfile, prototype this, dev dock, stories gallery, calibrate design, design directions, show me different takes. Not for UI redesign passes, page inventories or mockup-to-device parity - those stay separate skills (denoise, pages, parity).
+- **Description:** Design work, one skill, five modes: design-md (author the project's canonical DESIGN.md: machine-readable tokens + human rationale), playfile (design-review surfaces: screen files + shared state/feedback kits + live index.html gallery driving ?state= URLs), prototype (interactive URL-driven prototype system: dev dock, component stories, per-component state trees, dedup guards), calibrate (extract a North-Star reference's full visual and interaction DNA and apply it to this project - "calibrate the /design of X to Y"), diverge (preview n genuinely different redesign directions side by side in a picker that hands back a paste-ready prompt, or prove one direction on a single file). The router picks ONE mode and reads only its method.md. Triggers: DESIGN.md, design tokens, playfile, prototype this, dev dock, stories gallery, calibrate design, design directions, show me different takes. Not for UI redesign passes, page inventories or mockup-to-device parity - those stay separate skills (denoise, pages, parity).
 - **Use-case:** The user asks to author a DESIGN.md, run a wave of linked HTML review screens, build or extend an interactive URL-driven prototype, or calibrate a project's design to a reference implementation, or preview genuinely different design directions before committing a redesign.
 - **Usage:** `/design [design-md|playfile|prototype|calibrate|diverge] <target>`
 
@@ -1058,6 +1058,20 @@
 
 ### Standalone (repository root)
 
+#### `ac`
+
+- **Path:** [`ac/SKILL.md`](../ac/SKILL.md)
+- **Description:** Apply the Abstraction–Concrete (AC) pattern to documentation and source code. Give every shared concept ONE abstract owner (its definition, named slots, closed vocabulary, thresholds, defaults) and make every place that uses it concrete (it fills the slots, picks from the vocabulary, records exceptions). Scans all files for opportunities (the same rule or definition repeated, blocks duplicated with only literals changed, magic numbers/strings/colors, parallel switch/if chains on the same options, copy-pasted components, repeated tables, one term defined in several places, configs that differ only by overrides), ranks them, and applies them without changing behaviour or meaning, verifying every step. Use whenever the user mentions DRY, duplication, drift, single source of truth, consolidating, extracting constants, config, shared components or a glossary, "the same rule is in many places", "make this more maintainable", abstraction vs concrete, or `/ac`, even if they never say "refactor".
+
+---
+
+#### `analysis`
+
+- **Path:** [`analysis/SKILL.md`](../analysis/SKILL.md)
+- **Description:** Describe the charts a system needs as an organized `analysis/` documentation tree. For every chart it records the question it answers, the data it needs, how each number is calculated, what the viewer sees (axes, marks, states, interactions) and how it behaves at scale. Give it a source (an HTML or prototype file, a codebase, a running app, screenshots, a spec or a description) and ask, for example, "create docs /analysis about this html file". Use whenever the user wants charts, dashboards, visualizations or analytics flows documented, specified, planned or explained, asks how a chart's numbers are computed or what data it needs, or wants empty, low-data, huge-data or interaction behaviour written down, or mentions `/analysis`, even if they never say "documentation". It discovers the project first, verifies data instead of assuming it, asks about anything the project cannot tell it (number display, volumes, thresholds, definitions), and writes stack-neutral pseudo-code, never chart-library code.
+
+---
+
 #### `bugfree`
 
 - **Path:** [`bugfree/SKILL.md`](../bugfree/SKILL.md)
@@ -1106,7 +1120,7 @@
 #### `repo-files`
 
 - **Path:** [`repo-files/SKILL.md`](../repo-files/SKILL.md)
-- **Description:** Repository-files battery — a router over two internal methods. Routes any standard repo file request to the method that owns it: `readme` (README.md — evidence-grounded project introductions: real inspection before writing, audience-first structure, verified commands, no fabricated badges or claims) and `conventions` (LICENSE, NOTICE, CITATION.cff, AUTHORS/CONTRIBUTORS, CHANGELOG, SECURITY.md, security.txt, CODEOWNERS, GOVERNANCE, MAINTAINERS, CONTRIBUTING, CODE_OF_CONDUCT, SUPPORT, issue/PR/discussion templates, ACCESSIBILITY, FUNDING.yml, ARCHITECTURE, ROADMAP, .editorconfig, .mailmap, .gitignore, .gitattributes — evidence-gated against template bloat, host path precedence respected). Use for repo health or community files, open-source setup, convention-file audits, README creation or refresh. Not AGENTS.md (agents-md), full architecture suites (architecture), or code changes.
+- **Description:** Repository-files battery — a router over two internal methods. Routes any standard repo file request to the method that owns it: `readme` (README.md — evidence-grounded project introductions) and `conventions` (LICENSE, NOTICE, CITATION.cff, AUTHORS/CONTRIBUTORS, CHANGELOG, SECURITY.md, security.txt, CODEOWNERS, GOVERNANCE, MAINTAINERS, CONTRIBUTING, CODE_OF_CONDUCT, SUPPORT, issue/PR/discussion templates, ACCESSIBILITY, FUNDING.yml, ARCHITECTURE, ROADMAP, .editorconfig, .mailmap, .gitignore, .gitattributes). The documentation baseline trio — README.md + INSTALL.md + USAGE.md — is the major priority for any project, with strict ownership: README never carries install or usage detail. Use for repo health or community files, open-source setup, convention-file audits, README creation or refresh. Not AGENTS.md (agents-md), full architecture suites (architecture), or code changes.
 - **Usage:** `/repo-files [readme|conventions] <file-or-audit>`
 
 ---

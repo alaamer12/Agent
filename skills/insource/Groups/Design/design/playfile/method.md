@@ -1,67 +1,108 @@
-# playfile — one screen per file, the URL is the state, the folder is the iteration
+# playfile — a folder of screens, a live index, shared state & feedback kits
 
-A playfile is a design-review artifact, not a product: a single `.html` file that opens by double-click,
-looks like the screen, and carries its whole review value in itself and in the folder's `README.md`.
-`/design prototype` is the same thinking grown into a system (dock, specs, story catalogs); **playfile is the wave
-of files you review before any system is worth building**. The one discipline both keep: every meaningful
-state is reachable by URL alone.
-
-## The shape
+A playfile is a design-review surface, not a product and not a prototype system: a folder — `designs/`
+by default — holding **one HTML file per screen**, a shared `assets/` kit, and an `index.html`
+gallery that *is* the review dossier. Every meaningful state is reachable by URL alone
+(`home.html?state=error`), and the gallery's state chips drive those same URLs inside live iframes.
+Double-click any file: it opens, it works, no build step, no server.
 
 ```
-design/                      <- the project's design directory (use what exists; else create ./design/)
-  mvp/                       <- one folder per iteration wave
-    README.md                <- the review dossier for this wave
-    projects.html            <- one screen per file
-    settings.html
-    onboarding.html
-  v2-notifications/
-    README.md                <- states the provenance rule
-    settings.html            <- copied here because v2 changes it
-    projects.html            <- still just a link: ../mvp/projects.html lives; this folder has none
+designs/                        <- the project's design-review folder (use what exists; else ./designs/)
+  index.html                    <- THE dossier: screen cards, live iframe previews, state chips, notes
+  home.html                     <- one file per screen
+  search.html
+  settings.html
+  assets/
+    states.js                   <- state registry + surface renderer  (?state= contract lives here)
+    states.css
+    feedback.js                 <- affordance kit: toasts, sheets, menus, confirms — wired once
+    feedback.css
+    <project images / fonts>
+  admin/                        <- optional second surface: own index.html + screens + assets/
+    index.html
+    overview.html
 ```
 
-Screens link each other with plain `<a href>` — the product's navigation *is* the review path. Opening
-`index` is never required; any file opens alone.
+`/design prototype` is the same idea grown into a system (dock, spec-driven state trees, story
+catalogs, JS modules, dedup guards). **playfile is the review surface you build before any of that
+machinery is worth it** — files, two shared kits, and a gallery that makes every state one click
+away. The boundary rule both keep: every meaningful state is reachable by URL alone.
 
 ## The seven laws
 
-1. **One file = one screen, self-contained.** Inline `<style>`/`<script>`; CDNs (Tailwind, fonts, icons) are
-   fine — these files are throwaway by design. No build step, no server, no shared JS module.
-2. **The URL is the state.** Every state a reviewer should see is forceable by query param and survives
-   refresh and copy-paste; clicking a real control updates the URL so the state the reviewer landed on and
-   the state they clicked into are the same code path. The full light contract:
-   [`references/url-state.md`](references/url-state.md).
-3. **Role-named tokens, state color is truth.** `--brand / --surface / --ink / --line` in one inline block;
-   success/warning/danger keep the same hue across themes and brand variants — brand color is identity,
-   state color is meaning.
-4. **Every control is alive or honestly disabled.** In a review file a dead button teaches the reviewer a
-   lie: link it, force its state by param, or draw it disabled — never leave it clickable and mute.
-5. **Design data is illustrative and says so.** Plausible real-shaped content (the product's language and
-   direction — Arabic RTL stays RTL), never lorem ipsum; the README banner records that numbers are design
-   data. Sparse by default; `?filled=1` shows the crowded realistic case.
-6. **The folder is the iteration; copies follow change.** A screen enters the new folder the first time this
-   version changes it; until then the new README *links* to the shipped folder's file. When a linked screen
-   gets edited, it is copied in and its links pulled back. Never two live copies of one decision.
-7. **The README is the deliverable as much as the screens.** Status banner, Files table telling the reviewer
-   what to try (`?param` per row), dated decisions (reversals kept and marked), open questions, the
-   provenance rule, CDN note. Anatomy and filled example: [`references/review-readme.md`](references/review-readme.md).
+1. **The index is the dossier.** `index.html` carries everything a review needs and more: a header
+   (product name, what the surface is, link to the governing spec), one card per screen — surface
+   tag/route, title, one-line intent, an Open button — each with a **live scaled iframe preview**
+   and a **state strip** of chips built from the shared state registry, plus a notes panel for
+   decisions, open questions and provenance when the project iterates waves. No `README.md` is
+   required; if the project keeps decision docs, the notes panel links them. Anatomy and template:
+   [`assets/index.html`](assets/index.html), [`references/gallery-index.md`](references/gallery-index.md).
+2. **One file = one screen, project-shaped.** Each screen renders inside the product's real
+   viewport shape: a mobile app gets a centered device frame (~390–440px, full height, subtle
+   shadow); a web/desktop screen renders plain. Inline `<style>` for the screen's own rules and
+   role-named tokens; shared behavior arrives through `assets/` links — never copied into the file.
+   No build step, no server, no shared JS *module system* — the kits are plain scripts.
+3. **The URL is the state — through the registry.** `assets/states.js` holds one table mapping
+   each page to its states (`{ id: { label, surface } }`). `?state=<id>` forces the surface on a
+   cold open; the index reads the same table to render chips, so the strip and the URL can never
+   disagree. The full contract — param naming, invalid→default, click path = cold path, seeded
+   `?filled`, remembered theme — is [`references/url-state.md`](references/url-state.md).
+4. **States are kit-drawn surfaces.** Loading, empty, error and hint states render from
+   `states.css`/`states.js` (skeleton shimmer, centered hint line, full-screen surface) — screens
+   *declare* states in the registry, the kit *draws* them. Chrome never shimmers; a skeleton
+   occupies the box the arriving content will occupy. A state the request cannot genuinely produce
+   does not exist — faking one teaches the reviewer a lie.
+5. **The kit owns behavior once.** `feedback.js` wires every affordance through data attributes
+   (toast, bottom sheet, dropdown menu, confirm). A screen never re-implements a toast; when the
+   kit lacks a pattern, extend the kit — never paste a second copy into a screen.
+6. **Navigation is real, host-aware.** Screens link each other with plain `<a href>` — the
+   product's navigation *is* the review path, and any file opens alone. Inside the gallery iframe
+   a screen may `postMessage` a navigation event that `index.html` routes to the sibling file;
+   outside the iframe the same link just works. The message is progressive enhancement, never
+   required — `file://` iframes are opaque and direct opens must not depend on the parent.
+7. **Design data is illustrative and says so.** Plausible real-shaped content in the product's own
+   language and direction (an Arabic product stays `dir="rtl"`), never lorem ipsum; the index
+   header banner records that numbers are design data. `?filled=<seed>` paints the crowded
+   realistic case from a seed — the same link draws the same data forever.
 
 ## Where everything lives
 
 | File | Purpose | Read when |
 |---|---|---|
-| [`references/url-state.md`](references/url-state.md) | The light URL-state contract: naming, defaults, `?theme`/`?filled`, the click-path rule | Before writing a screen's params |
-| [`references/review-readme.md`](references/review-readme.md) | Dossier anatomy, the provenance rule, decision dating, reviewer-only params | Before writing or updating a folder README |
-| [`assets/screen.html`](assets/screen.html) | Self-contained single-screen skeleton: token block, theme + state wiring, live links | Starting any screen |
-| [`assets/folder-readme.md`](assets/folder-readme.md) | README dossier template | Starting a wave |
+| [`references/url-state.md`](references/url-state.md) | The URL-state contract: param naming, `?state=`/`?filled`/`?theme`, click-path rule, acceptance check | Before writing any screen's params or the registry |
+| [`references/gallery-index.md`](references/gallery-index.md) | `index.html` anatomy: header, screen cards, live previews, state strips, notes panel, the message router | Before writing or updating the gallery |
+| [`references/shared-kits.md`](references/shared-kits.md) | The two kits' contracts: the state registry shape, surface kinds, feedback data-attributes | Before wiring `?state=` or any affordance |
+| [`assets/index.html`](assets/index.html) | Gallery template: cards grid, iframe previews, state-strip builder, notes panel | Starting a surface |
+| [`assets/screen.html`](assets/screen.html) | Screen skeleton: token block, optional device frame, kit links, one `render()` path | Starting any screen |
+| [`assets/states.js`](assets/states.js) / [`assets/states.css`](assets/states.css) | State kit: registry reader, surface renderer, shimmer/hint/full-screen styles | Copy into `assets/`, then declare states per page |
+| [`assets/feedback.js`](assets/feedback.js) / [`assets/feedback.css`](assets/feedback.css) | Feedback kit: toast, sheet, menu, confirm via data attributes | Copy into `assets/` when a screen has affordances |
+
+## Authoring order
+
+1. **Pick the folder.** `designs/` at the project root (or the project's existing design folder).
+   A second surface — an admin console, a marketing site — gets its own subfolder with its own
+   `index.html` and `assets/`; surfaces never share a kit they don't share a design language with.
+2. **Tokens first.** Role-named custom properties (`--brand / --surface / --ink / --line` plus the
+   project's state colors) in each screen's inline block — or lifted into `assets/` when every
+   screen shares them. State color is truth: success/warning/danger keep the same hue across
+   themes and brand variants.
+3. **Copy the kits, declare the registry.** `assets/states.*` + `assets/feedback.*` into the
+   folder; fill `window.PF_STATES` (or the project's chosen global) with each page's states —
+   this table is what the gallery's chips are built from.
+4. **Write screens.** One file per screen, device-frame or plain per the product's shape, real
+   `<a href>` navigation, `render(params)` as the single path for cold URL and click alike.
+5. **Build the index.** Cards for every screen, notes panel for decisions/questions/provenance.
+6. **Verify by URL.** Open `index.html`; click every state chip; then open each documented
+   `?state=`/`?filled=` combination cold in a fresh tab. A chip that renders nothing is a defect —
+   fix the registry or the screen, never ship the mismatch.
 
 ## Boundary with `/design prototype`
 
-Use playfile while designs are *proposals under review*: files, no tooling, the README carries the story.
-Move to `/design prototype` when the artifact needs to *behave like the app at scale*: deep per-component state
-trees, story catalogs, a shared dock, component builders, many routes kept honestly in sync — the moment a
-wave's README starts reading like a spec document and reviewers ask for links that compose, the files want
-the system. A playfile wave that graduates is rebuilt, not patched; the README's decisions carry over and
-get recorded there. The two skills never contradict: `/design prototype` owns the machinery, playfile owns its
-absence.
+Use playfile while designs are *proposals under review*: a folder of files, two shared kits, a live
+gallery — cheap to write, cheap to throw away. Move to `/design prototype` when the artifact needs
+to *behave like the app at scale*: deep per-component state trees, story catalogs, a shared dock,
+component builders, many routes kept honestly in sync — the moment the gallery's notes panel starts
+reading like a spec document and reviewers ask for states that compose, the files want the system.
+A playfile surface that graduates is rebuilt, not patched; its decisions carry over and get
+recorded there. The two modes never contradict: `prototype` owns the machinery, playfile owns its
+absence — down to the last shared script.

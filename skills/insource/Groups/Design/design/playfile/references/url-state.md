@@ -33,8 +33,11 @@ state helper, spec files, history policies); what it keeps is the contract.
    paints full crowded realistic data from a **seed** (bare param = the project's default seed,
    `?filled=17` is a different draw). Unseeded randomness kills the first promise: the link would not
    reproduce.
-8. **Reviewer-only params are marked as such** in the README Files table (`?theme=dark` (reviewer-only)
-   for a product with no theme switch), so the dossier keeps the URL vocabulary honest about what ships.
+8. **Every param is declared in the registry.** The state table in `assets/states.js` is the
+   contract between the URL and the reviewer: it generates the gallery's state chips *and* resolves
+   `?state=` on the screen. A param that renders but is not declared is undocumented; a declared
+   state with no rendering behind it is a defect. Reviewer-only params (a `?theme=` the product
+   doesn't ship) are marked as such in the registry label or the gallery notes.
 
 ## What stays out
 
@@ -45,7 +48,7 @@ with gates, kept here as judgment).
 
 ## The 30-second acceptance check
 
-Open the screen with each documented param combination from a fresh tab — cold, no clicks: right render.
-Refresh: identical. Click to the same state: same render, URL matches. One Arabic value through search or
-content: survives copy-paste. That is the whole contract; if a combination fails, fix the screen or fix the
-README, but never ship the mismatch.
+Open the screen with each declared param combination from a fresh tab — cold, no clicks: right
+render. Refresh: identical. Click to the same state: same render, URL matches. One Arabic value
+through search or content: survives copy-paste. That is the whole contract; if a combination fails,
+fix the screen or fix the registry — but never ship the mismatch between chip and URL.
