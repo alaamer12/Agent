@@ -1,0 +1,148 @@
+{
+  "schema": "arch-contract.v1",
+  "mode": "forward-layers",
+  "layer_order": [
+    "types",
+    "config",
+    "repo",
+    "service",
+    "runtime",
+    "ui"
+  ],
+  "core_layers": [
+    "types",
+    "service"
+  ],
+  "providers_layer": "providers",
+  "layer_aliases": {
+    "types": [
+      "types",
+      "domain",
+      "models"
+    ],
+    "config": [
+      "config"
+    ],
+    "repo": [
+      "repo",
+      "repos",
+      "repositories"
+    ],
+    "service": [
+      "service",
+      "services",
+      "application"
+    ],
+    "runtime": [
+      "runtime",
+      "adapters",
+      "api",
+      "http"
+    ],
+    "ui": [
+      "ui",
+      "views",
+      "components",
+      "pages"
+    ],
+    "providers": [
+      "providers",
+      "shared/providers"
+    ]
+  },
+  "forbidden_externals": {
+    "types": [
+      "@prisma/client",
+      "drizzle-orm",
+      "next",
+      "next/",
+      "react",
+      "express",
+      "stripe",
+      "sqlalchemy",
+      "fastapi",
+      "django",
+      "pydantic",
+      "database/sql",
+      "net/http",
+      "sqlx",
+      "diesel",
+      "sea-orm",
+      "sea_orm",
+      "axum",
+      "actix-web",
+      "actix_web",
+      "rocket",
+      "warp",
+      "prisma-client-rs",
+      "reqwest",
+      "hyper",
+      "tonic",
+      "activerecord",
+      "active_record",
+      "rails",
+      "sequel",
+      "sinatra",
+      "io.ktor",
+      "org.jetbrains.exposed",
+      "vapor",
+      "fluent",
+      "grdb",
+      "coredata",
+      "laravel",
+      "symfony",
+      "doctrine",
+      "eloquent"
+    ],
+    "service": [
+      "next",
+      "next/",
+      "react",
+      "express",
+      "fastify",
+      "fastapi",
+      "django",
+      "flask",
+      "net/http",
+      "Microsoft.AspNetCore",
+      "sqlx",
+      "diesel",
+      "sea-orm",
+      "sea_orm",
+      "axum",
+      "actix-web",
+      "actix_web",
+      "rocket",
+      "warp",
+      "prisma-client-rs",
+      "reqwest",
+      "hyper",
+      "tonic",
+      "activerecord",
+      "active_record",
+      "rails",
+      "sequel",
+      "sinatra",
+      "io.ktor",
+      "org.jetbrains.exposed",
+      "vapor",
+      "fluent",
+      "grdb",
+      "coredata",
+      "laravel",
+      "symfony",
+      "doctrine",
+      "eloquent"
+    ]
+  },
+  "checks": {
+    "inward_only": true,
+    "forbid_driving_to_driven": false,
+    "check_cycles": true,
+    "forbid_ambient_globals_in_core": true,
+    "forbid_orm_web_decorators_in_core": true,
+    "forbid_transport_exceptions_in_core": true,
+    "max_core_file_lines": 350
+  },
+  "ignore_imports": []
+}

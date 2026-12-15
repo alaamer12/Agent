@@ -80,8 +80,8 @@ A specialized skill is an independent, technology-bound skill (`specialized: <te
 platform-neutral parent battery, inside the parent's `specialized/` folder. It keeps its own `SKILL.md`,
 so it is a **Meta-Skill child, not a battery module**. The parent's own method stays platform-neutral, so
 the parent keeps `specialized: none` — hosting specialized children does not bind the parent to a
-technology. Live example: [`styling`](../styling/SKILL.md) (`none`) hosts
-[`scss`](../styling/specialized/scss/SKILL.md) (`specialized: scss`).
+technology. Live example: [`styling`](../Groups/Design/styling/SKILL.md) (`none`) hosts
+[`scss`](../Groups/Design/styling/specialized/scss/SKILL.md) (`specialized: scss`).
 
 1. **Create the child as a real skill.** `<battery>/specialized/<name>/SKILL.md` with full frontmatter:
    `name`, `version`, `specialized: <canonical value from the table above>`, `description`, plus

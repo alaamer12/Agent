@@ -2,7 +2,7 @@
 
 The inventory skills system of this workshop — a collection of modular Agent Skills developed by **Amr**. Each skill provides specialized domain instructions, operational workflows, patterns, and best practices for agents; [`manager.py`](manager.py) inventories, lints, versions, and installs them.
 
-Total active skills: **128** — 41 standalone at the repository root and the rest organized under 16 topic groups. 29 archived skills are catalogued in [`_Docs/archive.md`](_Docs/archive.md).
+Total active skills: **134** — 7 standalone at the repository root and the rest organized under 12 topic groups. 33 archived skills are catalogued in [`_Docs/archive.md`](_Docs/archive.md).
 
 > **Refactored 2026-11-16.** This README used to carry the whole catalog (≈1,400 lines). It has been refactored into a slim entry point, and almost all of its data now lives in [`_Docs/`](_Docs/index.md) as separate files. Nothing was dropped — every section moved; the catalog data (Quick Index, Skill Details, Archive) was regenerated fresh from the skills on disk. `manager.py lint --readme` follows the split layout and checks these files against the registry.
 
@@ -57,6 +57,9 @@ python manager.py find <name> --remote   # search remotes too: a remote skill re
 python manager.py interactive            # arrow-key multi-select checklist: toggle which skills stay installed (space toggles, typing filters, ctrl-a all, ctrl-i invert, enter plans) - shows the install/uninstall plan and applies nothing until you confirm; --no-tui falls back to a numbered prompt
 python manager.py targets --register NAME --skills-dir PATH [--instructions PATH ...]  # register or update a target; conflicting values error unless --force
 python manager.py targets --unregister NAME  # unregister a target (a seeded default stays unregistered until re-set)
+python manager.py collection                 # list skill bundles (JSONC files in _Resources/collections)
+python manager.py collection create          # wizard: name, description, pick skills, confirm - or pass name + skill names, or --from file.jsonc
+python manager.py collection install NAME --into ./project  # deploy every member into a local project folder (links by default; --copy for tracked hard copies)
 python manager.py targets --alias agv gemini # short name for a target, usable anywhere a target name is (--targets, claim); cannot shadow an existing name
 python manager.py instructions --targets qoder  # deploy _Resources/AGENTS.md into the selected targets' instruction files
 ```
@@ -65,4 +68,4 @@ Skill names match by bare folder name at any depth: `python manager.py skill upd
 
 `find` lookup ignores case and separator style, accepts a registry path tail, and hints over the same names it searched, so internal modules and group folders count (`find seam` finds `seams`). Prefix, suffix, contiguous-substring and per-token typo matches beat fuzzy similarity to a different word (`find search` puts `search-deeply` first; `find deep` and `find serch` still reach it). Archived skills appear with an `archive` label and a retired note. The `skill` command explains a near-miss internal module or group folder instead of suggesting an unrelated skill.
 
-To add or move a skill, update the catalog data in `_Docs/` (regenerate or edit `quick-index.md` / `skill-details.md` / `archive.md`), then verify with `lint --strict --readme`.
+To add or move a skill, regenerate the catalog data in `_Docs/` with `python _Scripts/regen_docs_catalog.py` (rewrites `quick-index.md`, `skill-details.md`, `archive.md` and the README header counts from the skills on disk), then verify with `lint --strict --readme`.

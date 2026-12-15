@@ -4,7 +4,7 @@
 
 `SKILL.md` is a router, not the repository of the skill's knowledge. Depth belongs in `references/`, examples, templates, scripts, battery modules, or sub-skills that the entrypoint points at — loaded only when the task needs them (progressive disclosure). A long entrypoint taxes every agent that opens the skill, including those needing one paragraph of it.
 
-The exemption: a **solo-file skill** — one whose directory contains exactly one file, its `SKILL.md`. With nothing to delegate to, the entrypoint is the whole skill, and its length is legitimate: the router would have nowhere to route. Live examples: [`tldr`](../Groups/Talk/tldr/SKILL.md), [`idk`](../Groups/Talk/idk/SKILL.md), [`learning-test`](../learning-test/SKILL.md). The exemption disappears the moment a second file exists: add a `references/` page and the entrypoint must shrink below the limit and link to it instead.
+The exemption: a **solo-file skill** — one whose directory contains exactly one file, its `SKILL.md`. With nothing to delegate to, the entrypoint is the whole skill, and its length is legitimate: the router would have nowhere to route. Live examples: [`tldr`](../Groups/Communication/tldr/SKILL.md), [`idk`](../Groups/Communication/idk/SKILL.md), [`learning-test`](../Groups/Code/learning-test/SKILL.md). The exemption disappears the moment a second file exists: add a `references/` page and the entrypoint must shrink below the limit and link to it instead.
 
 The limit is **200 lines** (a line is a line; no frontmatter discount): at or above it a non-solo skill gets a warning, below it passes.
 

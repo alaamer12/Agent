@@ -603,6 +603,62 @@ class SkillLengthTests(ManagerFixture):
         self.assertIn("Solo SKILL.md skills", table.stdout)
 
 
+class FolderNameLintTests(ManagerFixture):
+    def lint(self) -> subprocess.CompletedProcess:
+        return self.cli("lint", "--strict", "--no-version")
+
+    def test_clean_names_pass(self):
+        self.skill("snapshot")
+        self.skill("Groups/Agent/tool")
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertNotIn("folder", result.stdout)
+
+    def test_skill_folder_with_digits_fails(self):
+        self.skill("skill2")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("skill folder", result.stdout)
+
+    def test_skill_folder_special_characters_fail(self):
+        for folder in ("my_skill", "MySkill", "skill.name", "two words"):
+            with self.subTest(folder=folder):
+                skill = self.skill(folder)
+                result = self.lint()
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn("skill folder", result.stdout)
+                (skill / "SKILL.md").unlink()
+
+    def test_group_folder_must_be_capitalized(self):
+        self.skill("Groups/agent/tool")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("group folder", result.stdout)
+
+    def test_group_folder_all_caps_fails(self):
+        self.skill("Groups/AGENT/tool")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("group folder", result.stdout)
+
+    def test_meta_child_folder_is_checked(self):
+        self.skill("outer")
+        self.skill("outer/child2")
+        result = self.lint()
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("skill folder", result.stdout)
+
+    def test_folder_name_can_be_accepted(self):
+        skill = self.skill("skill2")
+        self.write(skill / "SKILL.md",
+                   (skill / "SKILL.md").read_text(encoding="utf-8").replace(
+                       "state: stable\n",
+                       "state: stable\nlint-accept:\n"
+                       '  folder-name: "Imported name; renaming breaks upstream sync."\n'))
+        result = self.lint()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
 class LintAcceptTests(ManagerFixture):
     def hybrid(self, accept_yaml: str = "", *, specialized: bool = True) -> Path:
         root = self.skill("hybrid")

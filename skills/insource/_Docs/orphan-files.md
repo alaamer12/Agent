@@ -85,7 +85,7 @@ not judged.
 ## Fixing a finding
 
 1. Reference the file from the owning document (preferably a Markdown link, so
-   the path is clickable): ``Read [`guide.md`](references/guide.md).``
+   the path is clickable): ``Read [`guide.md`](quick-index.md).``
 2. Or move a genuinely shared file to the parent and reference it there.
 3. Or delete it if nothing needs it.
 4. If the file is intentionally unreferenced, record why:

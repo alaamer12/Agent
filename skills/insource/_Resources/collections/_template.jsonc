@@ -1,0 +1,44 @@
+// ==========================================================================
+// Skill collection template - copy this file, rename it, fill it in.
+//
+// Location:  _Resources/collections/<name>.jsonc
+//   (<name> must match the "name" field: lowercase [a-z0-9._-], max 64 chars)
+//
+// Format:    JSONC - // and /* */ comments and trailing commas are allowed.
+//           Plain .json files in this folder work too, but new saves from
+//           `collection create` are always written as .jsonc.
+//
+// Files whose name starts with '_' or '.' are ignored by `collection list`,
+// which is why this template can live in the same folder.
+// ==========================================================================
+
+{
+  // Required. Unique collection id; also the file name. Shown in
+  // `collection list` and used as `collection install <name>`.
+  "name": "my-collection",
+
+  // Optional. One-line summary shown in `collection list` and `collection show`.
+  "description": "Skills for a typical TypeScript/React project setup",
+
+  // Required. Registry skill names, one per line. Names resolve at INSTALL
+  // time (not save time), so moving a skill inside the registry does not
+  // break the collection - `collection show` reports missing ones.
+  //
+  // Find names with:  python manager.py skill --list
+  // Or pick them interactively:  python manager.py collection create
+  "skills": [
+    "typing",
+    "test",
+    "refactor",
+    // "styling",
+    // "ui-taste"
+  ],
+
+  // Optional extra keys are preserved verbatim across rewrites - annotate
+  // freely (they are ignored by the manager itself):
+  "ecosystem": "typescript",
+  "notes": "Add project-specific skills here as the stack grows."
+
+  // "created" and "updated" are ISO timestamps managed by the tool - do not
+  // edit them by hand.
+}

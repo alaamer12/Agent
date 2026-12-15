@@ -1,6 +1,10 @@
 ---
 name: full-access-mode
-description: Grants the agent full autonomous execution authority to accomplish a goal end-to-end without stopping for routine permission prompts. Use when the user invokes /full-access-mode, enables full access or autonomous mode, or tells the agent to do whatever it takes to unblock a task such as downloading external binaries, installing tools, creating test credentials for end-to-end testing, spinning up services, or resolving environment blockers independently. Do not use for read-only reviews, brainstorming, or requests asking for a plan before taking action.
+version: 1.0.0
+state: stable
+specialized: none
+argument-hint: "[task or goal to execute autonomously]"
+description: Grants the agent full autonomous execution authority to accomplish a goal end-to-end without stopping for routine permission prompts. Use when the user invokes /full-access-mode, enables full access or autonomous mode, or tells the agent to do whatever it takes to unblock a task such as downloading external binaries, installing tools, creating test credentials for end-to-end testing, spinning up services, or resolving environment blockers independently. Do not use for read-only reviews, brainstorming, or requests asking for a plan before taking action. When high-authority actions are taken (system-wide or global changes such as switching the system GDK/SDK/toolchain version, OS packages or config, external binaries, credentials on external services), records each one in a Full Access Mode.md ledger; writes nothing when only routine project-local work happened.
 ---
 # Full-Access-Mode
 
@@ -33,7 +37,20 @@ You are authorized to:
 
 4. **Prefer isolated artifacts for experiments.** Put downloaded binaries, scratch scripts, and temporary test credentials in clearly named or scoped paths (such as temp directories or `test-`-prefixed resources) so autonomous work stays clean and reproducible.
 
-5. **Report the final state concisely.** Once the goal is verified, present the result along with a brief ledger of what you installed, downloaded, created (including any test credentials or running services), and cleaned up.
+5. **Report the final state concisely.** Once the goal is verified, present the result along with a brief ledger of what you installed, downloaded, created (including any test credentials or running services), and cleaned up. If any high-authority action was taken (see below), also write or update `Full Access Mode.md` in the project root and point to it in the summary.
+
+## High-authority ledger — `Full Access Mode.md`
+
+Full authority does not mean invisible authority. Any action that changes state **outside the project's own scope** is high-authority and must be recorded:
+
+- Switching system-wide or global versions/config: the machine's GDK/SDK/toolchain version (e.g. moving the system from GDK 1 to GDK 22 so a task passes), OS packages, system PATH or environment variables, global tool configs.
+- Downloading or executing binaries, installers, or scripts from outside the project's normal dependency flow.
+- Provisioning credentials, accounts, tokens, or resources on external services or production systems.
+- Anything persistent, hard to reverse, or touching machines/environments other than the task's target.
+
+Routine project-local work — editing project files, running project tests, installing the project's own declared dependencies — is **not** high-authority and needs no ledger.
+
+**Write `Full Access Mode.md` at the project root only if at least one high-authority action actually happened.** For each one record: what was changed (exact versions/paths/commands where relevant), why it was needed for the goal, what state it replaced, and how to revert it. If a later full-access run takes more high-authority actions, append to the existing file rather than overwriting. If nothing high-authority happened, do not create the file — an empty or boilerplate ledger is noise, not accountability.
 
 ## Gotchas
 

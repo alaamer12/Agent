@@ -40,7 +40,7 @@ meta-skill/
 
 Inventory and lint include each actual child entrypoint, with its nearest owning skill recorded as its parent. The child keeps its own catalog row, its own `version`, and its own install record — and can be invoked without the parent if the host exposes it.
 
-Example: [`styling`](../styling/SKILL.md) hosts the independent children [`scss`](../styling/specialized/scss/SKILL.md) and [`tailwind`](../styling/specialized/tailwind/SKILL.md) — each separately invocable and separately installed, while `styling`'s own `build`/`retrofit` methods stay internal. That hybrid is why `styling` carries a `lint-accept: mixed-composition` entry — see [specialization.md](specialization.md) and [lint-accept.md](lint-accept.md).
+Example: [`styling`](../Groups/Design/styling/SKILL.md) hosts the independent children [`scss`](../Groups/Design/styling/specialized/scss/SKILL.md) and [`tailwind`](../Groups/Design/styling/specialized/tailwind/SKILL.md) — each separately invocable and separately installed, while `styling`'s own `build`/`retrofit` methods stay internal. That hybrid is why `styling` carries a `lint-accept: mixed-composition` entry — see [specialization.md](specialization.md) and [lint-accept.md](lint-accept.md).
 
 **Use Meta-Skill only when the children are genuinely wanted apart.** The workshop's measured history runs the other way: meta trees were consolidated because every child frontmatter, version row, catalog row, and install junction cost tokens and bookkeeping without buying independence — `dbug`'s seven sub-skills became one normal skill, `type-up`+`tier-up` became the `typing` battery, the three page-map skills became `pages`, `styleup` folded into `styling`, four design skills became `design`, and `animation`'s three sub-skills became its internal methods on 2026-11-16.
 
@@ -68,7 +68,7 @@ Every module must be a real routing target, and lint enforces both halves:
 
 Both findings are waivable with `lint-accept` when a folder is intentionally a reference bundle rather than a method; see [lint-accept.md](lint-accept.md).
 
-Examples: [`animation`](../animation/SKILL.md) routes `life`, `ascii`, and `svg` methods behind the single `/animation` address; [`design`](../design/SKILL.md) contains `design-md`, `playfile`, `prototype`, and `calibrate`; [`pages`](../Groups/Design/pages/SKILL.md) contains `main`, `secondary`, and `complementary`; [`typing`](../typing/SKILL.md) contains `harden` and `tiers`.
+Examples: [`animation`](../Groups/Design/animation/SKILL.md) routes `life`, `ascii`, and `svg` methods behind the single `/animation` address; [`design`](../Groups/Design/design/SKILL.md) contains `design-md`, `playfile`, `prototype`, and `calibrate`; [`pages`](../Groups/Design/pages/SKILL.md) contains `main`, `secondary`, and `complementary`; [`typing`](../Groups/Design/typing/SKILL.md) contains `harden` and `tiers`.
 
 **Choose Battery when** the methods always travel together, the domain wants one invocation address, and the tree still benefits from per-method folders for progressive disclosure.
 
@@ -85,7 +85,7 @@ skill/
   assets/
 ```
 
-Example: [`techstack`](../techstack/SKILL.md) uses references, examples, and templates without making those directories independent skills or internal modes.
+Example: [`techstack`](../Groups/Research/techstack/SKILL.md) uses references, examples, and templates without making those directories independent skills or internal modes.
 
 ### Converting between types
 
@@ -104,7 +104,7 @@ The moves are mechanical and the manager verifies them; animation's meta→batte
 ### Groups, support folders, and mixed structures
 
 - **Groups are organization, not a fourth skill type.** `Groups/Design/` has no entrypoint of its own. Moving a skill into a group does not change its type or make it a sub-skill.
-- **Support names are contextual.** `references/method.md` is not automatically a battery mode. Conversely, [`assets`](../assets/SKILL.md) is a real Battery-Skill even though `assets` is a support-folder name, because that directory has its own entrypoint.
+- **Support names are contextual.** `references/method.md` is not automatically a battery mode. Conversely, [`assets`](../Groups/Design/assets/SKILL.md) is a real Battery-Skill even though `assets` is a support-folder name, because that directory has its own entrypoint.
 - **Structure is evidence, not semantic proof.** The manager infers composition from actual entrypoints and Markdown-backed module directories outside conventional support folders. An unusually named reference collection can resemble a module; inspect the reported child/module paths rather than treating a label as proof that the content is independently usable.
 - **Mixed composition needs an explicit correction.** A parent with both independent sub-skills and internal module branches does not cleanly satisfy either composite form. The manager preserves the real sub-skill entrypoints, reports the parent as Meta-Skill, and emits a composition warning. It does not add or delete `SKILL.md` files automatically.
 - **Links are installation details, not types.** A symlink, junction, or hard copy can contain any of the three types. A broken link or a database record alone does not prove a live skill exists.
