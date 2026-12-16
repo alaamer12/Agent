@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mobile &amp; Tablet App Starter Template</title>
+
+  <!-- Lucide Icons (UMD) -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <!-- Panzoom v4.5.1 (Canvas Pan & Zoom) -->
+  <script src="https://cdn.jsdelivr.net/npm/@panzoom/panzoom@4.5.1/dist/panzoom.min.js"></script>
+
+  <!-- === SIMULATOR SHELL STYLES (DO NOT EDIT) === -->
+  <style id="sim-shell-styles">
+    :root {
+      --sim-bg: #eef1f6;
+      --sim-bg-dot: rgba(15, 23, 42, 0.11);
+      --sim-toolbar-bg: rgba(255, 255, 255, 0.92);
+      --sim-toolbar-border: rgba(15, 23, 42, 0.1);
+      --sim-toolbar-shadow: 0 6px 24px -6px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(15, 23, 42, 0.06);
+      --sim-text: #0f172a;
+      --sim-text-muted: #64748b;
+      --sim-surface-hover: rgba(15, 23, 42, 0.06);
+      --sim-surface-active: #0f172a;
+      --sim-surface-active-text: #ffffff;
+      --sim-accent: #2563eb;
+      --sim-accent-soft: rgba(37, 99, 235, 0.12);
+      --sim-divider: rgba(15, 23, 42, 0.1);
+      --sim-popover-bg: rgba(255, 255, 255, 0.98);
+      --sim-chassis: #18181b;
+      --sim-chassis-rim: #3f3f46;
+      --sim-chassis-btn: #27272a;
+      --sim-shadow-device: 0 36px 80px -20px rgba(15, 23, 42, 0.36), 0 10px 24px -10px rgba(15, 23, 42, 0.2);
+      --sim-hud-bg: rgba(255, 255, 255, 0.88);
+      --sim-pill-bg: #0f172a;
+      --sim-pill-text: #ffffff;
+      --sim-pill-border: rgba(255, 255, 255, 0.16);
+      --sim-font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    html[data-sim-theme="dark"] {
+      --sim-bg: #0b0f19;
+      --sim-bg-dot: rgba(255, 255, 255, 0.08);
+      --sim-toolbar-bg: rgba(17, 24, 39, 0.92);
+      --sim-toolbar-border: rgba(255, 255, 255, 0.1);
+      --sim-toolbar-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.55);
+      --sim-text: #f8fafc;
+      --sim-text-muted: #94a3b8;
+      --sim-surface-hover: rgba(255, 255, 255, 0.08);
+      --sim-surface-active: #f8fafc;
+      --sim-surface-active-text: #0f172a;
+      --sim-accent: #60a5fa;
+      --sim-accent-soft: rgba(96, 165, 250, 0.18);
+      --sim-divider: rgba(255, 255, 255, 0.1);
+      --sim-popover-bg: rgba(17, 24, 39, 0.98);
+      --sim-chassis: #111114;
+      --sim-chassis-rim: #33333a;
+      --sim-chassis-btn: #27272e;
+      --sim-shadow-device: 0 40px 90px -20px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      --sim-hud-bg: rgba(17, 24, 39, 0.88);
+      --sim-pill-bg: #f8fafc;
+      --sim-pill-text: #0f172a;
+      --sim-pill-border: rgba(15, 23, 42, 0.18);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    body.sim-body {
+      background-color: var(--sim-bg);
+      color: var(--sim-text);
+      overflow: hidden;
+      transition: background-color 0.22s ease;
+    }
+
+    /* ==================== STRICT VERTICAL FLEX SHELL ==================== */
+    .sim-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ==================== TOP STUDIO TOOLBAR (ZERO OVERLAP) ==================== */
+    .sim-toolbar {
+      flex: 0 0 auto;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--sim-toolbar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--sim-toolbar-border);
+      box-shadow: var(--sim-toolbar-shadow);
+      font-family: var(--sim-font);
+      color: var(--sim-text);
+      font-size: 12.5px;
+      user-select: none;
+    }
+
+    .sim-toolbar.sim-hidden {
+      display: none;
+    }
+
+    .sim-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sim-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--sim-divider);
+      flex-shrink: 0;
+      margin: 0 2px;
+    }
+
+    /* Generic Toolbar Button */
+    .sim-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--sim-text);
+      font-family: var(--sim-font);
+      font-size: 12.5px;
+      font-weight: 500;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .sim-btn:hover:not(:disabled) {
+      background: var(--sim-surface-hover);
+    }
+
+    .sim-btn:disabled {
+      opacity: 0.36;
+      cursor: not-allowed;
+    }
+
+    .sim-btn-icon {
+      width: 32px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .sim-btn.sim-btn-active {
+      background: var(--sim-accent-soft);
+      color: var(--sim-accent);
+      border-color: rgba(37, 99, 235, 0.28);
+      font-weight: 600;
+    }
+
+    .sim-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    /* Segmented Control */
+    .sim-segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--sim-surface-hover);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .sim-seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--sim-text-muted);
+      font-family: var(--sim-font);
+      font-size: 12px;
+      font-weight: 500;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .sim-seg-btn svg {
+      width: 13.5px;
+      height: 13.5px;
+    }
+
+    .sim-seg-btn:hover:not(.sim-active) {
+      color: var(--sim-text);
+    }
+
+    .sim-seg-btn.sim-active {
+      background: var(--sim-surface-active);
+      color: var(--sim-surface-active-text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Custom Dropdowns (Device & Zoom) */
+    .sim-dropdown-wrap {
+      position: relative;
+    }
+
+    .sim-dropdown-trigger {
+      background: var(--sim-surface-hover);
+      padding: 0 10px;
+    }
+
+    .sim-dim-badge {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--sim-text-muted);
+      font-variant-numeric: tabular-nums;
+      background: var(--sim-surface-hover);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .sim-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 272px;
+      max-height: 70vh;
+      overflow-y: auto;
+      background: var(--sim-popover-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--sim-toolbar-border);
+      border-radius: 14px;
+      box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.25);
+      padding: 6px;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      z-index: 200;
+    }
+
+    .sim-dropdown-menu.sim-zoom-menu {
+      min-width: 152px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px) scale(0.98);
+    }
+
+    .sim-dropdown-menu.sim-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .sim-dropdown-menu.sim-zoom-menu.sim-open {
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .sim-dropdown-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sim-text-muted);
+      padding: 8px 10px 4px;
+    }
+
+    .sim-dropdown-item {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--sim-text);
+      font-family: var(--sim-font);
+      font-size: 12.5px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.12s ease;
+    }
+
+    .sim-dropdown-item:hover {
+      background: var(--sim-surface-hover);
+    }
+
+    .sim-dropdown-item.sim-selected {
+      background: var(--sim-accent-soft);
+      color: var(--sim-accent);
+      font-weight: 600;
+    }
+
+    .sim-dropdown-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .sim-dropdown-item-left svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .sim-dropdown-item-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sim-dropdown-item-dim {
+      font-size: 11px;
+      color: var(--sim-text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sim-dropdown-item.sim-selected .sim-dropdown-item-dim {
+      color: var(--sim-accent);
+    }
+
+    .sim-check-icon {
+      width: 14px;
+      height: 14px;
+      opacity: 0;
+    }
+
+    .sim-dropdown-item.sim-selected .sim-check-icon {
+      opacity: 1;
+    }
+
+    .sim-zoom-readout {
+      min-width: 48px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* ==================== STUDIO STAGE (INFINITE PAN & ZOOM CANVAS) ==================== */
+    .sim-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--sim-bg);
+      background-image: radial-gradient(var(--sim-bg-dot) 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+
+    .sim-stage.sim-is-panning,
+    .sim-stage.sim-is-panning * {
+      cursor: grabbing !important;
+    }
+
+    /* Panzoom Target Layer — ONLY Panzoom controls its transform */
+    .sim-canvas-layer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    /* Isolated Rotator Layer — Handles 90deg physical rotation independently */
+    .sim-device-rotator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+      will-change: transform;
+    }
+
+    .sim-device-rotator.sim-no-transition {
+      transition: none !important;
+    }
+
+    /* Hardware Device Frame */
+    .sim-device {
+      position: relative;
+      background: var(--sim-chassis);
+      padding: 13px;
+      border-radius: 52px;
+      box-shadow:
+        var(--sim-shadow-device),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+        0 0 0 2.5px var(--sim-chassis-rim);
+    }
+
+    .sim-device[data-sim-style="classic"] {
+      padding: 58px 16px 62px;
+      border-radius: 42px;
+    }
+    .sim-device[data-sim-style="classic"].sim-landscape {
+      padding: 16px 62px 16px 58px;
+    }
+
+    .sim-device[data-sim-style="punch-hole"] {
+      padding: 11px;
+      border-radius: 40px;
+    }
+
+    .sim-device[data-sim-style="tablet"] {
+      padding: 18px;
+      border-radius: 34px;
+    }
+
+    /* Hardware Side Buttons (Aligned for true -90deg CCW rotation) */
+    .sim-hw-btn {
+      position: absolute;
+      background: var(--sim-chassis-btn);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+    .sim-hw-vol-up { left: -4px; top: 130px; width: 3.5px; height: 42px; border-radius: 3px 0 0 3px; }
+    .sim-hw-vol-dn { left: -4px; top: 184px; width: 3.5px; height: 42px; border-radius: 3px 0 0 3px; }
+    .sim-hw-power  { right: -4px; top: 160px; width: 3.5px; height: 64px; border-radius: 0 3px 3px 0; }
+
+    /* After -90deg CCW: left side -> bottom side, right side -> top side */
+    .sim-device.sim-landscape .sim-hw-vol-up { left: 130px; top: auto; bottom: -4px; width: 42px; height: 3.5px; border-radius: 0 0 3px 3px; }
+    .sim-device.sim-landscape .sim-hw-vol-dn { left: 184px; top: auto; bottom: -4px; width: 42px; height: 3.5px; border-radius: 0 0 3px 3px; }
+    .sim-device.sim-landscape .sim-hw-power  { left: 160px; right: auto; top: -4px; bottom: auto; width: 64px; height: 3.5px; border-radius: 3px 3px 0 0; }
+
+    /* Classic Home Button & Speaker */
+    .sim-classic-speaker,
+    .sim-classic-home {
+      display: none;
+      position: absolute;
+      pointer-events: none;
+    }
+    .sim-device[data-sim-style="classic"] .sim-classic-speaker {
+      display: block;
+      top: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 5px;
+      border-radius: 99px;
+      background: #2e2e34;
+    }
+    .sim-device[data-sim-style="classic"] .sim-classic-home {
+      display: block;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #383840;
+      background: #141417;
+    }
+    .sim-device[data-sim-style="classic"].sim-landscape .sim-classic-speaker {
+      top: 50%;
+      left: 26px;
+      transform: translateY(-50%);
+      width: 5px;
+      height: 56px;
+    }
+    .sim-device[data-sim-style="classic"].sim-landscape .sim-classic-home {
+      bottom: auto;
+      top: 50%;
+      left: auto;
+      right: 12px;
+      transform: translateY(-50%);
+    }
+
+    /* Inner Screen Viewport */
+    .sim-screen {
+      position: relative;
+      background: #ffffff;
+      border-radius: 40px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.14s ease;
+    }
+
+    .sim-screen.sim-dimmed {
+      opacity: 0.25;
+    }
+
+    .sim-device[data-sim-style="classic"] .sim-screen { border-radius: 4px; }
+    .sim-device[data-sim-style="punch-hole"] .sim-screen { border-radius: 30px; }
+    .sim-device[data-sim-style="tablet"] .sim-screen { border-radius: 18px; }
+
+    /* Hand-Mode Screen Overlay (captures drags over screen when Hand Mode or Space is active) */
+    .sim-hand-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      cursor: grab;
+      background: transparent;
+    }
+
+    .sim-hand-active .sim-hand-overlay {
+      display: block;
+    }
+
+    /* Camera Cutouts */
+    .sim-cutout {
+      position: absolute;
+      z-index: 40;
+      pointer-events: none;
+      display: none;
+    }
+
+    .sim-device[data-sim-style="dynamic-island"] .sim-cutout {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 9px;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 108px;
+      height: 30px;
+      border-radius: 999px;
+      background: #0d0d0f;
+    }
+    .sim-device[data-sim-style="dynamic-island"] .sim-cutout::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #1d2433;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .sim-device[data-sim-style="dynamic-island"].sim-landscape .sim-cutout {
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 108px;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 9px 0;
+    }
+
+    .sim-device[data-sim-style="punch-hole"] .sim-cutout {
+      display: block;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #121216;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08) inset;
+    }
+    .sim-device[data-sim-style="punch-hole"].sim-landscape .sim-cutout {
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+    }
+
+    .sim-device[data-sim-style="tablet"] .sim-cutout {
+      display: block;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #262936;
+    }
+    .sim-device[data-sim-style="tablet"].sim-landscape .sim-cutout {
+      top: 50%;
+      left: -12px;
+      transform: translateY(-50%);
+    }
+
+    /* Realistic Status Bar — Strictly LTR across top edge in BOTH Portrait & Landscape */
+    .sim-statusbar {
+      direction: ltr;
+      height: 48px;
+      padding: 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--sim-font);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0f172a;
+      background: transparent;
+      flex-shrink: 0;
+      z-index: 30;
+      user-select: none;
+    }
+
+    .sim-device[data-sim-style="punch-hole"] .sim-statusbar {
+      height: 40px;
+      padding: 0 22px;
+    }
+
+    .sim-device[data-sim-style="classic"] .sim-statusbar,
+    .sim-device[data-sim-style="tablet"] .sim-statusbar {
+      height: 28px;
+      padding: 0 18px;
+      font-size: 11.5px;
+    }
+
+    .sim-device.sim-landscape .sim-statusbar {
+      height: 28px;
+      padding: 0 26px;
+      font-size: 11.5px;
+    }
+
+    .sim-statusbar.sim-hidden {
+      display: none !important;
+    }
+
+    .sim-status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Home Indicator */
+    .sim-home-indicator {
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 128px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.24);
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .sim-device[data-sim-style="classic"] .sim-home-indicator {
+      display: none;
+    }
+
+    /* ==================== CANVAS MINI-HUD (BOTTOM-LEFT) ==================== */
+    .sim-canvas-hud {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px 5px 10px;
+      background: var(--sim-hud-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--sim-toolbar-border);
+      border-radius: 999px;
+      box-shadow: var(--sim-toolbar-shadow);
+      font-family: var(--sim-font);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sim-text);
+      user-select: none;
+      cursor: default;
+    }
+
+    .sim-hud-sep {
+      width: 1px;
+      height: 12px;
+      background: var(--sim-divider);
+    }
+
+    .sim-hud-mode {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--sim-text-muted);
+      font-weight: 500;
+    }
+
+    .sim-hud-mode.sim-hud-pan {
+      color: var(--sim-accent);
+      font-weight: 600;
+    }
+
+    .sim-hud-mode svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .sim-hud-reset {
+      appearance: none;
+      border: none;
+      background: var(--sim-surface-hover);
+      color: var(--sim-text);
+      font-family: var(--sim-font);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .sim-hud-reset:hover {
+      background: var(--sim-accent-soft);
+      color: var(--sim-accent);
+    }
+
+    /* ==================== ALWAYS-VISIBLE FLOATING ESCAPE PILL ==================== */
+    .sim-floating-pill {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 99999;
+      pointer-events: auto;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      background: var(--sim-pill-bg);
+      color: var(--sim-pill-text);
+      border: 1px solid var(--sim-pill-border);
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      font-family: var(--sim-font);
+      user-select: none;
+    }
+
+    .sim-floating-pill.sim-visible {
+      display: inline-flex;
+    }
+
+    .sim-pill-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--sim-pill-text);
+      font-family: var(--sim-font);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .sim-pill-btn:hover {
+      background: rgba(128, 128, 128, 0.22);
+    }
+
+    .sim-pill-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .sim-pill-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(128, 128, 128, 0.35);
+    }
+
+    /* ==================== FRAMELESS MODE OVERRIDES ==================== */
+    body.sim-frameless .sim-stage {
+      background: #ffffff;
+      background-image: none;
+      cursor: default;
+      touch-action: auto;
+      user-select: auto;
+      display: block;
+    }
+
+    body.sim-frameless .sim-canvas-layer {
+      transform: none !important;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    body.sim-frameless .sim-device-rotator {
+      transform: none !important;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    body.sim-frameless .sim-device {
+      padding: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      width: 100%;
+      height: 100%;
+    }
+
+    body.sim-frameless .sim-hw-btn,
+    body.sim-frameless .sim-classic-speaker,
+    body.sim-frameless .sim-classic-home,
+    body.sim-frameless .sim-cutout,
+    body.sim-frameless .sim-statusbar,
+    body.sim-frameless .sim-home-indicator,
+    body.sim-frameless .sim-hand-overlay,
+    body.sim-frameless .sim-canvas-hud {
+      display: none !important;
+    }
+
+    body.sim-frameless .sim-screen {
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 0 !important;
+    }
+
+    /* ==================== APP ROOT CONTAINER ==================== */
+    #app-root {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+      cursor: auto;
+      user-select: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Minimal Neutral Starter Placeholder (Remove when adding your own app) */
+    .sim-placeholder-wrap {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+      font-family: var(--sim-font);
+      background: #fafafa;
+    }
+
+    .sim-placeholder-card {
+      width: 100%;
+      max-width: 320px;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 20px;
+      background: #ffffff;
+      padding: 26px 20px;
+      text-align: center;
+      color: #0f172a;
+    }
+
+    .sim-placeholder-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sim-placeholder-title {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .sim-placeholder-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #2563eb;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sim-placeholder-note {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #64748b;
+    }
+
+    .sim-placeholder-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+  </style>
+
+  <!-- === YOUR APP STYLES === -->
+  <style id="app-styles">
+    /* Add your project's CSS here. Everything inside #app-root is yours. */
+  </style>
+</head>
+<body class="sim-body">
+  <div class="sim-shell" id="sim-shell">
+
+    <!-- ==================== TOP STUDIO TOOLBAR ==================== -->
+    <header class="sim-toolbar" id="sim-toolbar" role="toolbar" aria-label="Device Preview Controls">
+      <!-- 1. Device Dropdown -->
+      <div class="sim-dropdown-wrap" id="sim-device-dropdown">
+        <button type="button" class="sim-btn sim-dropdown-trigger" id="sim-device-trigger" aria-haspopup="listbox" aria-expanded="false">
+          <span id="sim-trigger-icon"><i data-lucide="smartphone"></i></span>
+          <span id="sim-trigger-name">iPhone 16 Pro</span>
+          <span class="sim-dim-badge" id="sim-trigger-dim">393×852</span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="sim-dropdown-menu" id="sim-device-menu" role="listbox" aria-label="Select Device"></div>
+      </div>
+
+      <div class="sim-divider"></div>
+
+      <!-- 2. Framed / Frameless -->
+      <div class="sim-segmented" role="group" aria-label="Display Mode">
+        <button type="button" class="sim-seg-btn sim-active" id="sim-btn-framed" title="Framed Mode (F)">
+          <i data-lucide="frame"></i>
+          <span>Framed</span>
+        </button>
+        <button type="button" class="sim-seg-btn" id="sim-btn-frameless" title="Frameless Mode (F)">
+          <i data-lucide="maximize-2"></i>
+          <span>Frameless</span>
+        </button>
+      </div>
+
+      <div class="sim-divider"></div>
+
+      <!-- 3. Orientation & Status Bar -->
+      <div class="sim-group">
+        <button type="button" class="sim-btn sim-btn-icon" id="sim-btn-rotate" title="Rotate Orientation (R)" aria-label="Rotate Orientation">
+          <i data-lucide="rotate-ccw"></i>
+        </button>
+        <button type="button" class="sim-btn sim-btn-icon" id="sim-btn-statusbar" title="Toggle Status Bar (S)" aria-label="Toggle Status Bar">
+          <span id="sim-statusbar-icon"><i data-lucide="panel-top"></i></span>
+        </button>
+      </div>
+
+      <div class="sim-divider"></div>
+
+      <!-- 4. Hand Tool & Zoom Controls -->
+      <div class="sim-group">
+        <button type="button" class="sim-btn sim-btn-icon" id="sim-btn-hand" title="Hand / Pan Tool (Hold Space)" aria-label="Toggle Hand Mode">
+          <i data-lucide="hand"></i>
+        </button>
+        <button type="button" class="sim-btn sim-btn-icon" id="sim-btn-zoom-out" title="Zoom Out (-)" aria-label="Zoom Out">
+          <i data-lucide="minus"></i>
+        </button>
+
+        <div class="sim-dropdown-wrap" id="sim-zoom-dropdown">
+          <button type="button" class="sim-btn sim-dropdown-trigger" id="sim-zoom-trigger" aria-haspopup="listbox" aria-expanded="false" title="Zoom Level">
+            <span class="sim-zoom-readout" id="sim-zoom-label">100%</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="sim-dropdown-menu sim-zoom-menu" id="sim-zoom-menu" role="listbox" aria-label="Select Zoom Level"></div>
+        </div>
+
+        <button type="button" class="sim-btn sim-btn-icon" id="sim-btn-zoom-in" title="Zoom In (+)" aria-label="Zoom In">
+          <i data-lucide="plus"></i>
+        </button>
+        <button type="button" class="sim-btn sim-btn-icon" id="sim-btn-fit" title="Fit &amp; Center (0)" aria-label="Fit and Reset View">
+          <i data-lucide="scan"></i>
+        </button>
+      </div>
+
+      <div class="sim-divider"></div>
+
+      <!-- 5. Studio Theme & Hide Toolbar -->
+      <div class="sim-group">
+        <button type="button" class="sim-btn sim-btn-icon" id="sim-btn-theme" title="Toggle Studio Theme" aria-label="Toggle Studio Theme">
+          <span id="sim-theme-icon"><i data-lucide="moon"></i></span>
+        </button>
+        <button type="button" class="sim-btn sim-btn-icon" id="sim-btn-hide" title="Hide Toolbar (H)" aria-label="Hide Toolbar">
+          <i data-lucide="eye-off"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== INFINITE PAN & ZOOM STAGE ==================== -->
+    <main class="sim-stage" id="sim-stage">
+      <!-- Panzoom Controlled Layer -->
+      <div class="sim-canvas-layer" id="sim-canvas-layer">
+        <!-- Isolated 90deg Rotation Layer -->
+        <div class="sim-device-rotator" id="sim-device-rotator">
+          <div class="sim-device" id="sim-device" data-sim-style="dynamic-island">
+            <!-- Hardware Side Buttons -->
+            <div class="sim-hw-btn sim-hw-vol-up"></div>
+            <div class="sim-hw-btn sim-hw-vol-dn"></div>
+            <div class="sim-hw-btn sim-hw-power"></div>
+
+            <!-- Classic Device Hardware Elements (iPhone SE) -->
+            <div class="sim-classic-speaker"></div>
+            <div class="sim-classic-home"></div>
+
+            <!-- Device Screen -->
+            <div class="sim-screen" id="sim-screen">
+              <!-- Hand-Mode Pan Overlay -->
+              <div class="sim-hand-overlay" id="sim-hand-overlay"></div>
+
+              <!-- Camera Cutout -->
+              <div class="sim-cutout"></div>
+
+              <!-- Realistic Status Bar (Strictly LTR across top edge) -->
+              <div class="sim-statusbar" id="sim-statusbar" dir="ltr" aria-hidden="true">
+                <span id="sim-clock">9:41</span>
+                <div class="sim-status-icons">
+                  <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor">
+                    <rect x="0" y="7" width="2.4" height="4" rx="0.8"/>
+                    <rect x="4" y="5" width="2.4" height="6" rx="0.8"/>
+                    <rect x="8" y="2.5" width="2.4" height="8.5" rx="0.8"/>
+                    <rect x="12" y="0" width="2.4" height="11" rx="0.8"/>
+                  </svg>
+                  <svg width="14" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                    <circle cx="12" cy="19.5" r="1.2" fill="currentColor"/>
+                  </svg>
+                  <svg width="22" height="11" viewBox="0 0 24 12" fill="none">
+                    <rect x="1" y="1" width="19" height="10" rx="2.5" stroke="currentColor" stroke-width="1.5"/>
+                    <rect x="3" y="3" width="15" height="6" rx="1" fill="currentColor"/>
+                    <path d="M21.5 4.2v3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- APP ROOT: EVERYTHING INSIDE HERE IS YOUR APPLICATION -->
+              <div id="app-root" class="panzoom-exclude">
+                <!-- === YOUR APP CONTENT GOES HERE === -->
+                <div class="sim-placeholder-wrap">
+                  <div class="sim-placeholder-card">
+                    <div class="sim-placeholder-icon">
+                      <i data-lucide="monitor-smartphone"></i>
+                    </div>
+                    <h1 class="sim-placeholder-title">App Canvas Ready</h1>
+                    <div class="sim-placeholder-badge" id="sim-live-specs">393 × 852 · Portrait · Framed</div>
+                    <p class="sim-placeholder-note">
+                      Replace <code>#app-styles</code>, <code>#app-root</code>, and <code>#app-scripts</code> with your own project. Drag the backdrop or hold <code>Space</code> to pan, and scroll to zoom.
+                    </p>
+                  </div>
+                </div>
+                <!-- === END YOUR APP CONTENT === -->
+              </div>
+
+              <!-- Home Indicator -->
+              <div class="sim-home-indicator" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Canvas Mini-HUD (Bottom-Left) -->
+      <div class="sim-canvas-hud panzoom-exclude" id="sim-canvas-hud" aria-label="Canvas Status">
+        <span id="sim-hud-zoom" style="font-variant-numeric: tabular-nums;">100%</span>
+        <span class="sim-hud-sep"></span>
+        <span class="sim-hud-mode" id="sim-hud-mode">
+          <i data-lucide="mouse-pointer-2"></i>
+          <span>Interact</span>
+        </span>
+        <span class="sim-hud-sep"></span>
+        <button type="button" class="sim-hud-reset" id="sim-hud-reset" title="Reset View (0)">Reset</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Always-Visible High-Contrast Floating Escape Pill (Bottom-Right) -->
+  <div class="sim-floating-pill panzoom-exclude" id="sim-floating-pill" role="region" aria-label="Preview Escape Controls">
+    <button type="button" class="sim-pill-btn" id="sim-pill-exit-frameless">
+      <i data-lucide="minimize-2"></i>
+      <span>Exit Frameless</span>
+    </button>
+    <span class="sim-pill-divider" id="sim-pill-divider"></span>
+    <button type="button" class="sim-pill-btn" id="sim-pill-show-toolbar">
+      <i data-lucide="sliders-horizontal"></i>
+      <span id="sim-pill-toolbar-label">Show Toolbar</span>
+    </button>
+  </div>
+
+  <!-- === SIMULATOR SHELL SCRIPTS (DO NOT EDIT) === -->
+  <script id="sim-shell-scripts">
+    (function () {
+      const STORAGE_KEY = 'sim_device_studio_v3';
+
+      const DEVICES = [
+        // Phones
+        { id: 'iphone-16-pro',     name: 'iPhone 16 Pro',      category: 'Phones',  width: 393,  height: 852,  style: 'dynamic-island' },
+        { id: 'iphone-16-pro-max', name: 'iPhone 16 Pro Max',  category: 'Phones',  width: 430,  height: 932,  style: 'dynamic-island' },
+        { id: 'iphone-se',         name: 'iPhone SE',          category: 'Phones',  width: 375,  height: 667,  style: 'classic' },
+        { id: 'galaxy-s24',        name: 'Galaxy S24',         category: 'Phones',  width: 360,  height: 780,  style: 'punch-hole' },
+        { id: 'pixel-9',           name: 'Pixel 9',            category: 'Phones',  width: 412,  height: 915,  style: 'punch-hole' },
+        // Tablets
+        { id: 'ipad-mini',         name: 'iPad Mini',          category: 'Tablets', width: 744,  height: 1133, style: 'tablet' },
+        { id: 'ipad-air-11',       name: 'iPad Air 11"',       category: 'Tablets', width: 820,  height: 1180, style: 'tablet' },
+        { id: 'ipad-pro-13',       name: 'iPad Pro 13"',       category: 'Tablets', width: 1032, height: 1376, style: 'tablet' },
+        { id: 'galaxy-tab-s9',     name: 'Galaxy Tab S9',      category: 'Tablets', width: 800,  height: 1280, style: 'tablet' }
+      ];
+
+      const ZOOM_PRESETS = [
+        { value: 'auto', label: 'Auto Fit' },
+        { value: '0.5',  label: '50%' },
+        { value: '0.75', label: '75%' },
+        { value: '1',    label: '100%' },
+        { value: '1.25', label: '125%' },
+        { value: '1.5',  label: '150%' },
+        { value: '2',    label: '200%' }
+      ];
+
+      const DEFAULT_STATE = {
+        deviceId: 'iphone-16-pro',
+        orientation: 'portrait',
+        statusBar: true,
+        frameless: false,
+        studioTheme: 'light',
+        toolbarHidden: false,
+        zoomMode: 'auto'
+      };
+
+      let state = loadState();
+      let isRotating = false;
+      let handMode = false;
+      let spaceHeld = false;
+      let userMovedCanvas = false;
+
+      // DOM References
+      const bodyEl            = document.body;
+      const toolbarEl         = document.getElementById('sim-toolbar');
+      const stageEl           = document.getElementById('sim-stage');
+      const canvasLayerEl     = document.getElementById('sim-canvas-layer');
+      const rotatorEl         = document.getElementById('sim-device-rotator');
+      const deviceEl          = document.getElementById('sim-device');
+      const screenEl          = document.getElementById('sim-screen');
+      const statusbarEl       = document.getElementById('sim-statusbar');
+      const appRootEl         = document.getElementById('app-root');
+      const clockEl           = document.getElementById('sim-clock');
+
+      const deviceDropWrapEl  = document.getElementById('sim-device-dropdown');
+      const deviceTrigEl      = document.getElementById('sim-device-trigger');
+      const deviceMenuEl      = document.getElementById('sim-device-menu');
+      const triggerIconEl     = document.getElementById('sim-trigger-icon');
+      const triggerNameEl     = document.getElementById('sim-trigger-name');
+      const triggerDimEl      = document.getElementById('sim-trigger-dim');
+
+      const zoomDropWrapEl    = document.getElementById('sim-zoom-dropdown');
+      const zoomTrigEl        = document.getElementById('sim-zoom-trigger');
+      const zoomMenuEl        = document.getElementById('sim-zoom-menu');
+      const zoomLabelEl       = document.getElementById('sim-zoom-label');
+
+      const btnFramedEl       = document.getElementById('sim-btn-framed');
+      const btnFramelessEl    = document.getElementById('sim-btn-frameless');
+      const btnRotateEl       = document.getElementById('sim-btn-rotate');
+      const btnStatusbarEl    = document.getElementById('sim-btn-statusbar');
+      const statusbarIconEl   = document.getElementById('sim-statusbar-icon');
+      const btnHandEl         = document.getElementById('sim-btn-hand');
+      const btnZoomOutEl      = document.getElementById('sim-btn-zoom-out');
+      const btnZoomInEl       = document.getElementById('sim-btn-zoom-in');
+      const btnFitEl          = document.getElementById('sim-btn-fit');
+      const btnThemeEl        = document.getElementById('sim-btn-theme');
+      const themeIconEl       = document.getElementById('sim-theme-icon');
+      const btnHideEl         = document.getElementById('sim-btn-hide');
+
+      const hudZoomEl         = document.getElementById('sim-hud-zoom');
+      const hudModeEl         = document.getElementById('sim-hud-mode');
+      const hudResetEl        = document.getElementById('sim-hud-reset');
+
+      const floatingPillEl    = document.getElementById('sim-floating-pill');
+      const pillExitFrameEl   = document.getElementById('sim-pill-exit-frameless');
+      const pillDividerEl     = document.getElementById('sim-pill-divider');
+      const pillShowToolEl    = document.getElementById('sim-pill-show-toolbar');
+      const pillToolLabelEl   = document.getElementById('sim-pill-toolbar-label');
+
+      // ==================== ROCK-SOLID OFFLINE FALLBACK PANZOOM ====================
+      function createFallbackPanzoom(elem, initialOpts) {
+        const opts = Object.assign({
+          canvas: true,
+          excludeClass: 'panzoom-exclude',
+          minScale: 0.25,
+          maxScale: 3.0,
+          step: 0.15,
+          disablePan: false,
+          disableZoom: false
+        }, initialOpts || {});
+
+        let scale = 1;
+        let panX = 0;
+        let panY = 0;
+        let dragging = false;
+        let pointerId = null;
+        let startClientX = 0;
+        let startClientY = 0;
+        let startPanX = 0;
+        let startPanY = 0;
+
+        const targetEl = opts.canvas && elem.parentElement ? elem.parentElement : elem;
+
+        function clampScale(s) {
+          return Math.min(opts.maxScale, Math.max(opts.minScale, s));
+        }
+
+        function emit(name) {
+          elem.dispatchEvent(new CustomEvent(name, { detail: { x: panX, y: panY, scale } }));
+        }
+
+        function applyTransform(animate) {
+          elem.style.transition = animate ? 'transform 220ms cubic-bezier(0.32, 0.72, 0, 1)' : 'none';
+          elem.style.transform = `scale(${scale}) translate(${panX}px, ${panY}px)`;
+        }
+
+        function isExcluded(node) {
+          if (!node || !opts.excludeClass) return false;
+          return !!(node.closest && node.closest('.' + opts.excludeClass));
+        }
+
+        targetEl.addEventListener('pointerdown', (e) => {
+          if (opts.disablePan || e.button !== 0) return;
+          if (isExcluded(e.target)) return;
+          dragging = true;
+          pointerId = e.pointerId;
+          startClientX = e.clientX;
+          startClientY = e.clientY;
+          startPanX = panX;
+          startPanY = panY;
+          try { targetEl.setPointerCapture(pointerId); } catch (_) {}
+        });
+
+        targetEl.addEventListener('pointermove', (e) => {
+          if (!dragging || e.pointerId !== pointerId) return;
+          const dx = (e.clientX - startClientX) / scale;
+          const dy = (e.clientY - startClientY) / scale;
+          panX = startPanX + dx;
+          panY = startPanY + dy;
+          applyTransform(false);
+          emit('panzoompan');
+          emit('panzoomchange');
+        });
+
+        function endDrag(e) {
+          if (!dragging || (pointerId !== null && e.pointerId !== pointerId)) return;
+          dragging = false;
+          try { targetEl.releasePointerCapture(pointerId); } catch (_) {}
+          pointerId = null;
+        }
+
+        targetEl.addEventListener('pointerup', endDrag);
+        targetEl.addEventListener('pointercancel', endDrag);
+
+        return {
+          pan(x, y, panOpts) {
+            const o = panOpts || {};
+            if (o.relative) {
+              panX += x;
+              panY += y;
+            } else {
+              panX = x;
+              panY = y;
+            }
+            applyTransform(!!o.animate);
+            emit('panzoompan');
+            emit('panzoomchange');
+          },
+          zoom(toScale, zoomOpts) {
+            const o = zoomOpts || {};
+            scale = clampScale(toScale);
+            applyTransform(!!o.animate);
+            emit('panzoomzoom');
+            emit('panzoomchange');
+          },
+          zoomWithWheel(e) {
+            if (opts.disableZoom) return;
+            e.preventDefault();
+            const delta = e.deltaY < 0 ? 1 : -1;
+            const nextScale = clampScale(scale * Math.exp(delta * opts.step));
+            if (nextScale === scale) return;
+
+            const rect = targetEl.getBoundingClientRect();
+            const cx = e.clientX - (rect.left + rect.width / 2);
+            const cy = e.clientY - (rect.top + rect.height / 2);
+            const ratio = 1 / nextScale - 1 / scale;
+            panX += cx * ratio;
+            panY += cy * ratio;
+            scale = nextScale;
+
+            applyTransform(false);
+            emit('panzoomzoom');
+            emit('panzoomchange');
+          },
+          getScale() { return scale; },
+          getPan() { return { x: panX, y: panY }; },
+          reset(resetOpts) {
+            const o = resetOpts || {};
+            scale = 1;
+            panX = 0;
+            panY = 0;
+            applyTransform(!!o.animate);
+            emit('panzoomchange');
+          },
+          setOptions(newOpts) {
+            Object.assign(opts, newOpts || {});
+          }
+        };
+      }
+
+      // Initialize Panzoom (CDN library with automatic fallback)
+      const panzoomOptions = {
+        canvas: true,
+        excludeClass: 'panzoom-exclude',
+        minScale: 0.25,
+        maxScale: 3.0,
+        step: 0.15,
+        cursor: 'grab'
+      };
+
+      const pz = (typeof window.Panzoom === 'function')
+        ? window.Panzoom(canvasLayerEl, panzoomOptions)
+        : createFallbackPanzoom(canvasLayerEl, panzoomOptions);
+
+      // ==================== STATE HELPERS ====================
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...DEFAULT_STATE };
+          return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+        } catch (_) {
+          return { ...DEFAULT_STATE };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function getActiveDevice() {
+        return DEVICES.find(d => d.id === state.deviceId) || DEVICES[0];
+      }
+
+      function renderIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // ==================== DROPDOWNS ====================
+      function buildDeviceMenu() {
+        let html = '';
+        ['Phones', 'Tablets'].forEach(cat => {
+          html += `<div class="sim-dropdown-group-label">${cat}</div>`;
+          DEVICES.filter(d => d.category === cat).forEach(d => {
+            const icon = cat === 'Tablets' ? 'tablet' : 'smartphone';
+            const sel = d.id === state.deviceId ? 'sim-selected' : '';
+            html += `
+              <button type="button" class="sim-dropdown-item ${sel}" data-sim-device="${d.id}" role="option" aria-selected="${d.id === state.deviceId}">
+                <span class="sim-dropdown-item-left">
+                  <i data-lucide="${icon}"></i>
+                  <span>${d.name}</span>
+                </span>
+                <span class="sim-dropdown-item-right">
+                  <span class="sim-dropdown-item-dim">${d.width}×${d.height}</span>
+                  <i data-lucide="check" class="sim-check-icon"></i>
+                </span>
+              </button>
+            `;
+          });
+        });
+        deviceMenuEl.innerHTML = html;
+        deviceMenuEl.querySelectorAll('[data-sim-device]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.deviceId = btn.getAttribute('data-sim-device');
+            userMovedCanvas = false;
+            closeAllDropdowns();
+            applyState(true);
+          });
+        });
+      }
+
+      function buildZoomMenu() {
+        zoomMenuEl.innerHTML = ZOOM_PRESETS.map(p => `
+          <button type="button" class="sim-dropdown-item ${state.zoomMode === p.value ? 'sim-selected' : ''}" data-sim-zoom="${p.value}" role="option">
+            <span>${p.label}</span>
+            <i data-lucide="check" class="sim-check-icon"></i>
+          </button>
+        `).join('');
+
+        zoomMenuEl.querySelectorAll('[data-sim-zoom]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-sim-zoom');
+            closeAllDropdowns();
+            if (val === 'auto') {
+              state.zoomMode = 'auto';
+              userMovedCanvas = false;
+              fitToStage(true);
+            } else {
+              state.zoomMode = val;
+              userMovedCanvas = true;
+              pz.zoom(parseFloat(val), { animate: true });
+              pz.pan(0, 0, { animate: true });
+            }
+            updateZoomReadouts();
+            saveState();
+          });
+        });
+      }
+
+      function closeAllDropdowns() {
+        deviceMenuEl.classList.remove('sim-open');
+        deviceTrigEl.setAttribute('aria-expanded', 'false');
+        zoomMenuEl.classList.remove('sim-open');
+        zoomTrigEl.setAttribute('aria-expanded', 'false');
+      }
+
+      // ==================== SCALE & FIT LOGIC ====================
+      function computeFitScale(orientationOverride) {
+        const device = getActiveDevice();
+        const isLandscape = (orientationOverride || state.orientation) === 'landscape';
+        const screenW = isLandscape ? device.height : device.width;
+        const screenH = isLandscape ? device.width : device.height;
+
+        let padX = 26, padY = 26;
+        if (device.style === 'classic') {
+          padX = isLandscape ? 120 : 32;
+          padY = isLandscape ? 32 : 120;
+        } else if (device.style === 'tablet') {
+          padX = 36;
+          padY = 36;
+        }
+
+        const totalW = screenW + padX + 16;
+        const totalH = screenH + padY + 16;
+        const availW = Math.max(160, stageEl.clientWidth - 48);
+        const availH = Math.max(160, stageEl.clientHeight - 48);
+
+        return Math.max(0.25, Math.min(1, availW / totalW, availH / totalH));
+      }
+
+      function fitToStage(animate) {
+        if (state.frameless) return;
+        const targetScale = computeFitScale();
+        pz.zoom(targetScale, { animate: !!animate });
+        pz.pan(0, 0, { animate: !!animate });
+        updateZoomReadouts(targetScale);
+      }
+
+      function updateZoomReadouts(scaleOverride) {
+        const currentScale = typeof scaleOverride === 'number' ? scaleOverride : pz.getScale();
+        const pct = Math.round(currentScale * 100);
+        zoomLabelEl.textContent = `${pct}%`;
+        hudZoomEl.textContent = `${pct}%`;
+
+        zoomMenuEl.querySelectorAll('[data-sim-zoom]').forEach(btn => {
+          btn.classList.toggle('sim-selected', btn.getAttribute('data-sim-zoom') === state.zoomMode);
+        });
+      }
+
+      // ==================== HAND MODE & INTERACTION SYNC ====================
+      function syncHandModeUI() {
+        const active = !state.frameless && (handMode || spaceHeld);
+        stageEl.classList.toggle('sim-hand-active', active);
+        btnHandEl.classList.toggle('sim-btn-active', handMode || spaceHeld);
+
+        // Toggle panzoom-exclude on #app-root so Hand/Space allows dragging over the screen
+        if (active) {
+          appRootEl.classList.remove('panzoom-exclude');
+        } else {
+          appRootEl.classList.add('panzoom-exclude');
+        }
+
+        hudModeEl.classList.toggle('sim-hud-pan', active);
+        hudModeEl.innerHTML = active
+          ? '<i data-lucide="hand"></i><span>Pan</span>'
+          : '<i data-lucide="mouse-pointer-2"></i><span>Interact</span>';
+        renderIcons();
+      }
+
+      // ==================== PHYSICAL 90-DEGREE ROTATION ANIMATION ====================
+      function triggerRotation() {
+        if (state.frameless || isRotating) return;
+        isRotating = true;
+
+        const nextOrientation = state.orientation === 'portrait' ? 'landscape' : 'portrait';
+        const angle = nextOrientation === 'landscape' ? -90 : 90;
+
+        // Pre-fit zoom if in auto mode so rotated device fits cleanly
+        if (state.zoomMode === 'auto' && !userMovedCanvas) {
+          const nextScale = computeFitScale(nextOrientation);
+          pz.zoom(nextScale, { animate: true });
+          pz.pan(0, 0, { animate: true });
+          updateZoomReadouts(nextScale);
+        }
+
+        // Dim inner screen slightly near end of rotation
+        const dimTimer = setTimeout(() => screenEl.classList.add('sim-dimmed'), 230);
+
+        rotatorEl.classList.remove('sim-no-transition');
+        rotatorEl.style.transform = `rotate(${angle}deg)`;
+
+        let finished = false;
+        function finalizeRotation() {
+          if (finished) return;
+          finished = true;
+          clearTimeout(dimTimer);
+          rotatorEl.removeEventListener('transitionend', onEnd);
+
+          // Atomic zero-flicker swap
+          rotatorEl.classList.add('sim-no-transition');
+          state.orientation = nextOrientation;
+          applyDeviceGeometry();
+          rotatorEl.style.transform = 'rotate(0deg)';
+
+          // Force synchronous reflow
+          void rotatorEl.offsetHeight;
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              rotatorEl.classList.remove('sim-no-transition');
+              screenEl.classList.remove('sim-dimmed');
+              isRotating = false;
+              updatePlaceholderSpecs();
+              saveState();
+            });
+          });
+        }
+
+        function onEnd(e) {
+          if (e.target === rotatorEl && e.propertyName === 'transform') {
+            finalizeRotation();
+          }
+        }
+
+        rotatorEl.addEventListener('transitionend', onEnd);
+        setTimeout(finalizeRotation, 440);
+      }
+
+      // ==================== APPLY STATE ====================
+      function applyDeviceGeometry() {
+        const device = getActiveDevice();
+        const isLandscape = state.orientation === 'landscape';
+        const w = isLandscape ? device.height : device.width;
+        const h = isLandscape ? device.width : device.height;
+
+        deviceEl.setAttribute('data-sim-style', device.style);
+        deviceEl.classList.toggle('sim-landscape', isLandscape);
+        screenEl.style.width = `${w}px`;
+        screenEl.style.height = `${h}px`;
+
+        const iconName = device.category === 'Tablets' ? 'tablet' : 'smartphone';
+        triggerIconEl.innerHTML = `<i data-lucide="${iconName}"></i>`;
+        triggerNameEl.textContent = device.name;
+        triggerDimEl.textContent = `${w}×${h}`;
+
+        deviceMenuEl.querySelectorAll('[data-sim-device]').forEach(btn => {
+          const sel = btn.getAttribute('data-sim-device') === device.id;
+          btn.classList.toggle('sim-selected', sel);
+          btn.setAttribute('aria-selected', String(sel));
+        });
+      }
+
+      function updatePlaceholderSpecs() {
+        const specsEl = document.getElementById('sim-live-specs');
+        if (!specsEl) return;
+        if (state.frameless) {
+          specsEl.textContent = `${window.innerWidth} × ${window.innerHeight} · Frameless`;
+        } else {
+          const d = getActiveDevice();
+          const isL = state.orientation === 'landscape';
+          specsEl.textContent = `${isL ? d.height : d.width} × ${isL ? d.width : d.height} · ${isL ? 'Landscape' : 'Portrait'} · Framed`;
+        }
+      }
+
+      function applyState(refit) {
+        const isFrameless = state.frameless;
+
+        // 1. Studio Theme
+        document.documentElement.setAttribute('data-sim-theme', state.studioTheme);
+        themeIconEl.innerHTML = `<i data-lucide="${state.studioTheme === 'dark' ? 'sun' : 'moon'}"></i>`;
+
+        // 2. Frameless Mode
+        bodyEl.classList.toggle('sim-frameless', isFrameless);
+        btnFramedEl.classList.toggle('sim-active', !isFrameless);
+        btnFramelessEl.classList.toggle('sim-active', isFrameless);
+
+        // 3. Toolbar & Floating Escape Pill
+        toolbarEl.classList.toggle('sim-hidden', state.toolbarHidden);
+        const showPill = isFrameless || state.toolbarHidden;
+        floatingPillEl.classList.toggle('sim-visible', showPill);
+
+        pillExitFrameEl.style.display = isFrameless ? 'inline-flex' : 'none';
+        pillDividerEl.style.display = isFrameless ? 'inline-block' : 'none';
+        pillToolLabelEl.textContent = state.toolbarHidden ? 'Show Toolbar' : 'Hide Toolbar';
+
+        // 4. Status Bar
+        statusbarEl.classList.toggle('sim-hidden', !state.statusBar);
+        btnStatusbarEl.classList.toggle('sim-btn-active', state.statusBar && !isFrameless);
+        statusbarIconEl.innerHTML = `<i data-lucide="${state.statusBar ? 'panel-top' : 'panel-top-close'}"></i>`;
+
+        // 5. Disable Framed-only controls in Frameless mode
+        [btnRotateEl, btnStatusbarEl, btnHandEl, btnZoomOutEl, zoomTrigEl, btnZoomInEl, btnFitEl].forEach(el => {
+          el.disabled = isFrameless;
+        });
+
+        // 6. Panzoom Enable / Disable
+        if (isFrameless) {
+          pz.setOptions({ disablePan: true, disableZoom: true });
+          pz.reset({ animate: false });
+        } else {
+          pz.setOptions({ disablePan: false, disableZoom: false });
+        }
+
+        // 7. Device Geometry
+        applyDeviceGeometry();
+        syncHandModeUI();
+        renderIcons();
+        updatePlaceholderSpecs();
+
+        if (!isFrameless && refit) {
+          requestAnimationFrame(() => {
+            if (state.zoomMode === 'auto' && !userMovedCanvas) {
+              fitToStage(false);
+            } else if (state.zoomMode !== 'auto') {
+              pz.zoom(parseFloat(state.zoomMode), { animate: false });
+              updateZoomReadouts();
+            }
+          });
+        }
+
+        saveState();
+      }
+
+      // ==================== PANZOOM & CANVAS INTERACTIONS ====================
+      canvasLayerEl.addEventListener('panzoomzoom', () => {
+        updateZoomReadouts();
+      });
+
+      canvasLayerEl.addEventListener('panzoompan', () => {
+        if (!state.frameless) userMovedCanvas = true;
+      });
+
+      // Grabbing cursor feedback during drag
+      stageEl.addEventListener('pointerdown', (e) => {
+        if (state.frameless) return;
+        const excluded = e.target && e.target.closest && e.target.closest('.panzoom-exclude');
+        if (e.button === 1 || (e.button === 0 && !excluded)) {
+          stageEl.classList.add('sim-is-panning');
+        }
+      });
+
+      window.addEventListener('pointerup', () => stageEl.classList.remove('sim-is-panning'));
+      window.addEventListener('pointercancel', () => stageEl.classList.remove('sim-is-panning'));
+
+      // Middle-Mouse Button (button === 1) Pan Anywhere on Stage
+      let midDragging = false;
+      let midLastX = 0;
+      let midLastY = 0;
+
+      stageEl.addEventListener('pointerdown', (e) => {
+        if (state.frameless || e.button !== 1) return;
+        e.preventDefault();
+        midDragging = true;
+        midLastX = e.clientX;
+        midLastY = e.clientY;
+        stageEl.classList.add('sim-is-panning');
+        try { stageEl.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      stageEl.addEventListener('pointermove', (e) => {
+        if (!midDragging) return;
+        const scale = pz.getScale() || 1;
+        const dx = (e.clientX - midLastX) / scale;
+        const dy = (e.clientY - midLastY) / scale;
+        midLastX = e.clientX;
+        midLastY = e.clientY;
+        userMovedCanvas = true;
+        pz.pan(dx, dy, { relative: true });
+      });
+
+      function stopMidDrag(e) {
+        if (!midDragging) return;
+        midDragging = false;
+        stageEl.classList.remove('sim-is-panning');
+        try { stageEl.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      stageEl.addEventListener('pointerup', stopMidDrag);
+      stageEl.addEventListener('pointercancel', stopMidDrag);
+
+      // Smart Mouse-Wheel Zoom
+      stageEl.addEventListener('wheel', (e) => {
+        if (state.frameless) return;
+        const insideApp = appRootEl.contains(e.target);
+        const appHasScroll = appRootEl.scrollHeight > appRootEl.clientHeight + 2;
+        const shouldZoom =
+          e.ctrlKey ||
+          e.metaKey ||
+          handMode ||
+          spaceHeld ||
+          !insideApp ||
+          (insideApp && !appHasScroll);
+
+        if (shouldZoom) {
+          e.preventDefault();
+          state.zoomMode = 'custom';
+          userMovedCanvas = true;
+          pz.zoomWithWheel(e);
+          updateZoomReadouts();
+        }
+      }, { passive: false });
+
+      // Double-Click on Dotted Backdrop to Fit & Center
+      stageEl.addEventListener('dblclick', (e) => {
+        if (state.frameless || e.target !== stageEl) return;
+        state.zoomMode = 'auto';
+        userMovedCanvas = false;
+        fitToStage(true);
+        saveState();
+      });
+
+      // ==================== TOOLBAR & PILL LISTENERS ====================
+      deviceTrigEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = !deviceMenuEl.classList.contains('sim-open');
+        closeAllDropdowns();
+        if (open) {
+          deviceMenuEl.classList.add('sim-open');
+          deviceTrigEl.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      zoomTrigEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = !zoomMenuEl.classList.contains('sim-open');
+        closeAllDropdowns();
+        if (open) {
+          zoomMenuEl.classList.add('sim-open');
+          zoomTrigEl.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!deviceDropWrapEl.contains(e.target) && !zoomDropWrapEl.contains(e.target)) {
+          closeAllDropdowns();
+        }
+      });
+
+      btnFramedEl.addEventListener('click', () => {
+        state.frameless = false;
+        state.toolbarHidden = false;
+        userMovedCanvas = false;
+        applyState(true);
+      });
+
+      btnFramelessEl.addEventListener('click', () => {
+        state.frameless = true;
+        state.toolbarHidden = true;
+        closeAllDropdowns();
+        applyState(false);
+      });
+
+      btnRotateEl.addEventListener('click', triggerRotation);
+
+      btnStatusbarEl.addEventListener('click', () => {
+        if (state.frameless) return;
+        state.statusBar = !state.statusBar;
+        applyState(false);
+      });
+
+      btnHandEl.addEventListener('click', () => {
+        if (state.frameless) return;
+        handMode = !handMode;
+        syncHandModeUI();
+      });
+
+      btnZoomInEl.addEventListener('click', () => {
+        if (state.frameless) return;
+        state.zoomMode = 'custom';
+        userMovedCanvas = true;
+        pz.zoom(Math.min(3.0, pz.getScale() + 0.15), { animate: true });
+        updateZoomReadouts();
+      });
+
+      btnZoomOutEl.addEventListener('click', () => {
+        if (state.frameless) return;
+        state.zoomMode = 'custom';
+        userMovedCanvas = true;
+        pz.zoom(Math.max(0.25, pz.getScale() - 0.15), { animate: true });
+        updateZoomReadouts();
+      });
+
+      function resetViewAction() {
+        if (state.frameless) return;
+        state.zoomMode = 'auto';
+        userMovedCanvas = false;
+        fitToStage(true);
+        saveState();
+      }
+
+      btnFitEl.addEventListener('click', resetViewAction);
+      hudResetEl.addEventListener('click', resetViewAction);
+
+      btnThemeEl.addEventListener('click', () => {
+        state.studioTheme = state.studioTheme === 'dark' ? 'light' : 'dark';
+        applyState(false);
+      });
+
+      btnHideEl.addEventListener('click', () => {
+        state.toolbarHidden = true;
+        closeAllDropdowns();
+        applyState(true);
+      });
+
+      pillExitFrameEl.addEventListener('click', () => {
+        state.frameless = false;
+        state.toolbarHidden = false;
+        userMovedCanvas = false;
+        applyState(true);
+      });
+
+      pillShowToolEl.addEventListener('click', () => {
+        state.toolbarHidden = !state.toolbarHidden;
+        applyState(!state.frameless);
+      });
+
+      // ==================== KEYBOARD SHORTCUTS ====================
+      function isTypingTarget(target) {
+        if (!target) return false;
+        const tag = target.tagName ? target.tagName.toLowerCase() : '';
+        return tag === 'input' || tag === 'textarea' || tag === 'select' || target.isContentEditable;
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (isTypingTarget(e.target)) return;
+
+        if (e.code === 'Space' && !state.frameless && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          e.preventDefault();
+          if (!spaceHeld) {
+            spaceHeld = true;
+            syncHandModeUI();
+          }
+          return;
+        }
+
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const k = e.key.toLowerCase();
+
+        if (k === 'f') {
+          e.preventDefault();
+          state.frameless = !state.frameless;
+          state.toolbarHidden = state.frameless;
+          userMovedCanvas = false;
+          closeAllDropdowns();
+          applyState(!state.frameless);
+        } else if (k === 'r' && !state.frameless) {
+          e.preventDefault();
+          triggerRotation();
+        } else if (k === 's' && !state.frameless) {
+          e.preventDefault();
+          state.statusBar = !state.statusBar;
+          applyState(false);
+        } else if (k === 'h') {
+          e.preventDefault();
+          state.toolbarHidden = !state.toolbarHidden;
+          closeAllDropdowns();
+          applyState(!state.frameless);
+        } else if (k === '0' && !state.frameless) {
+          e.preventDefault();
+          resetViewAction();
+        } else if ((k === '+' || k === '=') && !state.frameless) {
+          e.preventDefault();
+          btnZoomInEl.click();
+        } else if (k === '-' && !state.frameless) {
+          e.preventDefault();
+          btnZoomOutEl.click();
+        } else if (k === 'escape') {
+          closeAllDropdowns();
+        }
+      });
+
+      document.addEventListener('keyup', (e) => {
+        if (e.code === 'Space' && spaceHeld) {
+          spaceHeld = false;
+          syncHandModeUI();
+        }
+      });
+
+      window.addEventListener('blur', () => {
+        if (spaceHeld) {
+          spaceHeld = false;
+          syncHandModeUI();
+        }
+      });
+
+      // ==================== RESIZE OBSERVER & CLOCK ====================
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => {
+          if (!state.frameless && state.zoomMode === 'auto' && !userMovedCanvas && !isRotating) {
+            fitToStage(false);
+          }
+          updatePlaceholderSpecs();
+        });
+        ro.observe(stageEl);
+      }
+
+      function updateClock() {
+        const now = new Date();
+        const h = now.getHours() % 12 || 12;
+        const m = String(now.getMinutes()).padStart(2, '0');
+        if (clockEl) clockEl.textContent = `${h}:${m}`;
+      }
+
+      // Initialize
+      buildDeviceMenu();
+      buildZoomMenu();
+      updateClock();
+      setInterval(updateClock, 30000);
+      applyState(true);
+    })();
+  </script>
+
+  <!-- === YOUR APP SCRIPTS === -->
+  <script id="app-scripts">
+    // Add your project's JavaScript here.
+  </script>
+</body>
+</html>

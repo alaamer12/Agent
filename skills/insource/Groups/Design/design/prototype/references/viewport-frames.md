@@ -53,6 +53,14 @@ phone bezel, or ship it beside the web app and tell the person to "resize the br
   device-width iframes (a bezel there is a *property of the gallery*, and the embedded file
   never knows), and the Dev Dock's Viewport tab shows live width against the pinned `frames`
   targets so anyone can check they are actually looking at 390px.
+- **The sanctioned in-page option is the dock's Device tab + `devframe.js`.** On surfaces
+  declared mobile/tablet (`?surface=`, `DevDockInit.surface`, or an `/mobile//tablet/` path),
+  the reviewer can frame the live page in a real device mockup — 9 presets, orientation,
+  status bar, pan/zoom canvas — by writing `?device=<id>` through the dock. It stays
+  presentation-layer by construction: the frame is dock-driven chrome that reparents DOM
+  without rewriting it, lives only while the param is in the URL, and never ships — the
+  page's own markup and screenshots stay frameless. Hand-rolled bezels in page templates
+  remain forbidden; this is the one frame the mode blesses, and only as opt-in review chrome.
 - **"Resize your window" is never an instruction to the person.** Every surface has a URL that
   reproduces it at its pinned viewport; if width matters for review, the artifact is a preview
   at that width, not a homework assignment.

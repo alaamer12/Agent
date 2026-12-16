@@ -61,6 +61,7 @@ The dock and the project never call each other's internals:
 | **Apps** | navigation to sibling apps | configure `window.DevDockInit = { apps: [{name, url, current}] }` before the script loads |
 | **Theme** | `?theme=light|dark`, plus `data-theme` on `<html>` live | pairs with the `[data-theme]` token blocks required by `zero-duplication.md`. Also hosts the **palette browser**: every color custom property that resolves on `<html>`, shown as a live swatch, click copies `var(--name)` — zero swatches found means the project failed the Palette Law and must define its palette before page work continues |
 | **Viewport** | reads only | live window size vs the pinned `frames` targets (drift in px), plus the framing law: screens stay frameless, device framing is presentation-layer |
+| **Device** | `?device=`, `?orientation=`, `?device_status=`, `?device_theme=` | context-aware device mockup picker (9 phone/tablet presets) + orientation + chrome toggles. Enabled only on device-capable surfaces — `?surface=mobile\|tablet` wins, then `DevDockInit.surface`/`declare({surface})`, then an `/mobile//tablet/` path; everywhere else the same controls render disabled with the declaration hint. Requires `devframe.js` loaded to actually frame — the tab says so when it isn't. Params are written through the normal `Q.write` contract; pan/zoom is mechanics and never enters the URL |
 | **Dock** (bottom) | — | shortcuts, persistence notes, extension API |
 
 The font and theme tabs apply their values live because those are CSS-level side effects with no
@@ -81,6 +82,16 @@ Plain `<script>` (not module) so it mounts regardless of module timing, last so 
 `window.DevDockInit` must be set before that tag. In multi-app suites one copy lives under
 `shared/` and every app loads it with the same `DevDockInit.apps` list — one dock configuration,
 N apps.
+
+**Optional: `devframe.js` + `devframe.css`** — the device-frame layer behind the dock's Device
+tab. Copy both into the project next to `devdock.js` and load them (same plain-script rule) on
+surfaces declared mobile/tablet; on web/desktop pages simply don't load them — the tab detects
+the surface kind itself and disables its controls when framing cannot apply. The frame is
+presentation chrome: it reparents the page's DOM into `#app-root` inside the device screen and
+restores it when `?device=` leaves the URL. Nodes that must stay outside (the dock host, a
+page's own fixed chrome) are never moved — mark any other exception with `data-devframe-skip`.
+Its params (`device`, `orientation`, `device_status`, `device_theme`) are chrome state and
+belong in the URL like every other dock control.
 
 ## Extending without duplicating
 

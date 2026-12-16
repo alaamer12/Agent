@@ -6,7 +6,10 @@
 	if (window.__pfFeedback) return;
 	window.__pfFeedback = true;
 
-	var frame = document.querySelector(".pf-frame") || document.body;
+	var frame =
+		document.querySelector("[data-pf-frame]") ||
+		document.querySelector(".pf-frame") ||
+		document.body;
 	var ICONS = {}; // add project glyphs here if a sheet/menu needs them
 
 	/* ---------- toast ---------- */

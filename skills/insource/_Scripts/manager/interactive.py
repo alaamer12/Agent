@@ -393,44 +393,32 @@ def cmd_interactive(args: argparse.Namespace, registry: Path, jobs: int, invoked
         rc |= cmd_skill_remove(remove_args, registry, into)
     return rc
 
-VIBER_MANIFEST = Path("../../projects/viber/viber.json")
+VIBER_CORE_DIR = Path("../../projects/viber/skills/viber")
+VIBER_MANIFEST = VIBER_CORE_DIR
+VIBER_V2_LAYERS: tuple[tuple[str, str, str], ...] = (
+    ("Umbrella", "viber", "core"),
+    ("Backbone", "steering-perception", "backbone"),
+    ("Backbone", "steering-tech", "backbone"),
+    ("Backbone", "steering-topology", "backbone"),
+    ("Specialist Lens", "pages", "lens"),
+    ("Specialist Lens", "analysis", "lens"),
+)
+
+
+def viber_core_skill(registry: Path) -> Path | None:
+    """Resolve the external pure Viber v2 skill directory if present on disk."""
+    candidate = (registry / VIBER_CORE_DIR).resolve()
+    return candidate if has_skill(candidate) else None
+
 
 def viber_plan(registry: Path) -> list[dict[str, Any]]:
-    """Resolve the viber census into rows: phase, name, status, entry label, path (None = not in registry)."""
-    manifest_file = registry / VIBER_MANIFEST
-    if not manifest_file.is_file():
-        raise ManagerError(f"viber manifest not found: {manifest_file}")
-    try:
-        manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise ManagerError(f"cannot read {manifest_file}: {exc}") from exc
+    """Resolve the Viber v2 skill layers into rows: phase, entry, name, status, path."""
     known = registry_skills(registry)
-    manifest_dir = manifest_file.resolve().parent
-    step_info: dict[str, dict[str, str]] = {}
-    for step in manifest.get("lifecycle", []):
-        for name in step.get("commands", []):
-            step_info[name] = {"phase": step.get("step", "-"), "status": "command"}
-    for name, entry in manifest.get("skills", {}).items():
-        serves = entry.get("fit", {}).get("serves", [])
-        if serves and name not in step_info:
-            step_info[name] = {"phase": ", ".join(serves), "status": "mandatory"}
+    core_path = viber_core_skill(registry)
     rows: list[dict[str, Any]] = []
-    for name, entry in manifest.get("skills", {}).items():
-        info = step_info.get(name, {"phase": "-", "status": "-"})
-        base = {"phase": info["phase"], "status": info["status"], "entry": name}
-        path_str = entry.get("path")
-        if path_str:
-            base_dir = manifest_dir if entry.get("owned") else registry
-            resolved = (base_dir / path_str).resolve()
-            if has_skill(resolved):
-                rows.append({**base, "name": name, "path": resolved})
-            elif resolved.is_dir():
-                for member in sorted(walk_skills(resolved), key=lambda p: p.name):
-                    rows.append({**base, "name": member.name, "path": member})
-            else:
-                rows.append({**base, "name": name, "path": None})
-        else:
-            rows.append({**base, "name": name, "path": known.get(name)})
+    for layer, name, status in VIBER_V2_LAYERS:
+        path = (known.get(name) or core_path) if name == "viber" else known.get(name)
+        rows.append({"phase": layer, "entry": name, "name": name, "status": status, "path": path})
     return rows
 
 def cmd_viber(args: argparse.Namespace, registry: Path, jobs: int, invoked: set[str]) -> int:

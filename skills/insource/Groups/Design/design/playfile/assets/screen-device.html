@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- playfile device-screen skeleton — one mobile/tablet screen, one file.
+     Double-click opens it; no build, no server. Match lang/dir/fonts/
+     content-language to the PRODUCT (an Arabic product stays dir="rtl",
+     Arabic content stays Arabic).
+
+     Shape: the device-studio kit (assets/device-studio.*) wraps #app-root in
+     the simulator chrome — real device frames, phones AND tablets, portrait
+     and landscape, pan/zoom canvas, status bar. Your entire app lives inside
+     #app-root; the .sim-* chrome is kit-owned, never edited or styled here.
+     Reviewer chrome params (not screen states): ?device=<id> and
+     ?orientation=portrait|landscape — see assets/device-studio.js header.
+
+     Assets paths assume this file sits at the surface root next to assets/;
+     a screen in a subfolder points one level up (../assets/…).
+     Every state a reviewer needs is declared in assets/states.js (the
+     registry) and forced by ?state=; the index gallery's chips read the same
+     table. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>[App]: [Screen]</title>
+<!-- CDN without SRI is an accepted playfile policy for review artifacts only
+     (throwaway, never ships, never handles real data) — disclose it in the
+     index notes panel. lucide draws the shell's icons; panzoom has a built-in
+     JS fallback when the CDN is unreachable. If a surface graduates to
+     /prototype, assets get pinned. -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@panzoom/panzoom@4.5.1/dist/panzoom.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="assets/states.css">
+<link rel="stylesheet" href="assets/feedback.css">
+<link rel="stylesheet" href="assets/device-studio.css">
+<style data-purpose="tokens">
+  /* Role-named tokens; state color is truth and never follows brand/theme.
+     --pf-shim-* feed the kit's skeleton; --ink-*/--line/--bad feed kit surfaces.
+     Scope app rules under #app-root / #screen — never under .sim-*. */
+  :root {
+    --brand: #2E6FD1; --brand-ink: #245AB0; --brand-soft: #EAF1FC; --brand-on: #ffffff;
+    --bg-app: #f4f6f9; --surface: #ffffff; --surface-2: #f8fafc;
+    --ink-1: #101725; --ink-2: #4a5568; --ink-3: #8a94a6; --line: #e3e8ef;
+    --ok: #2E9E6B; --warn: #C77700; --bad: #D14343;
+    --pf-shim-a: rgba(16, 23, 37, .08); --pf-shim-b: rgba(16, 23, 37, .16);
+  }
+  html.dark {
+    --brand: #6FA4E8; --brand-ink: #9CC1F0; --brand-soft: rgba(111,164,232,.14); --brand-on: #0b1626;
+    --bg-app: #0f1724; --surface: #1c2534; --surface-2: #16202e;
+    --ink-1: #eef2f7; --ink-2: #b9c2d0; --ink-3: #7e8899; --line: #2c3a4e;
+    --ok: #4FBF8C; --warn: #E0A458; --bad: #F07878;
+    --pf-shim-a: rgba(238, 242, 247, .08); --pf-shim-b: rgba(238, 242, 247, .16);
+  }
+</style>
+<style data-purpose="app">
+  /* The screen's own rules. #app-root is the scroll container inside the
+     device screen; #screen is your content root. */
+  #app-root { background: var(--bg-app); color: var(--ink-2); font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; }
+  #screen { min-height: 100%; padding: 16px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+
+<!-- #app-root is the ONLY mount point: device-studio.js wraps it in the
+     simulator shell and moves it inside #sim-screen. data-pf-host tells the
+     state kit to draw surfaces here; the shell marks #sim-screen as
+     data-pf-frame for feedback overlays. -->
+<div id="app-root" data-pf-host class="panzoom-exclude">
+  <main id="screen">
+    <!-- render() owns this -->
+  </main>
+</div>
+
+<!-- Order matters: device-studio mounts the shell first so the state and
+     feedback kits resolve their hosts inside it. -->
+<script src="assets/device-studio.js"></script>
+<script src="assets/states.js"></script>
+<script src="assets/feedback.js"></script>
+<script data-purpose="screen">
+  /* One render path for cold URL and click alike. PF.state is the resolved
+     ?state= id ('' = default); PF.params / PF.filled / PF.rng come from the kit.
+     States declared in the registry WITH a `surface` config are auto-drawn by
+     states.js into #app-root — render() handles the default + bespoke states
+     only, so return early for kit-surfaced states. */
+  const el = document.getElementById('screen');
+
+  function render() {
+    const st = PF.state && PF.registry.states[PF.state];
+    if (st && st.surface) return; // the kit drew this state
+
+    if (PF.state === 'custom-bespoke') {
+      el.innerHTML = '<p style="color:var(--ink-1)">Bespoke state — this screen owns its markup.</p>';
+      return;
+    }
+    const n = PF.filled ? 8 + Math.floor(PF.rng() * 8) : 3;   // sparse default, crowded filled
+    el.innerHTML = '<ul style="list-style:none">' +
+      Array.from({ length: n }, (_, i) =>
+        '<li style="padding:12px 0;border-bottom:1px solid var(--line)">' +
+        '<div style="color:var(--ink-1);font-weight:500">Item ' + (i + 1) + '</div>' +
+        '<div style="font-size:13px;color:var(--ink-3)">Updated a moment ago</div></li>'
+      ).join('') + '</ul>';
+  }
+
+  render();
+  if (window.lucide && lucide.createIcons) lucide.createIcons(); // shell + screen icons
+</script>
+</body>
+</html>

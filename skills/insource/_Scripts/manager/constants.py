@@ -216,7 +216,7 @@ REGISTRY = Path(__file__).resolve().parents[2]
 COMMAND_ALIASES = {"agent": "instructions", "agents": "targets", "collections": "collection"}
 COMMANDS = {"skill", "instructions", "agent", "targets", "agents", "claim", "remote",
             "upstream", "interactive", "lint", "viber", "report", "find", "crossreference",
-            "collection", "collections"}
+            "collection", "collections", "git", "specs"}
 
 
 class ManagerError(Exception):

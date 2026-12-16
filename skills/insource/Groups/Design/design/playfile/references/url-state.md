@@ -39,6 +39,14 @@ state helper, spec files, history policies); what it keeps is the contract.
    state with no rendering behind it is a defect. Reviewer-only params (a `?theme=` the product
    doesn't ship) are marked as such in the registry label or the gallery notes.
 
+## Chrome params are not states
+
+The device shell (mobile/tablet surfaces) adds reviewer controls deliberately outside this
+contract: `?device=` and `?orientation=` pick the simulator frame, and the studio's own
+preferences — framed/frameless, studio theme, hidden toolbar — persist in `localStorage`.
+They change the *reviewer's glass*, not the design's state: no registry entry, no chip.
+Document them in the gallery notes panel so reviewers know they exist.
+
 ## What stays out
 
 Hover position, scroll offset, focus, animation frames — mechanics of the browser, not states of the

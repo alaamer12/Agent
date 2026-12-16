@@ -14,6 +14,7 @@ from .constants import *  # noqa: F401,F403
 from .copies import *  # noqa: F401,F403
 from .deploy import *  # noqa: F401,F403
 from .display import *  # noqa: F401,F403
+from .git_history import *  # noqa: F401,F403
 from .installs import *  # noqa: F401,F403
 from .instructions import *  # noqa: F401,F403
 from .interactive import *  # noqa: F401,F403
@@ -22,6 +23,7 @@ from .lockfile import *  # noqa: F401,F403
 from .remotes import *  # noqa: F401,F403
 from .skill_command import *  # noqa: F401,F403
 from .skills import *  # noqa: F401,F403
+from .specs import *  # noqa: F401,F403
 from .store import *  # noqa: F401,F403
 from .targets import *  # noqa: F401,F403
 from .upstream import *  # noqa: F401,F403

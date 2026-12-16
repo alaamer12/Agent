@@ -1,7 +1,8 @@
 # The two shared kits — states and feedback
 
-Playfile's only allowed shared code. Two plain scripts + two stylesheets in `assets/`, copied into
-every surface folder, extended — never forked per screen.
+Playfile's only allowed shared code. Plain scripts + stylesheets in `assets/`, copied into
+every surface folder, extended — never forked per screen. Two kits are universal (states,
+feedback); a third, device-studio, joins on mobile/tablet surfaces.
 
 ## Kit 1 — `states.js` / `states.css`: the state registry and surface renderer
 
@@ -32,7 +33,8 @@ window.PF_STATES = {
 ### What `?state=` does
 
 On load the kit reads `?state=`, looks the id up in the page's registry entry, and draws the
-matching surface into the screen's frame host (`.pf-frame` if present, else `body`):
+matching surface into the screen's surface host — `[data-pf-host]` if the page marks one
+(device screens mark `#app-root`), else `.pf-frame`, else `main`, else `body`:
 
 | Surface kind | Draws | Use for |
 |---|---|---|
@@ -74,6 +76,34 @@ Rules:
   state-forced — the kit gives you `?state=` for the forced version; do not leave dead clicks.
 - **Feedback is prototype-grade.** It proves the interaction shape, not the product's real
   implementation — timing, haptics and persistence belong to the real build.
+
+## Kit 3 — `device-studio.js` / `device-studio.css`: the mobile/tablet simulator shell
+
+Only on surfaces whose product is a mobile or tablet app. Where kits 1–2 decorate a screen,
+this kit IS the screen's frame: it wraps the page's `#app-root` in the studio chrome — device
+dropdown (9 phone/tablet presets), framed/frameless mode, 90° rotation, status-bar toggle,
+infinite pan/zoom canvas with hand mode, studio light/dark theme — and moves `#app-root`
+inside `#sim-screen`.
+
+Contract:
+
+- **`#app-root` is the only mount point.** The screen file's body holds nothing else; the kit
+  relocates it into the device screen. Screens never touch `.sim-*` markup, styles or
+  behavior — the shell is vendored DO-NOT-EDIT, like the template's own banners say.
+- **Hosts are marked, not guessed.** The kit ensures `data-pf-host` on `#app-root` (state
+  surfaces draw inside the app area) and sets `data-pf-frame` on `#sim-screen` (feedback
+  overlays cover the whole device screen). Kits 1–2 resolve these attributes before
+  `.pf-frame`/`body`.
+- **Chrome params are reviewer controls, not screen states.** `?device=<id>` and
+  `?orientation=portrait|landscape` pick the frame for this open; everything else (device,
+  orientation, framed-ness, studio theme, hidden toolbar) persists in `localStorage`
+  (`sim_device_studio_v3`) across screens — the same remembered-identity idea as `?theme=`.
+  They are documented in the gallery notes panel, never declared in `PF_STATES`.
+- **CDN deps:** lucide (shell icons — call `lucide.createIcons()` after `render()`) and
+  panzoom (a built-in JS fallback covers an unreachable CDN). Same disclosed-CDN policy as
+  the other kits.
+- **Web/desktop surfaces never load it.** The kit is inert on a page without `#app-root`;
+  `screen.html` simply doesn't include it.
 
 ## What never goes in the kits
 

@@ -181,12 +181,16 @@ def build_parser() -> argparse.ArgumentParser:
             "  python manager.py collection\n"
             "  python manager.py collection create\n"
             "  python manager.py collection install typescript --into ./my-project\n"
+            "  python manager.py git --find shard\n"
+            "  python manager.py git --restore shard --into ./restored\n"
+            "  python manager.py specs ./docs --strict\n"
+            "  python manager.py specs ./docs --blast-radius analysis/_algorithms/ewma.md\n"
         ),
     )
     parser.add_argument(
         "-V", "--version", action="version", version=f"%(prog)s {__version__}"
     )
-    subparsers = parser.add_subparsers(dest="command", metavar="{skill,instructions,targets,claim,remote,upstream,interactive,lint,viber,report,find,crossreference,collection}")
+    subparsers = parser.add_subparsers(dest="command", metavar="{skill,instructions,targets,claim,remote,upstream,interactive,lint,viber,report,find,crossreference,collection,git,specs}")
 
     skill = subparsers.add_parser(
         "skill",
@@ -235,9 +239,9 @@ def build_parser() -> argparse.ArgumentParser:
         "viber",
         help="install every skill the Viber lifecycle uses, in one shot",
         description=(
-            "Link or copy the whole Viber skill set (listed in Groups/Viber/viber.json) into global "
-            "target folders or a project folder. Same flags and behaviour as `skill`; the skill list "
-            "comes from the manifest instead of the command line."
+            "Link or copy the Viber v2 skill suite (pure viber core, split steering backbone, "
+            "and specialist lenses) into global target folders or a project folder. Same flags and "
+            "behaviour as `skill`; the skill list follows the Viber v2 three-layer stack."
         ),
         formatter_class=_HelpFormatter,
         epilog=_examples(
@@ -592,6 +596,62 @@ def build_parser() -> argparse.ArgumentParser:
     find.add_argument("-x", "--remote", action="store_true",
                       help="also search fetched remote checkouts")
 
+    git = subparsers.add_parser(
+        "git",
+        help="search git history for skills and restore deleted ones",
+        description="Walk commits from --from (default HEAD) towards --until and find "
+                    "directories matching a pathspec pattern — the way to locate a skill "
+                    "that was moved or deleted. --find lists the newest commits where a "
+                    "match still exists (default: stop at the first hit); --restore "
+                    "extracts the newest match's directory into --into. A bare name like "
+                    "'shard' matches as a substring at any depth; paths and *, ? globs "
+                    "work like git pathspecs. History only — the working tree is never "
+                    "touched except by an explicit --restore.",
+        formatter_class=_HelpFormatter,
+        epilog=_examples(
+            "git --find shard",
+            "git --find shard --max-count 10",
+            "git --find prototype --in Groups/Design --until v1.0",
+            "git --restore shard --into ./restored",
+            "git --restore shard --commit 52e628d --into Groups/Old --name shard-v1",
+            "git --find shard -J",
+        ),
+    )
+    add_common(git)
+    add_deploy_flags(git)
+    git.add_argument(
+        "pattern", nargs="?", default=None,
+        help="directory name, path fragment or git pathspec glob to search for",
+    )
+    git.add_argument("--find", action="store_true",
+                     help="list commits where the pattern exists (the default report)")
+    git.add_argument("--restore", action="store_true",
+                     help="extract the newest matching directory into --into")
+    git.add_argument("--from", dest="from_ref", default="HEAD", metavar="REF",
+                     help="start commit or ref (default: HEAD)")
+    git.add_argument("--all", action="store_true",
+                     help="search every ref instead of only --from's history")
+    git.add_argument("--until", dest="until_ref", default=None, metavar="REF",
+                     help="stop bound: only commits reachable from --from but not --until")
+    git.add_argument("--in", dest="inside", default="", metavar="PATH",
+                     help="restrict the search to this registry subdirectory")
+    git.add_argument("--max-count", type=int, default=1, metavar="N",
+                     help="--find: stop after N matching commits; 0 reports all "
+                          "(default: 1 = first hit)")
+    git.add_argument("--commit", default=None, metavar="REV",
+                     help="--restore: use this commit instead of the newest match")
+    git.add_argument("--into", default=".", metavar="DIR",
+                     help="--restore: parent directory for the restored folder (default: .)")
+    git.add_argument("--name", default=None, metavar="NAME",
+                     help="--restore: folder/file name override (default: matched name)")
+    git.add_argument("--unpack", action="store_true",
+                     help="--restore: extract a matched .zip skill pack instead of "
+                          "writing the archive file")
+    git.add_argument("--ignore-case", action="store_true",
+                     help="match paths case-insensitively")
+    git.add_argument("-J", "--json", action="store_true",
+                     help="--find: emit JSON instead of a table")
+
     crossreference = subparsers.add_parser(
         "crossreference",
         help="discover directed mentions among all registry skills with file/line evidence",
@@ -611,6 +671,30 @@ def build_parser() -> argparse.ArgumentParser:
     )
     add_common(crossreference)
     crossreference.add_argument("-J", "--json", action="store_true", help="emit all evidence and scan statistics as JSON")
+
+    specs = subparsers.add_parser(
+        "specs",
+        help="validate Viber v2 Specialist Lens Spec Grammar and query cross-lens blast radius",
+        description="Inspect a project docs root for Viber v2 Spec Grammar frontmatter (`state`, `basis`, "
+                    "`uses`), compute direct and transitive cross-lens blast radius, and filter specs by "
+                    "`state` or `lens`. Works across both `project-driven` and `feature-driven` (`_shared/`) layouts.",
+        formatter_class=_HelpFormatter,
+        epilog=_examples(
+            "specs ./docs --strict",
+            "specs ./docs --stale",
+            "specs ./docs --blast-radius analysis/_algorithms/guarded-ewma.md",
+            "specs ./docs --strict --json",
+        ),
+    )
+    add_common(specs)
+    specs.add_argument("docs_root", nargs="?", default="docs", help="path to project docs root (default: docs)")
+    specs.add_argument("-S", "--strict", action="store_true", help="require YAML frontmatter and valid `state` on specs/primitives")
+    specs.add_argument("--state", default=None, help="filter specs by state (draft | verified | stale | deprecated)")
+    specs.add_argument("--stale", action="store_true", help="list only specs marked state: stale")
+    specs.add_argument("--lens", default=None, help="filter specs by lens name")
+    specs.add_argument("-b", "--blast-radius", default=None, metavar="REL_PATH",
+                       help="list direct and transitive downstream specs referencing REL_PATH")
+    specs.add_argument("-J", "--json", action="store_true", help="emit JSON output")
 
     collection = subparsers.add_parser(
         "collection",
@@ -887,6 +971,36 @@ def main(argv: Sequence[str] | None = None) -> int:
             return cmd_upstream(args, registry)
         if command == "collection":
             return cmd_collection(args, registry, invoked)
+        if command == "git":
+            display_command_report(
+                "git",
+                settings=[
+                    ("Registry", str(registry)),
+                    ("Pattern", args.pattern or "-"),
+                    ("Action", "--find" if args.find else "--restore"),
+                ],
+                flags=[
+                    label for label, active in [
+                        ("--from", args.from_ref != "HEAD"),
+                        ("--all", getattr(args, "all", False)),
+                        ("--until", bool(args.until_ref)),
+                        ("--in", bool(args.inside)),
+                        ("--max-count", args.max_count != 1),
+                        ("--commit", bool(args.commit)),
+                        ("--into", args.into != "."),
+                        ("--name", bool(args.name)),
+                        ("--ignore-case", args.ignore_case),
+                        ("-J/--json", args.json),
+                        ("-f/--force", args.force),
+                        ("-d/--dry-run", args.dry_run),
+                        ("-q/--quiet", args.quiet),
+                        ("-v/--verbose", args.verbose),
+                        ("-C/--no-color", args.no_color),
+                    ] if active
+                ],
+                implicit=implicit,
+            )
+            return cmd_git(args, registry)
         if command == "interactive":
             return cmd_interactive(args, registry, jobs, invoked)
         if command == "skill" and args.list:
@@ -897,7 +1011,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if command in {"skill", "viber"}:
             settings = skill_settings(args, registry)
             if command == "viber":
-                settings[-1] = ("Skills", f"viber set ({VIBER_MANIFEST.as_posix()})")
+                settings[-1] = ("Skills", "Viber v2 set (viber + split steering + specialist lenses)")
             display_command_report(
                 command,
                 settings=settings,
@@ -959,6 +1073,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return cmd_find(args, registry, jobs)
         elif command == "crossreference":
             return cmd_crossreference(args, registry)
+        elif command == "specs":
+            return cmd_specs(args, registry)
         else:
             display_command_report(
                 "lint",
@@ -1014,11 +1130,13 @@ from .display import (
     display_command_report,
     format_list_compact,
 )
+from .git_history import cmd_git
 from .instructions import cmd_instructions
-from .interactive import VIBER_MANIFEST, cmd_interactive, cmd_viber
+from .interactive import cmd_interactive, cmd_viber
 from .lint import cmd_lint
 from .remotes import cmd_remote
 from .skill_command import cmd_skill
+from .specs import cmd_specs
 from .targets import agent_names, cmd_claim, cmd_targets
 from .upstream import cmd_upstream
 from .versions import cmd_crossreference, cmd_find, cmd_report

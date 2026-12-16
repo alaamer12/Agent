@@ -720,12 +720,30 @@
 
 ---
 
-#### `steering`
+#### `steering-perception`
 
-- **Path:** [`Groups/Docs/steering/SKILL.md`](../Groups/Docs/steering/SKILL.md)
-- **Description:** Interactive documentation architecture and steering taxonomy skill. Transforms project requirements or legacy documentation into the Two-Tier Steering Taxonomy (.steering/ with perception/ [product, domain, capabilities, policy] and tech/ [stack, structure, function, doctrine, playbook], plus shared-plus-area splitting with minimalist shared and area-delta semantics) and outside-taxonomy folders (features, reference). Operates in four gated phases with mandatory per-tech-directory interviews and pattern-first structure authoring: (1) Contextual Discovery & Architectural Grill-Me Interview, (2) Ordered Placement & Passage-Level Role Analysis, (3) Distribution Plan Proposal & Approval Gate, and (4) Materialization & Index Synchronization. Use when asked to create or organize project documentation, apply the steering taxonomy, distribute requirements into .steering/, or migrate legacy docs.
-- **Use-case:** The user wants to structure a project's documentation, distribute raw requirements across .steering/ and docs/, audit or migrate existing documentation into the Two-Tier Steering Taxonomy, or invokes /steering.
-- **Usage:** `/steering [project path, raw requirements, or 'migrate']`
+- **Path:** [`Groups/Docs/steering-perception/SKILL.md`](../Groups/Docs/steering-perception/SKILL.md)
+- **Description:** Standalone business-understanding steering backbone for Viber v2. Captures version-stable perception knowledge under {docs-root}/steering-perception/ (product, domain, capabilities, policy) with minimalist shared-plus-area splitting, passage-level role extraction, strict one-way link isolation (perception never links to technical implementation), and four gated phases with anti-assumption discipline. Use when structuring business requirements, clarifying product scope/domain/policies, or migrating legacy business docs.
+- **Use-case:** Structuring business/product understanding into steering-perception/, separating domain/policy truth from technical implementation, migrating legacy business docs, or on /steering-perception.
+- **Usage:** `/steering-perception [project path, raw requirements, or 'migrate']`
+
+---
+
+#### `steering-tech`
+
+- **Path:** [`Groups/Docs/steering-tech/SKILL.md`](../Groups/Docs/steering-tech/SKILL.md)
+- **Description:** Thin technical-runtime steering backbone for Viber v2. Captures ONLY stack, system-wide runtime mechanisms (steering function folder), concise engineering doctrine principles, and operational playbooks under {docs-root}/steering-tech/. Contains NO structure/ directory (owned by steering-topology) and strictly enforces the Graduation Rule: any technical topic adopted by a Specialist Lens (pages, analysis, testing, etc.) graduates out, leaving a single one-line pointer link. Uses mandatory per-directory interviews and anti-assumption discipline.
+- **Use-case:** Documenting tech stack, system-wide runtime mechanisms, concise engineering doctrine, or operational playbooks under steering-tech/, enforcing the Graduation Rule, or on /steering-tech.
+- **Usage:** `/steering-tech [project path, tech area, or 'migrate']`
+
+---
+
+#### `steering-topology`
+
+- **Path:** [`Groups/Docs/steering-topology/SKILL.md`](../Groups/Docs/steering-topology/SKILL.md)
+- **Description:** Structural backbone skill for Viber v2, derived from topology. Discovers and enforces root folder topology, top-level architectural tiers, dependency boundaries, and Viber documentation topology (project-driven vs feature-driven with _shared/{lens}/ promotion) from a product's real ontology under a strict Zero-Assumption Protocol and Minimum-Viable-Tiers law. Replaces legacy steering tech/structure/ so steering-tech remains layout-free. Use when designing repository layouts, partitioning runnable targets, settling docs topology, or invoking /steering-topology.
+- **Use-case:** Designing repo root layout, settling architectural tiers/boundaries, configuring Viber docs topology (project-driven vs feature-driven), replacing legacy steering structure/, or on /steering-topology.
+- **Usage:** `/steering-topology [project path, 'greenfield' | 'brownfield', or 'docs-topology']`
 
 ---
 
@@ -1095,10 +1113,25 @@
 
 ---
 
+#### `design-patterns`
+
+- **Path:** [`design-patterns/SKILL.md`](../design-patterns/SKILL.md)
+- **Description:** Select, disambiguate, architect, implement, and audit software design patterns across classical and modern engineering (140+ patterns & variants): all 23 Gang of Four (GoF) patterns and every variant; Enterprise, DDD & Database Scaling patterns (Repository, UoW, Outbox, Sharding, Multi-Tenancy, Expand-Contract); UI & Frontend architectures (MVC, MVP, MVVM, MVI/UDF, VIPER, RIBs, Islands, Optimistic UI); System Architectures (Hexagonal, Clean, Vertical Slice, Modular Monolith, Cell-Based, CQRS, Event Sourcing); Enterprise Integration (EIP), Cloud & Resilience patterns (Circuit Breaker, Bulkhead, Hedged Requests, Retry Budget, Claim Check, Saga, Strangler Fig, Canary/Feature Flags); Concurrency, Parallelism & Resource Lifecycle patterns (RAII, Intent vs Actual FSM, Generation/Epoch Tokens, Fencing Tokens, Actor, Reactor/Proactor, Structured Concurrency); Game & Data-Oriented patterns (ECS, SoA, Spatial Partition, Dirty Flag, Double Buffer, Bytecode VM); Functional & AI Agent patterns (ADTs, Railway Result, Functional Core, Lenses, ReAct, Plan-Execute, Orchestrator-Workers, Guardrails); Testing & Security patterns (Meszaros Test Doubles, Humble Object, Contract Testing, PDP/PEP, Zero Trust). Use when designing systems, choosing pattern variants, refactoring coupled code, preventing failure modes, or reviewing architectures in any language.
+
+---
+
 #### `diagram`
 
 - **Path:** [`diagram/SKILL.md`](../diagram/SKILL.md)
 - **Description:** Generate interactive, editable, high-resolution exportable HTML diagrams powered by the Universal Interactive Diagram Studio (AntV X6 engine). Use whenever the user invokes /diagram (such as "/diagram flowchart", "/diagram use-case", "/diagram activity", "/diagram architecture", "/diagram state", "/diagram er") or asks to create, draw, visualize, or export an interactive diagram, flowchart, use-case diagram, UML activity diagram, swimlane workflow, system architecture diagram, state machine, or node-and-edge graph.
+
+---
+
+#### `dont-hold-back`
+
+- **Path:** [`dont-hold-back/SKILL.md`](../dont-hold-back/SKILL.md)
+- **Description:** Activates maximal-effort, best-solution mode for a task. Use when the user invokes /dont-hold-back, says don't hold back, go all out, give me the best possible result, or asks for the optimal/complete/professional version of a piece of work. The agent stops optimizing for speed, minimal diff, or caution and instead pursues the strongest achievable outcome — deeper analysis, bolder refactors, better architecture, fuller test and polish coverage — verified to the highest bar the task admits. Not for read-only questions, brainstorming, or requests that explicitly ask for a quick or minimal fix.
+- **Usage:** `/dont-hold-back [task or goal to pursue at full ambition]`
 
 ---
 
@@ -1114,6 +1147,13 @@
 - **Path:** [`full-access-mode/SKILL.md`](../full-access-mode/SKILL.md)
 - **Description:** Grants the agent full autonomous execution authority to accomplish a goal end-to-end without stopping for routine permission prompts. Use when the user invokes /full-access-mode, enables full access or autonomous mode, or tells the agent to do whatever it takes to unblock a task such as downloading external binaries, installing tools, creating test credentials for end-to-end testing, spinning up services, or resolving environment blockers independently. Do not use for read-only reviews, brainstorming, or requests asking for a plan before taking action. When high-authority actions are taken (system-wide or global changes such as switching the system GDK/SDK/toolchain version, OS packages or config, external binaries, credentials on external services), records each one in a Full Access Mode.md ledger; writes nothing when only routine project-local work happened.
 - **Usage:** `/full-access-mode [task or goal to execute autonomously]`
+
+---
+
+#### `pythonic`
+
+- **Path:** [`pythonic/SKILL.md`](../pythonic/SKILL.md)
+- **Description:** Write, refactor, review, and architect idiomatic, production-grade Python 3.12+ (through 3.14) code using Python's native data model, modern static typing (Protocol, PEP 695 generics, TypeIs, ParamSpec), stdlib data structures, functional composition, concurrency primitives, security/testing/logging discipline, and modern design patterns. Use when writing new Python modules, packages, APIs, or AI agents; refactoring Java/C#-style OOP boilerplate; reviewing Python code quality; choosing data structures or concurrency models; or auditing codebases for non-Pythonic anti-patterns.
 
 ---
 

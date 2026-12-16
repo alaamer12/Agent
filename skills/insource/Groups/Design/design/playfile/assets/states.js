@@ -107,7 +107,10 @@
 	/* ---------- surface renderers (classes live in states.css) ---------- */
 
 	var host = () =>
-		document.querySelector(".pf-frame") || document.querySelector("main") || document.body;
+		document.querySelector("[data-pf-host]") ||
+		document.querySelector(".pf-frame") ||
+		document.querySelector("main") ||
+		document.body;
 
 	function el(html) {
 		var d = document.createElement("div");

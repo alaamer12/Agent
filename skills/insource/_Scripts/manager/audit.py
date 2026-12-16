@@ -135,6 +135,7 @@ def audit_all(registry: Path, agents: Sequence[str], jobs: int) -> list[SyncIssu
                 "copy was edited locally; `skill --refresh --force` overwrites it")
 
     known = registry_skills(registry)
+    viber_core = viber_core_skill(registry)
     nested = nested_skill_index(registry)
     remote_index = remote_skill_index()
     locked = load_lockfile(registry).get("locked", {})
@@ -170,7 +171,12 @@ def audit_all(registry: Path, agents: Sequence[str], jobs: int) -> list[SyncIssu
                             "installed skill is not in the insource inventory "
                             "(registry, nested skills or remotes)")
                 continue
-            source = known.get(name) or nested.get(name) or remote_index.get(name)
+            source = (
+                known.get(name)
+                or nested.get(name)
+                or remote_index.get(name)
+                or (viber_core if name == "viber" else None)
+            )
             if not direct.exists():
                 detail = f"link target is gone (expected {source})" if source else "link target is gone; name is not in the registry"
                 add("link", name, direct, "broken-link", detail)
@@ -210,6 +216,7 @@ def display_sync_banner(issues: Sequence[SyncIssue]) -> None:
 from .constants import AGENT_SOURCE, SKIP_NAMES
 from .copies import _key, load_records
 from .display import _DISPLAY, display_banner
+from .interactive import viber_core_skill
 from .lockfile import load_lockfile
 from .remotes import remote_skill_index
 from .skills import nested_skill_index, registry_skills, walk_skills

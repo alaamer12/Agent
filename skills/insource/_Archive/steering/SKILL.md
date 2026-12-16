@@ -1,7 +1,7 @@
 ---
 name: steering
 version: 1.0.9
-state: stable
+state: archive
 author: Amr
 specialized: none
 description: >-

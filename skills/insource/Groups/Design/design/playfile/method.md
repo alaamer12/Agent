@@ -17,6 +17,7 @@ designs/                        <- the project's design-review folder (use what 
     states.css
     feedback.js                 <- affordance kit: toasts, sheets, menus, confirms — wired once
     feedback.css
+    device-studio.js/.css       <- mobile/tablet surfaces only: simulator shell around #app-root
     <project images / fonts>
   admin/                        <- optional second surface: own index.html + screens + assets/
     index.html
@@ -37,10 +38,14 @@ away. The boundary rule both keep: every meaningful state is reachable by URL al
    decisions, open questions and provenance when the project iterates waves. No `README.md` is
    required; if the project keeps decision docs, the notes panel links them. Anatomy and template:
    [`assets/index.html`](assets/index.html), [`references/gallery-index.md`](references/gallery-index.md).
-2. **One file = one screen, project-shaped.** Each screen renders inside the product's real
-   viewport shape: a mobile app gets a centered device frame (~390–440px, full height, subtle
-   shadow); a web/desktop screen renders plain. Inline `<style>` for the screen's own rules and
-   role-named tokens; shared behavior arrives through `assets/` links — never copied into the file.
+2. **One file = one screen, project-shaped.** The skeleton matches the product's real
+   viewport shape. Mobile/tablet surfaces start from `assets/screen-device.html`: the
+   device-studio kit wraps `#app-root` in a real simulator chrome — device frames for
+   phones and tablets, portrait/landscape, pan/zoom canvas, status bar — so every mobile
+   screen is reviewed inside an actual device, not a styled div. Web/desktop surfaces
+   start from `assets/screen.html` and render plain (its `.pf-frame` remains for a quick
+   centered-column mock). Inline `<style>` for the screen's own rules and role-named
+   tokens; shared behavior arrives through `assets/` links — never copied into the file.
    No build step, no server, no shared JS *module system* — the kits are plain scripts.
 3. **The URL is the state — through the registry.** `assets/states.js` holds one table mapping
    each page to its states (`{ id: { label, surface } }`). `?state=<id>` forces the surface on a
@@ -73,7 +78,9 @@ away. The boundary rule both keep: every meaningful state is reachable by URL al
 | [`references/gallery-index.md`](references/gallery-index.md) | `index.html` anatomy: header, screen cards, live previews, state strips, notes panel, the message router | Before writing or updating the gallery |
 | [`references/shared-kits.md`](references/shared-kits.md) | The two kits' contracts: the state registry shape, surface kinds, feedback data-attributes | Before wiring `?state=` or any affordance |
 | [`assets/index.html`](assets/index.html) | Gallery template: cards grid, iframe previews, state-strip builder, notes panel | Starting a surface |
-| [`assets/screen.html`](assets/screen.html) | Screen skeleton: token block, optional device frame, kit links, one `render()` path | Starting any screen |
+| [`assets/screen.html`](assets/screen.html) | Screen skeleton: token block, optional device frame, kit links, one `render()` path | Starting a web/desktop screen |
+| [`assets/screen-device.html`](assets/screen-device.html) | Device-screen skeleton: `#app-root` mount point, kit links, `render()` contract, chrome params | Starting any mobile/tablet screen |
+| [`assets/device-studio.js`](assets/device-studio.js) / [`assets/device-studio.css`](assets/device-studio.css) | Device kit (mobile/tablet surfaces only): mounts the simulator chrome — device frames, pan/zoom, rotation, status bar — around `#app-root`; owns `?device=`/`?orientation=` | Copy into `assets/` when the surface is a mobile/tablet app |
 | [`assets/states.js`](assets/states.js) / [`assets/states.css`](assets/states.css) | State kit: registry reader, surface renderer, shimmer/hint/full-screen styles | Copy into `assets/`, then declare states per page |
 | [`assets/feedback.js`](assets/feedback.js) / [`assets/feedback.css`](assets/feedback.css) | Feedback kit: toast, sheet, menu, confirm via data attributes | Copy into `assets/` when a screen has affordances |
 
@@ -87,10 +94,14 @@ away. The boundary rule both keep: every meaningful state is reachable by URL al
    screen shares them. State color is truth: success/warning/danger keep the same hue across
    themes and brand variants.
 3. **Copy the kits, declare the registry.** `assets/states.*` + `assets/feedback.*` into the
-   folder; fill `window.PF_STATES` (or the project's chosen global) with each page's states —
+   folder — plus `assets/device-studio.*` when the surface is a mobile/tablet app; fill
+   `window.PF_STATES` (or the project's chosen global) with each page's states —
    this table is what the gallery's chips are built from.
-4. **Write screens.** One file per screen, device-frame or plain per the product's shape, real
+4. **Write screens.** One file per screen, skeleton by surface shape
+   (`screen-device.html` for mobile/tablet, `screen.html` for web/desktop), real
    `<a href>` navigation, `render(params)` as the single path for cold URL and click alike.
+   Device screens style and script only inside `#app-root` — the `.sim-*` chrome is
+   kit-owned and never edited per screen.
 5. **Build the index.** Cards for every screen, notes panel for decisions/questions/provenance.
 6. **Verify by URL.** Open `index.html`; click every state chip; then open each documented
    `?state=`/`?filled=` combination cold in a fresh tab. A chip that renders nothing is a defect —

@@ -15,6 +15,8 @@ Commands
     python manager.py viber                install every skill the Viber lifecycle uses
     python manager.py crossreference       discover directed mentions between skills
     python manager.py upstream             track the git repo a local skill came from
+    python manager.py git                  search git history for skills; --restore recovers them
+    python manager.py specs <docs-root>    validate Spec Grammar frontmatter & cross-lens blast radius
 
 The default command is ``skill``, so ``python manager.py avatar`` and
 ``python manager.py skill avatar`` are equivalent.

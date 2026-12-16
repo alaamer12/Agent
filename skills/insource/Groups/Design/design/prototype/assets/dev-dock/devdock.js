@@ -53,6 +53,7 @@
     states: [],                     // [{ key, label?, values: ['pending', {v,l}], defaultLabel? }] — declared state controls
     stories: [],                    // [{ id, states?: [{ l, q: {param: value} }] }] — component/story inventory
     frames: {},                     // { mobile: 390, desktop: 1280 } — pinned viewport targets for the readout
+    surface: null,                  // 'mobile' | 'tablet' | 'desktop' | 'web' — page surface kind; ?surface= param wins (dual-surface convention)
   }, window.DevDockInit || {});
 
   /* ---------- URL helpers: the only channel between dock and project ---------- */
@@ -85,6 +86,7 @@
     dot: '<circle cx="12" cy="12" r="4"/>',
     db: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
     font: '<path d="M6 20l6-14 6 14M8.5 14h7"/>',
+    phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
     moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
     grid: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
     copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
@@ -263,6 +265,7 @@
     .btn:hover { background: var(--hv); }
     .btn:focus-visible { outline: 2px solid var(--ac); }
     .btn.on { border-color: var(--ac); color: var(--ac); }
+    .dd button:disabled { opacity: .4; cursor: not-allowed; }
     .sw { width: 30px; height: 18px; border-radius: 9px; background: var(--ln); position: relative; transition: background .15s; flex: none; }
     .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
     [aria-checked=true] .sw { background: var(--ac); }
@@ -408,6 +411,26 @@
     document.documentElement.style.setProperty('--font', stack(name));
   }
 
+  /* Device framing — context-aware. A page is device-capable when its surface
+     is declared mobile/tablet: ?surface= param wins (the dual-surface
+     convention), then DevDockInit.surface / declare({ surface }), then an
+     /mobile/ or /tablet/ path segment. Anything else renders the Device tab's
+     controls disabled — the tools exist everywhere, they just don't apply. */
+  const DEVICES = [
+    { id: 'iphone-16-pro',     name: 'iPhone 16 Pro',      category: 'Phones',  width: 393,  height: 852  },
+    { id: 'iphone-16-pro-max', name: 'iPhone 16 Pro Max',  category: 'Phones',  width: 430,  height: 932  },
+    { id: 'iphone-se',         name: 'iPhone SE',          category: 'Phones',  width: 375,  height: 667  },
+    { id: 'galaxy-s24',        name: 'Galaxy S24',         category: 'Phones',  width: 360,  height: 780  },
+    { id: 'pixel-9',           name: 'Pixel 9',            category: 'Phones',  width: 412,  height: 915  },
+    { id: 'ipad-mini',         name: 'iPad Mini',          category: 'Tablets', width: 744,  height: 1133 },
+    { id: 'ipad-air-11',       name: 'iPad Air 11"',       category: 'Tablets', width: 820,  height: 1180 },
+    { id: 'ipad-pro-13',       name: 'iPad Pro 13"',       category: 'Tablets', width: 1032, height: 1376 },
+    { id: 'galaxy-tab-s9',     name: 'Galaxy Tab S9',      category: 'Tablets', width: 800,  height: 1280 },
+  ];
+  const surfaceKind = () => Q.get('surface') || CONFIG.surface ||
+    ((/\/(mobile|tablet)(?=\/|$)/.exec(location.pathname) || [])[1] || '');
+  const deviceCapable = () => surfaceKind() === 'mobile' || surfaceKind() === 'tablet';
+
   const tabs = [
     { id: 'states', label: 'States', icon: 'db', group: 0, sub: () => declared.states.length ? `${declared.states.length} control(s)` : (Q.has('filled') ? 'filled data' : 'sparse data'), render: () => [
       ...(declared.states.length ? declared.states.map((s) => seg(s.label || s.key,
@@ -486,6 +509,46 @@
         sec('Note', empty('Swatches follow the active theme. Every color in pages and components must come from this list — the dock accent itself adapts to the detected brand token, which is why it is never hardcoded either.')),
       ];
     } },
+
+    { id: 'device', label: 'Device', icon: 'phone', group: 1,
+      sub: () => {
+        const d = Q.get('device');
+        if (!d) return deviceCapable() ? 'off' : 'n/a';
+        const f = DEVICES.find((x) => x.id === d);
+        return f ? f.name : d;
+      },
+      render: () => {
+        const capable = deviceCapable();
+        const cur = Q.get('device') || '';
+        const ori = Q.get('orientation') === 'landscape' ? 'landscape' : 'portrait';
+        const theme = ['light', 'dark'].includes(Q.get('device_theme')) ? Q.get('device_theme') : 'auto';
+        const body = [
+          sec('Device frame', box(
+            act('None', 'no frame — the page renders plain', () => Q.write({ device: null }), !cur),
+            ...DEVICES.map((d) => act(d.name, `${d.category} · ${d.width}×${d.height}`,
+              () => Q.write({ device: cur === d.id ? null : d.id }), cur === d.id)))),
+          sec('Orientation', seg('Rotate', [['portrait', 'Portrait'], ['landscape', 'Landscape']], ori,
+            (v) => Q.write({ orientation: v === 'portrait' ? null : v }))),
+          sec('Chrome', box(
+            tog('Status bar', () => Q.get('device_status') !== '0', (v) => Q.write({ device_status: v ? null : '0' }), '?device_status=0 hides it'),
+            h('div', { class: 'tools', style: 'padding:10px 12px;flex-wrap:wrap' },
+              ...[['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) =>
+                btn(l, () => Q.write({ device_theme: v === 'auto' ? null : v }), null, theme === v))))),
+          sec('Canvas', empty('Once framed: drag the backdrop or hold Space to pan · scroll to zoom · double-click backdrop to fit · R rotate · S status bar · T studio theme · 0 fit. Pan/zoom is mechanics — it never enters the URL.')),
+        ];
+        if (!capable) {
+          const wrap = h('div', {}, ...body);
+          wrap.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+          return [sec('Surface', empty('This page is a web/desktop surface — device framing does not apply here. Declare the surface once and the tools wake up: window.DevDockInit = { surface: "mobile" } before devdock.js loads, ?surface=mobile|tablet in the URL, or an /mobile//tablet/ path segment.')),
+            wrap];
+        }
+        return [
+          ...(typeof window.DevFrame === 'undefined'
+            ? [sec('Runtime', empty('devframe.js is not loaded on this page — the dock writes ?device= but nothing frames. Add <script src="…/devframe.js"> after devdock.js on device surfaces.'))]
+            : []),
+          ...body,
+        ];
+      } },
 
     { id: 'viewport', label: 'Viewport', icon: 'grid', group: 1, sub: () => `${innerWidth}×${innerHeight}`, live: true, render: () => [
       sec('Live', box(kv('Window', `${innerWidth} × ${innerHeight}px`), kv('devicePixelRatio', String(devicePixelRatio)))),
@@ -655,6 +718,7 @@
       if (Array.isArray(patch.states)) for (const s of patch.states) if (!declared.states.some((d) => d.key === s.key)) declared.states.push(s);
       if (Array.isArray(patch.stories)) for (const s of patch.stories) { const i = declared.stories.findIndex((d) => d.id === s.id); if (i > -1) declared.stories[i] = Object.assign(declared.stories[i], s); else declared.stories.push(s); }
       if (patch.frames) Object.assign(CONFIG.frames, patch.frames);
+      if (patch.surface) CONFIG.surface = patch.surface;
       render();
     },
     // your own tab: {id, label, icon?, sub?, render: () => Node | Node[] | string}
