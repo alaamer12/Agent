@@ -1,0 +1,96 @@
+# 06: Standard Methods (Chapter 7)
+
+## 1. First-Principles Motivation (The "Why")
+
+Standard methods (`Get`, `List`, `Create`, `Update`, `Delete`, plus semi-standard `Replace`) multiply consumer productivity: learn 5 methods once, and every new resource is instantly usable. However, standardization collapses completely if the same verb behaves differently across resources (e.g., `Delete` returning `200` on missing items in one collection and `404` in another, or `Create` silently sending SMTP emails). Ambiguity breeds inconsistency and security leaks.
+
+---
+
+## 2. Cross-Cutting Rules Across All Standard Methods
+
+### 2.1 Which Methods Must Be Supported? (`405` vs. `403` vs. `404`)
+Not every resource needs all 5 methods, but **omissions must be intentional, documented, and return the right status code**:
+
+- **Method fundamentally impossible for the resource type** (e.g., `Create`/`Delete`/`List` on a Singleton Sub-Resource in Ch 12): omit the method and return **`405 Method Not Allowed`**. **NEVER omit the route and return `404 Not Found`** -- that falsely tells callers the *resource* does not exist when the *method* does not exist.
+- **Method conceptually valid, but forbidden on this instance or currently immutable/permanent** (e.g., write-protected directory, immutable audit record): still define the method and return **`403 Forbidden`** so future policy changes do not require adding missing routes.
+- **Security Existence-Leak Prevention (`403` vs. `404`):** If an unauthorized user probes `/chatRooms/secret-id`, returning `403 Forbidden` when it exists vs. `404 Not Found` when it does not lets unauthorized attackers enumerate valid resource IDs! Mask unauthorized lookups consistently (`404 Not Found` for single resources the caller cannot see, or uniform `403` when caller lacks collection-level permission). Always enforce object-level authorization (BOLA, Module 41).
+
+### 2.2 Idempotence & Zero Side Effects (`T1`)
+- **Zero Side Effects Rule:** Standard methods MUST do *exactly* what their name promises and nothing more. `CreateEmail` stores an email record in the database; connecting to an SMTP server to transmit that email is an unacceptable side effect (belongs in custom method `SendEmail`, Ch 9).
+- **Subtle Edge Case (Read Hit Counters):** Incrementing a view counter on `Get` technically mutates state. Judge by consumer impact: does it add latency variance, or can a counter DB failure cause `Get` to fail with `500`? If yes, decouple asynchronously or omit.
+
+---
+
+## 3. Formal Contract for Each Standard Method
+
+| Method | HTTP Mapping | Target | Request Body | Response | Idempotent? |
+|---|---|---|---|---|---|
+| **Get** | `GET /{id=chatRooms/*}` | Resource | None | `ChatRoom` | Yes (Safe) |
+| **List** | `GET /chatRooms` or `GET /{parent=chatRooms/*}/messages` | Collection | None | `{ results: T[], nextPageToken }` | Yes (Safe) |
+| **Create** | `POST /chatRooms` or `POST /{parent=chatRooms/*}/messages` | Collection | `Resource` | Newly created `Resource` | No (use Ch 26 `requestId`) |
+| **Update** | `PATCH /{resource.id=chatRooms/*}` | Resource | Partial `Resource` (+ `?fieldMask`) | Updated `Resource` | Yes (with FieldMask) |
+| **Delete** | `DELETE /{id=chatRooms/*}` | Resource | None | `void` (empty) | **RFC 9110: Idempotent server effect; Book Ch 7: Imperative `404` on repeat (see §3.5!)** |
+| **Replace** | `PUT /{resource.id=chatRooms/*}` | Resource | Complete `Resource` | Replaced/created `Resource` | Yes |
+
+### 3.1 Get
+Strictly a key-value lookup by unique `id`, returning the resource itself, safe and idempotent, zero side effects. Never use `GET` for state-changing actions like `GET /orders/123/approve`.
+
+### 3.2 List
+Browses a top-level collection (`/chatRooms`) or subcollection (`/{parent=chatRooms/*}/messages`):
+- **Access Control:** Return ONLY the subset of resources the requester is authorized to view (different callers see different lists). Where possible, scope single-user data under a user parent so unauthorized callers hit a clean `403`.
+- **Result Counts (Discouraged):** Exact counts collapse on distributed storage systems as collections hit millions of rows. Omit by default. If strictly required, return an **estimate** and name it `resultCountEstimate` from Day 1 -- even if initially exact -- because an exact count is a valid estimate, allowing seamless fallback later without breaking clients.
+- **Sorting (Discouraged):** Global sorting over 1 billion rows across 100 storage shards is extraordinarily expensive and causes server overload on live reads. Avoid arbitrary `orderBy` unless the collection is bounded or backed by an explicitly indexed query service.
+- **Filtering (Encouraged):** Push filtering to the server via `filter: string` (Ch 22) rather than forcing clients to pull everything. Never use rigid structured filter schemas that force client upgrades whenever operators expand.
+
+### 3.3 Create
+- **Identifiers:** Server-generated by default (Ch 6). If offline/sync clients require client-chosen IDs, pass the ID inside the resource body (`POST /chatRooms { id: "...", ... }`) and enforce Ch 6 validation rules.
+- **Strong Consistency (`Read-Your-Writes`, `T1`):** Once `Create` returns `200`/`201`, the resource MUST be immediately readable via `Get`, visible in `List`, updatable via `Update`, and deletable via `Delete`.
+- **What If Storage Is Eventually Consistent?** Do NOT break the standard `Create` contract (calling `Create` and getting `404` on immediate `Get` destroys predictability). Either **(a)** use a **Custom Method** (`ImportLogEntries`, `WriteEntry`) whose contract explicitly documents eventual consistency, or **(b)** return a **Long-Running Operation** (Ch 10) that resolves only after replication finishes.
+
+### 3.4 Update (`PATCH`)
+- Performs **partial modification** only (details and `FieldMask` in Ch 8).
+- **Not for State Transitions:** Never trigger lifecycle actions by patching a `state` field (e.g., `PATCH { state: "archived" }` or `{ state: "sent" }`). Use custom methods (`:archive`, `:send`) instead.
+
+### 3.5 Delete: Book Ch 7 Imperative Semantics vs. RFC 9110 §9.2.2 Idempotence
+- **Declarative vs. Imperative Response Behavior:**
+  - *Declarative* (Kubernetes): `DELETE /x` twice returns `200 OK` both times ("resource no longer exists").
+  - *Imperative* (Book Ch 7): `DELETE /x` means "perform the action of removing `x`." Calling it a second time returns **`404 Not Found`** so callers can distinguish whether *this* request deleted the resource or it was already gone.
+- **CRITICAL RFC 9110 §9.2.2 CLARIFICATION:** The book loosely calls imperative `DELETE` "non-idempotent" because the HTTP status code changes (`200`/`204` then `404`). However, **`RFC 9110 §9.2.2`** formally defines idempotence strictly by **intended server state effect**, NOT identical status codes — under RFC 9110, `DELETE` **IS idempotent** even when the 1st call returns `204` and the 2nd returns `404`, because the server state ("resource absent") is identical after 1 or N calls!
+- **Practical Rule:** Return `200`/`204` on first delete and `404` on subsequent deletes of missing IDs (imperative clarity), document that `DELETE` has idempotent server state per RFC 9110, and attach `requestId` / `Idempotency-Key` (Ch 26) if callers require identical replay status codes after dropped responses.
+
+### 3.6 Semi-Standard Replace (`PUT`)
+- **Purpose:** Guarantees the server resource matches the request payload **100% verbatim**, erasing any fields omitted (even fields added in newer minor API versions unknown to the client).
+- **Why `Replace` Cannot Replace `Create` + `Update`:**
+  1. Callers often need strict **"create only if absent"** or **"update only if exists"** semantics; upsert `PUT` blurs them.
+  2. Using `PUT` to create forces **user-chosen identifiers**, violating Ch 6.
+  3. Using `PUT` instead of `PATCH` causes concurrent-edit data loss and clobbers newly added server fields from older clients (proven in Ch 8).
+
+---
+
+## 4. Deep Edge-Case Dissection & Exercise Traps (Ch 7.5)
+
+1. **Skip `Create`/`Update` and only expose `Replace`?** No -- loses create-if-not-exists guarantees, forces user-chosen IDs, and causes old clients to erase newly added fields.
+2. **Eventual-consistency DB on `Create`?** Switch to a Custom Method (`Write`/`Import`) or an LRO returning `Operation<Resource, Metadata>`.
+3. **Why `PATCH` over `PUT` for standard Update?** Prevents overwriting concurrent edits on unrelated fields and prevents stale clients from wiping new schema fields.
+
+---
+
+## 5. Trade-Offs & Anti-Use Cases
+
+- **Off-the-Rack Suit Trade-Off:** Standard methods fit ~90% of API needs cleanly. For the remaining ~10% (actions with side effects, workflows, state transitions), do NOT contort standard methods; graduate cleanly to Custom Methods (Ch 9).
+
+---
+
+## 6. Cross-Chapter Contracts
+
+- **Ch 7 -> Ch 8:** `Update (PATCH)` requires `FieldMask` mechanics; `Get` optionally adds `FieldMask` universally across all resources.
+- **Ch 7 -> Ch 12 (Singletons):** Singletons intentionally drop `Create`, `Delete`, and `List` (returning `405`).
+- **Ch 7 -> Ch 25 (Soft Delete):** Soft Delete changes `Delete` return type from `void` to `Resource` and repeat-delete status from `404` to `412`.
+
+---
+
+## 7. Canonical Book Rule vs. Modern 2026 Bridge & Audit Codes
+
+- **Book Rule:** `Get`/`List`/`Create`/`Update (PATCH)`/`Delete` (+ optional `Replace (PUT)`), zero side effects, strong consistency on `Create`, imperative `404` on repeat `Delete`, `405` on unsupported methods, `resultCountEstimate` if counting.
+- **2026 Bridge:** Align with **RFC 9110** HTTP semantics (`GET` strictly safe, `DELETE` idempotent in server effect even when returning `404` on repeat, `201 Created` + `Location` for `Create`, `204 No Content` for empty hard `Delete`).
+- **Audit Codes:** `API-050` (Unsupported method returns `404` instead of `405`), `API-051` (Unauthorized lookup leaks existence via `403` vs. `404`), `API-052` (Standard method triggers external side effect like email/payment), `API-053` (Standard `Create` is eventually consistent without LRO/custom method), `API-054` (Standard `Update` uses full-replacement `PUT` without `PATCH`), `API-055` (Imperative `Delete` behavior undocumented or `GET` mutates state violating RFC 9110 safety), `API-056` (Exact `totalCount` or unbounded global `sort` on high-scale `List`).
