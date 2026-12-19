@@ -42,6 +42,36 @@ export function formatCurrency(amount: string, locale: SupportedLocale, digits: 
 }
 ```
 
+**Same presentation-layer contract — Python (Babel):**
+```python
+from decimal import Decimal
+from babel.numbers import format_currency
+
+# Wire stays an ASCII decimal string; digit script follows the locale at render time.
+def format_egp(amount: str, locale: str = "ar") -> str:
+    return format_currency(Decimal(amount), locale, currency="EGP")
+```
+
+**Same presentation-layer contract — Go (`x/text`):**
+```go
+import (
+	"github.com/shopspring/decimal"
+	"golang.org/x/text/language"
+	"golang.org/x/text/message"
+)
+
+// Presentation edge only — the wire value remains an ASCII decimal string.
+func formatEGP(amount string, locale language.Tag) (string, error) {
+	d, err := decimal.NewFromString(amount) // exact fixed-point, never float64
+	if err != nil {
+		return "", err
+	}
+	f, _ := d.Float64() // display-only; exactness was already guaranteed upstream
+	p := message.NewPrinter(locale) // e.g. language.Arabic -> Arabic-Indic digits
+	return p.Sprintf("%.2f EGP", f), nil
+}
+```
+
 ---
 
 ## Contrast 2: Unprotected Concurrent Overwrite vs. `ETag` / `If-Match` + Private Caching (Module 39)
@@ -106,4 +136,25 @@ test("GET /users/{id} enforces strict DTO schema and masks unauthorized existenc
   expect(forbidden.status).toBe(404);
   ProblemDetailsSchema.parse(forbidden.body);
 });
+```
+
+**Same test-DB guard — Python (pytest):**
+```python
+import os
+import pytest
+
+@pytest.fixture(scope="session", autouse=True)
+def _guard_test_db():
+    assert "test" in os.environ["DATABASE_URL"], \
+        "Refusing to run integration tests against non-test database!"
+```
+
+**Same test-DB guard — Go (`TestMain`):**
+```go
+func TestMain(m *testing.M) {
+	if !strings.Contains(os.Getenv("DATABASE_URL"), "test") {
+		log.Fatal("Refusing to run integration tests against non-test database!")
+	}
+	os.Exit(m.Run())
+}
 ```

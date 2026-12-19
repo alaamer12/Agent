@@ -71,6 +71,47 @@ app.post(v1Paths.users, async (req, res, next) => {
 });
 ```
 
+**Same handler contract — Python (FastAPI + Pydantic):**
+```python
+from pydantic import BaseModel, ConfigDict
+
+class CreateUserIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")  # mass assignment is impossible
+    email: EmailStr
+    display_name: str
+
+@router.post("/users", status_code=201)
+def create_user(body: CreateUserIn, svc: UserService = Depends(get_user_service)):
+    try:
+        user = svc.create_user(body)         # real DB + aligned constraints
+        return UserOut.model_validate(user)  # allowlisted public fields only
+    except DomainError as e:
+        raise to_problem_details(e)          # e.g. SQLSTATE 23505 -> 409 (RFC 9457)
+```
+
+**Same handler contract — Go (`net/http`):**
+```go
+type createUserIn struct {
+	Email       string `json:"email" validate:"required,email"`
+	DisplayName string `json:"displayName" validate:"required"`
+} // decoder configured with DisallowUnknownFields — mass assignment rejected
+
+func (h *UsersHandler) CreateUser(w http.ResponseWriter, r *http.Request) {
+	var in createUserIn
+	if err := decodeStrictJSON(r, &in); err != nil { // unknown fields + bad types -> 400
+		writeProblem(w, http.StatusBadRequest, "VALIDATION_FAILED", err)
+		return
+	}
+	user, err := h.svc.CreateUser(r.Context(), in)
+	if err != nil {
+		writeProblem(w, mapDomainError(err)) // SQLSTATE 23505 -> 409, RFC 9457 body
+		return
+	}
+	w.WriteHeader(http.StatusCreated)
+	json.NewEncoder(w).Encode(toUserResponseDTO(user)) // allowlisted fields only
+}
+```
+
 ---
 
 ## Contrast 3: God-Handler + `if/else` Chain vs. Thin Handler, Dispatch Table & Testing Seam (Module 37)

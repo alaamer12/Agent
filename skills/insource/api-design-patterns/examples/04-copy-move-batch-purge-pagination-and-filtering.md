@@ -99,3 +99,44 @@ test("pagination continues past empty intermediate page and rejects tampered tok
   expect(collected.length).toBeGreaterThan(0);
 });
 ```
+
+**Same contract — Python:**
+```python
+def test_pagination_passes_empty_pages_and_rejects_tampered_token(client):
+    tampered = client.get("/chatRooms", params={"pageToken": "eyJvZmZzZXQiOjEwfQ=="})
+    assert tampered.status_code == 400
+    assert tampered.json()["code"] == "INVALID_PAGE_TOKEN"
+
+    collected, token = [], None
+    while True:  # ONLY terminate on empty nextPageToken — never on an empty results page!
+        res = client.get("/chatRooms", params={"maxPageSize": 20, "pageToken": token}).json()
+        collected.extend(res["results"])
+        token = res.get("nextPageToken") or None
+        if token is None:
+            break
+    assert collected
+```
+
+**Same contract — Go:**
+```go
+func TestPaginationPassesEmptyPagesAndRejectsTamperedToken(t *testing.T) {
+	tampered := do("GET", "/chatRooms?pageToken=eyJvZmZzZXQiOjEwfQ==", "")
+	assertStatus(t, tampered, 400)
+	assertCode(t, tampered, "INVALID_PAGE_TOKEN")
+
+	var collected []any
+	token := ""
+	for { // ONLY terminate on empty nextPageToken — never on an empty results page!
+		page := decodeBody(t, doJSON(t, "GET",
+			"/chatRooms?maxPageSize=20&pageToken="+url.QueryEscape(token), ""))
+		collected = append(collected, page["results"].([]any)...)
+		token, _ = page["nextPageToken"].(string)
+		if token == "" {
+			break
+		}
+	}
+	if len(collected) == 0 {
+		t.Fatal("expected non-empty collection")
+	}
+}
+```

@@ -87,3 +87,35 @@ test("distinguishes null assignment from dynamic map key deletion", async () => 
   expect(removed.body.settings.theme).toBe("dark");
 });
 ```
+
+**Same contract — Python (pytest + httpx):**
+```python
+def test_null_assignment_vs_map_key_deletion(client):
+    client.patch("/chatRooms/r1", json={"settings": {"betaFlag": "on", "theme": "dark"}})
+
+    nulled = client.patch("/chatRooms/r1", json={"settings": {"betaFlag": None}})
+    assert nulled.json()["settings"]["betaFlag"] is None      # explicit null survives
+    assert nulled.json()["settings"]["theme"] == "dark"
+
+    removed = client.patch("/chatRooms/r1?fieldMask=settings.betaFlag", json={})
+    assert "betaFlag" not in removed.json()["settings"]        # mask deletes the key
+    assert removed.json()["settings"]["theme"] == "dark"
+```
+
+**Same contract — Go:**
+```go
+func TestNullAssignmentVsMapKeyDeletion(t *testing.T) {
+	doJSON(t, "PATCH", "/chatRooms/r1", `{"settings":{"betaFlag":"on","theme":"dark"}}`)
+
+	nulled := doJSON(t, "PATCH", "/chatRooms/r1", `{"settings":{"betaFlag":null}}`)
+	settings := decodeJSONField(t, nulled, "settings").(map[string]any)
+	if v, ok := settings["betaFlag"]; !ok || v != nil {
+		t.Fatalf("betaFlag must be present as JSON null, got %v (ok=%v)", v, ok)
+	}
+
+	removed := doJSON(t, "PATCH", "/chatRooms/r1?fieldMask=settings.betaFlag", `{}`)
+	if _, ok := decodeJSONField(t, removed, "settings").(map[string]any)["betaFlag"]; ok {
+		t.Fatal("fieldMask must delete the dynamic map key")
+	}
+}
+```

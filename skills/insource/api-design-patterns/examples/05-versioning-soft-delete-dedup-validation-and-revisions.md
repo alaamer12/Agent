@@ -106,3 +106,40 @@ test("validateOnly does not poison Idempotency-Key and deleteRevision blocks cur
   expect(delCur.status).toBe(412);
 });
 ```
+
+**Same contract — Python:**
+```python
+def test_validate_only_keeps_idempotency_key_clean_and_delete_revision_blocks_current(client):
+    key = str(uuid.uuid4())
+    dry = client.post("/docs", json={"content": "hi", "validateOnly": True},
+                      headers={"Idempotency-Key": key})
+    assert dry.status_code == 200
+
+    live = client.post("/docs", json={"content": "hi"},
+                       headers={"Idempotency-Key": key})  # must NOT replay the dry-run!
+    assert live.status_code == 201
+    assert live.json()["revisionId"]
+
+    del_cur = client.delete(f"/{live.json()['id']}@{live.json()['revisionId']}:deleteRevision")
+    assert del_cur.status_code == 412
+```
+
+**Same contract — Go:**
+```go
+func TestValidateOnlyKeepsKeyCleanAndDeleteRevisionBlocksCurrent(t *testing.T) {
+	key := uuid.NewString()
+	dry := doJSON(t, "POST", "/docs", `{"content":"hi","validateOnly":true}`, key)
+	assertStatus(t, dry, 200)
+
+	live := doJSON(t, "POST", "/docs", `{"content":"hi"}`, key) // must NOT replay the dry-run!
+	assertStatus(t, live, 201)
+	body := decodeBody(t, live)
+	if body["revisionId"] == nil {
+		t.Fatal("expected revisionId on created resource")
+	}
+
+	del := do(t, "DELETE",
+		fmt.Sprintf("/%s@%v:deleteRevision", body["id"], body["revisionId"]), "")
+	assertStatus(t, del, 412)
+}
+```

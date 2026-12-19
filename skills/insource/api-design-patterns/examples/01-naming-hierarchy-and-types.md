@@ -106,3 +106,29 @@ test("rejects non-NFC map key and preserves exact decimal arithmetic", async () 
   expect(invoice.body.totalUsd).toBe("0.30"); // Exact string, never 0.30000000000000004!
 });
 ```
+
+**Same contract — Python (pytest + httpx):**
+```python
+def test_rejects_non_nfc_key_and_preserves_exact_decimals(client):
+    bad = client.patch("/items/i1", json={"ingredientAmounts": {"café": "5 g"}})  # NFD key!
+    assert bad.status_code == 400
+    assert bad.json()["code"] == "NON_NFC_STRING"
+
+    inv = client.post("/invoices", json={"priceUsd": "0.10", "taxUsd": "0.20"})
+    assert inv.status_code == 201
+    assert inv.json()["totalUsd"] == "0.30"  # exact decimal string — float would drift!
+```
+
+**Same contract — Go (`net/http/httptest`):**
+```go
+func TestRejectsNonNFCKeyAndPreservesDecimals(t *testing.T) {
+	bad := doJSON(t, "PATCH", "/items/i1",
+		"{\"ingredientAmounts\":{\"café\":\"5 g\"}}") // "cafe" + U+0301 (NFD)
+	assertStatus(t, bad, 400)
+	assertCode(t, bad, "NON_NFC_STRING")
+
+	inv := doJSON(t, "POST", "/invoices", `{"priceUsd":"0.10","taxUsd":"0.20"}`)
+	assertStatus(t, inv, 201)
+	assertJSONField(t, inv, "totalUsd", "0.30") // decimal-as-string — never float64!
+}
+```

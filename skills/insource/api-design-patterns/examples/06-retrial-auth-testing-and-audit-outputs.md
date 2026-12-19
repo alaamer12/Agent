@@ -44,6 +44,35 @@ function canRetry(status: number, hasIdempotencyKey: boolean, isIdempotentMethod
 }
 ```
 
+**Same eligibility contract — Python:**
+```python
+ALWAYS_RETRY = {408, 421, 425, 429, 503}
+CONDITIONAL_RETRY = {500, 502, 504}
+
+def can_retry(status: int, has_idempotency_key: bool, is_idempotent_method: bool) -> bool:
+    if status in ALWAYS_RETRY:
+        return True
+    if status in CONDITIONAL_RETRY:
+        return is_idempotent_method or has_idempotency_key
+    return False  # NEVER retry 400, 401, 403, 404, 405, 412, 501!
+```
+
+**Same eligibility contract — Go:**
+```go
+var alwaysRetry = map[int]bool{408: true, 421: true, 425: true, 429: true, 503: true}
+var conditionalRetry = map[int]bool{500: true, 502: true, 504: true}
+
+func canRetry(status int, hasIdempotencyKey, isIdempotentMethod bool) bool {
+	if alwaysRetry[status] {
+		return true
+	}
+	if conditionalRetry[status] {
+		return isIdempotentMethod || hasIdempotencyKey
+	}
+	return false // NEVER retry 400, 401, 403, 404, 405, 412, 501!
+}
+```
+
 ---
 
 ## Contrast 2: Unsigned Target + Shared Secret vs. `RFC 9421` + `RFC 9530` Asymmetric Signatures (Ch 30)

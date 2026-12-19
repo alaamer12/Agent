@@ -99,3 +99,26 @@ test("singleton rejects Create/Delete with 405 and polymorphic rejects type morp
   expect(morph.body.code).toBe("IMMUTABLE_FIELD");
 });
 ```
+
+**Same contract — Python:**
+```python
+def test_singleton_rejects_writes_and_polymorphic_rejects_morph(client):
+    assert client.delete("/drivers/d1/location").status_code == 405
+    assert client.post("/drivers/d1/location", json={}).status_code == 405
+
+    morph = client.patch("/chatRooms/r1/messages/m1", json={"type": "text"})
+    assert morph.status_code == 400
+    assert morph.json()["code"] == "IMMUTABLE_FIELD"
+```
+
+**Same contract — Go:**
+```go
+func TestSingletonRejectsWritesAndPolymorphicRejectsMorph(t *testing.T) {
+	assertStatus(t, do("DELETE", "/drivers/d1/location", ""), 405)
+	assertStatus(t, doJSON(t, "POST", "/drivers/d1/location", `{}`), 405)
+
+	morph := doJSON(t, "PATCH", "/chatRooms/r1/messages/m1", `{"type":"text"}`)
+	assertStatus(t, morph, 400)
+	assertCode(t, morph, "IMMUTABLE_FIELD")
+}
+```
