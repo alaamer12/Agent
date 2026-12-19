@@ -1,0 +1,17 @@
+{
+  "head_roundness": 0.58,
+  "jaw_taper": 0.48,
+  "eye_spacing": 0.5,
+  "eye_openness": 0.7,
+  "brow_tilt": 0.62,
+  "nose_length": 0.48,
+  "smile_curve": 0.86,
+  "hair_volume": 0.65,
+  "hair_style": "wave",
+  "glasses": "none",
+  "collar": "crew",
+  "palette": "editorial-warm",
+  "_debug_overrides": {
+    "mouth_y": 154.0
+  }
+}

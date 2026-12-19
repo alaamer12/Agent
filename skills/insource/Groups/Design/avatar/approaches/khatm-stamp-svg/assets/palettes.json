@@ -1,0 +1,44 @@
+{
+  "vermilion-hanko": {
+    "paper": "#FAF5EA",
+    "seal": "#B91C1C",
+    "seal_dark": "#7F1D1D",
+    "carve": "#FAF5EA",
+    "gold": "#D97706"
+  },
+  "royal-wax-crimson": {
+    "paper": "#F7F1E5",
+    "seal": "#881337",
+    "seal_dark": "#500724",
+    "carve": "#FCE7F3",
+    "gold": "#F59E0B"
+  },
+  "ottoman-emerald": {
+    "paper": "#F5F2E8",
+    "seal": "#064E3B",
+    "seal_dark": "#022C22",
+    "carve": "#FEF3C7",
+    "gold": "#D99B26"
+  },
+  "indigo-ink-seal": {
+    "paper": "#F4F5F0",
+    "seal": "#1E3A5F",
+    "seal_dark": "#0F172A",
+    "carve": "#F8FAFC",
+    "gold": "#38BDF8"
+  },
+  "gold-signet": {
+    "paper": "#171717",
+    "seal": "#C8962E",
+    "seal_dark": "#8A6214",
+    "carve": "#171717",
+    "gold": "#FDE68A"
+  },
+  "obsidian-stamp": {
+    "paper": "#F6F2EA",
+    "seal": "#1C1917",
+    "seal_dark": "#0C0A09",
+    "carve": "#FAF5EA",
+    "gold": "#B45309"
+  }
+}

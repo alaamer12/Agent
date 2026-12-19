@@ -1,0 +1,17 @@
+id,kind,slot,name,params,status,last_verified,first_seen,file,notes
+bauhaus-style-beam,preset,style,beam,"geometric portrait face + auto-contrast ink",verified,2026-12-19,2026-12-19,scripts/generate.py,Default friendly portrait grammar.
+bauhaus-style-bauhaus,preset,style,bauhaus,"clipped slab + disc + diagonal bar + dot",verified,2026-12-19,2026-12-19,scripts/generate.py,Modernist geometric composition.
+bauhaus-style-marble-rings,preset,style,marble-rings,"offset concentric discs + orbital arc",verified,2026-12-19,2026-12-19,scripts/generate.py,Layered chromatic disc grammar.
+bauhaus-style-pixel-mosaic,preset,style,pixel-mosaic,"mirrored 4x4 geometric tile quilt",verified,2026-12-19,2026-12-19,scripts/generate.py,Symmetric tile identicon grammar.
+bauhaus-style-sunset-band,preset,style,sunset-band,"luminance-ordered horizon bands + sun + reflection",verified,2026-12-19,2026-12-19,scripts/generate.py,Landscape horizon grammar.
+bauhaus-pal-editorial-forest,palette,palette,editorial-forest,"#0F2C26;#1F6F5B;#D9A441;#F2E9DC;#C85A32",verified,2026-12-19,2026-12-19,assets/palettes.json,Default palette.
+bauhaus-pal-terracotta-clay,palette,palette,terracotta-clay,"#2B1B17;#B84A27;#E69F45;#F5ECE2;#2C6E73",verified,2026-12-19,2026-12-19,assets/palettes.json,Warm clay editorial palette.
+bauhaus-pal-nordic-slate,palette,palette,nordic-slate,"#102030;#2A5C82;#5FA8D3;#EDF2F7;#E07A5F",verified,2026-12-19,2026-12-19,assets/palettes.json,Cool slate and coral palette.
+bauhaus-pal-citrus-pop,palette,palette,citrus-pop,"#1B2A2F;#0D9488;#F59E0B;#FFFBEB;#DC2626",verified,2026-12-19,2026-12-19,assets/palettes.json,High-contrast fintech palette.
+bauhaus-pal-desert-ochre,palette,palette,desert-ochre,"#241914;#8C4A27;#D99B26;#FAF3E0;#1E5F54",verified,2026-12-19,2026-12-19,assets/palettes.json,Warm ochre and forest palette.
+bauhaus-pal-midnight-coral,palette,palette,midnight-coral,"#0E172A;#1E3A5F;#E15554;#F8FAFC;#E1BC29",verified,2026-12-19,2026-12-19,assets/palettes.json,Dark navy and coral palette.
+bauhaus-sheet-sample,combo,,"5-styles-gallery","35 edge-seed x style combinations",verified,2026-12-19,2026-12-19,examples/sample-gallery-sheet.png,Visually verified contact sheet.
+bauhaus-bad-low-contrast,fixture,palette,low-contrast-palette,"max contrast < 3.0",known-bad,-,2026-12-19,examples/broken-configs/low-contrast-palette.json,Selftest proves verify.py catches it.
+bauhaus-bad-missing-colors,fixture,palette,missing-colors,"only 2 colors (< 4)",known-bad,-,2026-12-19,examples/broken-configs/missing-colors.json,Selftest fixture.
+bauhaus-bad-viewbox,fixture,svg,bad-viewbox,"viewBox=0 0 999 999 + missing clipPath",known-bad,-,2026-12-19,examples/broken-configs/bad-viewbox.svg,Selftest fixture.
+bauhaus-bad-script-leak,fixture,svg,script-leak,"inline <script> element",known-bad,-,2026-12-19,examples/broken-configs/script-leak.svg,Selftest fixture.

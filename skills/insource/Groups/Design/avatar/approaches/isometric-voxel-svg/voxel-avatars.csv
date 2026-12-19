@@ -1,0 +1,6 @@
+id,kind,slot,name,params,status,last_verified,first_seen,file,notes
+vox-arch-6,part,archetype,6-voxel-archetypes,"voxel-human;astro-bot;cat-cube;owl-totem;knight-helm;crystal-golem",verified,2026-12-19,2026-12-19,scripts/generate.py,Registered by avatar v2.0.0 build.
+vox-crown-5,part,crown,5-3d-crowns,"flat;antenna;crown;ears;crest",verified,2026-12-19,2026-12-19,scripts/generate.py,Registered by avatar v2.0.0 build.
+vox-pal-6,palette,palette,6-voxel-palettes,"monument-teal;terracotta-bot;cobalt-astro;forest-ranger;crimson-knight;midnight-cyber",verified,2026-12-19,2026-12-19,assets/palettes.json,Registered by avatar v2.0.0 build.
+vox-sheet-sample,combo,,6-voxel-sculptures,"visually verified contact sheet",verified,2026-12-19,2026-12-19,examples/sample-sheet.png,Registered by avatar v2.0.0 build.
+vox-bad-roles,fixture,palette,missing-roles,"incomplete palette roles",known-bad,-,2026-12-19,examples/broken-configs/missing-roles.json,Registered by avatar v2.0.0 build.

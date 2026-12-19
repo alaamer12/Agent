@@ -1,0 +1,5 @@
+id,kind,slot,name,params,status,last_verified,first_seen,file,notes
+riso-motif-6,part,motif,6-riso-motifs,"sun-face;moon-cat;arch-portrait;botanical-eye;coffee-cup;geometric-bird",verified,2026-12-19,2026-12-19,scripts/generate.py,Registered by avatar v2.0.0 build.
+riso-pal-6,palette,palette,6-riso-ink-sets,"riso-tokyo;riso-bauhaus;riso-botanic;riso-retro;riso-indigo;riso-zine",verified,2026-12-19,2026-12-19,assets/palettes.json,Registered by avatar v2.0.0 build.
+riso-sheet-sample,combo,,6-riso-prints,"visually verified contact sheet",verified,2026-12-19,2026-12-19,examples/sample-sheet.png,Registered by avatar v2.0.0 build.
+riso-bad-ink,fixture,palette,missing-ink,"incomplete 3-ink palette",known-bad,-,2026-12-19,examples/broken-configs/missing-ink.json,Registered by avatar v2.0.0 build.

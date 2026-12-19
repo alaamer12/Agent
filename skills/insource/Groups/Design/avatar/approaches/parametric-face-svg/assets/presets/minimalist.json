@@ -1,0 +1,14 @@
+{
+  "head_roundness": 0.62,
+  "jaw_taper": 0.5,
+  "eye_spacing": 0.46,
+  "eye_openness": 0.55,
+  "brow_tilt": 0.5,
+  "nose_length": 0.42,
+  "smile_curve": 0.35,
+  "hair_volume": 0.52,
+  "hair_style": "side-part",
+  "glasses": "none",
+  "collar": "vneck",
+  "palette": "sand-crimson"
+}

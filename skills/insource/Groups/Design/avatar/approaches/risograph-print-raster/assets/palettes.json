@@ -1,0 +1,38 @@
+{
+  "riso-tokyo": {
+    "paper": "#F6EFE3",
+    "ink1": "#0055A4",
+    "ink2": "#FF4F79",
+    "ink3": "#FFB703"
+  },
+  "riso-bauhaus": {
+    "paper": "#F5EFE6",
+    "ink1": "#1D3557",
+    "ink2": "#E63946",
+    "ink3": "#F4A261"
+  },
+  "riso-botanic": {
+    "paper": "#F4F1E8",
+    "ink1": "#0F6B54",
+    "ink2": "#F25C54",
+    "ink3": "#F6BD60"
+  },
+  "riso-retro": {
+    "paper": "#F8F2E4",
+    "ink1": "#264653",
+    "ink2": "#E76F51",
+    "ink3": "#E9C46A"
+  },
+  "riso-indigo": {
+    "paper": "#F3F1EB",
+    "ink1": "#1E3A8A",
+    "ink2": "#D97706",
+    "ink3": "#10B981"
+  },
+  "riso-zine": {
+    "paper": "#FAF5EC",
+    "ink1": "#111827",
+    "ink2": "#FF595E",
+    "ink3": "#1982C4"
+  }
+}

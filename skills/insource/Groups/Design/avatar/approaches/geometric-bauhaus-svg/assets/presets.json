@@ -1,0 +1,15 @@
+{
+  "styles": {
+    "beam": "Friendly minimalist geometric face with deterministic head-slab transform, centered eyes/smile, and auto-contrast ink",
+    "bauhaus": "Asymmetric Swiss-modernist composition of clipped slab, disc, accent bar, and corner anchor",
+    "marble-rings": "Concentric offset chromatic discs with orbital sweep arc and core dot",
+    "pixel-mosaic": "Symmetric 4x4 geometric tile quilt of quarter-circles, triangles, discs, and solid tiles",
+    "sunset-band": "Luminance-ordered horizon bands with elevated geometric sun/moon disc and reflection bar"
+  },
+  "frames": {
+    "circle": "Full circular clip mask (r=50%)",
+    "squircle": "Smooth superellipse-style rounded square (rx=28%)",
+    "rounded": "Standard UI avatar rounded square (rx=16%)",
+    "square": "Full-bleed square canvas"
+  }
+}

@@ -1,0 +1,18 @@
+id,kind,slot,name,params,status,last_verified,first_seen,file,notes
+param-preset-architect,preset,character,architect,"hair=side-part;glasses=rectangular;collar=turtleneck;pal=studio-monochrome",verified,2026-12-19,2026-12-19,assets/presets/architect.json,Visually verified archetype preset.
+param-preset-artist,preset,character,artist,"hair=curls;glasses=round;collar=crew;pal=terracotta-olive",verified,2026-12-19,2026-12-19,assets/presets/artist.json,Visually verified archetype preset.
+param-preset-founder,preset,character,founder,"hair=wave;glasses=none;collar=crew;pal=editorial-warm",verified,2026-12-19,2026-12-19,assets/presets/founder.json,Visually verified archetype preset.
+param-preset-mentor,preset,character,mentor,"hair=buzz;glasses=rectangular;collar=turtleneck;pal=espresso-teal",verified,2026-12-19,2026-12-19,assets/presets/mentor.json,Visually verified archetype preset.
+param-preset-minimalist,preset,character,minimalist,"hair=side-part;glasses=none;collar=vneck;pal=sand-crimson",verified,2026-12-19,2026-12-19,assets/presets/minimalist.json,Visually verified archetype preset.
+param-preset-researcher,preset,character,researcher,"hair=bob;glasses=round;collar=vneck;pal=ink-cobalt",verified,2026-12-19,2026-12-19,assets/presets/researcher.json,Visually verified archetype preset.
+param-pal-editorial-warm,palette,palette,editorial-warm,"10 resolved palette tokens",verified,2026-12-19,2026-12-19,assets/schema.json,Curated editorial palette.
+param-pal-espresso-teal,palette,palette,espresso-teal,"10 resolved palette tokens",verified,2026-12-19,2026-12-19,assets/schema.json,Curated editorial palette.
+param-pal-ink-cobalt,palette,palette,ink-cobalt,"10 resolved palette tokens",verified,2026-12-19,2026-12-19,assets/schema.json,Curated editorial palette.
+param-pal-sand-crimson,palette,palette,sand-crimson,"10 resolved palette tokens",verified,2026-12-19,2026-12-19,assets/schema.json,Curated editorial palette.
+param-pal-studio-monochrome,palette,palette,studio-monochrome,"10 resolved palette tokens",verified,2026-12-19,2026-12-19,assets/schema.json,Curated editorial palette.
+param-pal-terracotta-olive,palette,palette,terracotta-olive,"10 resolved palette tokens",verified,2026-12-19,2026-12-19,assets/schema.json,Curated editorial palette.
+param-morph-arch-artist,combo,,"architect-to-artist-5step","t=0.00..1.00 continuous morph",verified,2026-12-19,2026-12-19,examples/sample-interpolation-sheet.png,Proves smooth invariant-safe interpolation.
+param-bad-oob,fixture,param,out-of-range,"eye_spacing=1.85 (>1.0)",known-bad,-,2026-12-19,examples/broken-presets/out-of-range.json,Selftest proves bounds check catches it.
+param-bad-eyes,fixture,invariant,eyes-clipped,"eye_dx=42 breaches temple margin",known-bad,-,2026-12-19,examples/broken-presets/eyes-clipped.json,Selftest proves temple margin invariant.
+param-bad-mouth,fixture,invariant,mouth-overflow,"mouth_y=154 breaches chin clearance",known-bad,-,2026-12-19,examples/broken-presets/mouth-overflow.json,Selftest proves chin clearance invariant.
+param-bad-palette,fixture,palette,unknown-palette,"palette=neon-unicorn-missing",known-bad,-,2026-12-19,examples/broken-presets/unknown-palette.json,Selftest proves palette validation.

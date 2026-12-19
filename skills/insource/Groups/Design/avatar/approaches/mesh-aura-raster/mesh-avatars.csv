@@ -1,0 +1,9 @@
+id,kind,slot,name,params,status,last_verified,first_seen,file,notes
+mesh-style-mesh-wave,preset,style,mesh-wave,"4-pole domain-warped softmax mesh",verified,2026-12-19,2026-12-19,scripts/generate.py,Registered by avatar v2.0.0 build.
+mesh-style-frosted-orb,preset,style,frosted-orb,"refractive glass orb + specular rim",verified,2026-12-19,2026-12-19,scripts/generate.py,Registered by avatar v2.0.0 build.
+mesh-style-eclipse-halo,preset,style,eclipse-halo,"dark celestial core + luminous corona",verified,2026-12-19,2026-12-19,scripts/generate.py,Registered by avatar v2.0.0 build.
+mesh-style-prism-ribbon,preset,style,prism-ribbon,"diagonal luminous glass ribbon",verified,2026-12-19,2026-12-19,scripts/generate.py,Registered by avatar v2.0.0 build.
+mesh-pal-6,palette,palette,6-curated-palettes,"aurora-teal;solar-coral;nordic-glacier;emerald-gold;terracotta-dusk;cobalt-rose",verified,2026-12-19,2026-12-19,assets/palettes.json,Registered by avatar v2.0.0 build.
+mesh-sheet-sample,combo,,4-styles-contact-sheet,"24 edge-seed x style auras",verified,2026-12-19,2026-12-19,examples/sample-sheet.png,Registered by avatar v2.0.0 build.
+mesh-bad-mud,fixture,palette,flat-mud-palette,"luminance range < 0.35",known-bad,-,2026-12-19,examples/broken-configs/flat-mud-palette.json,Registered by avatar v2.0.0 build.
+mesh-bad-short,fixture,palette,too-few-stops,"only 2 color stops (< 4)",known-bad,-,2026-12-19,examples/broken-configs/too-few-stops.json,Registered by avatar v2.0.0 build.

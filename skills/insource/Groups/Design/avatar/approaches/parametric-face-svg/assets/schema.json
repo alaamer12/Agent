@@ -1,0 +1,158 @@
+{
+  "viewBox": [
+    0,
+    0,
+    240,
+    240
+  ],
+  "continuous_params": {
+    "head_roundness": {
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.55,
+      "desc": "0=sculpted oval, 1=full round"
+    },
+    "jaw_taper": {
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.45,
+      "desc": "0=strong jaw, 1=tapered chin"
+    },
+    "eye_spacing": {
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "desc": "horizontal inter-pupillary spread"
+    },
+    "eye_openness": {
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.62,
+      "desc": "vertical eye aperture"
+    },
+    "brow_tilt": {
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.54,
+      "desc": "0=focused inward, 0.5=neutral, 1=warm raised"
+    },
+    "nose_length": {
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.48,
+      "desc": "bridge length along vertical midline"
+    },
+    "smile_curve": {
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.72,
+      "desc": "0=calm straight, 1=bright grin"
+    },
+    "hair_volume": {
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.55,
+      "desc": "crown lift & side fullness"
+    }
+  },
+  "discrete_params": {
+    "hair_style": [
+      "side-part",
+      "curls",
+      "bob",
+      "buzz",
+      "wave"
+    ],
+    "glasses": [
+      "none",
+      "round",
+      "rectangular"
+    ],
+    "collar": [
+      "crew",
+      "vneck",
+      "turtleneck"
+    ]
+  },
+  "invariants": {
+    "min_eye_temple_margin": 14.0,
+    "min_brow_eye_gap": 6.0,
+    "min_nose_mouth_gap": 7.0,
+    "min_mouth_chin_gap": 12.0,
+    "min_neck_overlap": 12.0
+  },
+  "palettes": {
+    "editorial-warm": {
+      "bg": "#F7D360",
+      "bg_accent": "#F0C342",
+      "skin": "#EAA587",
+      "skin_shade": "#D48466",
+      "cheek": "#E27D6A",
+      "hair": "#251E1B",
+      "ink": "#1C1917",
+      "shirt": "#3A6B78",
+      "shirt_shade": "#284E58",
+      "accent": "#1E293B"
+    },
+    "ink-cobalt": {
+      "bg": "#DCE9F7",
+      "bg_accent": "#C3DAF2",
+      "skin": "#F2C6AA",
+      "skin_shade": "#D69E7E",
+      "cheek": "#E58B7B",
+      "hair": "#3B2820",
+      "ink": "#0F172A",
+      "shirt": "#1D4E89",
+      "shirt_shade": "#13355F",
+      "accent": "#B45309"
+    },
+    "terracotta-olive": {
+      "bg": "#F2E5D5",
+      "bg_accent": "#E5D0B8",
+      "skin": "#B97A54",
+      "skin_shade": "#945B3A",
+      "cheek": "#B8604B",
+      "hair": "#1A1514",
+      "ink": "#1F1A18",
+      "shirt": "#345C4A",
+      "shirt_shade": "#223F32",
+      "accent": "#C2410C"
+    },
+    "studio-monochrome": {
+      "bg": "#E7EEF5",
+      "bg_accent": "#D4E0EC",
+      "skin": "#E6C7B2",
+      "skin_shade": "#C8A088",
+      "cheek": "#DC9682",
+      "hair": "#1E293B",
+      "ink": "#0F172A",
+      "shirt": "#334155",
+      "shirt_shade": "#1E293B",
+      "accent": "#0F766E"
+    },
+    "espresso-teal": {
+      "bg": "#CBE3DF",
+      "bg_accent": "#AED3CD",
+      "skin": "#8E583B",
+      "skin_shade": "#6D3F27",
+      "cheek": "#9E5340",
+      "hair": "#151110",
+      "ink": "#181412",
+      "shirt": "#134E5E",
+      "shirt_shade": "#0A333E",
+      "accent": "#D97706"
+    },
+    "sand-crimson": {
+      "bg": "#F6E8D8",
+      "bg_accent": "#EBD5BD",
+      "skin": "#D89E78",
+      "skin_shade": "#B67C58",
+      "cheek": "#CF7C68",
+      "hair": "#43251B",
+      "ink": "#271C19",
+      "shirt": "#8C2626",
+      "shirt_shade": "#631818",
+      "accent": "#1E293B"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+id,kind,slot,name,params,status,last_verified,first_seen,file,notes
+tc-mode-topo,preset,mode,topo,"Marching Squares 6-band elevation contours + peak",verified,2026-12-19,2026-12-19,scripts/generate.py,Registered by avatar v2.0.0 build.
+tc-mode-celestial,preset,mode,celestial,"Poisson-spaced Prim MST constellation + astrolabe",verified,2026-12-19,2026-12-19,scripts/generate.py,Registered by avatar v2.0.0 build.
+tc-pal-6,palette,palette,6-atlas-palettes,"swiss-alpine;carto-parchment;emerald-ridge;star-chart-gold;desert-atlas;obsidian-cyan",verified,2026-12-19,2026-12-19,assets/palettes.json,Registered by avatar v2.0.0 build.
+tc-sheet-sample,combo,,6-atlas-maps,"visually verified contact sheet",verified,2026-12-19,2026-12-19,examples/sample-sheet.png,Registered by avatar v2.0.0 build.
+tc-bad-keys,fixture,palette,missing-keys,"incomplete palette",known-bad,-,2026-12-19,examples/broken-configs/missing-keys.json,Registered by avatar v2.0.0 build.

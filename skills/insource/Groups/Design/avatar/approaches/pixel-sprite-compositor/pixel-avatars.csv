@@ -1,0 +1,42 @@
+id,kind,slot,name,params,status,last_verified,first_seen,file,notes
+pixel-slot-backdrop,slot,backdrop,,"layers=backdrop; envelope=0,0,16,16",verified,2026-12-19,2026-12-19,assets/sprite-rig/rig.json,16x16 pixel slot.
+pixel-slot-torso,slot,torso,,"layers=torso; envelope=1,12,15,16",verified,2026-12-19,2026-12-19,assets/sprite-rig/rig.json,16x16 pixel slot.
+pixel-slot-neck,slot,neck,,"layers=neck; envelope=6,10,10,14",verified,2026-12-19,2026-12-19,assets/sprite-rig/rig.json,16x16 pixel slot.
+pixel-slot-head,slot,head,,"layers=head; envelope=3,3,13,11",verified,2026-12-19,2026-12-19,assets/sprite-rig/rig.json,16x16 pixel slot.
+pixel-slot-hair,slot,hair,,"layers=hair_back+hair_front; envelope=2,1,14,13",verified,2026-12-19,2026-12-19,assets/sprite-rig/rig.json,16x16 pixel slot.
+pixel-slot-eyes,slot,eyes,,"layers=eyes; envelope=5,5,11,8",verified,2026-12-19,2026-12-19,assets/sprite-rig/rig.json,16x16 pixel slot.
+pixel-slot-mouth,slot,mouth,,"layers=mouth; envelope=6,8,10,10",verified,2026-12-19,2026-12-19,assets/sprite-rig/rig.json,16x16 pixel slot.
+pixel-slot-accessory,slot,accessory,,"layers=accessory; envelope=4,5,12,8",verified,2026-12-19,2026-12-19,assets/sprite-rig/rig.json,16x16 pixel slot.
+pixel-part-backdrop-checker,part,backdrop,checker,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/backdrop/checker.json,
+pixel-part-backdrop-sky,part,backdrop,sky,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/backdrop/sky.json,Default.
+pixel-part-backdrop-vignette,part,backdrop,vignette,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/backdrop/vignette.json,
+pixel-part-torso-blazer,part,torso,blazer,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/torso/blazer.json,
+pixel-part-torso-crew,part,torso,crew,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/torso/crew.json,Default.
+pixel-part-torso-hoodie,part,torso,hoodie,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/torso/hoodie.json,
+pixel-part-neck-regular,part,neck,regular,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/neck/regular.json,Default.
+pixel-part-neck-slim,part,neck,slim,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/neck/slim.json,
+pixel-part-head-classic,part,head,classic,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/head/classic.json,Default.
+pixel-part-head-square,part,head,square,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/head/square.json,
+pixel-part-hair-buzz,part,hair,buzz,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/hair/buzz.json,
+pixel-part-hair-long,part,hair,long,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/hair/long.json,
+pixel-part-hair-parted,part,hair,parted,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/hair/parted.json,Default.
+pixel-part-hair-spiky,part,hair,spiky,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/hair/spiky.json,
+pixel-part-eyes-blink,part,eyes,blink,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/eyes/blink.json,
+pixel-part-eyes-bright,part,eyes,bright,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/eyes/bright.json,Default.
+pixel-part-eyes-dots,part,eyes,dots,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/eyes/dots.json,
+pixel-part-mouth-grin,part,mouth,grin,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/mouth/grin.json,
+pixel-part-mouth-neutral,part,mouth,neutral,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/mouth/neutral.json,
+pixel-part-mouth-smile,part,mouth,smile,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/mouth/smile.json,Default.
+pixel-part-accessory-glasses,part,accessory,glasses,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/accessory/glasses.json,
+pixel-part-accessory-none,part,accessory,none,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/accessory/none.json,Default.
+pixel-part-accessory-shades,part,accessory,shades,"16x16 indexed token map",verified,2026-12-19,2026-12-19,assets/sprite-rig/parts/accessory/shades.json,
+pixel-pal-cobalt-mint,palette,palette,cobalt-mint,"14-token indexed ramp",verified,2026-12-19,2026-12-19,assets/sprite-rig/rig.json,Curated indexed pixel palette.
+pixel-pal-espresso-gold,palette,palette,espresso-gold,"14-token indexed ramp",verified,2026-12-19,2026-12-19,assets/sprite-rig/rig.json,Curated indexed pixel palette.
+pixel-pal-gameboy-emerald,palette,palette,gameboy-emerald,"14-token indexed ramp",verified,2026-12-19,2026-12-19,assets/sprite-rig/rig.json,Curated indexed pixel palette.
+pixel-pal-midnight-amber,palette,palette,midnight-amber,"14-token indexed ramp",verified,2026-12-19,2026-12-19,assets/sprite-rig/rig.json,Curated indexed pixel palette.
+pixel-pal-warm-studio,palette,palette,warm-studio,"14-token indexed ramp",verified,2026-12-19,2026-12-19,assets/sprite-rig/rig.json,Curated indexed pixel palette.
+pixel-combo-default,combo,,"sprite-default","default 8-slot combo + blink GIF",verified,2026-12-19,2026-12-19,examples/sample-blink.gif,Proven by verify_sprites.py.
+pixel-bad-hair-floating,fixture,hair,floating-pixel,"detached orphan pixel at (2,1)",known-bad,-,2026-12-19,examples/broken-parts/hair/floating-pixel.json,Selftest proves connectivity check catches it.
+pixel-bad-eyes-leaky,fixture,eyes,leaky,"pixel painted at (7,12) outside envelope",known-bad,-,2026-12-19,examples/broken-parts/eyes/leaky.json,Selftest proves isolation check catches it.
+pixel-bad-head-token,fixture,head,bad-token,"undeclared token Z in row 5",known-bad,-,2026-12-19,examples/broken-parts/head/bad-token.json,Selftest proves token lint catches it.
+pixel-bad-neck-gap,fixture,neck,gap,"empty neck detaches head from torso",known-bad,-,2026-12-19,examples/broken-parts/neck/gap.json,Selftest proves bridge connectivity check catches it.

@@ -1,0 +1,50 @@
+{
+  "obsidian-ivory": {
+    "bg": "#0F172A",
+    "bg2": "#1E293B",
+    "ink": "#F8FAFC",
+    "accent": "#10B981"
+  },
+  "forest-cream": {
+    "bg": "#064E3B",
+    "bg2": "#047857",
+    "ink": "#FEFCE8",
+    "accent": "#F59E0B"
+  },
+  "burgundy-gold": {
+    "bg": "#4C1124",
+    "bg2": "#6B1934",
+    "ink": "#FFFBEB",
+    "accent": "#EAB308"
+  },
+  "navy-copper": {
+    "bg": "#0B2545",
+    "bg2": "#133C68",
+    "ink": "#F8FAFC",
+    "accent": "#EA580C"
+  },
+  "ivory-ink": {
+    "bg": "#ECE3D2",
+    "bg2": "#DED2BC",
+    "ink": "#18181B",
+    "accent": "#0F766E"
+  },
+  "slate-amber": {
+    "bg": "#1E293B",
+    "bg2": "#334155",
+    "ink": "#F8FAFC",
+    "accent": "#F59E0B"
+  },
+  "espresso-sand": {
+    "bg": "#271C19",
+    "bg2": "#3E2C27",
+    "ink": "#FAF5F0",
+    "accent": "#D97706"
+  },
+  "marine-sky": {
+    "bg": "#0C4A6E",
+    "bg2": "#0369A1",
+    "ink": "#F0F9FF",
+    "accent": "#38BDF8"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "editorial-terracotta": {
+    "paper": "#FAF6F0",
+    "wash1": "#E9A688",
+    "wash2": "#9CC0B3",
+    "ink": "#1C1917"
+  },
+  "notion-butter": {
+    "paper": "#FFFCF5",
+    "wash1": "#F6D365",
+    "wash2": "#B8C9DF",
+    "ink": "#18181B"
+  },
+  "sage-blush": {
+    "paper": "#F6F8F5",
+    "wash1": "#A8CBB7",
+    "wash2": "#EBB2A8",
+    "ink": "#142620"
+  },
+  "cobalt-apricot": {
+    "paper": "#F7F9FC",
+    "wash1": "#93C5FD",
+    "wash2": "#FDBA74",
+    "ink": "#0F172A"
+  },
+  "espresso-ochre": {
+    "paper": "#FBF7F2",
+    "wash1": "#D6A77A",
+    "wash2": "#C4D3CE",
+    "ink": "#271C19"
+  },
+  "rose-slate": {
+    "paper": "#FDF8F8",
+    "wash1": "#F2B5BC",
+    "wash2": "#CBD5E1",
+    "ink": "#1E293B"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "head_roundness": 0.42,
+  "jaw_taper": 0.35,
+  "eye_spacing": 0.48,
+  "eye_openness": 0.52,
+  "brow_tilt": 0.52,
+  "nose_length": 0.64,
+  "smile_curve": 0.68,
+  "hair_volume": 0.25,
+  "hair_style": "buzz",
+  "glasses": "rectangular",
+  "collar": "turtleneck",
+  "palette": "espresso-teal"
+}

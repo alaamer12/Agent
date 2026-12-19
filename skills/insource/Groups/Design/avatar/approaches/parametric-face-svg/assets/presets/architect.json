@@ -1,0 +1,14 @@
+{
+  "head_roundness": 0.3,
+  "jaw_taper": 0.28,
+  "eye_spacing": 0.52,
+  "eye_openness": 0.56,
+  "brow_tilt": 0.44,
+  "nose_length": 0.58,
+  "smile_curve": 0.48,
+  "hair_volume": 0.45,
+  "hair_style": "side-part",
+  "glasses": "rectangular",
+  "collar": "turtleneck",
+  "palette": "studio-monochrome"
+}

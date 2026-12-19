@@ -1,13 +1,13 @@
 ---
 name: avatar
-version: 1.0.3
+version: 2.0.0
 state: stable
-last_updated_at: 2026/12/17
+last_updated_at: 2026/12/19
 author: Amr
 specialized: none
 lint-accept:
   battery-method: "approaches/ is the verified-approach catalog; each approach carries its method card as README.md inside its own folder by design, selected through data.csv rather than a module entrypoint."
-description: 'Creates avatars without defaulting to one style. An avatar is a stand-in for an absent entity, so the skill first reads the request on four axes - medium, source of truth (reference image, name, seed, brief, photo), determinism, and parts-ness (one fixed picture vs a swappable system) - then picks an approach from a living catalog (data.csv). Full lifecycle: brief, approach choice, build, parts contract (boundary, anchor, independence, style, overlap, combination-tested - any medium), a universal debugging taxonomy, delivery, and mandatory catalog write-back so every new approach and built resource is recorded. One verified approach today - the modular explodable SVG rig (approaches/modular-svg-rig/) - as one row among many, not the identity of the skill. Use for a profile picture, character portrait, avatar family, swappable/mix-and-match parts, monogram/identicon/dicebear-style defaults, an avatar from a reference image, or how to build any of it.'
+description: 'Creates avatars without defaulting to one style. An avatar is a stand-in for an absent entity, so the skill first reads the request on four axes - medium, source of truth (reference image, name, seed, brief, photo), determinism, and parts-ness (one fixed picture vs a swappable system) - then picks an approach from a living catalog (data.csv). Full lifecycle: brief, approach choice, build, parts contract (boundary, anchor, independence, style, overlap, combination-tested - any medium), a universal debugging taxonomy, delivery, and mandatory catalog write-back so every new approach and built resource is recorded. Fifteen verified approaches today spanning vector rigs, procedural geometry, 3D voxels, low-poly Lambert lighting, Swiss guilloche, Voronoi stained glass, Risograph halftone prints, topographic/star maps, Arabic Kufi/Hanko wax seals, hardware dot-matrices, mesh auras, editorial monoline portraits, pixel sprites, parametric Bezier faces, and multilingual badges. Use for a profile picture, character portrait, avatar family, swappable/mix-and-match parts, monogram/identicon/dicebear-style defaults, an avatar from a reference image, or how to build any of it.'
 when_to_use: The user asks for an avatar, profile picture, character or portrait to be created, varied, modularized, debugged or systematized - including "make me an avatar", "recreate this character", "give me 4 haircuts that swap", "default avatars for our users", "why does my part swap break the face".
 argument-hint: "[who/what it represents] + [source: reference image / name / brief] + [fixed vs swappable, sizes, count]"
 ---
@@ -57,13 +57,34 @@ explicitly. "The same guy with 4 haircuts" answers all four, and that is a rig j
 
 Governance rules and the two-layer design: [`01`](references/01-catalog-discipline.md).
 
-## The built approach today
+## The built approaches today (15 verified)
 
-**`modular-svg-rig`** (status: verified, proven 2026-10-30) - the explodable SVG character rig: match a
-reference by render-and-compare, split into slots with envelopes/anchors/palette variables, author swappable
-parts, verify sampled combinations, deliver rig + sheets + picker. Its whole method lives, untouched and
-isolated, in [`approaches/modular-svg-rig/README.md`](approaches/modular-svg-rig/README.md). It is **one
-row in the catalog** - pick it when the axes say rig, not because it is what this skill knows.
+Each verified approach lives self-contained inside `approaches/<id>/` with its own `README.md`,
+`references/`, generator/verifier scripts, `selftest.py`, known-bad fixtures, visually inspected proof
+sheets, and resource CSV:
+
+**Characters & Portraits**
+1. **`modular-svg-rig`** — explodable SVG character rig with reference render-and-compare, 10 slots, 25 parts (`approaches/modular-svg-rig/README.md`).
+2. **`parametric-face-svg`** — continuous Bezier portrait studio with 8 `[0..1]` trait sliders, discrete hair/glasses/collar, and smooth morphing (`approaches/parametric-face-svg/README.md`).
+3. **`monoline-portrait-svg`** — *New Yorker* / *Notion* C1 Catmull-Rom continuous ink portraits over off-register pastel watercolor wash (`approaches/monoline-portrait-svg/README.md`).
+4. **`pixel-sprite-compositor`** — 16×16 indexed-palette pixel-art rig across 8 slots, 23 parts, 5 ramps, exporting PNG, SVG, and 2-frame blink GIF (`approaches/pixel-sprite-compositor/README.md`).
+
+**3D Sculptures & Printmaking**
+5. **`isometric-voxel-svg`** — true 3D isometric voxel characters/bots with Painter's Algorithm sorting, hidden-face culling, and 3-face lighting (`approaches/isometric-voxel-svg/README.md`).
+6. **`lowpoly-faceted-svg`** — 3D symmetric triangulated sculptures (fox, owl, guardian, wolf, gem-crest, falcon) with NumPy Lambert + rim lighting (`approaches/lowpoly-faceted-svg/README.md`).
+7. **`risograph-print-raster`** — authentic 3-plate Risograph halftone prints with drum misregistration and true Multiply overprinting on cotton paper (`approaches/risograph-print-raster/README.md`).
+
+**Modern SaaS, Hardware & Procedural Art**
+8. **`mesh-aura-raster`** — Stripe/Linear-grade smooth multi-pole softmax mesh auras, frosted glass orbs, eclipse halos, and prism ribbons (`approaches/mesh-aura-raster/README.md`).
+9. **`geometric-bauhaus-svg`** — zero-font SHA-256 geometric/Bauhaus compositions across 5 grammars (`beam`, `bauhaus`, `marble-rings`, `pixel-mosaic`, `sunset-band`) (`approaches/geometric-bauhaus-svg/README.md`).
+10. **`halftone-matrix-svg`** — Nothing OS / Teenage Engineering 13×13 hardware dot-matrix avatars with optional pure-CSS pulse animation (`approaches/halftone-matrix-svg/README.md`).
+11. **`topo-celestial-svg`** — Swiss Marching-Squares topographic contour maps and Prim-MST astrolabe star constellations (`approaches/topo-celestial-svg/README.md`).
+
+**Heritage, Fine Engraving & Typography**
+12. **`guilloche-seal-svg`** — Swiss banknote / luxury watchmaking rational-period hypotrochoid rosettes inside a 24-tick bezel (`approaches/guilloche-seal-svg/README.md`).
+13. **`voronoi-stained-glass-svg`** — symmetric Lloyd-relaxed Voronoi stained-glass and Moroccan Zellige geometric emblems (`approaches/voronoi-stained-glass-svg/README.md`).
+14. **`khatm-stamp-svg`** — Arabic Kufi, Japanese Hanko, and Royal Wax Seal stamps with HarfBuzz-baked pure `<path>` calligraphy (`approaches/khatm-stamp-svg/README.md`).
+15. **`typographic-badge-svg`** — multilingual (Latin, RTL Arabic, CJK, geometric fallback crest) WCAG AA badges with HarfBuzz `<path>` baking (`approaches/typographic-badge-svg/README.md`).
 
 ## Non-negotiables
 
@@ -90,3 +111,7 @@ row in the catalog** - pick it when the axes say rig, not because it is what thi
 | [`scripts/catalog.py`](scripts/catalog.py) | The catalog interface | Step 2 and step 6 |
 | [`approaches/modular-svg-rig/README.md`](approaches/modular-svg-rig/README.md) | The verified rig method end to end | When the axes pick a rig |
 | [`approaches/modular-svg-rig/wagba-avatars.csv`](approaches/modular-svg-rig/wagba-avatars.csv) | Everything the rig approach has built, with paths and dates | Before building any rig resource |
+| [`approaches/geometric-bauhaus-svg/README.md`](approaches/geometric-bauhaus-svg/README.md) | Deterministic 5-grammar Bauhaus/geometric generator | When axes pick procedural geometric defaults |
+| [`approaches/pixel-sprite-compositor/README.md`](approaches/pixel-sprite-compositor/README.md) | 16x16 indexed-palette pixel sprite rig + blink GIF | When axes pick retro pixel-art sprites |
+| [`approaches/parametric-face-svg/README.md`](approaches/parametric-face-svg/README.md) | Continuous Bezier portrait studio + morphing | When axes pick parametric slider portraits |
+| [`approaches/typographic-badge-svg/README.md`](approaches/typographic-badge-svg/README.md) | Multilingual HarfBuzz-baked WCAG AA monogram badges | When axes pick typographic name badges |

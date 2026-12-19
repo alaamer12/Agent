@@ -1,0 +1,62 @@
+{
+  "aurora-teal": {
+    "name": "Aurora Teal",
+    "stops": [
+      "#061A23",
+      "#0D5C63",
+      "#14B8A6",
+      "#FDE68A"
+    ],
+    "ring": "#ECFEFF"
+  },
+  "solar-coral": {
+    "name": "Solar Coral",
+    "stops": [
+      "#1F1016",
+      "#9A3412",
+      "#F97316",
+      "#FEF3C7"
+    ],
+    "ring": "#FFF7ED"
+  },
+  "nordic-glacier": {
+    "name": "Nordic Glacier",
+    "stops": [
+      "#0B132B",
+      "#1D4E89",
+      "#38BDF8",
+      "#E0F2FE"
+    ],
+    "ring": "#F0F9FF"
+  },
+  "emerald-gold": {
+    "name": "Emerald Gold",
+    "stops": [
+      "#07221B",
+      "#047857",
+      "#10B981",
+      "#FBBF24"
+    ],
+    "ring": "#ECFDF5"
+  },
+  "terracotta-dusk": {
+    "name": "Terracotta Dusk",
+    "stops": [
+      "#231214",
+      "#7C2D12",
+      "#D97706",
+      "#FDE68A"
+    ],
+    "ring": "#FFFBEB"
+  },
+  "cobalt-rose": {
+    "name": "Cobalt Rose",
+    "stops": [
+      "#0F172A",
+      "#1E40AF",
+      "#EC4899",
+      "#FDE047"
+    ],
+    "ring": "#F8FAFC"
+  }
+}

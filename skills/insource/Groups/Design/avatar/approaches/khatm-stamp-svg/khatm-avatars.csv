@@ -1,0 +1,5 @@
+id,kind,slot,name,params,status,last_verified,first_seen,file,notes
+khatm-shape-4,frame,shape,4-seal-shapes,"wax-circle;hanko-square;octagon-signet;cartouche",verified,2026-12-19,2026-12-19,scripts/generate.py,Registered by avatar v2.0.0 build.
+khatm-pal-6,palette,palette,6-seal-palettes,"vermilion-hanko;royal-wax-crimson;ottoman-emerald;indigo-ink-seal;gold-signet;obsidian-stamp",verified,2026-12-19,2026-12-19,assets/palettes.json,Registered by avatar v2.0.0 build.
+khatm-sheet-sample,combo,,6-heritage-stamps,"visually verified Arabic + Latin baked stamps",verified,2026-12-19,2026-12-19,examples/sample-sheet.png,Registered by avatar v2.0.0 build.
+khatm-bad-seal,fixture,palette,missing-seal,"incomplete seal palette",known-bad,-,2026-12-19,examples/broken-configs/missing-seal.json,Registered by avatar v2.0.0 build.

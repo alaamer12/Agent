@@ -1,0 +1,62 @@
+{
+  "editorial-forest": {
+    "name": "Editorial Forest",
+    "colors": [
+      "#0F2C26",
+      "#1F6F5B",
+      "#D9A441",
+      "#F2E9DC",
+      "#C85A32"
+    ]
+  },
+  "terracotta-clay": {
+    "name": "Terracotta Clay",
+    "colors": [
+      "#2B1B17",
+      "#B84A27",
+      "#E69F45",
+      "#F5ECE2",
+      "#2C6E73"
+    ]
+  },
+  "nordic-slate": {
+    "name": "Nordic Slate",
+    "colors": [
+      "#102030",
+      "#2A5C82",
+      "#5FA8D3",
+      "#EDF2F7",
+      "#E07A5F"
+    ]
+  },
+  "citrus-pop": {
+    "name": "Citrus Pop",
+    "colors": [
+      "#1B2A2F",
+      "#0D9488",
+      "#F59E0B",
+      "#FFFBEB",
+      "#DC2626"
+    ]
+  },
+  "desert-ochre": {
+    "name": "Desert Ochre",
+    "colors": [
+      "#241914",
+      "#8C4A27",
+      "#D99B26",
+      "#FAF3E0",
+      "#1E5F54"
+    ]
+  },
+  "midnight-coral": {
+    "name": "Midnight Coral",
+    "colors": [
+      "#0E172A",
+      "#1E3A5F",
+      "#E15554",
+      "#F8FAFC",
+      "#E1BC29"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+id,kind,slot,name,params,status,last_verified,first_seen,file,notes
+mono-hair-6,part,hair,6-hair-styles,"swept;wavy;bob;curly;bun;short",verified,2026-12-19,2026-12-19,scripts/generate.py,Registered by avatar v2.0.0 build.
+mono-expr-4,part,expression,4-expressions,"warm-smile;calm;cheerful;thoughtful",verified,2026-12-19,2026-12-19,scripts/generate.py,Registered by avatar v2.0.0 build.
+mono-glasses-3,part,glasses,3-glasses,"none;round;architect",verified,2026-12-19,2026-12-19,scripts/generate.py,Registered by avatar v2.0.0 build.
+mono-pal-6,palette,palette,6-wash-palettes,"WCAG AAA >= 7.0:1 ink on paper",verified,2026-12-19,2026-12-19,assets/palettes.json,Registered by avatar v2.0.0 build.
+mono-sheet-sample,combo,,6-editorial-portraits,"visually verified contact sheet",verified,2026-12-19,2026-12-19,examples/sample-sheet.png,Registered by avatar v2.0.0 build.
+mono-bad-pale,fixture,palette,pale-ink,"ink/paper contrast < 7.0",known-bad,-,2026-12-19,examples/broken-configs/pale-ink.json,Registered by avatar v2.0.0 build.
+mono-bad-hairline,fixture,svg,hairline,"stroke-width=0.4 breaks 32px floor",known-bad,-,2026-12-19,examples/broken-configs/hairline.svg,Registered by avatar v2.0.0 build.

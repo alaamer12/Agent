@@ -1,0 +1,14 @@
+{
+  "head_roundness": 0.7,
+  "jaw_taper": 0.65,
+  "eye_spacing": 0.55,
+  "eye_openness": 0.76,
+  "brow_tilt": 0.68,
+  "nose_length": 0.38,
+  "smile_curve": 0.84,
+  "hair_volume": 0.85,
+  "hair_style": "curls",
+  "glasses": "round",
+  "collar": "crew",
+  "palette": "terracotta-olive"
+}

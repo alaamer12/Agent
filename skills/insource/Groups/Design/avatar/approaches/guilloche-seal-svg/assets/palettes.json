@@ -1,0 +1,44 @@
+{
+  "swiss-emerald-gold": {
+    "bg": "#07221C",
+    "bg2": "#0D3B31",
+    "ink1": "#E2B857",
+    "ink2": "#45B69C",
+    "bezel": "#F3D99B"
+  },
+  "banknote-navy": {
+    "bg": "#0A192F",
+    "bg2": "#142D52",
+    "ink1": "#7DD3FC",
+    "ink2": "#F8FAFC",
+    "bezel": "#E2E8F0"
+  },
+  "imperial-burgundy": {
+    "bg": "#2B0C16",
+    "bg2": "#4B1627",
+    "ink1": "#F5C469",
+    "ink2": "#F48FB1",
+    "bezel": "#FDE68A"
+  },
+  "obsidian-silver": {
+    "bg": "#0F172A",
+    "bg2": "#1E293B",
+    "ink1": "#E2E8F0",
+    "ink2": "#38BDF8",
+    "bezel": "#CBD5E1"
+  },
+  "ivory-engraving": {
+    "bg": "#FAF5EA",
+    "bg2": "#EFE5D1",
+    "ink1": "#1E3A2F",
+    "ink2": "#9A6B2F",
+    "bezel": "#1E3A2F"
+  },
+  "copper-slate": {
+    "bg": "#19202B",
+    "bg2": "#283344",
+    "ink1": "#E08E55",
+    "ink2": "#94A3B8",
+    "bezel": "#F3B686"
+  }
+}

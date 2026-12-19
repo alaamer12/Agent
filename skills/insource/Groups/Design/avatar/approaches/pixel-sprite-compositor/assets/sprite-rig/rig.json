@@ -1,0 +1,218 @@
+{
+  "grid": [
+    16,
+    16
+  ],
+  "layers": [
+    "backdrop",
+    "hair_back",
+    "torso",
+    "neck",
+    "head",
+    "hair_front",
+    "eyes",
+    "mouth",
+    "accessory"
+  ],
+  "anchors": {
+    "head_box": [
+      4,
+      3,
+      12,
+      11
+    ],
+    "neck_bridge": [
+      6,
+      10,
+      10,
+      14
+    ],
+    "shoulder_y": 12,
+    "eye_y": 6,
+    "mouth_y": 9
+  },
+  "slots": {
+    "backdrop": {
+      "layers": [
+        "backdrop"
+      ],
+      "envelope": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "backdrop": true
+    },
+    "torso": {
+      "layers": [
+        "torso"
+      ],
+      "envelope": [
+        1,
+        12,
+        15,
+        16
+      ]
+    },
+    "neck": {
+      "layers": [
+        "neck"
+      ],
+      "envelope": [
+        6,
+        10,
+        10,
+        14
+      ]
+    },
+    "head": {
+      "layers": [
+        "head"
+      ],
+      "envelope": [
+        3,
+        3,
+        13,
+        11
+      ]
+    },
+    "hair": {
+      "layers": [
+        "hair_back",
+        "hair_front"
+      ],
+      "envelope": [
+        2,
+        1,
+        14,
+        13
+      ]
+    },
+    "eyes": {
+      "layers": [
+        "eyes"
+      ],
+      "envelope": [
+        5,
+        5,
+        11,
+        8
+      ]
+    },
+    "mouth": {
+      "layers": [
+        "mouth"
+      ],
+      "envelope": [
+        6,
+        8,
+        10,
+        10
+      ]
+    },
+    "accessory": {
+      "layers": [
+        "accessory"
+      ],
+      "envelope": [
+        4,
+        5,
+        12,
+        8
+      ]
+    }
+  },
+  "default": {
+    "backdrop": "sky",
+    "torso": "crew",
+    "neck": "regular",
+    "head": "classic",
+    "hair": "parted",
+    "eyes": "bright",
+    "mouth": "smile",
+    "accessory": "none"
+  },
+  "palettes": {
+    "warm-studio": {
+      "b": "#E6F0EC",
+      "B": "#C7DDD5",
+      "s": "#F1C29B",
+      "S": "#D99B72",
+      "h": "#FCE1C8",
+      "k": "#2B211E",
+      "K": "#1A1210",
+      "c": "#1F5E52",
+      "C": "#143F37",
+      "e": "#16212C",
+      "w": "#FFFFFF",
+      "m": "#9E4244",
+      "a": "#D99B26",
+      "A": "#1F2937"
+    },
+    "espresso-gold": {
+      "b": "#F4EBDC",
+      "B": "#E3D1B4",
+      "s": "#B87A52",
+      "S": "#935B38",
+      "h": "#CF966F",
+      "k": "#1E1614",
+      "K": "#0E0A09",
+      "c": "#8C2D19",
+      "C": "#5E1C0E",
+      "e": "#14110F",
+      "w": "#FFFDF9",
+      "m": "#6E262B",
+      "a": "#E0A82E",
+      "A": "#262626"
+    },
+    "cobalt-mint": {
+      "b": "#E7EFF7",
+      "B": "#C6D8EC",
+      "s": "#E3AE88",
+      "S": "#C58C66",
+      "h": "#F5CCAE",
+      "k": "#5A3320",
+      "K": "#3A1F12",
+      "c": "#1D4E89",
+      "C": "#12325A",
+      "e": "#0F172A",
+      "w": "#FFFFFF",
+      "m": "#A33E46",
+      "a": "#0D9488",
+      "A": "#0F172A"
+    },
+    "gameboy-emerald": {
+      "b": "#D7E8B5",
+      "B": "#B6D28B",
+      "s": "#9BBC0F",
+      "S": "#6A8F17",
+      "h": "#C5DF58",
+      "k": "#1D3B16",
+      "K": "#0F240B",
+      "c": "#306230",
+      "C": "#1B3F1B",
+      "e": "#0F240B",
+      "w": "#EBF6D5",
+      "m": "#1B3F1B",
+      "a": "#0F240B",
+      "A": "#306230"
+    },
+    "midnight-amber": {
+      "b": "#1B263B",
+      "B": "#0F172A",
+      "s": "#D49B74",
+      "S": "#B07652",
+      "h": "#E8B998",
+      "k": "#3D2B1F",
+      "K": "#241811",
+      "c": "#C2410C",
+      "C": "#882C07",
+      "e": "#0B132B",
+      "w": "#F8FAFC",
+      "m": "#8F2D36",
+      "a": "#F59E0B",
+      "A": "#64748B"
+    }
+  }
+}

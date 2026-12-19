@@ -1,0 +1,56 @@
+{
+  "monument-teal": {
+    "bg": "#E6F2F0",
+    "bg2": "#CDE5E1",
+    "body": "#0F766E",
+    "head": "#F1C5A2",
+    "hair": "#1E293B",
+    "accent": "#F59E0B",
+    "visor": "#0F172A"
+  },
+  "terracotta-bot": {
+    "bg": "#F7EDE2",
+    "bg2": "#ECD9C5",
+    "body": "#C2410C",
+    "head": "#E2E8F0",
+    "hair": "#334155",
+    "accent": "#0EA5E9",
+    "visor": "#0F172A"
+  },
+  "cobalt-astro": {
+    "bg": "#E4EEF8",
+    "bg2": "#CBDFF2",
+    "body": "#1D4E89",
+    "head": "#F8FAFC",
+    "hair": "#0F172A",
+    "accent": "#F97316",
+    "visor": "#06B6D4"
+  },
+  "forest-ranger": {
+    "bg": "#EAF2E8",
+    "bg2": "#D3E4CF",
+    "body": "#166534",
+    "head": "#D69E76",
+    "hair": "#271C19",
+    "accent": "#EAB308",
+    "visor": "#1C1917"
+  },
+  "crimson-knight": {
+    "bg": "#F8ECEC",
+    "bg2": "#EED6D6",
+    "body": "#991B1B",
+    "head": "#E5E7EB",
+    "hair": "#18181B",
+    "accent": "#D97706",
+    "visor": "#1E293B"
+  },
+  "midnight-cyber": {
+    "bg": "#0F172A",
+    "bg2": "#1E293B",
+    "body": "#0D9488",
+    "head": "#CBD5E1",
+    "hair": "#334155",
+    "accent": "#F43F5E",
+    "visor": "#38BDF8"
+  }
+}

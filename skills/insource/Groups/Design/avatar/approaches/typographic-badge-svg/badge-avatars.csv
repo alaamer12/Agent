@@ -1,0 +1,24 @@
+id,kind,slot,name,params,status,last_verified,first_seen,file,notes
+badge-frame-circle,frame,frame,circle,"clipPath 120x120 boundary",verified,2026-12-19,2026-12-19,assets/frames.json,Emblem frame mask.
+badge-frame-squircle,frame,frame,squircle,"clipPath 120x120 boundary",verified,2026-12-19,2026-12-19,assets/frames.json,Emblem frame mask.
+badge-frame-hex,frame,frame,hex,"clipPath 120x120 boundary",verified,2026-12-19,2026-12-19,assets/frames.json,Emblem frame mask.
+badge-frame-shield,frame,frame,shield,"clipPath 120x120 boundary",verified,2026-12-19,2026-12-19,assets/frames.json,Emblem frame mask.
+badge-pattern-solid,pattern,pattern,solid,"frame-matched geometric micro-pattern",verified,2026-12-19,2026-12-19,assets/frames.json,Background pattern layer.
+badge-pattern-diagonal-split,pattern,pattern,diagonal-split,"frame-matched geometric micro-pattern",verified,2026-12-19,2026-12-19,assets/frames.json,Background pattern layer.
+badge-pattern-radial-glow,pattern,pattern,radial-glow,"frame-matched geometric micro-pattern",verified,2026-12-19,2026-12-19,assets/frames.json,Background pattern layer.
+badge-pattern-ring-seal,pattern,pattern,ring-seal,"frame-matched geometric micro-pattern",verified,2026-12-19,2026-12-19,assets/frames.json,Background pattern layer.
+badge-pattern-dot-grid,pattern,pattern,dot-grid,"frame-matched geometric micro-pattern",verified,2026-12-19,2026-12-19,assets/frames.json,Background pattern layer.
+badge-pal-obsidian-ivory,palette,palette,obsidian-ivory,"bg=#0F172A;bg2=#1E293B;ink=#F8FAFC;accent=#10B981",verified,2026-12-19,2026-12-19,assets/palettes.json,WCAG AA >= 4.5:1 verified.
+badge-pal-forest-cream,palette,palette,forest-cream,"bg=#064E3B;bg2=#047857;ink=#FEFCE8;accent=#F59E0B",verified,2026-12-19,2026-12-19,assets/palettes.json,WCAG AA >= 4.5:1 verified.
+badge-pal-burgundy-gold,palette,palette,burgundy-gold,"bg=#4C1124;bg2=#6B1934;ink=#FFFBEB;accent=#EAB308",verified,2026-12-19,2026-12-19,assets/palettes.json,WCAG AA >= 4.5:1 verified.
+badge-pal-navy-copper,palette,palette,navy-copper,"bg=#0B2545;bg2=#133C68;ink=#F8FAFC;accent=#EA580C",verified,2026-12-19,2026-12-19,assets/palettes.json,WCAG AA >= 4.5:1 verified.
+badge-pal-ivory-ink,palette,palette,ivory-ink,"bg=#ECE3D2;bg2=#DED2BC;ink=#18181B;accent=#0F766E",verified,2026-12-19,2026-12-19,assets/palettes.json,WCAG AA >= 4.5:1 verified.
+badge-pal-slate-amber,palette,palette,slate-amber,"bg=#1E293B;bg2=#334155;ink=#F8FAFC;accent=#F59E0B",verified,2026-12-19,2026-12-19,assets/palettes.json,WCAG AA >= 4.5:1 verified.
+badge-pal-espresso-sand,palette,palette,espresso-sand,"bg=#271C19;bg2=#3E2C27;ink=#FAF5F0;accent=#D97706",verified,2026-12-19,2026-12-19,assets/palettes.json,WCAG AA >= 4.5:1 verified.
+badge-pal-marine-sky,palette,palette,marine-sky,"bg=#0C4A6E;bg2=#0369A1;ink=#F0F9FF;accent=#38BDF8",verified,2026-12-19,2026-12-19,assets/palettes.json,WCAG AA >= 4.5:1 verified.
+badge-sheet-multilingual,combo,,"11-edge-multilingual","Latin+Arabic+CJK+Fallback baked paths",verified,2026-12-19,2026-12-19,examples/sample-multilingual-sheet.png,Visually verified multilingual proof.
+badge-sheet-sizes,combo,,"24px-to-128px-ladder","24px/48px/96px/128px legibility check",verified,2026-12-19,2026-12-19,examples/sample-sizes-sheet.png,Small-size legibility proof.
+badge-bad-low-contrast,fixture,palette,low-contrast,"ink/bg contrast < 4.5",known-bad,-,2026-12-19,examples/broken-badges/low-contrast.json,Selftest proves WCAG AA check catches it.
+badge-bad-missing-keys,fixture,palette,missing-keys,"missing bg2 and accent keys",known-bad,-,2026-12-19,examples/broken-badges/missing-keys.json,Selftest proves schema check catches it.
+badge-bad-text-leak,fixture,svg,unbaked-text-leak,"<text> tag present in baked mode",known-bad,-,2026-12-19,examples/broken-badges/unbaked-text-leak.svg,Selftest proves baked-path purity check catches it.
+badge-bad-viewbox,fixture,svg,bad-viewbox,"viewBox=0 0 500 500",known-bad,-,2026-12-19,examples/broken-badges/bad-viewbox.svg,Selftest proves viewBox check catches it.

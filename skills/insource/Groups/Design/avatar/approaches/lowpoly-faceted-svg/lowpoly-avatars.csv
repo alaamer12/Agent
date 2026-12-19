@@ -1,0 +1,5 @@
+id,kind,slot,name,params,status,last_verified,first_seen,file,notes
+lp-model-6,part,model,6-3d-meshes,"fox;owl;guardian;wolf;gem-crest;falcon",verified,2026-12-19,2026-12-19,scripts/generate.py,Registered by avatar v2.0.0 build.
+lp-pal-6,palette,palette,6-faceted-palettes,"amber-fox;emerald-owl;cobalt-cyber;crimson-crest;gold-pharaoh;glacier-wolf",verified,2026-12-19,2026-12-19,assets/palettes.json,Registered by avatar v2.0.0 build.
+lp-sheet-sample,combo,,6-lowpoly-sculptures,"visually verified contact sheet",verified,2026-12-19,2026-12-19,examples/sample-sheet.png,Registered by avatar v2.0.0 build.
+lp-bad-roles,fixture,palette,missing-roles,"incomplete palette roles",known-bad,-,2026-12-19,examples/broken-configs/missing-roles.json,Registered by avatar v2.0.0 build.

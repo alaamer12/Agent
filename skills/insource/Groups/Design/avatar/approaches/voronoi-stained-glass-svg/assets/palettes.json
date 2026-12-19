@@ -1,0 +1,74 @@
+{
+  "cathedral-jewel": {
+    "lead": "#111827",
+    "rim": "#E2B857",
+    "glass": [
+      "#0F766E",
+      "#14B8A6",
+      "#1D4E89",
+      "#D97706",
+      "#F59E0B",
+      "#BE123C"
+    ]
+  },
+  "moroccan-zellige": {
+    "lead": "#0F1E23",
+    "rim": "#F5EFE6",
+    "glass": [
+      "#065F46",
+      "#0D9488",
+      "#1E40AF",
+      "#EA580C",
+      "#EAB308",
+      "#F3E8D2"
+    ]
+  },
+  "amber-cathedral": {
+    "lead": "#1C1410",
+    "rim": "#F5C469",
+    "glass": [
+      "#7C2D12",
+      "#C2410C",
+      "#EA580C",
+      "#F59E0B",
+      "#FDE68A",
+      "#155E75"
+    ]
+  },
+  "arctic-prism": {
+    "lead": "#0B132B",
+    "rim": "#E0F2FE",
+    "glass": [
+      "#1E3A8A",
+      "#2563EB",
+      "#0284C7",
+      "#38BDF8",
+      "#0F766E",
+      "#BAE6FD"
+    ]
+  },
+  "rose-vitrail": {
+    "lead": "#1F1016",
+    "rim": "#FDE68A",
+    "glass": [
+      "#881337",
+      "#BE123C",
+      "#E11D48",
+      "#FB7185",
+      "#D97706",
+      "#1E3A5F"
+    ]
+  },
+  "botanical-jade": {
+    "lead": "#0D1F18",
+    "rim": "#D9F99D",
+    "glass": [
+      "#064E3B",
+      "#047857",
+      "#10B981",
+      "#34D399",
+      "#CA8A04",
+      "#0E7490"
+    ]
+  }
+}

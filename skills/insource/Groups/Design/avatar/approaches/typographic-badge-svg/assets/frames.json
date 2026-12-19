@@ -1,0 +1,15 @@
+{
+  "frames": [
+    "circle",
+    "squircle",
+    "hex",
+    "shield"
+  ],
+  "patterns": [
+    "solid",
+    "diagonal-split",
+    "radial-glow",
+    "ring-seal",
+    "dot-grid"
+  ]
+}

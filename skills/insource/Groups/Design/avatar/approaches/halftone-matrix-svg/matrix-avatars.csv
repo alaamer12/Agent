@@ -1,0 +1,5 @@
+id,kind,slot,name,params,status,last_verified,first_seen,file,notes
+hm-mode-4,preset,mode,4-matrix-modes,"glyph-bot;wave-field;radar-orbit;audio-bars",verified,2026-12-19,2026-12-19,scripts/generate.py,Registered by avatar v2.0.0 build.
+hm-pal-6,palette,palette,6-hardware-palettes,"nothing-red;teenage-orange;terminal-mint;swiss-cobalt;amber-oscillo;mono-ink",verified,2026-12-19,2026-12-19,assets/palettes.json,Registered by avatar v2.0.0 build.
+hm-sheet-sample,combo,,6-hardware-matrices,"visually verified contact sheet",verified,2026-12-19,2026-12-19,examples/sample-sheet.png,Registered by avatar v2.0.0 build.
+hm-bad-contrast,fixture,palette,low-contrast,"dot/bg contrast < 6.0",known-bad,-,2026-12-19,examples/broken-configs/low-contrast.json,Registered by avatar v2.0.0 build.

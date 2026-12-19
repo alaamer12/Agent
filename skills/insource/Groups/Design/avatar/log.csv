@@ -1,11 +1,25 @@
 timestamp,action,subject,note
 2026-11-06 16:40,REFACTOR,avatar,"Skill split: SKILL.md+data.csv+catalog.py = global unbiased approach catalog; the reference-rig method encapsulated into approaches/modular-svg-rig/ (references, scripts, assets, examples, wagba-avatars.csv) with isolation+abstraction; all prior information preserved."
-2026-11-06 16:40,CONFIRM,modular-svg-rig,"Status verified on evidence of the 2026-10-30 run (selftest + walkthrough output preserved in examples/); re-run selftest after the folder move before new builds."
-2026-11-06 16:40,ADD,initials-monogram,"Seeded as candidate family - unverified until a build proves the grapheme rule and palettes."
-2026-11-06 16:40,ADD,hash-identicon,"Seeded as candidate family - unverified; note the non-humanizing limit."
+2026-11-06 16:40,CONFIRM,modular-svg-rig,Status verified on evidence of the 2026-10-30 run (selftest + walkthrough output preserved in examples/); re-run selftest after the folder move before new builds.
+2026-11-06 16:40,ADD,initials-monogram,Seeded as candidate family - unverified until a build proves the grapheme rule and palettes.
+2026-11-06 16:40,ADD,hash-identicon,Seeded as candidate family - unverified; note the non-humanizing limit.
 2026-11-06 16:40,ADD,parameterized-service,"Seeded as candidate family - unverified; param docs go stale, verify current landscape when used; cross-ref fahlwy avatar endpoints."
-2026-11-06 16:40,ADD,emoji-composite,"Seeded as candidate family - unverified; platform emoji-font variance is the trap."
-2026-11-06 16:40,ADD,photo-derived,"Seeded as candidate family - unverified; biometric/retention disclosure required before shipping."
-2026-11-06 16:40,ADD,generated-raster,"Seeded as candidate family - unverified; no palette consistency across regenerations."
-2026-11-06 16:40,ADD,single-flat-svg,"Seeded as candidate family - the no-rig honest default."
+2026-11-06 16:40,ADD,emoji-composite,Seeded as candidate family - unverified; platform emoji-font variance is the trap.
+2026-11-06 16:40,ADD,photo-derived,Seeded as candidate family - unverified; biometric/retention disclosure required before shipping.
+2026-11-06 16:40,ADD,generated-raster,Seeded as candidate family - unverified; no palette consistency across regenerations.
+2026-11-06 16:40,ADD,single-flat-svg,Seeded as candidate family - the no-rig honest default.
 2026-11-06 16:41,NOTE,wagba-avatars.csv,"Resource registry created: 10 slots + 25 parts + default combo + 4 known-bad selftest fixtures, all rows carrying file path and verification date."
+2026-12-19 19:02,ADD,geometric-bauhaus-svg,"Zero-font Boring-Avatars/Bauhaus procedural generator: 5 styles, 6 palettes, 4 frames, 35/35 edge-seed checks + 4 known-"
+2026-12-19 19:02,ADD,pixel-sprite-compositor,"Discrete 16x16 pixel-art rig: 8 slots, 23 parts, 5 palettes, idle-blink GIF, 4-connectivity + sharpness + isolation self"
+2026-12-19 19:02,ADD,parametric-face-svg,"Continuous Bezier portrait engine: 6 presets, 6 palettes, hypercube-corner & anatomical-invariant verifier + 4 known-bad"
+2026-12-19 19:02,ADD,typographic-badge-svg,"Multilingual zero-font-drift emblem badges: Latin/Arabic/CJK/fallback rules, WCAG AA >=4.5:1 on both bg tones, 24px legi"
+2026-12-19 19:21,ADD,mesh-aura-raster,Visually verified & selftest-proven (mesh aura raster).
+2026-12-19 19:21,ADD,monoline-portrait-svg,Visually verified & selftest-proven (monoline portrait SVG).
+2026-12-19 19:21,ADD,isometric-voxel-svg,Visually verified & selftest-proven (isometric voxel SVG).
+2026-12-19 19:21,ADD,lowpoly-faceted-svg,Visually verified & selftest-proven (low-poly faceted SVG).
+2026-12-19 19:21,ADD,guilloche-seal-svg,Visually verified & selftest-proven (guilloche seal SVG).
+2026-12-19 19:21,ADD,voronoi-stained-glass-svg,Visually verified & selftest-proven (voronoi stained glass SVG).
+2026-12-19 19:21,ADD,risograph-print-raster,Visually verified & selftest-proven (risograph print raster).
+2026-12-19 19:21,ADD,topo-celestial-svg,Visually verified & selftest-proven (topo celestial SVG).
+2026-12-19 19:21,ADD,khatm-stamp-svg,Visually verified & selftest-proven (khatm stamp SVG).
+2026-12-19 19:21,ADD,halftone-matrix-svg,Visually verified & selftest-proven (halftone matrix SVG).

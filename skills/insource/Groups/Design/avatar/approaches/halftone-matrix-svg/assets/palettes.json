@@ -1,0 +1,38 @@
+{
+  "nothing-red": {
+    "bg": "#0C0C0E",
+    "grid": "#242429",
+    "dot": "#F4F4F6",
+    "accent": "#E11D48"
+  },
+  "teenage-orange": {
+    "bg": "#EAE8E3",
+    "grid": "#D3CFC7",
+    "dot": "#18181B",
+    "accent": "#F97316"
+  },
+  "terminal-mint": {
+    "bg": "#071310",
+    "grid": "#132E26",
+    "dot": "#A7F3D0",
+    "accent": "#10B981"
+  },
+  "swiss-cobalt": {
+    "bg": "#F4F6F9",
+    "grid": "#D8E0EA",
+    "dot": "#0F172A",
+    "accent": "#2563EB"
+  },
+  "amber-oscillo": {
+    "bg": "#120E0A",
+    "grid": "#2B2118",
+    "dot": "#FDE68A",
+    "accent": "#F59E0B"
+  },
+  "mono-ink": {
+    "bg": "#111315",
+    "grid": "#262A30",
+    "dot": "#E2E8F0",
+    "accent": "#38BDF8"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "swiss-alpine": {
+    "bg": "#0D1B2A",
+    "bg2": "#1B263B",
+    "line": "#778DA9",
+    "major": "#E0E1DD",
+    "accent": "#E07A5F"
+  },
+  "carto-parchment": {
+    "bg": "#F5EFE0",
+    "bg2": "#E8DEC6",
+    "line": "#8C6D46",
+    "major": "#2B3A2E",
+    "accent": "#C85A32"
+  },
+  "emerald-ridge": {
+    "bg": "#08201B",
+    "bg2": "#123830",
+    "line": "#34D399",
+    "major": "#D1FAE5",
+    "accent": "#FBBF24"
+  },
+  "star-chart-gold": {
+    "bg": "#091024",
+    "bg2": "#132044",
+    "line": "#60A5FA",
+    "major": "#F8FAFC",
+    "accent": "#F5C469"
+  },
+  "desert-atlas": {
+    "bg": "#241914",
+    "bg2": "#3B2820",
+    "line": "#C88A55",
+    "major": "#FAF3E0",
+    "accent": "#14B8A6"
+  },
+  "obsidian-cyan": {
+    "bg": "#0B1120",
+    "bg2": "#162238",
+    "line": "#38BDF8",
+    "major": "#F0F9FF",
+    "accent": "#F43F5E"
+  }
+}

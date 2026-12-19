@@ -1,0 +1,14 @@
+{
+  "head_roundness": 0.48,
+  "jaw_taper": 0.62,
+  "eye_spacing": 0.45,
+  "eye_openness": 0.65,
+  "brow_tilt": 0.58,
+  "nose_length": 0.52,
+  "smile_curve": 0.64,
+  "hair_volume": 0.72,
+  "hair_style": "bob",
+  "glasses": "round",
+  "collar": "vneck",
+  "palette": "ink-cobalt"
+}
