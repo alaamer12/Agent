@@ -1,5 +1,12 @@
 ---
 name: cli
+version: 1.0.0
+state: stable
+last_updated_at: 2026/12/19
+specialized: none
+argument-hint: "[audit|build|harden] [target path or command]"
+lint-accept:
+  absolute-path: "Unix system paths (/usr/bin, /opt/homebrew, ~/.zsh_history, /etc/xdg) appear only as canonical examples of what NOT to hardcode in a portability/security playbook; they are not paths on the author's machine."
 description: >
   Architect, design, build, audit, and harden production-grade Command-Line Interfaces (CLIs)
   across Python, TypeScript/Node/Bun, Go, Rust, and C#/.NET. Use whenever designing a new CLI,
@@ -104,7 +111,7 @@ Load **only** the reference files required for the current task (or all relevant
 
 ## 3B. Before & After Examples Routing Table (`examples/`)
 
-Load the matching contrast-pair file **before** implementing or refactoring any subsystem. Each file pairs realistic `❌ BEFORE` anti-patterns with concrete failure traces, drop-in `✅ AFTER` implementations, runtime `stdout`/`stderr`/exit-code proofs, and automated test assertions:
+Load the matching contrast-pair file **before** implementing or refactoring any subsystem. Each file pairs realistic `❌ BEFORE` anti-patterns with concrete failure traces, drop-in `✅ AFTER` implementations, runtime `stdout`/`stderr`/exit-code proofs, and automated test assertions. Snippets are **illustrative, not stack mandates** — Python is the worked example in most pairs; the same contracts in TypeScript, Go, Rust and C# live in `references/12-stack-playbooks.md` and `examples/07-polyglot-same-contract.md`:
 
 | Example File | Load When Implementing or Fixing... |
 |---|---|
@@ -114,6 +121,7 @@ Load the matching contrast-pair file **before** implementing or refactoring any 
 | `examples/04-reliability-signals-and-safe-fixes.md` | Multi-file atomic batch commit + `--resume` + zero-mutation `--dry-run`, `--check`/`--fix`/`--unsafe-fixes`, `Ctrl+C` PGID teardown + pipe deadlock fix, `flock` locks. |
 | `examples/05-filesystem-security-and-config.md` | Atomic writes in `target.parent`, Go `os.Root`/TOCTOU confinement, `--token-stdin` + `shell=False` + `--` + minimal env, XDG v0.8 absolute check + logging. |
 | `examples/06-testing-and-audit-outputs.md` | Real entry-point subprocess test harness (isolated `HOME`, stream/exit assertions) and a **golden 7-field `/cli` audit finding** contrast pair. |
+| `examples/07-polyglot-same-contract.md` | The same strict-parse and clean-exit contracts shown side-by-side in Python, TypeScript, Go, Rust and C# — load when the target stack is not Python or when comparing idioms. |
 
 ### Anchor Contrast (Why Dual-Channel + Bounded Export Matters)
 

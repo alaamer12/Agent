@@ -1,6 +1,5 @@
 ---
 name: ac
-last_updated_at: 2026/12/17
 description: Apply the Abstraction–Concrete (AC) pattern to documentation and source code. Give every shared concept ONE abstract owner (its definition, named slots, closed vocabulary, thresholds, defaults) and make every place that uses it concrete (it fills the slots, picks from the vocabulary, records exceptions). Scans all files for opportunities (the same rule or definition repeated, blocks duplicated with only literals changed, magic numbers/strings/colors, parallel switch/if chains on the same options, copy-pasted components, repeated tables, one term defined in several places, configs that differ only by overrides), ranks them, and applies them without changing behaviour or meaning, verifying every step. Use whenever the user mentions DRY, duplication, drift, single source of truth, consolidating, extracting constants, config, shared components or a glossary, "the same rule is in many places", "make this more maintainable", abstraction vs concrete, or `/ac`, even if they never say "refactor".
 ---
 
@@ -28,17 +27,17 @@ Why it matters: a rule stated in five places drifts in five directions, and nobo
 **Language- and tool-neutral.** The pattern is the same in any language or format; the examples use several families and
 every mechanism named anywhere is an *example* (`[like this]`), never a mandate: a hybrid or unlisted answer is always
 acceptable. The two scripts need a Python 3 interpreter and are optional: without it, follow `references/manual-scan.md`.
-The catalog (AC-1 to AC-14) and the tiers are lenses, not exhaustive lists.
+The catalog (AC-1 to AC-14) and the tiers are lenses, not exhaustive lists: a concept that fits no type, or a hybrid, is acceptable; name what you found and say why.
 
 ## Non-negotiables
 
-1. **Behaviour and meaning stay identical**, verified by running things, never assumed. (`references/safety.md`)
+1. **Behaviour and meaning stay identical**, verified by running things, never assumed.
 2. **Reuse existing owners** (constants modules, config, tokens, glossaries, shared components, central docs) before creating new ones.
 3. **One ledger item at a time, each reversible.** A failed check reverts that item and moves on.
-4. **Better or don't.** Every change must be demonstrably better (fewer places to edit for one decision, a divergence removed, a single owner) and no worse on readability, hot paths, coupling or public surface. (`references/judging.md`)
+4. **Better or don't.** Every change must meet the acceptance bar below.
 5. **Don't abstract coincidences.** Two things that look alike but change for different reasons stay separate; record that decision.
 6. **Respect the project:** its conventions, public API, generated and vendored files, applied migrations, licences.
-7. **Every concrete says where it comes from.** An explicit, resolvable reference to its owner: the import or call in code, a relative link with an anchor in docs (an `**Owner:**` line), the `extends`/`$ref` in config. Exceptions name the owner rule they deviate from. (`references/pattern.md`, rule 11)
+7. **Every concrete says where it comes from**: an explicit, resolvable reference to its owner, in the form its artifact uses, and every exception names the owner rule it deviates from (rule 11).
 8. **Report what you left alone and why.**
 
 ## Workflow
@@ -56,23 +55,22 @@ schemas, message catalogs, glossary, shared components, central docs). New owner
 
 **3 · Scan.** `scripts/scan.py <paths> --top 40` finds repeated regions, literals, vocabularies, sentences, definitions,
 table schemas, near-duplicate files and files that change together. Then do a **read-through** for what a script cannot see:
-the same rule in different words, the same concept under different names (lens questions in `references/judging.md`).
+the same rule in different words, the same concept under different names.
 
-**4 · Judge.** Run each candidate through the five tests (same concept · same reason to change · clear slots · simpler after ·
-safe and reversible). Classify: **Tier 1** mechanical and verifiable · **Tier 2** needs a decision (copies disagree, public
-surface, behaviour could shift) · **Tier 3** leave alone, with the reason. Use the opportunity catalog (`references/catalog.md`, AC-1 to AC-14).
+**4 · Judge.** Run each candidate through the five tests, classify it **Tier 1** (mechanical, verifiable), **Tier 2** (needs a
+decision) or **Tier 3** (leave alone, with the reason), and map it to the opportunity catalog (AC-1 to AC-14).
 
-**5 · Plan.** Write the ledger (`references/report.md`): id · concept · owner (existing or new, path) · concrete sites · move ·
+**5 · Plan.** Write the ledger: id · concept · owner (existing or new, path) · concrete sites · move ·
 risk · verification. Show it before applying when the user asked for a report or when Tier 2 items exist.
 
-**6 · Apply, one item at a time.** (a) create or extend the owner, touching no concrete yet; (b) convert concrete sites so they
-fill the slots **and carry an explicit reference to the owner**; (c) remove the restatements; (d) fix imports, links, anchors; (e) run
+**6 · Apply, one item at a time.** (a) create or extend the owner, touching no concrete yet, and run the checks; (b) convert concrete sites so they
+fill the slots **and carry an explicit reference to the owner**; (c) remove the restatements, only after the concrete references the owner; (d) fix imports, links, anchors; (e) run
 `scripts/verify.py compare --baseline .ac/base.json`, for docs also `scripts/verify.py refs --owner <owner file> --scope <docs dirs>`, and the project's own checks; (f) tick the ledger, or revert the item and record why.
 When copies had **diverged**, do not pick a winner silently: surface the difference and ask (Tier 2).
 
 **7 · Measure.** Re-run `scan.py`; compare the before/after counts and the "places to edit per decision" for the items done.
 
-**8 · Report.** Done, skipped (Tier 3 with reasons), asked, divergences found, metrics, next candidates.
+**8 · Report** what was done, skipped and asked, with before/after metrics.
 
 ## Modes
 
@@ -90,16 +88,16 @@ maintainer, performance on hot paths, coupling (no new cycles, no god-owner), pu
 
 ## Resources
 
-| file | read when |
+| file | read at |
 |---|---|
-| `references/pattern.md` | the anatomy of an owner and a concrete, the rules, the smells |
-| `references/catalog.md` | classifying a candidate (AC-1 to AC-14: signals, move, docs and code forms, risks) |
-| `references/judging.md` | the five tests, lens questions, scoring, tiers, divergence handling |
-| `references/safety.md` | before touching anything; per-artifact checks; no-go list; no tests available |
-| `references/languages.md` | choosing the idiomatic mechanism in the project's language or format (several families) |
-| `references/manual-scan.md` | no Python available, or a language the scripts cover poorly |
-| `assets/templates/` | writing an owner, a concrete, or the ledger |
-| `references/report.md` | the ledger and the final report |
-| `scripts/scan.py` | step 3 (`--help` for options; output is evidence, not verdicts) |
-| `scripts/verify.py` | steps 1 and 6 (`baseline`, `compare`, and `refs` for the docs traceability rule) |
-| `examples/docs-before-after.md`, `examples/code-before-after.md` | what a good AC change looks like (code in five languages, all compiled and run), and what not to abstract |
+| `scripts/verify.py` | Steps 1 and 6: `baseline`, `compare`, and `refs` for docs |
+| `references/safety.md` | Steps 0–1 and 6: before touching anything; checks per artifact kind; no-go list; no tests |
+| `references/manual-scan.md` | Steps 1 and 3 when Python is unavailable or a language is poorly covered |
+| `scripts/scan.py` | Step 3 (`--help` for options; its output is evidence, not verdicts) |
+| `references/judging.md` | Step 4: the five tests, lens questions, scoring, tiers, divergences |
+| `references/catalog.md` | Step 4: classifying a candidate (AC-1 to AC-14) |
+| `references/pattern.md` | Steps 4–6: anatomy of an owner and a concrete, the rules, the smells |
+| `references/languages.md` | Step 6: the idiomatic mechanism for the project's language or format |
+| `references/report.md` | Steps 5 and 8: the ledger and the final report |
+| `assets/templates/` | Step 6: writing an owner, a concrete or the ledger |
+| `examples/` | any step: what a good change looks like (docs; code in five languages, all compiled and run) and what not to abstract |

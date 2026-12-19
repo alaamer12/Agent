@@ -29,7 +29,7 @@ Is --no-input passed OR <APP>_NO_INPUT=1?
 2. **Flags Always Beat Prompts (`CLI-075`):** If the user already passed `--env prod` or `--yes`, NEVER re-ask for it interactively.
 3. **Fail Fast Instead of Hanging (`CLI-070`):** When a required input or destructive confirmation is missing in non-interactive mode, exit immediately (exit code `2`) with the exact flag needed:
    ```text
-   Error: Missing required confirmation for destructive operation 'viber sessions purge'.
+   Error: Missing required confirmation for destructive operation 'mycli sessions purge'.
    Reason: Standard input is non-interactive (--no-input / pipe / CI).
    Suggested action: Re-run with '--yes' (or '--dry-run' first to preview).
    ```
@@ -42,9 +42,9 @@ Is --no-input passed OR <APP>_NO_INPUT=1?
 **The Subtle Pipe + Confirmation Bug:**
 Suppose a user runs:
 ```bash
-cat plan.json | viber apply
+cat plan.json | mycli apply
 ```
-Here, `stdin` (FD 0) carries the JSON payload! If `viber apply` tries to read `"Proceed? [y/N]"` from `stdin`, it either reads bytes from `plan.json` (corrupting input!) or immediately hits EOF and aborts/hangs.
+Here, `stdin` (FD 0) carries the JSON payload! If `mycli apply` tries to read `"Proceed? [y/N]"` from `stdin`, it either reads bytes from `plan.json` (corrupting input!) or immediately hits EOF and aborts/hangs.
 
 **Proper Architecture:**
 - **Step 1:** Read the piped data completely from `stdin` (FD 0) first.
@@ -62,7 +62,7 @@ Here, `stdin` (FD 0) carries the JSON payload! If `viber apply` tries to read `"
 | **Secret Input Echo Off (`CLI-071`)** | Always disable terminal echo for passwords, passphrases, and API keys (`getpass.getpass` in Python, `golang.org/x/term.ReadPassword`, `rpassword` in Rust). **NEVER** log or echo the secret back in error messages. |
 | **Non-Interactive Destructive Policy (`CLI-072`)** | Destructive operations (`delete`, `purge`, `reset`, overwrite) MUST **refuse** to proceed in non-interactive mode unless the caller explicitly passed `--yes` (or `--force` where specifically scoped). Never silently default destructive prompts to "Yes" in scripts! |
 | **Consistent `--yes` Semantics** | When `--yes` is passed, it skips **ALL** routine confirmation prompts in that invocation — never skip 2 prompts and hang on a 3rd. High-blast-radius irreversible ops (e.g., deleting a production DB) may require `--yes --confirm-name <target>` documented clearly in `--help`. |
-| **Clear Consequences (`CLI-074`)** | Every confirmation prompt states **exact blast radius** (count, target path/resource, reversibility): `"Delete 14 cached sessions in .viber/sessions (irreversible)? [y/N]"` — never vague `"Are you sure?"`. |
+| **Clear Consequences (`CLI-074`)** | Every confirmation prompt states **exact blast radius** (count, target path/resource, reversibility): `"Delete 14 cached sessions in .mycli/sessions (irreversible)? [y/N]"` — never vague `"Are you sure?"`. |
 | **Default Safe Choice** | Destructive prompts ALWAYS default to **No (`[y/N]`)** on empty Enter. |
 | **Clear Cancellation (`CLI-073`)** | Pressing `Ctrl+C`, `Esc`, or `Ctrl+D` (EOF) cancels immediately, prints `"Cancelled. No changes were made."` on `stderr`, restores terminal mode, and exits cleanly (`130` for `Ctrl+C` or documented cancel code). |
 | **Grouped Prompts (`CLI-076`)** | When initializing multi-field config interactively, group related questions cleanly with sensible defaults shown in brackets, and support passing a file/flags (`--config-template`) for automation. |

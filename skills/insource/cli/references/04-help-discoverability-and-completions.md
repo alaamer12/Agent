@@ -23,22 +23,22 @@ For both humans and AI agents, `--help` is the primary API documentation. Outdat
 Keep default per-command `--help` concise (**target <= 50 lines** for optimal human scanning and AI-agent accuracy). Put exhaustive details behind `--help --all` or generated reference docs (`CLI-042`, `CLI-048`).
 
 ```text
-viber docs refresh — Rebuild derived documentation indexes for the active project
+mycli docs refresh — Rebuild derived documentation indexes for the active project
 
 USAGE
-  viber docs refresh [PATH] [OPTIONS]
+  mycli docs refresh [PATH] [OPTIONS]
 
 EXAMPLES
-  viber docs refresh                          # Refresh all docs in current project
-  viber docs refresh docs/api --dry-run       # Preview changes without writing files
-  viber docs refresh --json -o report.json    # Write machine-readable summary to file
+  mycli docs refresh                          # Refresh all docs in current project
+  mycli docs refresh docs/api --dry-run       # Preview changes without writing files
+  mycli docs refresh --json -o report.json    # Write machine-readable summary to file
 
 ARGUMENTS
   [PATH]              Optional subdirectory to refresh (default: project root)
 
 OPTIONS
   -n, --dry-run       Preview planned updates without modifying any files
-      --format <FMT>  Output format: table | plain | json | ndjson  [default: table] [env: VIBER_FORMAT]
+      --format <FMT>  Output format: table | plain | json | ndjson  [default: table] [env: MYCLI_FORMAT]
   -o, --output <PATH> Write primary output to file atomically ('-' for stdout)
       --limit <N>     Max items shown in terminal view (>= 1)       [default: 20]
   -a, --all           Show all results without pagination limit
@@ -51,7 +51,7 @@ EXIT CODES
   0  Success   2  Invalid arguments   4  Validation/config error   5  Partial failure
 
 SEE ALSO
-  viber docs validate, viber docs search, viber doctor
+  mycli docs validate, mycli docs search, mycli doctor
 ```
 
 ### Mandatory Elements Checklist
@@ -72,8 +72,8 @@ SEE ALSO
 2. **Executable Example Tests (`CLI-040`, `CLI-259`):** Extract every command under `EXAMPLES` in `--help` and Markdown docs during CI and execute them (in an isolated temp fixture or with `--dry-run`) so outdated examples fail the build.
 3. **Typo Recovery ("Did you mean?") (`CLI-010`):** Compute Damerau-Levenshtein distance (threshold <= 2) against registered subcommands and flags when parsing fails:
    ```text
-   Error: Unknown subcommand 'refrsh' under 'viber docs'.
-   Did you mean: viber docs refresh
+   Error: Unknown subcommand 'refrsh' under 'mycli docs'.
+   Did you mean: mycli docs refresh
    ```
 4. **Next-Step Affordances (`CLI-047`):** After onboarding, `init`, dry-runs, or partial failures, print 1–2 concrete suggested follow-up commands on `stderr` (only when human/interactive or in structured `next_steps` field).
 5. **Full Command Index & Search (`CLI-010`, `CLI-048`):** For CLIs with >12 commands, provide `tool help --tree` or `tool commands` listing the full command hierarchy with one-line descriptions.

@@ -2,9 +2,6 @@
 
 The scanner produces evidence; judgment decides. Never apply a candidate because it scored high.
 
-## Contents
-- The five tests · Lens questions (the semantic read-through) · Scoring signals · Tiers · Divergence handling · Wrong-abstraction signs
-
 ## The five tests
 
 A candidate qualifies only if the answer to all five is yes.

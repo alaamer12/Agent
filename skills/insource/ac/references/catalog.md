@@ -1,16 +1,7 @@
 # Opportunity catalog (AC-1 to AC-14)
 
-**Standing note:** the catalog is a lens, not an exhaustive or mandatory list. In every type the concrete keeps an explicit
-reference to its owner (`pattern.md`, rule 11). A concept that fits none of the types, a hybrid
-of two, or a new type is acceptable; name what you found and say why.
-
 For each: **signal** (what `scan.py` or reading shows), **move**, **docs form**, **code form**, **risk to verify**.
 The scanner labels candidates with these ids.
-
-## Contents
-AC-1 shared rule · AC-2 named parameter · AC-3 vocabulary · AC-4 parametrizable duplicate · AC-5 shared shape · AC-6 base + overrides ·
-AC-7 component and style system · AC-8 message catalog · AC-9 name registry · AC-10 shared procedure · AC-11 derived content ·
-AC-12 glossary · AC-13 test setup · AC-14 layer split
 
 ## AC-1 · Shared rule or definition
 - **Signal:** `repeated-sentence`, `sentence-template`, `duplicate-region` in docs; the same condition coded in several places.

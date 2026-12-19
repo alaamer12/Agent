@@ -3,10 +3,10 @@
 Everything about the shape of `<docs>/analysis/` lives here. The tree itself does not restate it, so the skill is the one
 place to update when the format changes. Written in language-neutral pseudo-notation: no framework syntax, no chart-library
 names, no typed code. Values in sketches are descriptive placeholders (`<count>`, `<localized date>`); only worked examples
-hold literal numbers.
+hold literal numbers. The rules every file must satisfy are the checks in `checklist.md`, their single owner.
 
 ## Contents
-- The Abstraction–Concrete rule · Data layers · Central files · Front matter · Chart sections · Laws
+- The Abstraction–Concrete rule · Data layers · Front matter · Chart sections · Owner lines · Chart kinds · What an algorithm is here
 
 ## The Abstraction–Concrete rule
 
@@ -15,16 +15,16 @@ Chart files are the **concrete** side: they fill the slots, choose from the voca
 never redefines what an abstract owner defines, and it **always says which owner it fills, with a link** (see "Owner lines"). Why: a definition stated in five places drifts in five directions, and the
 reader cannot tell which copy is true.
 
-| abstract owner | defines | concrete (what a chart file supplies) |
+| abstract owner | defines (what the file must contain) | concrete (what a chart file supplies) |
 |---|---|---|
-| `_context.md` | what the project has: pages docs, design system, themes, locale, registries, helpers | nothing (charts read it) |
-| `_inputs/` | raw forms, raw → clean rules, the clean entity, **Basis** | the clean fields it uses; its view-ready structure |
+| `_context.md` | what the project has: one row per discovered topic (pages documentation, design system, themes, locale, registries, helpers, scale, number display) with its finding and basis, and a log of questions asked and answered | nothing (charts read it) |
+| `_inputs/` | raw forms, raw → clean rules, the clean entity, **Basis**, expected volume and growth | the clean fields it uses; its view-ready structure |
 | `_metrics/` · `_algorithms/` | formulas, default parameters, algorithm-level minimums, each algorithm's origin and validation | which it uses; **chart-level** parameters (cohort, milestones, window) |
-| `_states.md` | data states, conditions, thresholds, treatment vocabulary | per applicable state: scope · treatment · what the viewer sees |
-| `_interactions.md` | aliases, behaviour, slots, shareable-state parameter names (URL query parameters on the web; route or deep-link parameters in apps), redirection format | the slot fills; exceptions; URL parameters used |
+| `_states.md` | the state list (ids, scopes, conditions); named thresholds (volume thresholds come from `_context.md`, measured or asked); aggregation and precedence rules; the treatment vocabulary, including how an over-volume view is reduced | per applicable state: scope · treatment · what the viewer sees |
+| `_interactions.md` | the alias catalog (behaviour, state, slots) built from interactions the project **actually has** (standard patterns it lacks stay marked "no documented chart yet"); shared rules; the shareable-state parameter registry (URL query parameters on the web; route or deep-link parameters in apps); the redirection format | the slot fills; exceptions; the parameters used |
 | `<page>/index.md` | the page's filters (F) | nothing (a chart says only if it ignores one) |
-| `_conventions.md` | literacy tiers, frame, series modes, color roles, formats, windows, mark roles, system adaptation | tier; reading aids (tier B); a mode only if it differs; data-driven drawables; `[EXCEPTION]`s |
-| `_helpers.md` | contracts for anything dynamic | the helper names it uses (never a literal list) |
+| `_conventions.md` | literacy tiers and their required aids · chart frame · series presentation modes · color **roles** (never colors) · **number display: the project's own decisions per kind of value and context, found or asked, never guessed** · time · windows · state defaults · outlier decisions · scale and volume (representation by volume, measured thresholds) · data-handling defaults · mark vocabulary and drawing rules · system adaptation (themes, locale, viewport, accessibility) | tier; reading aids (tier B); a mode only if it differs; data-driven drawables; `[EXCEPTION]`s |
+| `_helpers.md` | for each dynamic helper: inputs, output, invariants, and whether the project already has it (`dynamic-helpers.md`) | the helper names it uses (never a literal list) |
 | design system (the project's) | exact drawing: weights, sizes, colors, themes | `[EXCEPTION]` for a visual deviation only |
 | chart front matter | the chart's attributes | the source for the derived index table |
 
@@ -42,18 +42,8 @@ A chart file describes the **clean** entities and fields it uses (by reference) 
 mentions raw data. Whether a raw layer exists at all is a finding (see `data-verification.md`): when the system hands the
 chart already-processed data, the input file records that data as it arrives and says "no raw layer visible here".
 
-Every input file carries a **Basis** line recording how its facts are known (`observed` / `probed` / `stated`) — the format
-and meanings are owned by `data-verification.md` §Recording. Unverified facts also appear as open decisions.
-
-## Central files (what each must contain)
-
-Start each from the same-named file in `examples/sample-tree/`, then adapt it to what discovery found.
-
-- **`_context.md`**: one row per discovered topic, with finding and basis; a log of questions asked and answers.
-- **`_conventions.md`**: literacy tiers and their required aids · chart frame · series presentation modes · color **roles** (never colors) · **number display: the project's own decisions per kind of value and context (tooltip, axis, table, export), found or asked, never guessed** · time · windows · state defaults · outlier decisions · **scale and volume (representation by volume, with measured thresholds)** · data-handling defaults · mark vocabulary and drawing rules · system adaptation (themes, locale, viewport, accessibility) · the no-literal rule.
-- **`_interactions.md`**: the alias catalog (each alias = behaviour + state + slots) built from interactions the project **actually has**; shared rules; shareable-state parameter registry; the redirection format. Standard patterns the project lacks stay marked "no documented chart yet".
-- **`_states.md`**: the state list with ids, scopes, conditions; named thresholds (volume thresholds come from `_context.md`, measured or asked); aggregation and precedence rules; the treatment vocabulary (including how an over-volume view is reduced).
-- **`_helpers.md`**: for each dynamic helper, its inputs, output and invariants, plus whether the project already has it. See `dynamic-helpers.md`.
+Every input file carries a **Basis** line: `observed` (read from the running system or its code), `probed` (learned by a
+read-only test), or `stated` (told by the user, unverified). Unverified facts also appear as open decisions.
 
 ## Front matter
 
@@ -88,8 +78,6 @@ uses:         <inputs / metrics / algorithms / helpers>
 12. **Reading guide**: how to read it; what it does not prove
 13. **Open decisions**
 
-`raw` / `aggregate` charts may keep 5, 6, 11 short; `derived` and `model-curve` need them all.
-
 ## Owner lines (mandatory traceability)
 
 A concrete must always say where its definitions come from. **Every chart section that fills a shared owner begins with an
@@ -116,7 +104,8 @@ point at it. Renaming a heading means updating its references; the link check ca
 ## Chart kinds
 
 Illustrative categories (a project may use its own, or a hybrid): `raw` plotted as stored · `aggregate` grouped or rolled up · `derived` computed by an algorithm · `model-curve` a function
-plotted over a range (data only sets its parameters).
+plotted over a range (data only sets its parameters). `raw` and `aggregate` charts may keep sections 5, 6 and 11 short; `derived` and
+`model-curve` charts need them all.
 
 ## What an algorithm is here
 
@@ -125,20 +114,3 @@ be a standard algorithm (an exponentially weighted average, survival estimation)
 of steps; none is preferred over another, so the agent is not biased toward textbook methods. What every algorithm must have is
 evidence: an **Origin** line (standard, adapted, or custom) and a **Validation** section (what was run, what it showed, what is not
 yet validated). Untested custom logic is recorded as *proposed, awaiting review* and appears in the open decisions.
-
-## Laws
-
-- One owner per fact. A chart states only its deviations.
-- Every drawable is named by role and says what it represents; nothing on the plot is unexplained; no visual detail the design system already fixes.
-- A baseline or control limit is drawn only with the series it was computed from.
-- Raw data and cleaning rules live only in `_inputs/`; states, conditions and thresholds only in `_states.md`; mapping states to treatments is the chart's job.
-- Shared interaction behaviour is defined once in `_interactions.md`; redirections only where a chart navigates, only to pages that exist.
-- No literal value that depends on data, theme, locale or viewport: use a helper (`_helpers.md`).
-- Color roles, not colors; tokens, not values; every role resolves in every theme the system has.
-- Every exclusion rule says how its count reaches the viewer.
-- Reducing detail never removes access to it.
-- A parameter without a reason is a bug; a derived chart has a worked example.
-- **Every concrete section carries an Owner line** (a relative link with an anchor), and every `[EXCEPTION]` names and links the owner rule it deviates from. Owners keep stable anchors.
-- Derived tables are generated, not maintained by hand.
-- Never prescribe a charting library, component or API, and never assume or document what one provides by default: the charting tool is outside this skill's boundary.
-- An algorithm records its **origin** (standard, adapted, custom) and its **validation**; a custom or adapted one is tested before it counts as production logic, and shown to the user (via `design-algorithm` when that skill is available).

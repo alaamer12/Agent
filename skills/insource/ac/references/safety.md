@@ -1,28 +1,12 @@
 # Safety: change structure, never behaviour or meaning
 
-## Contents
-- Checkpoint and baseline · The per-item loop · Checks by artifact kind · No-go list · When there are no tests · Rollback
+## Before and while changing
 
-## Checkpoint and baseline
-
-1. **Checkpoint.** Work on a branch or a clean tree, or copy the scope to a backup. Never refactor on top of uncommitted work you did not make.
-2. **Baseline** with `scripts/verify.py baseline`: the project's commands (tests, build, lint, type-check), the broken-link
-   state of each docs directory, and the **literal inventory** (numbers, strings, colors, URLs, `code` tokens) of the scope.
-   Pre-existing failures are recorded, not blamed on you.
-3. Note the **public surface**: exported names, documented URLs and anchors, CLI flags, config keys, serialized shapes, error messages.
-
-## The per-item loop
-
-For every ledger item:
-1. Create or extend the owner **without touching any concrete**; run the checks (they must still pass).
-2. Convert concretes one site at a time (or a mechanical batch); keep each step small.
-3. Remove restatements only after the concrete references the owner.
-4. Fix imports, links and anchors.
-5. `scripts/verify.py compare --baseline …` plus the project's own commands.
-6. Pass → record; **any regression → revert that item**, note why, continue with the next.
-
-A correct refactoring **moves** literals to their owner. `verify.py` reports `LOST` (a literal that now exists nowhere) and
-`ADDED` (a new one). Each must be explained (renamed constant, a deliberate new label) or undone.
+The checkpoint and the baseline are taken in Steps 0–1 and each change follows the loop of Step 6. What is specific to safety:
+- Never refactor on top of uncommitted work you did not make. Pre-existing failures are recorded in the baseline, not blamed on you.
+- Note the **public surface** first: exported names, documented URLs and anchors, CLI flags, config keys, serialized shapes, error messages.
+- A correct refactoring **moves** literals to their owner. `verify.py` reports `LOST` (a literal that now exists nowhere) and
+  `ADDED` (a new one). Each must be explained (a renamed constant, a deliberate new label) or undone.
 
 ## Checks by artifact kind
 

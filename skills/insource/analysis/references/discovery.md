@@ -5,19 +5,12 @@ Run this at the start of every analysis. The result is `_context.md`: one row pe
 which colors exist, whether dark mode is a requirement, how many decimals a hover shows, how much data a chart must survive)
 depends on facts you would otherwise guess, and guessed facts in a spec become bugs in the build.
 
-**Out of scope:** which tool or library draws the charts. Do not inventory chart libraries, their options or their defaults, and do
-not let a spec depend on them; record the project's own needs, definitions and helpers instead.
-
-**Standing note:** every example below is *illustrative*, written `[like this]` where useful. Charts live in web apps, native
-mobile and desktop apps, terminals, notebooks, BI tools and printed reports; look for the equivalent in the project's own stack,
-and treat an unlisted or hybrid finding as equally valid.
-
 ## Contents
 - Procedure · Topics 1–10 · Recording · Greenfield projects
 
 ## Procedure
 
-1. **Look at what you were given** (if it is a prototype, its structure is evidence of intent and its values are samples: `procedure.md`, "Production, not a copy of the source") (a file, a repository, a running app, screenshots, a description) and at the repository shape: top-level folders, the docs root, the stack's config files. Use search tools for the names below; confirm each hit by *reading* it, because a name match is not a finding.
+1. **Look at what you were given** (a file, a repository, a running app, screenshots, a description) and at the repository shape: top-level folders, the docs root, the stack's config files. Use search tools for the names below; confirm each hit by *reading* it, because a name match is not a finding.
 2. **Check the user's message and attachments** for facts already given (a path, a design system, "dark mode only", "about a million rows").
 3. **Record each topic** as found / not found, with the path or reason. "Not found" is a valid, useful finding.
 4. **Only then** decide what to ask (`asking.md`): ask about gaps, never about findings.
@@ -97,6 +90,7 @@ very small numbers):
 Record the answers in `_conventions.md` (number-display table) with their basis, and in `_context.md`'s question log.
 
 ### 7. Existing chart helpers and anti-patterns
+Do not inventory chart libraries, their options or their defaults.
 Search chart modules for palette arrays indexed by position, fixed tick lists, fixed slice counts, per-theme color literals,
 hard-coded decimals, one-object-per-datum rendering of large data, formatters, a color utility, a shared chart config. Record what
 exists (it becomes `_helpers.md` status `found`) and the **anti-patterns found**, so the spec does not copy them.

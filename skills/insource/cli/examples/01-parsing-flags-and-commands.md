@@ -1,6 +1,6 @@
 # Examples 01 — Parsing, Flag Symmetry, Command Architecture & Help UX
 
-Before-and-after contrast pairs for `references/02-command-architecture-and-extensibility.md`, `references/03-parsing-arguments-and-flags.md`, and `references/04-help-discoverability-and-completions.md`.
+Before-and-after contrast pairs for `references/02-command-architecture-and-extensibility.md`, `references/03-parsing-arguments-and-flags.md`, and `references/04-help-discoverability-and-completions.md`. *Stack note: snippets are illustrative — Python is the worked example; the same contracts in TypeScript, Go, Rust and C# live in `references/12-stack-playbooks.md` and `examples/07-polyglot-same-contract.md`.*
 
 ---
 
@@ -14,7 +14,7 @@ import argparse
 
 def build_parser() -> argparse.ArgumentParser:
     # BUG 1 (CLI-015): allow_abbrev defaults to True -> '--verb' silently matches '--verbose'!
-    parser = argparse.ArgumentParser(prog="viber")
+    parser = argparse.ArgumentParser(prog="mycli")
     parser.add_argument("query")
     # BUG 2 (CLI-018): No '--no-cache' opposite -> impossible to disable config-enabled cache for 1 run!
     parser.add_argument("--cache", action="store_true", default=True)
@@ -30,10 +30,10 @@ args, _unknown = build_parser().parse_known_args()
 ```
 
 **Why It Breaks:**
-- Running `viber --verb hello` works today by accident, then breaks every script the day you add `--verify`.
-- Running `viber --limt 50 hello` silently ignores the typo and returns 20 items instead of failing with exit `2`.
-- Running `viber --limit -10 hello` produces broken negative slicing.
-- A user whose `.viber/config.toml` sets `cache = true` has zero way to bypass cache on a single run.
+- Running `mycli --verb hello` works today by accident, then breaks every script the day you add `--verify`.
+- Running `mycli --limt 50 hello` silently ignores the typo and returns 20 items instead of failing with exit `2`.
+- Running `mycli --limit -10 hello` produces broken negative slicing.
+- A user whose `.mycli/config.toml` sets `cache = true` has zero way to bypass cache on a single run.
 
 ### ✅ AFTER (Preferred — Strict Parser, Symmetric Toggles, Bounds & Resettable Lists)
 ```python
@@ -56,14 +56,14 @@ def non_empty_str(raw: str) -> str:
 
 def build_search_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="viber docs search",
+        prog="mycli docs search",
         allow_abbrev=False,  # CLI-015: Ban accidental prefix abbreviations!
     )
     parser.add_argument("query", type=non_empty_str, help="Search query (use '--' before queries starting with '-')")
 
     # CLI-018: Symmetric --cache / --no-cache (default=None so ConfigLoader knows CLI didn't override!)
     parser.add_argument("--cache", action=argparse.BooleanOptionalAction, default=None,
-                        help="Enable/disable local index cache [default: true] [env: VIBER_CACHE]")
+                        help="Enable/disable local index cache [default: true] [env: MYCLI_CACHE]")
 
     # CLI-313: Config-populated list + explicit single-run reset switch
     parser.add_argument("--exclude", action="append", default=[], metavar="GLOB",
@@ -88,15 +88,15 @@ args = build_search_parser().parse_args()
 
 **Runtime Proof:**
 ```text
-$ viber docs search --verb "auth"
+$ mycli docs search --verb "auth"
 stderr: error: unrecognized arguments: --verb (Did you mean: --verbose?)
 exit:   2
 
-$ viber docs search --quiet --verbose "auth"
+$ mycli docs search --quiet --verbose "auth"
 stderr: error: argument -v/--verbose: not allowed with argument -q/--quiet
 exit:   2
 
-$ viber docs search -- -leading-dash-pattern
+$ mycli docs search -- -leading-dash-pattern
 stdout: <searches literally for '-leading-dash-pattern'>
 exit:   0
 ```
@@ -117,7 +117,7 @@ def test_parser_strictness(run_cli):
 
 ## Example 1.2 — Monolithic Self-Shell-Out vs. Git-Style Plumbing & Porcelain
 **Rules:** `CLI-006`, `CLI-227`, `CLI-239`, `CLI-291` (`T2`)
-**Scenario:** A high-level `viber ship` workflow needs to validate docs, refresh indexes, and run lint checks while staying independently debuggable, cancellable, and unit-testable.
+**Scenario:** A high-level `mycli ship` workflow needs to validate docs, refresh indexes, and run lint checks while staying independently debuggable, cancellable, and unit-testable.
 
 ### ❌ BEFORE (Avoid — Coupled Monolith Shelling Out to Its Own Binary)
 ```python
@@ -125,10 +125,10 @@ import subprocess, sys
 
 def cmd_ship(args):
     # BUG 1 (CLI-291): Shells out to its own CLI binary -> breaks debugging, dry-run, & Ctrl+C!
-    subprocess.run(["viber", "docs", "validate"], check=True)
-    subprocess.run(["viber", "docs", "refresh"], check=True)
+    subprocess.run(["mycli", "docs", "validate"], check=True)
+    subprocess.run(["mycli", "docs", "refresh"], check=True)
     # BUG 2 (CLI-227): Parsing, business logic, and stdout printing tangled in one function!
-    res = subprocess.run(["viber", "lint", "check"], capture_output=True, text=True)
+    res = subprocess.run(["mycli", "lint", "check"], capture_output=True, text=True)
     print("Lint output:", res.stdout)
     if res.returncode != 0:
         sys.exit(1)  # BUG 3 (CLI-088): Destroys original domain exit code (4)!
@@ -202,29 +202,29 @@ def test_ship_plumbing_without_cli(tmp_path):
 
 ### ❌ BEFORE (Avoid — Wall of Raw Usage on `stderr`, Missing Examples & Typo Help)
 ```text
-$ viber docs refrsh
-stderr: usage: viber docs [-h] {refresh,validate,search} ...
-        viber docs: error: argument command: invalid choice: 'refrsh'
+$ mycli docs refrsh
+stderr: usage: mycli docs [-h] {refresh,validate,search} ...
+        mycli docs: error: argument command: invalid choice: 'refrsh'
 exit:   2
 
-$ viber docs refresh --help > help.txt
+$ mycli docs refresh --help > help.txt
 # BUG: Prints nothing to help.txt because help went to stderr, OR leaks ANSI '\x1b[1;36m' into help.txt!
 ```
 
 ### ✅ AFTER (Preferred — Clean `stdout` Help Under 50 Lines + Helpful `stderr` Recovery)
 ```text
-$ viber docs refrsh
-stderr: Error [E_USAGE]: Unknown subcommand 'refrsh' under 'viber docs'.
-        Did you mean: viber docs refresh
+$ mycli docs refrsh
+stderr: Error [E_USAGE]: Unknown subcommand 'refrsh' under 'mycli docs'.
+        Did you mean: mycli docs refresh
 
         Examples:
-          viber docs refresh --dry-run
-          viber docs refresh docs/api --json
+          mycli docs refresh --dry-run
+          mycli docs refresh docs/api --json
 
-        Run 'viber docs --help' to list all subcommands.
+        Run 'mycli docs --help' to list all subcommands.
 exit:   2
 
-$ viber docs refresh --help > help.txt
+$ mycli docs refresh --help > help.txt
 stdout (help.txt): <clean <50-line help with 0 ANSI escapes, EXAMPLES first, defaults, env vars, exit codes>
 stderr:            <empty>
 exit:              0

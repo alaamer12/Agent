@@ -12,7 +12,7 @@ Most CLIs rot after 10 commands: every subcommand lives in one monolithic file, 
 
 Git survived 20+ years and 150+ subcommands because it explicitly separated low-level atomic primitives from ergonomic user workflows. Every medium-to-large CLI should adopt this 3-tier split internally — and optionally expose plumbing commands for debugging and automation:
 
-| Tier | Role | Stability & Debug Contract | Example (`viber` / general CLI) |
+| Tier | Role | Stability & Debug Contract | Example (`mycli` / general CLI) |
 |---|---|---|---|
 | **Tier 1: Plumbing (Low-Level Atomic Primitives)** | Single-purpose, deterministic building blocks operating on typed inputs and emitting typed results (e.g., hash, parse, index, validate single file, acquire lock). | **Highest stability.** Zero interactive prompts, zero formatting logic, independently invocable (`tool plumbing <op>` or internal service API) and unit-testable in isolation. | `docs parse-index`, `hooks resolve-order`, `state verify-lock`, `git hash-object` |
 | **Tier 2: Workflow / Mid-Level Services (Use Cases)** | Composes Plumbing primitives into transactional domain workflows with validation, rollback/checkpoints, dry-run planning, and structured progress events. | Owned by `application/` layer. Takes an immutable `CommandInput` + `OperationContext` (cancellation, timeouts, dry-run). **Never parses `argv` and never writes directly to `stdout`/`stderr`.** | `RefreshDocsUseCase`, `RunHooksUseCase`, `FixLintUseCase` |
@@ -33,7 +33,7 @@ Git survived 20+ years and 150+ subcommands because it explicitly separated low-
 |---|---|---|---|
 | **1–3 core operations** | Single root command + flags | `rg [opts] PATTERN [PATH]` | Adding unrelated domains (`search` + `login` + `config`) onto one root command (`CLI-006`). |
 | **4–12 action-first operations on one domain** | Flat `verb` subcommands | `git status`, `git commit`, `git push` | Command count exceeds ~15 and becomes an unscannable flat wall (`CLI-004`). |
-| **10+ operations across multiple resources** | **`noun verb`** (2-level tree) | `viber docs refresh`, `viber hooks list`, `viber config show` | Nesting 4+ levels deep (`tool org team member role grant`) for everyday tasks (`CLI-005`). |
+| **10+ operations across multiple resources** | **`noun verb`** (2-level tree) | `mycli docs refresh`, `mycli hooks list`, `mycli config show` | Nesting 4+ levels deep (`tool org team member role grant`) for everyday tasks (`CLI-005`). |
 | **Multi-resource + 2–3 high-frequency root shortcuts** | `noun verb` + documented top-level aliases | `tool search` aliasing `tool docs search` | Undocumented or unstable aliases that silently break (`CLI-011`). |
 
 ### Standardized Verb Taxonomy (`CLI-001`, `CLI-002`, `CLI-003`)
@@ -166,7 +166,7 @@ def refresh_docs(inp: RefreshInput, ctx: OperationContext, fs) -> list[RefreshEv
     return results
 ```
 
-Because `refresh_docs` never prints or parses `argv`, you can **(a)** call it directly in a unit test or debugger, **(b)** compose it inside another Porcelain command without shelling out to `subprocess.run(["viber", "docs", "refresh"])`, and **(c)** attach either a TTY progress bar, a `--json` presenter, or a `-o report.json` writer on top without touching a line of domain logic.
+Because `refresh_docs` never prints or parses `argv`, you can **(a)** call it directly in a unit test or debugger, **(b)** compose it inside another Porcelain command without shelling out to `subprocess.run(["mycli", "docs", "refresh"])`, and **(c)** attach either a TTY progress bar, a `--json` presenter, or a `-o report.json` writer on top without touching a line of domain logic.
 
 ---
 

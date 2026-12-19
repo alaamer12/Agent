@@ -1,6 +1,6 @@
 # Algorithm: <name>
 
-The ordered logic that produces <which number or shape>. It may be a standard algorithm, an adapted one, or a custom combination of steps.
+The ordered logic that produces <which number or shape>.
 
 - **Used by:** <charts>
 - **Input:** <…>  **Output:** <…>

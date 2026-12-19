@@ -18,7 +18,7 @@ The #1 way CLIs sabotage both humans and scripts is mixing presentation noise wi
 **Concrete Proof Test:**
 ```bash
 # results.json MUST parse cleanly with jq/json.load — zero spinner bytes, zero ANSI codes!
-viber docs search "typing" --json > results.json
+mycli docs search "typing" --json > results.json
 ```
 - `stdout` receives ONLY: `{"schema_version": "1", "count": 20, "total": 100, "truncated": true, "results": [...]}`
 - `stderr` receives: `Searching documentation...` / `Found 100 matches (showing 20; pass --all or -o results.json).`

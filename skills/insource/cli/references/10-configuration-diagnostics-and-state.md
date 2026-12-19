@@ -15,10 +15,10 @@ Implement **one centralized `ConfigLoader`** shared by every command (`CLI-150`,
 | Priority | Source | Scope | Examples |
 |---|---|---|---|
 | **1 (Highest)** | **CLI Flags** | Current invocation only | `--format json`, `--no-color`, `--config ./custom.toml` |
-| **2** | **Environment Variables** | Current shell/process | `VIBER_FORMAT=json`, `NO_COLOR=1`, `HTTP_PROXY=...` |
-| **3** | **Project Config File** | Active repository / workspace | `<project_root>/.viber/config.toml` or `viber.toml` |
-| **4** | **User Config File** | Current OS user (XDG / AppData) | `~/.config/viber/config.toml` |
-| **5** | **System Config File** *(optional)* | Machine-wide admin defaults | `/etc/xdg/viber/config.toml` or `%PROGRAMDATA%\viber` |
+| **2** | **Environment Variables** | Current shell/process | `MYCLI_FORMAT=json`, `NO_COLOR=1`, `HTTP_PROXY=...` |
+| **3** | **Project Config File** | Active repository / workspace | `<project_root>/.mycli/config.toml` or `mycli.toml` |
+| **4** | **User Config File** | Current OS user (XDG / AppData) | `~/.config/mycli/config.toml` |
+| **5** | **System Config File** *(optional)* | Machine-wide admin defaults | `/etc/xdg/mycli/config.toml` or `%PROGRAMDATA%\mycli` |
 | **6 (Lowest)** | **Built-In Safe Defaults** | Compiled into binary | `limit = 20`, `timeout_sec = 30`, `color = "auto"` |
 
 ### Mandatory Configuration Contracts
@@ -55,10 +55,10 @@ Prints every effective setting alongside its **provenance source** (and redacts 
 ```text
 SETTING                  VALUE                         SOURCE
 docs.format              json                          cli (--json)
-docs.limit               50                            env (VIBER_LIMIT)
-docs.root                /repo/docs                    project (/repo/.viber/config.toml)
+docs.limit               50                            env (MYCLI_LIMIT)
+docs.root                /repo/docs                    project (/repo/.mycli/config.toml)
 ui.color                 never                         env (NO_COLOR)
-auth.api_token           [REDACTED]                    keychain (service: viber)
+auth.api_token           [REDACTED]                    keychain (service: mycli)
 network.timeout_sec      30                            default
 ```
 Also provide `tool config path` (prints resolved config/data/cache/state paths) and `tool config validate` (validates schema offline, exits `0` or `4`).
@@ -66,7 +66,7 @@ Also provide `tool config path` (prints resolved config/data/cache/state paths) 
 ### B. `tool doctor` (`CLI-220`, `CLI-270`, `CLI-272`–`CLI-275`, `CLI-278`, `CLI-281`, `CLI-284`)
 A read-only, fast diagnostic command (supporting `--json` for bug reports!) that checks:
 1. **CLI & Runtime Versions (`CLI-219`, `CLI-272`):** CLI version, commit/build info, Python/Node/Go/OS/arch, terminal capabilities (`UTF-8`, `isTTY`, `TERM`, `NO_COLOR`).
-2. **Project Detection (`CLI-283`, `CLI-284`):** Explicitly distinguishes **"No project found in ancestor directories"** (not inside a project) vs **"Project found at `/repo`, but `.viber/config.toml` is invalid"**! Supports `--project <path>` / `-C <dir>` when operating across multiple projects.
+2. **Project Detection (`CLI-283`, `CLI-284`):** Explicitly distinguishes **"No project found in ancestor directories"** (not inside a project) vs **"Project found at `/repo`, but `.mycli/config.toml` is invalid"**! Supports `--project <path>` / `-C <dir>` when operating across multiple projects.
 3. **Required vs. Optional External Tools (`CLI-273`, `CLI-274`, `CLI-275`):** Resolves each external binary via `PATH`, runs `--version`, checks minimum SemVer compatibility, and prints exact install instructions when missing — distinguishing **REQUIRED** (fail) vs **OPTIONAL** (graceful degradation warning).
 4. **Filesystem & State Health:** Verifies config/cache/state directories exist and are writable, checks for stale lockfiles, and lists loaded vs failed plugins (`CLI-234`).
 5. **Output & Artifact Transparency (`CLI-277`, `CLI-279`):** Commands producing multiple files report a clean manifest of generated paths and their relationships at completion.

@@ -72,13 +72,11 @@ replace · reduce · hide · annotate · warn · none      (closed vocabulary)
 (deviates from the default treatment in [`_states.md` § STALE](../_states.md#stale)).
 ```
 
-## The reference rule (what makes this a correct concrete)
+## The reference rule
 
-Each concrete section starts with an **`Owner:` line**: a relative link, with an anchor, to the owner section it fills. The
-ids are written exactly as the owner names them (so they can be searched and checked), and the `[EXCEPTION]` names the owner
-rule it deviates from. Without that line a reader cannot tell whose definition `LOW_HISTORY` is, and the file has quietly
-become a second source of truth. In code this reference is forced on you (an import or a call); in docs nothing forces it, so
-it is an explicit obligation (`references/pattern.md`, rule 11) and it is checked.
+Each concrete section starts with an **`Owner:` line** (a relative link with an anchor), uses the owner's ids exactly, and each
+`[EXCEPTION]` names the owner rule it deviates from (`references/pattern.md`, rule 11). Without that line a reader cannot tell whose
+definition `LOW_HISTORY` is, and the file has quietly become a second source of truth.
 
 ## What made it safe
 

@@ -49,7 +49,7 @@ Separate **Intent** (shutdown requested by user/OS) from **Actual Runtime State*
 
 ## 2. Formal State Machine 2: Multi-File Batch & Resumable Recovery (`CLI-094`–`CLI-101`, `CLI-109`–`CLI-110`, `CLI-286`)
 
-Consider `viber docs refresh` updating 20 documents and failing on document 14:
+Consider `mycli docs refresh` updating 20 documents and failing on document 14:
 
 ```text
 [ PLANNED ] ──(build manifest of 20 targets; emit --dry-run diff if requested)──>
@@ -61,7 +61,7 @@ Consider `viber docs refresh` updating 20 documents and failing on document 14:
                                       - Items 1–13: atomically intact & recorded in journal
                                       - Item 14: temp file unlinked; original UNCORRUPTED!
                                       - Items 15–20: untouched & marked 'pending'
-                                      - Next run: 'viber docs refresh --resume' or safe idempotent retry
+                                      - Next run: 'mycli docs refresh --resume' or safe idempotent retry
 ```
 
 ### Mandatory Mutating-Operation Guardrails
@@ -77,7 +77,7 @@ Consider `viber docs refresh` updating 20 documents and failing on document 14:
 When two terminals or parallel CI jobs invoke the same mutating CLI simultaneously:
 
 1. **Atomic Lock Acquisition (`CLI-102`):** NEVER write `if not lock.exists(): lock.write_text(...)` (classic TOCTOU race!). Use OS advisory/mandatory locks (`fcntl.flock` on POSIX, `msvcrt.locking`/`LockFileEx` on Windows) OR atomic exclusive file creation (`os.open(path, O_CREAT | O_EXCL | O_WRONLY, 0o600)`).
-2. **Rich Lock Metadata & Stale-Lock Recovery (`CLI-103`):** Write JSON metadata inside the lockfile: `{ "pid": 4821, "hostname": "devbox", "started_at": "2026-12-18T16:30:00Z", "command": "viber docs refresh" }`.
+2. **Rich Lock Metadata & Stale-Lock Recovery (`CLI-103`):** Write JSON metadata inside the lockfile: `{ "pid": 4821, "hostname": "devbox", "started_at": "2026-12-18T16:30:00Z", "command": "mycli docs refresh" }`.
    - When lock contention occurs, report WHO holds the lock (`PID 4821 on devbox, started 12s ago`) and fail fast (or wait up to `--lock-timeout 30s`) with exit code `9`.
    - With `flock`/`LockFileEx`, the OS kernel automatically releases the lock even on `SIGKILL` crash! For PID-file locks (e.g., across network filesystems), validate `(same hostname AND PID dead/reused start-time)` before offering safe recovery or `tool unlock --stale` — NEVER blindly delete an active lock!
 3. **Explicit Destination Conflict Policy (`CLI-104`):** When concurrent runs target the same output file, either lock the output workspace, use unique run IDs, or fail cleanly rather than interleaving writes.

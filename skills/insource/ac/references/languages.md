@@ -1,8 +1,6 @@
 # Mechanisms by language family
 
-**Standing note:** every mechanism here is an *example* to reason from, written `[like this]`. The project's own idiom comes
-first; a hybrid, or a mechanism not listed, is always acceptable. Do not add a dependency or a pattern the project does not
-already use unless asked.
+The project's own idiom comes first. Do not add a dependency or a pattern the project does not already use unless asked.
 
 Families (after the usual quadrants): **dynamic / scripted** (e.g. Python, Ruby, JavaScript) · **managed, statically typed**
 (e.g. TypeScript, C#, Java, Kotlin, Swift) · **systems / compiled** (e.g. Go, Rust, C, C++) · **functional** (e.g. Elixir,

@@ -1,6 +1,6 @@
 # Examples 05 — Filesystem Confinement, Secrets, Subprocess Safety & Config
 
-Before-and-after contrast pairs for `references/09-filesystem-paths-and-security.md` and `references/10-configuration-diagnostics-and-state.md`.
+Before-and-after contrast pairs for `references/09-filesystem-paths-and-security.md` and `references/10-configuration-diagnostics-and-state.md`. *Stack note: snippets are illustrative — Python is the worked example; the same contracts in TypeScript, Go, Rust and C# live in `references/12-stack-playbooks.md` and `examples/07-polyglot-same-contract.md`.*
 
 ---
 
@@ -92,7 +92,7 @@ import os, subprocess
 # BUG 2 (CLI-138/139): shell=True + f-string -> arbitrary command injection if ref is "; rm -rf ~"!
 # BUG 3 (CLI-137): Inherits full os.environ (AWS_SECRET_ACCESS_KEY, GITHUB_TOKEN) into untrusted plugin!
 def run_git_diff(user_ref: str, api_token: str):
-    Path("~/.viber_token").expanduser().write_text(api_token)  # BUG 4 (CLI-300): World-readable!
+    Path("~/.mycli_token").expanduser().write_text(api_token)  # BUG 4 (CLI-300): World-readable!
     subprocess.run(f"git diff {user_ref}", shell=True, check=True)
 ```
 

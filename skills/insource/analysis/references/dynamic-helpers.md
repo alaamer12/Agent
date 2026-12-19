@@ -18,26 +18,25 @@ The docs describe *contracts* (inputs, output, invariants); they never contain h
 
 ## Anti-patterns and their function form
 
-| anti-pattern in a spec | breaks when | specify instead |
+| anti-pattern in a spec | breaks when | specify instead (contract in the catalog below) |
 |---|---|---|
-| a fixed list of slice / series colors | more entities than colors; reordering; a theme change | `categorical-color(entity id, theme)`: stable per entity, independent of count |
+| a fixed list of slice / series colors | more entities than colors; reordering; a theme change | `categorical-color` |
 | per-theme color literals | a third theme; contrast changes | roles resolved from tokens per theme (`status-color`, `sequential-ramp`) |
-| a fixed tick list (0, 25, 50, 75, 100) | a different data range or scale | `nice-ticks(domain, scale, target count, pixels)` |
-| "show the top 5" | the 6th entity is the one the viewer selected, or 40 entities exist | `top-n-others(items, rule)` where the rule is by share or cumulative share, always keeping the selected entity |
-| a fixed axis range (0–100) | data exceeds it or sits in a narrow band | `domain-fit(values, policy)` |
-| a fixed number of columns for small multiples | different panel counts and widths | `layout-panels(count, width, min panel width)` |
-| a fixed label width or character cut-off | longer, right-to-left or localized labels | `label-fit(labels, pixels, direction)` with the full text always reachable |
+| a fixed tick list (0, 25, 50, 75, 100) | a different data range or scale | `nice-ticks` |
+| "show the top 5" | the 6th entity is the one the viewer selected, or 40 entities exist | `top-n-others` (rule by share, selected entity always kept) |
+| a fixed axis range (0–100) | data exceeds it or sits in a narrow band | `domain-fit` |
+| a fixed number of columns for small multiples | different panel counts and widths | `layout-panels` |
+| a fixed label width or character cut-off | longer, right-to-left or localized labels | `label-fit` |
 | literal number and date formats | another locale | `format-value(value, kind, locale, precision policy)` |
 | fixed bin edges | different distributions | a binning rule (count rule, or width rule) computed from the data, stated in the chart's Calculation |
-| fixed marker size or density | many points | `mark-density(points, pixels)`: draw markers only when they do not overlap |
-| **one visual object per datum** (marks = rows) | thousands to millions of rows in a small window: rendering collapses | `level-of-detail(rows, pixels, budgets)`: per-datum marks only while few; beyond the project's budget, bin or aggregate, **shade regions by density** (no object per datum), or downsample; aggregate *before* the data reaches the view |
-| **hard-coded decimals** in the render code (a fixed "1 decimal" or whole-number rule) | another kind of value, another context (hover vs axis), another locale, or the project's own display rule | `format-value(value, kind, context, locale, display policy)` where the policy is the project's decision recorded in `_conventions.md`, never a default invented in the spec |
-| a hard-coded text color on fills | any fill color | `contrast-text(background)` |
+| fixed marker size or density | many points | `mark-density` |
+| **one visual object per datum** (marks = rows) | thousands to millions of rows in a small window: rendering collapses | `level-of-detail`: per-datum marks only while few; beyond the project's budget, bin, aggregate, **shade regions by density** or downsample |
+| **hard-coded decimals** in the render code (a fixed "1 decimal" or whole-number rule) | another kind of value, another context (hover vs axis), another locale, or the project's own display rule | `format-value`, with the project's display policy from `_conventions.md`, never a default invented in the spec |
+| a hard-coded text color on fills | any fill color | `contrast-text` |
 
-Why the volume row matters: a mark per datum is fine at fifty points and fatal at fifty million. Professional charting tools avoid
-it by shading the needed area from a density computation instead of creating an object per datum. That is **one** of several
-performance dimensions (compute cost, payload, update rate, interaction latency, device class: see `discovery.md`, scale), which
-is why the spec states the *representation by volume* and its thresholds as named, measured parameters, never as a guess.
+Why the volume row matters: a mark per datum is fine at fifty points and fatal at fifty million, which is why charting tools shade an
+area from a density computation instead of creating an object per datum. It is one of several performance dimensions (`discovery.md`,
+scale), so the spec states the *representation by volume* and its thresholds as named, measured parameters, never as a guess.
 
 Same family, same treatment: whenever you are about to write "for example five", "up to three", a hex code, or a fixed
 list inside a chart spec, stop and write the function.
@@ -181,12 +180,11 @@ status in the project: **found** (path, and whether it satisfies the invariants)
 
 ## In chart files
 
-- Reference helpers by name, in the front matter `uses` and **as a link** where the value appears (colors: [`categorical-color`](../_helpers.md#categorical-color)).
-- Parameters that are *chart-level policy* (a window, a milestone list, a threshold) are fine as values with a reason, because they are decisions, not assumptions about data shape. Milestones the chart is *about* (1 h, 24 h, 7 d) are data of the chart, not a hard-coded helper output.
+- Reference a helper by name in `uses` and as a link where the value appears (`format.md`, Owner lines).
+- Chart-level policy (a window, a milestone list, a threshold) is fine as a value with a reason: it is a decision, not an assumption about data shape. Milestones the chart is *about* (1 h, 24 h, 7 d) are data of the chart.
 - A literal that is a **worked example** is fine: it is labelled as an example.
 
 ## Existing helpers
 
-Discovery lists them (`discovery.md`, topic 7). If the project already has a color utility or tick function, **reference it**
-and check it against the invariants; list each unmet invariant as an open decision. Do not define a competing helper. Flag
-anti-patterns you found in the code (a positional palette) so the spec does not copy them.
+If the project already has a color utility or tick function (`discovery.md`, topic 7), **reference it** and check it against the
+invariants; list each unmet invariant as an open decision. Do not define a competing helper.

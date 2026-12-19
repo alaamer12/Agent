@@ -1,8 +1,5 @@
 # The Abstraction–Concrete pattern
 
-## Contents
-- Definition · Anatomy of an owner · Anatomy of a concrete · Rules · What changes where · Smells
-
 ## Definition
 
 Split every shared concept into two sides:

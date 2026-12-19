@@ -1,6 +1,6 @@
 # Examples 06 — Entry-Point Testing Matrix & Golden `/cli` Audit Report
 
-Before-and-after contrast pairs for `references/14-audit-gates-and-verification.md`.
+Before-and-after contrast pairs for `references/14-audit-gates-and-verification.md`. *Stack note: snippets are illustrative — Python is the worked example; the same contracts in TypeScript, Go, Rust and C# live in `references/12-stack-playbooks.md` and `examples/07-polyglot-same-contract.md`.*
 
 ---
 
@@ -11,7 +11,7 @@ Before-and-after contrast pairs for `references/14-audit-gates-and-verification.
 ```python
 # BUG 1 (CLI-241/260): Tests Python function directly -> misses broken console_script entry point,
 #                      argparse allow_abbrev bug, Rich stdout pollution, and BrokenPipeError!
-# BUG 2 (CLI-262): Reads developer's real ~/.config/viber/config.toml!
+# BUG 2 (CLI-262): Reads developer's real ~/.config/mycli/config.toml!
 def test_search():
     results = search_docs("auth")
     assert len(results) > 0
@@ -24,7 +24,7 @@ from pathlib import Path
 import pytest
 
 @pytest.fixture
-def run_viber(tmp_path: Path):
+def run_mycli(tmp_path: Path):
     def _run(args: list[str], *, env_extra: dict[str, str] | None = None, stdin_text: str | None = None):
         # CLI-262: Complete isolation from developer's real HOME & XDG directories!
         env = {
@@ -37,7 +37,7 @@ def run_viber(tmp_path: Path):
         if env_extra:
             env.update(env_extra)
         return subprocess.run(
-            ["viber", *args],  # Invokes the ACTUAL installed executable!
+            ["mycli", *args],  # Invokes the ACTUAL installed executable!
             input=stdin_text,
             capture_output=True,
             text=True,
@@ -48,8 +48,8 @@ def run_viber(tmp_path: Path):
         )
     return _run
 
-def test_json_stream_purity_and_no_color(run_viber, sample_project):
-    res = run_viber(
+def test_json_stream_purity_and_no_color(run_mycli, sample_project):
+    res = run_mycli(
         ["docs", "search", "auth", "--json", "--cwd", str(sample_project)],
         env_extra={"NO_COLOR": "1"},
     )
@@ -60,8 +60,8 @@ def test_json_stream_purity_and_no_color(run_viber, sample_project):
     assert payload["schema_version"] == "1"
     assert isinstance(payload["results"], list)
 
-def test_non_interactive_destructive_fails_fast(run_viber, sample_project):
-    res = run_viber(
+def test_non_interactive_destructive_fails_fast(run_mycli, sample_project):
+    res = run_mycli(
         ["sessions", "purge", "--no-input", "--cwd", str(sample_project)],
         stdin_text='["s1"]',
     )
@@ -81,11 +81,11 @@ def test_non_interactive_destructive_fails_fast(run_viber, sample_project):
 ### ✅ AFTER (Preferred — Evidence-Backed 7-Field `/cli` Audit Output)
 ```markdown
 ### [P0] [Tier T1] [Confirmed Defect] Progress Spinner & Rich Formatting Pollute `--json` on `stdout` (`CLI-050`, `CLI-051`)
-1. **Location & Affected Command(s):** `viber/cli/commands/docs.py:42-61` — `viber docs search`
+1. **Location & Affected Command(s):** `mycli/cli/commands/docs.py:42-61` — `mycli docs search`
 2. **What Currently Happens:** `cmd_search()` uses the default `Console()` (`stderr=False`) to render `"Scanning..."` and `rich.progress.track(...)` before calling `console.print_json(...)`.
-3. **Why It Is Wrong:** Violates the Strict Dual-Channel Law (`T1`). Piping `viber docs search "auth" --json > results.json` or invoking it from an AI agent writes spinner lines and ANSI codes into `stdout`, causing `json.loads()` / `jq` to fail immediately.
+3. **Why It Is Wrong:** Violates the Strict Dual-Channel Law (`T1`). Piping `mycli docs search "auth" --json > results.json` or invoking it from an AI agent writes spinner lines and ANSI codes into `stdout`, causing `json.loads()` / `jq` to fail immediately.
 4. **Expected Behavior (POSIX & Windows):** `stdout` emits ONLY pure valid UTF-8 JSON (`{"schema_version":"1","count":...,"total":...,"truncated":...,"results":[...]}`); progress and status summaries write exclusively to `stderr` (with animations disabled when `!stderr.isTTY` or `CI=true`).
 5. **Proposed Implementation:** Instantiate `err_console = Console(stderr=True)` for progress/status, bypass Rich completely on `--json` via `sys.stdout.write(json.dumps(envelope) + "\n")`, and add `-o/--output <path>` atomic export.
 6. **Classification:** `P0` · `T1` · `Confirmed Defect`
-7. **Verification Steps:** Run `viber docs search "auth" --json` via `subprocess.run(..., capture_output=True)`; assert `returncode == 0`, `"\x1b[" not in stdout`, and `json.loads(stdout)["total"] >= 0`.
+7. **Verification Steps:** Run `mycli docs search "auth" --json` via `subprocess.run(..., capture_output=True)`; assert `returncode == 0`, `"\x1b[" not in stdout`, and `json.loads(stdout)["total"] >= 0`.
 ```

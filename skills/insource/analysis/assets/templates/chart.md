@@ -21,7 +21,7 @@ uses: [<_inputs/…>, <_metrics/…>, <_algorithms/…>, <_helpers/…>]
 | X | <what> | <unit, scale, direction> |
 | Y | <what> | <unit, scale, baseline> |
 
-- **Frame:** title · description · chips · as-of (conventions C-2).
+- **Frame:** title · description · chips · as-of
 <!-- tier B only -->
 **Reading aids (tier B)**
 
@@ -39,7 +39,6 @@ uses: [<_inputs/…>, <_metrics/…>, <_algorithms/…>, <_helpers/…>]
 |---|---|---|---|---|---|
 | 1 | <role> | <what it represents> | `<field>` | <condition> | <legend or direct label> |
 
-Data-driven drawables only. The hover guide (H) and state treatments (section 8) are not listed.
 `[EXCEPTION]` <only for a visual deviation from the conventions or design system — reason> (deviates from [<owner rule>](<link>))
 
 ## 4. Data it needs
@@ -47,7 +46,7 @@ Data-driven drawables only. The hover guide (H) and state treatments (section 8)
 
 - **Shape / grain / span / freshness:** <…>
 - **Volume:** <expected rows, series and marks per view (min, typical, max) with their basis; how the view-ready data is reduced as volume grows, by reference to [`level-of-detail`](../_helpers.md#level-of-detail); where aggregation happens>
-- **Uses (clean):** `<entity>`: `<fields>`; entities live in `_inputs/`.
+- **Uses (clean):** `<entity>`: `<fields>`
 - **View-ready structure:**
 ```
 <View>

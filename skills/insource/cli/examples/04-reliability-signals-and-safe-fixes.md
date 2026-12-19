@@ -1,12 +1,12 @@
 # Examples 04 — Reliability, Batch Recovery, Safe Fixes, Signals & Locks
 
-Before-and-after contrast pairs for `references/08-reliability-signals-concurrency-and-recovery.md` and `references/11-portability-performance-and-distribution.md`.
+Before-and-after contrast pairs for `references/08-reliability-signals-concurrency-and-recovery.md` and `references/11-portability-performance-and-distribution.md`. *Stack note: snippets are illustrative — Python is the worked example; the same contracts in TypeScript, Go, Rust and C# live in `references/12-stack-playbooks.md` and `examples/07-polyglot-same-contract.md`.*
 
 ---
 
 ## Example 4.1 — Multi-File Batch Mutation Failing at File 14/20 + True `--dry-run`
 **Rules:** `CLI-087`, `CLI-094`, `CLI-096`, `CLI-097`, `CLI-100`, `CLI-101`, `CLI-109`, `CLI-286` (`T1`/`T2`)
-**Scenario:** `viber docs refresh` updates 20 documents and hits an error (or `Ctrl+C`) on file #14.
+**Scenario:** `mycli docs refresh` updates 20 documents and hits an error (or `Ctrl+C`) on file #14.
 
 ### ❌ BEFORE (Avoid — Half-Corrupted Files, Mutating Dry-Run, Lying Exit `0`)
 ```python
@@ -92,19 +92,19 @@ def test_dry_run_mutates_zero_files(tmp_path, run_cli):
 
 ### ❌ BEFORE (Avoid — One Blunt `--fix` Silently Rewriting Runtime Semantics)
 ```text
-$ viber lint --fix
+$ mycli lint --fix
 # Silently reformats whitespace AND deletes an unused variable that had a side effect!
 ```
 
 ### ✅ AFTER (Preferred — Explicit Safe/Unsafe Tiering + Preview Diff)
 ```text
-$ viber lint check                          # Read-only; writes 0 files; exits 4 if issues exist
-$ viber lint fix --diff                     # Computes safe fixes in memory, prints diff; writes 0 files
-$ viber lint fix                            # Applies ONLY semantics-preserving safe fixes
+$ mycli lint check                          # Read-only; writes 0 files; exits 4 if issues exist
+$ mycli lint fix --diff                     # Computes safe fixes in memory, prints diff; writes 0 files
+$ mycli lint fix                            # Applies ONLY semantics-preserving safe fixes
 stderr: Applied 12 safe fixes. 2 unsafe fixes skipped (re-run with '--unsafe-fixes --diff' to inspect).
 exit:   4
 
-$ viber lint fix --unsafe-fixes             # Explicit opt-in for semantics-changing rewrites
+$ mycli lint fix --unsafe-fixes             # Explicit opt-in for semantics-changing rewrites
 ```
 
 ---
@@ -194,7 +194,7 @@ def workspace_lock(lock_path: Path, command: str):
                     code="E_LOCKED",
                     message=f"Workspace lock held: {lock_path}",
                     reason=f"Another instance is active ({owner or 'unknown owner'}).",
-                    remediation="Wait for the running process to finish or inspect it via 'viber status'.",
+                    remediation="Wait for the running process to finish or inspect it via 'mycli status'.",
                     exit_code=9,
                 ) from exc
         meta = json.dumps({

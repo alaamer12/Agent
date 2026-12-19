@@ -1,12 +1,12 @@
 # Examples 02 — Stream Purity, Output Volume Control, `-o` Export & `SIGPIPE`
 
-Before-and-after contrast pairs for `references/05-streams-output-volume-and-terminal-ui.md` and `references/11-portability-performance-and-distribution.md`.
+Before-and-after contrast pairs for `references/05-streams-output-volume-and-terminal-ui.md` and `references/11-portability-performance-and-distribution.md`. *Stack note: snippets are illustrative — Python is the worked example; the same contracts in TypeScript, Go, Rust and C# live in `references/12-stack-playbooks.md` and `examples/07-polyglot-same-contract.md`.*
 
 ---
 
 ## Example 2.1 — The "100 Files" Problem: Bounded TTY View + Built-In Atomic `-o` Export + Pure `--json`
 **Rules:** `CLI-049`, `CLI-050`, `CLI-051`, `CLI-059`, `CLI-062`, `CLI-065`, `CLI-312` (`T1`/`T2`)
-**Scenario:** `viber docs search "auth"` finds **100 matching files**. A human runs it in a terminal, then wants all 100 saved to `matches.txt`, while a script runs `--json > matches.json`.
+**Scenario:** `mycli docs search "auth"` finds **100 matching files**. A human runs it in a terminal, then wants all 100 saved to `matches.txt`, while a script runs `--json > matches.json`.
 
 ### ❌ BEFORE (Avoid — Mixed Streams, Terminal Flood, Pipe Workaround Corruption)
 ```python
@@ -30,12 +30,12 @@ def cmd_search(query: str, as_json: bool, verbose: bool):
     else:
         for m in matches:
             print(m)
-    # BUG 4 (CLI-065): No -o/--output flag -> user runs `viber search auth > matches.txt`,
+    # BUG 4 (CLI-065): No -o/--output flag -> user runs `mycli search auth > matches.txt`,
     # dragging "Searching..." and ANSI progress bar characters straight into matches.txt!
 ```
 
 **Why It Breaks:**
-- `viber docs search "auth" --json > out.json` produces **corrupt, unparseable JSON** (`Searching for 'auth'...` + progress bar bytes prepended to stdout!).
+- `mycli docs search "auth" --json > out.json` produces **corrupt, unparseable JSON** (`Searching for 'auth'...` + progress bar bytes prepended to stdout!).
 - A human terminal gets flooded by 100–5,000 lines, pushing the top matches off scrollback; an AI agent blows its context window.
 - Redirecting `> matches.txt` writes terminal spinner noise into the user's text file.
 
@@ -114,13 +114,13 @@ def render_search_results(
 **Runtime Proof (100 Matches):**
 ```text
 # 1. Human TTY
-$ viber docs search "auth"
+$ mycli docs search "auth"
 stdout: <clean 20-row width-adapted table>
 stderr: Showing 20 of 100 matches. Pass '--all', '--limit N', or '-o results.txt' to export all.
 exit:   0
 
 # 2. Built-in Export (no pipe workaround!)
-$ viber docs search "auth" -o matches.txt
+$ mycli docs search "auth" -o matches.txt
 stdout: <empty>
 stderr: [██████████] 100/100 scanned
         Wrote 100 of 100 matches to matches.txt
@@ -128,7 +128,7 @@ file:   matches.txt contains 100 clean lines, 0 ANSI bytes, written atomically
 exit:   0
 
 # 3. Machine JSON Pipeline
-$ viber docs search "auth" --json --limit 10 > results.json
+$ mycli docs search "auth" --json --limit 10 > results.json
 stdout (results.json): {"schema_version":"1","count":10,"total":100,"truncated":true,"results":[...]}
 stderr:                Showing 10 of 100 matches. Pass '--all', '--limit N', or '-o results.txt' to export all.
 exit:                  0

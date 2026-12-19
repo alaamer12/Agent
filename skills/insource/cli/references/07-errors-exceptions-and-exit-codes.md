@@ -28,13 +28,13 @@ Never let raw runtime exceptions escape to ordinary users for expected failure c
 Every user-facing error follows a scannable **3-part structure** naming the operation/context without exposing secrets (`CLI-079`, `CLI-082`, `CLI-090`, `CLI-091`):
 
 ```text
-Error [E_PERMISSION]: Cannot write registry file '.viber/registry.json' during 'docs refresh'.
+Error [E_PERMISSION]: Cannot write registry file '.mycli/registry.json' during 'docs refresh'.
 
 Reason:
-  Operating system denied write permission (EACCES) on directory '.viber/'.
+  Operating system denied write permission (EACCES) on directory '.mycli/'.
 
 Suggested action:
-  Fix directory permissions (chmod u+w .viber) or choose another path with '--output <path>'.
+  Fix directory permissions (chmod u+w .mycli) or choose another path with '--output <path>'.
   Run with '--debug' for full diagnostic trace.
 ```
 
@@ -45,10 +45,10 @@ When `--json` (or `--error-format=json`) is active, emit structured JSON on `std
   "error": {
     "code": "E_CONFIG_INVALID",
     "category": "config",
-    "command": "viber docs refresh",
-    "message": "Invalid value for 'docs.max_concurrency' in '.viber/config.toml' (line 14).",
+    "command": "mycli docs refresh",
+    "message": "Invalid value for 'docs.max_concurrency' in '.mycli/config.toml' (line 14).",
     "detail": "Expected integer >= 1, got -2.",
-    "remediation": "Set 'docs.max_concurrency' to a positive integer and run 'viber config validate'.",
+    "remediation": "Set 'docs.max_concurrency' to a positive integer and run 'mycli config validate'.",
     "retryable": false,
     "exit_code": 4
   }

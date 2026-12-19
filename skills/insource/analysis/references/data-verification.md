@@ -3,12 +3,6 @@
 A chart spec is only as good as its description of the data. Do not assume the data is raw or already processed, that a
 field exists, or what its units, grain or time zone are. Verify, then record **how** you know (the Basis line in the input file).
 
-**Standing note:** the sources, tools and situations named here are *illustrative* (written `[like this]`); real projects mix
-them, and any equivalent or hybrid is equally valid.
-
-## Contents
-- Which situation · Observe · Learning test · Stated · A prototype or demo source · What to learn · Raw or processed? · Safety · Recording
-
 ## Which situation, per entity
 
 | situation | what to do |
@@ -40,17 +34,12 @@ Design the smallest probe that answers the open questions, then run it.
 ## Stated
 
 Take the user's description, restate it back as a short field list, and mark the Basis **stated**. Ask them to confirm
-anything that would change a calculation (units, grain, time zone, what "null" means). Unverified statements also go to open
-decisions so they are visible later.
+anything that would change a calculation (units, grain, time zone, what "null" means).
 
 ## A prototype or demo source
 
-When the source is a prototype, a mock-up or a demo file (for example a single HTML dashboard), the numbers inside are often
-**hard-coded samples**, and some charts may be decorative. The prototype focuses on delivering the idea fast, not on accuracy, so
-treat its *structure* (labels, units, formulas, controls, text that defines a metric) as evidence of **intent** and its *values*
-as illustrations. Ask whether the sample data has the shape of the real data (fields, grain, volume, nulls). The analysis then
-specifies the **production** calculation, not the prototype's: where nothing in the source really computes a chart, design the
-logic (`procedure.md`), and never present sample numbers as facts.
+Its values are samples (`procedure.md`, "Production, not a copy of the source"). Ask whether the sample data has the shape of the
+real data (fields, grain, volume, nulls), and where nothing in the source really computes a chart, treat the sample as illustration only.
 
 ## What to learn (the checklist)
 
@@ -74,8 +63,6 @@ Decide, do not assume. Ask of the data the chart will receive:
 - Does the chart receive **row-level** data it must aggregate itself? Then the aggregation belongs in the chart's Calculation and the cleaning rules belong in `_inputs/`.
 - Is there **no pipeline yet**? The `_inputs/` file is the **requirement** for it: the raw forms (probed or stated), the clean shape the charts need, and the rules between them.
 
-In all cases the chart file describes only the processed data it uses.
-
 ## Safety
 
 Read-only always. Never write to, delete from or modify a data source. Never run heavy queries against production without
@@ -89,4 +76,4 @@ At the top of each `_inputs/<entity>.md`:
 ```
 **Basis:** observed — <what you read: schema file, 3 sample payloads, a bounded 100-row sample query, on <date>>
 ```
-(or `probed — <probe, sample size>`, or `stated — <by whom>, not yet observed`). Anything unverified is also an open decision.
+(or `probed — <probe, sample size>`, or `stated — <by whom>, not yet observed`). The three Basis values are defined in `format.md`.

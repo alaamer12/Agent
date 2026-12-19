@@ -3,9 +3,6 @@
 Two failure modes to avoid: guessing a fact that changes the spec, and interrogating the user about things the project
 already answers. The rule: **discover first, then ask only what is still unknown and material.**
 
-**Standing note:** options offered in a question are *illustrative starting points*, written `[like this]`. The user may pick
-one, combine them, or answer with something not listed, and any such answer is acceptable.
-
 ## When to ask
 
 Ask when **all three** hold:
@@ -13,9 +10,8 @@ Ask when **all three** hold:
 2. The answer changes the spec: a definition, a threshold, a state treatment, a navigation target, whether a requirement exists.
 3. A wrong guess would be costly to undo (it would spread across charts, or invent something the project does not have).
 
-Typical must-ask facts, because the project is the only source: **how values are displayed** (decimals in a hover vs an axis,
-rounding, compact notation), **expected data volume and the weakest device**, thresholds, and definitions of ambiguous metrics.
-Never fill these with a plausible default and move on silently.
+Typical must-ask facts, because only the project knows them: display precision, expected data volume and the weakest device,
+thresholds, and definitions of ambiguous metrics (`discovery.md` lists their dimensions). Never fill them with a plausible default silently.
 
 Do **not** ask: what a file shows; what the examples already answer; cosmetic choices the design system fixes; anything you
 can safely default and flag.

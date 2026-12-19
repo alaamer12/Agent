@@ -1,12 +1,12 @@
 # Examples 03 — Interactivity, Controlling Terminals, Errors & AI-Agent PTYs
 
-Before-and-after contrast pairs for `references/06-interactivity-prompts-and-tty-contracts.md` and `references/07-errors-exceptions-and-exit-codes.md`.
+Before-and-after contrast pairs for `references/06-interactivity-prompts-and-tty-contracts.md` and `references/07-errors-exceptions-and-exit-codes.md`. *Stack note: snippets are illustrative — Python is the worked example; the same contracts in TypeScript, Go, Rust and C# live in `references/12-stack-playbooks.md` and `examples/07-polyglot-same-contract.md`.*
 
 ---
 
 ## Example 3.1 — Piped `stdin` + Destructive Confirmation + Headless CI Guard
 **Rules:** `CLI-067`, `CLI-068`, `CLI-070`, `CLI-072`, `CLI-074`, `CLI-292` (`T1`)
-**Scenario:** `cat targets.json | viber sessions purge` pipes target IDs on `stdin` and requires confirmation because purging is irreversible.
+**Scenario:** `cat targets.json | mycli sessions purge` pipes target IDs on `stdin` and requires confirmation because purging is irreversible.
 
 ### ❌ BEFORE (Avoid — Corrupts Piped `stdin` or Hangs CI Forever)
 ```python
@@ -73,14 +73,14 @@ def confirm_destructive(
 **Runtime Proof:**
 ```text
 # In CI (no TTY, no --yes):
-$ echo '["s1","s2"]' | CI=true viber sessions purge
-stderr: Error [E_CONFIRM_REQUIRED]: Refusing destructive operation 'viber sessions purge' without confirmation.
+$ echo '["s1","s2"]' | CI=true mycli sessions purge
+stderr: Error [E_CONFIRM_REQUIRED]: Refusing destructive operation 'mycli sessions purge' without confirmation.
         Reason: Execution environment is non-interactive (--no-input, CI, or non-TTY).
         Suggested action: Re-run with '--yes' (or '--dry-run' first to inspect blast radius).
 exit:   2
 
 # In CI with explicit --yes:
-$ echo '["s1","s2"]' | CI=true viber sessions purge --yes --json
+$ echo '["s1","s2"]' | CI=true mycli sessions purge --yes --json
 stdout: {"schema_version":"1","purged":2,"ids":["s1","s2"]}
 exit:   0
 ```
@@ -95,7 +95,7 @@ exit:   0
 def sync_remote(url: str, token: str):
     try:
         resp = http_get(f"{url}?api_key={token}")
-        Path(".viber/registry.json").write_text(resp.text)
+        Path(".mycli/registry.json").write_text(resp.text)
     except PermissionError:
         pass  # BUG 1 (CLI-085): Silent failure -> exits 0!
     except Exception as e:
@@ -159,19 +159,19 @@ def render_error(err: CliError, *, command: str, as_json: bool) -> int:
     return err.exit_code
 ```
 
-**Runtime Proof (`PermissionError` on `.viber/registry.json`):**
+**Runtime Proof (`PermissionError` on `.mycli/registry.json`):**
 ```text
 # Human mode:
-stderr: Error [E_PERMISSION]: Cannot write '.viber/registry.json' during 'viber docs sync'.
+stderr: Error [E_PERMISSION]: Cannot write '.mycli/registry.json' during 'mycli docs sync'.
         Reason:
-          Operating system denied write permission (EACCES) on '.viber/'.
+          Operating system denied write permission (EACCES) on '.mycli/'.
         Suggested action:
-          Run 'chmod u+w .viber' or specify an alternate path with '--output <path>'.
+          Run 'chmod u+w .mycli' or specify an alternate path with '--output <path>'.
 exit:   6
 
 # --json mode:
 stdout: <empty>
-stderr: {"error":{"code":"E_PERMISSION","category":"permission","command":"viber docs sync",...,"retryable":false,"exit_code":6}}
+stderr: {"error":{"code":"E_PERMISSION","category":"permission","command":"mycli docs sync",...,"retryable":false,"exit_code":6}}
 exit:   6
 ```
 
@@ -179,7 +179,7 @@ exit:   6
 
 ## Example 3.3 — Defeating the AI Coding Agent PTY Trap
 **Rules:** `CLI-287`, `CLI-288`, `CLI-289`, `CLI-290`, `CLI-318` (`T1`/`T2`)
-**Scenario:** An AI coding agent invokes `viber mistakes list` inside a real pseudo-terminal (`isatty() == true`).
+**Scenario:** An AI coding agent invokes `mycli mistakes list` inside a real pseudo-terminal (`isatty() == true`).
 
 ### ❌ BEFORE (Avoid — Trusts `isatty()` Blindly, Launches Blocking TUI & `\r` Spam)
 ```python
@@ -193,7 +193,7 @@ if sys.stdout.isatty():
 def should_launch_tui(args, env) -> bool:
     if args.no_tui or args.no_input or args.format in {"json", "ndjson", "plain"}:
         return False
-    if env.get("CI") or env.get("TERM") == "dumb" or env.get("VIBER_AGENT_MODE"):
+    if env.get("CI") or env.get("TERM") == "dumb" or env.get("MYCLI_AGENT_MODE"):
         return False
     return sys.stdin.isatty() and sys.stdout.isatty()
 
