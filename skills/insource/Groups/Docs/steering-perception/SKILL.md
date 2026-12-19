@@ -2,6 +2,7 @@
 name: steering-perception
 version: 1.0.0
 state: stable
+last_updated_at: 2026/12/17
 author: Amr
 specialized: none
 description: 'Standalone business-understanding steering backbone for Viber v2. Captures version-stable perception knowledge under {docs-root}/steering-perception/ (product, domain, capabilities, policy) with minimalist shared-plus-area splitting, passage-level role extraction, strict one-way link isolation (perception never links to technical implementation), and four gated phases with anti-assumption discipline. Use when structuring business requirements, clarifying product scope/domain/policies, or migrating legacy business docs.'

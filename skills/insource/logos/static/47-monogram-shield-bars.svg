@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" version="1.1">
+  <path id="path-forest" d="M 90 16 L 154 36 L 154 92 C 154 128 124 152 90 164 C 56 152 26 128 26 92 L 26 36 Z" stroke="none" fill="#0C2D22" fill-rule="nonzero"/>
+  <path id="path-gold" d="M 57 92 L 69 92 A 3 3 0 0 1 72 95 L 72 123 A 3 3 0 0 1 69 126 L 57 126 A 3 3 0 0 1 54 123 L 54 95 A 3 3 0 0 1 57 92 Z M 84 72 L 96 72 A 3 3 0 0 1 99 75 L 99 123 A 3 3 0 0 1 96 126 L 84 126 A 3 3 0 0 1 81 123 L 81 75 A 3 3 0 0 1 84 72 Z M 111 50 L 123 50 A 3 3 0 0 1 126 53 L 126 123 A 3 3 0 0 1 123 126 L 111 126 A 3 3 0 0 1 108 123 L 108 53 A 3 3 0 0 1 111 50 Z" stroke="none" fill="#D99B16" fill-rule="nonzero"/>
+</svg>

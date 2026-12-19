@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" version="1.1">
+  <path id="p95-slate" d="M 18 90 A 72 72 0 1 1 162 90 A 72 72 0 1 1 18 90 Z M 32 90 A 58 58 0 1 0 148 90 A 58 58 0 1 0 32 90 Z M 108 94 L 150 94 L 150 86 L 108 86 Z M 95.54 107.59 L 116.54 143.96 L 123.46 139.96 L 102.46 103.59 Z M 77.54 103.59 L 56.54 139.96 L 63.46 143.96 L 84.46 107.59 Z M 72 86 L 30 86 L 30 94 L 72 94 Z M 84.46 72.41 L 63.46 36.04 L 56.54 40.04 L 77.54 76.41 Z M 102.46 76.41 L 123.46 40.04 L 116.54 36.04 L 95.54 72.41 Z" stroke="none" fill="#1E293B" fill-rule="nonzero"/>
+  <path id="p95-teal" d="M 66 90 A 24 24 0 1 1 114 90 A 24 24 0 1 1 66 90 Z M 76 90 A 14 14 0 1 0 104 90 A 14 14 0 1 0 76 90 Z" stroke="none" fill="#0F766E" fill-rule="nonzero"/>
+  <path id="p95-amber" d="M 80 90 A 10 10 0 1 1 100 90 A 10 10 0 1 1 80 90 Z" stroke="none" fill="#D97706" fill-rule="nonzero"/>
+</svg>

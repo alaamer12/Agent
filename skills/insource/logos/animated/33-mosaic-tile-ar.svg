@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="120" viewBox="0 0 360 120" version="1.1">
+  <defs>
+    <path id="path-royalforest-t" d="M 282 34 L 322 34 A 6 6 0 0 1 328 40 L 328 80 A 6 6 0 0 1 322 86 L 282 86 A 6 6 0 0 1 276 80 L 276 40 A 6 6 0 0 1 282 34 Z M 284.8 41 L 319.2 41 A 1.8 1.8 0 0 1 321 42.8 L 321 77.2 A 1.8 1.8 0 0 1 319.2 79 L 284.8 79 A 1.8 1.8 0 0 1 283 77.2 L 283 42.8 A 1.8 1.8 0 0 1 284.8 41 Z" stroke="none" fill="#11392B" fill-rule="evenodd"/>
+    <path id="path-royalforest-txt" d="M89.76 39.47Q87.89 39.47 86.87 38.31Q85.86 37.16 85.86 35.29Q85.86 33.42 86.87 32.26Q87.89 31.11 89.76 31.11Q91.52 31.11 92.54 32.24Q93.55 33.36 93.55 35.29Q93.55 37.27 92.51 38.37Q91.46 39.47 89.76 39.47ZM99.88 39.47Q98.06 39.47 97.02 38.34Q95.97 37.21 95.97 35.29Q95.97 33.36 97.02 32.24Q98.06 31.11 99.88 31.11Q101.64 31.11 102.65 32.21Q103.67 33.31 103.67 35.29Q103.67 37.27 102.63 38.37Q101.58 39.47 99.88 39.47ZM73.65 84.67Q69.25 84.67 65.84 82.5Q62.43 80.33 60.48 76.67Q58.53 73.01 58.53 68.56Q58.53 65.53 59.32 62.34Q60.12 59.15 61.55 56.68H69.69Q68.81 59.7 68.31 62.98Q67.82 66.25 67.82 68.72Q67.82 72.74 70.02 75.02Q72.22 77.3 76.62 77.3H85.31Q90.69 77.3 93.17 75.98Q95.64 74.66 95.64 71.69V71.47H92.29Q87.84 71.47 84.51 69.63Q81.18 67.79 79.31 64.63Q77.44 61.46 77.44 57.51Q77.44 53 79.64 50.03Q81.84 47.06 85.77 45.54Q89.7 44.03 94.87 44.03H104.94V69.44Q104.94 77.19 101.09 80.93Q97.24 84.67 88.66 84.67ZM95.64 64.1V51.4H94.43Q86.9 51.4 86.9 57.95Q86.9 61.02 89.02 62.56Q91.13 64.1 94.38 64.1ZM125.17 85Q121.54 85 118.55 84.23Q115.55 83.46 113.02 81.98L116.54 75.32Q118.9 76.75 120.97 77.25Q123.03 77.74 125.12 77.74Q128.2 77.74 129.85 76.12Q131.5 74.5 131.5 72.02V71.47H127.21Q120.39 71.47 116.87 68.01Q113.35 64.54 113.35 58.55Q113.35 53.77 115.82 50.55Q118.3 47.33 122.51 45.68Q126.71 44.03 131.94 44.03H140.74V71.25Q140.74 77.74 136.72 81.37Q132.71 85 125.17 85ZM131.44 64.1V51.4H129.9Q126.6 51.4 124.68 53.19Q122.75 54.98 122.75 58.16Q122.75 64.1 128.47 64.1ZM147.88 64.1H166.31Q165.59 61.41 164.77 59.32Q163.94 57.23 163.01 55.69Q161.52 53.22 159.07 51.13Q156.63 49.04 153.16 47.44L157.29 39.25Q164.93 42.27 169.3 48.54Q173.67 54.81 175.71 64.1H183.3Q183.57 64.1 183.57 64.32V71.2Q183.57 71.47 183.3 71.47H147.88ZM194.08 39.63Q192.26 39.63 191.16 38.45Q190.06 37.27 190.06 35.29Q190.06 33.31 191.11 32.15Q192.15 31 194.08 31Q195.89 31 196.96 32.13Q198.03 33.25 198.03 35.29Q198.03 37.32 196.93 38.48Q195.84 39.63 194.08 39.63ZM182.75 71.47Q182.47 71.47 182.47 71.2V64.32Q182.47 64.1 182.75 64.1H189.51V44.03H198.8V64.1H205.95Q206.23 64.1 206.23 64.32V71.2Q206.23 71.47 205.95 71.47ZM205.4 71.47Q205.13 71.47 205.13 71.2V64.32Q205.13 64.1 205.4 64.1H211.84V43.48H221.19V52.94Q226.19 43.48 235.98 43.48Q242.91 43.48 246.45 47.14Q250 50.8 250 58.27V71.47ZM240.6 64.1V58Q240.6 54.37 238.89 52.61Q237.19 50.85 233.56 50.85Q226.41 50.85 221.19 59.87V64.1Z" stroke="none" fill="#11392B" fill-rule="nonzero"/>
+    <path id="path-brass" d="M 337 60 L 302 95 L 267 60 L 302 25 Z M 327 60 L 302 85 L 277 60 L 302 35 Z" stroke="none" fill="#C59B27" fill-rule="evenodd"/>
+    <path id="path-emerald" d="M 294 48 L 310 48 A 4 4 0 0 1 314 52 L 314 68 A 4 4 0 0 1 310 72 L 294 72 A 4 4 0 0 1 290 68 L 290 52 A 4 4 0 0 1 294 48 Z" stroke="none" fill="#059669" fill-rule="nonzero"/>
+    <mask id="chk-m" maskUnits="userSpaceOnUse" x="-5" y="-5" width="370" height="130">
+      <rect x="-5" y="-5" width="370" height="130" fill="#000"/>
+      <rect x="0.0" y="0.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="36.0" y="0.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="72.0" y="0.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="108.0" y="0.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="144.0" y="0.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="180.0" y="0.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="216.0" y="0.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="252.0" y="0.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="288.0" y="0.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="324.0" y="0.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="0.0" y="30.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="36.0" y="30.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="72.0" y="30.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="108.0" y="30.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="144.0" y="30.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="180.0" y="30.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="216.0" y="30.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="252.0" y="30.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="288.0" y="30.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="324.0" y="30.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="0.0" y="60.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="36.0" y="60.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="72.0" y="60.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="108.0" y="60.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="144.0" y="60.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="180.0" y="60.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="216.0" y="60.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="252.0" y="60.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="288.0" y="60.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="324.0" y="60.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="0.0" y="90.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="36.0" y="90.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="72.0" y="90.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="108.0" y="90.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="144.0" y="90.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="180.0" y="90.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="216.0" y="90.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="252.0" y="90.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+      <rect x="288.0" y="90.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.44s" fill="freeze"/></rect>
+      <rect x="324.0" y="90.0" width="36.5" height="30.5" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;1" dur="0.38s" begin="0.06s" fill="freeze"/></rect>
+    </mask>
+    <style>@media (prefers-reduced-motion: reduce) { .logo { mask: none; } }</style>
+  </defs>
+  <g class="logo" mask="url(#chk-m)">
+    <use href="#path-royalforest-t"/>
+    <use href="#path-royalforest-txt"/>
+    <use href="#path-brass"/>
+    <use href="#path-emerald"/>
+  </g>
+</svg>

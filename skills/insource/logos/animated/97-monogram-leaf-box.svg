@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" version="1.1">
+  <defs>
+    <path id="p97-forest" d="M 42 18 L 138 18 A 24 24 0 0 1 162 42 L 162 138 A 24 24 0 0 1 138 162 L 42 162 A 24 24 0 0 1 18 138 L 18 42 A 24 24 0 0 1 42 18 Z" stroke="none" fill="#064E3B" fill-rule="nonzero"/>
+    <path id="p97-ivory" d="M 54 116 C 54 64, 88 42, 130 42 C 130 88, 106 116, 54 116 Z" stroke="none" fill="#F8FAFC" fill-rule="nonzero"/>
+    <path id="p97-vein" d="M 58.42 116.52 L 108.42 68.52 L 103.58 63.48 L 53.58 111.48 Z" stroke="none" fill="#064E3B" fill-rule="nonzero"/>
+    <path id="p97-gold" d="M 56 126 L 124 126 A 4 4 0 0 1 128 130 L 128 132 A 4 4 0 0 1 124 136 L 56 136 A 4 4 0 0 1 52 132 L 52 130 A 4 4 0 0 1 56 126 Z" stroke="none" fill="#F59E0B" fill-rule="nonzero"/>
+    <clipPath id="wh-0" clipPathUnits="userSpaceOnUse"><rect x="0" y="0.0" width="180" height="30.4"/></clipPath>
+    <clipPath id="wh-1" clipPathUnits="userSpaceOnUse"><rect x="0" y="30.0" width="180" height="30.4"/></clipPath>
+    <clipPath id="wh-2" clipPathUnits="userSpaceOnUse"><rect x="0" y="60.0" width="180" height="30.4"/></clipPath>
+    <clipPath id="wh-3" clipPathUnits="userSpaceOnUse"><rect x="0" y="90.0" width="180" height="30.4"/></clipPath>
+    <clipPath id="wh-4" clipPathUnits="userSpaceOnUse"><rect x="0" y="120.0" width="180" height="30.4"/></clipPath>
+    <clipPath id="wh-5" clipPathUnits="userSpaceOnUse"><rect x="0" y="150.0" width="180" height="30.0"/></clipPath>
+  </defs>
+  <style>
+    .wh0 { clip-path: url(#wh-0); opacity: 0; animation: wha 0.72s cubic-bezier(0.22,0.86,0.28,1) 0.04s forwards; }
+    .wh1 { clip-path: url(#wh-1); opacity: 0; animation: wha 0.72s cubic-bezier(0.22,0.86,0.28,1) 0.115s forwards; }
+    .wh2 { clip-path: url(#wh-2); opacity: 0; animation: wha 0.72s cubic-bezier(0.22,0.86,0.28,1) 0.19s forwards; }
+    .wh3 { clip-path: url(#wh-3); opacity: 0; animation: wha 0.72s cubic-bezier(0.22,0.86,0.28,1) 0.265s forwards; }
+    .wh4 { clip-path: url(#wh-4); opacity: 0; animation: wha 0.72s cubic-bezier(0.22,0.86,0.28,1) 0.34s forwards; }
+    .wh5 { clip-path: url(#wh-5); opacity: 0; animation: wha 0.72s cubic-bezier(0.22,0.86,0.28,1) 0.415s forwards; }
+    @keyframes wha { 0% { transform: translateX(-18px); opacity: 0; } 28% { opacity: 1; } 100% { transform: translateX(0px); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { g[class^="wh"] { animation: none; opacity: 1; transform: none; } }
+  </style>
+  <g class="wh0"><use href="#p97-forest"/><use href="#p97-ivory"/><use href="#p97-vein"/><use href="#p97-gold"/></g>
+  <g class="wh1"><use href="#p97-forest"/><use href="#p97-ivory"/><use href="#p97-vein"/><use href="#p97-gold"/></g>
+  <g class="wh2"><use href="#p97-forest"/><use href="#p97-ivory"/><use href="#p97-vein"/><use href="#p97-gold"/></g>
+  <g class="wh3"><use href="#p97-forest"/><use href="#p97-ivory"/><use href="#p97-vein"/><use href="#p97-gold"/></g>
+  <g class="wh4"><use href="#p97-forest"/><use href="#p97-ivory"/><use href="#p97-vein"/><use href="#p97-gold"/></g>
+  <g class="wh5"><use href="#p97-forest"/><use href="#p97-ivory"/><use href="#p97-vein"/><use href="#p97-gold"/></g>
+</svg>

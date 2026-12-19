@@ -2,6 +2,7 @@
 name: styling
 version: 1.1.1
 state: stable
+last_updated_at: 2026/12/17
 author: Amr
 specialized: none
 lint-accept:

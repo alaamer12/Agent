@@ -2,6 +2,7 @@
 name: investigate
 version: 1.0.3
 state: stable
+last_updated_at: 2026/12/17
 author: Amr
 specialized: none
 description: Investigate local files, codebases, datasets, and external Agent Skills. Use for high-precision searches across heterogeneous formats, diagnosing unfamiliar architectures, inspecting or comparing Skills from SkillsMP, GitHub, and other public sources, temporarily using or remixing external Skills, and synthesizing evidence into structured reports. Does not install external Skills unless explicitly requested.

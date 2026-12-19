@@ -2,6 +2,7 @@
 name: blockiya-pattern
 version: 1.0.0
 state: archive
+last_updated_at: 2026/12/17
 specialized: none
 description: >-
   Architect, scaffold, refactor, review, and diagram component UI

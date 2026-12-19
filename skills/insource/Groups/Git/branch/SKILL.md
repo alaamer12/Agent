@@ -2,6 +2,7 @@
 name: branch
 version: 1.0.2
 state: stable
+last_updated_at: 2026/12/17
 author: Amr
 specialized: git
 description: 'Plans, names, and safely runs Git branches, including repositories several agents share. Three situations differ: alone; beside other agent processes (a second session or tool, e.g. Claude Code + Codex) sharing one .git; and your own subagents in this process. Where sessions can collide, the claim is a session-scoped ledger plus an atomic ref that git refuses to clobber - acquire, release, never steal; collisions resolve by renaming, splitting scope, or serializing. Ask-first where no standard exists, after detecting what the repo answers: naming, PR-on-origin versus local merge, whether a fix needs its own branch or may ride the feature flow, whether agent authorship is disclosed (a Co-authored-by trailer, an agent segment in the branch name) or deliberately absent, branch lifetime, who integrates. Permanent policy goes into AGENTS.md (agents-md owns it); session choices stay in the claim file. Covers worktree isolation, integration order, merge-tree conflict pre-flight, destructive-op gates.'

@@ -2,6 +2,7 @@
 name: no-framework
 version: 1.1.0
 state: archive
+last_updated_at: 2026/12/17
 author: Amr
 specialized: navigo
 updated: 2026-10-08

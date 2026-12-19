@@ -1,6 +1,7 @@
 ---
 name: building-fonts-from-svg
 state: archive
+last_updated_at: 2026/12/17
 description: Builds installable TrueType fonts (.ttf, plus .woff/.woff2) in Python from SVG glyph drawings using fontTools and skia-pathops, including generating stylized letterforms procedurally in code (geometric, jagged, shard or other display alphabets) and Arabic fonts with the four contextual forms (isolated/initial/medial/final) wired up through GSUB. Use whenever the user wants to turn SVG files or hand-coded vector shapes into a real typeface with letters, digits or punctuation, create a custom or display font programmatically, compile glyph SVGs into a font, build an Arabic font, or debug a generated font (letters below the baseline, holes where strokes overlap, missing glyphs, unjoined or reversed Arabic, cropped specimens). Do not use for icon fonts or sprite sets (IcoMoon, Fontello), converting or subsetting existing fonts, color or variable fonts, hinting, Arabic tashkeel (vowel marks), ligatures, or Indic complex-script shaping.
 ---
 

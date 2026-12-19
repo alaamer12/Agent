@@ -1,5 +1,6 @@
 ---
 name: pythonic
+last_updated_at: 2026/12/17
 description: >-
   Write, refactor, review, and architect idiomatic, production-grade Python 3.12+
   (through 3.14) code using Python's native data model, modern static typing

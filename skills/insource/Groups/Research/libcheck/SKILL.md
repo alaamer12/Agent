@@ -2,6 +2,7 @@
 name: libcheck
 version: 1.1.0
 state: stable
+last_updated_at: 2026/12/17
 author: Amr
 specialized: none
 description: "Resolve what a library actually ships TODAY - latest stable, release date, prerelease-ahead?, deprecated? - through a six-layer evidence cascade: the project's own package manager (npm/bun/pip/dotnet/cargo/go, honoring the registry it resolves against), Context7 or equivalent MCP when connected, official registries (npm, PyPI, crates.io, Go, NuGet, RubyGems, Packagist) via scripts/probe_registries.py, GitHub releases and tags, vendor docs and changelogs, then web search for discovery only. Reads full version lists and filters prereleases per ecosystem dialect, so a dist-tag 'latest' beta is never mistaken for stable. Never answers from training memory. Use before pinning a dependency, or as the version-evidence step inside techstack, thebest, pick, packages. Triggers: latest version, version check, still maintained, is X deprecated, what does npm say about X. Not for choosing the stack itself (techstack) or authoring code."

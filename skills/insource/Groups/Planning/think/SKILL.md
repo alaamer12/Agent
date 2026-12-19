@@ -2,6 +2,7 @@
 name: think
 version: 1.0.0
 state: stable
+last_updated_at: 2026/12/17
 description: >-
   Unified collaborative thinking, creative ideation, and decision-framing engine. Use BEFORE
   building anything non-trivial (features, components, systems, products, talks, plans), when

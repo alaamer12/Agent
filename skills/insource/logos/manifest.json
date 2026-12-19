@@ -1,0 +1,2764 @@
+[
+  {
+    "slug": "01-vault-cube-en",
+    "title": "Vault Cube",
+    "lang": "English",
+    "category": "Geometric Vault",
+    "anim": "draw-fill",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0F172A",
+      "#059669",
+      "#10B981"
+    ],
+    "concept": "Isometric open-top treasury cube holding an elevated emerald fund core.",
+    "path_count": 3,
+    "max_subpath_length": 228.74,
+    "min_feature_F": 6.49,
+    "clearance_px": {
+      "left": 22.0,
+      "right": 68.5,
+      "top": 26.0,
+      "bottom": 26.0
+    },
+    "primary_contrast_light": 17.85,
+    "static_bytes": 5634,
+    "animated_bytes": 6261,
+    "validate_pass": true
+  },
+  {
+    "slug": "02-apex-tranche-en",
+    "title": "Apex Tranche",
+    "lang": "English",
+    "category": "Institutional Serif",
+    "anim": "shimmer",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0C2D22",
+      "#B8862D"
+    ],
+    "concept": "Three ascending capital tranches forming a stylized vault S beside editorial display serif.",
+    "path_count": 2,
+    "max_subpath_length": 452.4,
+    "min_feature_F": 2.2,
+    "clearance_px": {
+      "left": 22.0,
+      "right": 30.0,
+      "top": 24.0,
+      "bottom": 33.8
+    },
+    "primary_contrast_light": 14.85,
+    "static_bytes": 3528,
+    "animated_bytes": 4648,
+    "validate_pass": true
+  },
+  {
+    "slug": "03-meridian-arc-en",
+    "title": "Meridian Arc",
+    "lang": "English",
+    "category": "Growth & Yield",
+    "anim": "blueprint",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#102A43",
+      "#C26D1F"
+    ],
+    "concept": "Open compass ring pierced by a rising exponential NAV curve in Prussian navy and copper.",
+    "path_count": 2,
+    "max_subpath_length": 253.02,
+    "min_feature_F": 2.57,
+    "clearance_px": {
+      "left": 22.0,
+      "right": 40.3,
+      "top": 26.0,
+      "bottom": 28.0
+    },
+    "primary_contrast_light": 14.64,
+    "static_bytes": 4840,
+    "animated_bytes": 6216,
+    "validate_pass": true
+  },
+  {
+    "slug": "04-swiss-ledger-en",
+    "title": "Swiss Ledger",
+    "lang": "English",
+    "category": "Swiss Minimal",
+    "anim": "curtain",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#18181B",
+      "#DC2626"
+    ],
+    "concept": "Swiss modular ledger columns intersected by a precision vermilion growth vector.",
+    "path_count": 2,
+    "max_subpath_length": 252.3,
+    "min_feature_F": 10.0,
+    "clearance_px": {
+      "left": 22.0,
+      "right": 41.2,
+      "top": 26.0,
+      "bottom": 26.0
+    },
+    "primary_contrast_light": 17.72,
+    "static_bytes": 2429,
+    "animated_bytes": 3751,
+    "validate_pass": true
+  },
+  {
+    "slug": "05-diamond-yield-en",
+    "title": "Diamond Custody",
+    "lang": "English",
+    "category": "Private Wealth",
+    "anim": "chrome-loop",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#111827",
+      "#B4831D",
+      "#D4AF37"
+    ],
+    "concept": "Faceted private-wealth diamond enclosure paired with classical Palatino typography.",
+    "path_count": 4,
+    "max_subpath_length": 254.6,
+    "min_feature_F": 2.19,
+    "clearance_px": {
+      "left": 20.0,
+      "right": 26.0,
+      "top": 22.0,
+      "bottom": 22.0
+    },
+    "primary_contrast_light": 17.74,
+    "static_bytes": 9100,
+    "animated_bytes": 10893,
+    "validate_pass": true
+  },
+  {
+    "slug": "06-quantum-coin-en",
+    "title": "Quantum S-Coin",
+    "lang": "English",
+    "category": "Modern Fintech",
+    "anim": "iris",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0F3D3E",
+      "#0891B2"
+    ],
+    "concept": "Twin interlocking vault crescents constructing a fluid geometric S coin mark.",
+    "path_count": 2,
+    "max_subpath_length": 252.83,
+    "min_feature_F": 8.0,
+    "clearance_px": {
+      "left": 28.0,
+      "right": 46.5,
+      "top": 39.0,
+      "bottom": 39.0
+    },
+    "primary_contrast_light": 11.95,
+    "static_bytes": 2087,
+    "animated_bytes": 2577,
+    "validate_pass": true
+  },
+  {
+    "slug": "07-horizon-capital-en",
+    "title": "Horizon Capital",
+    "lang": "English",
+    "category": "Editorial Treasury",
+    "anim": "louver",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#271C19",
+      "#C2410C"
+    ],
+    "concept": "Architectural treasury arch framing four ascending fund-performance columns.",
+    "path_count": 2,
+    "max_subpath_length": 284.24,
+    "min_feature_F": 3.85,
+    "clearance_px": {
+      "left": 22.0,
+      "right": 28.0,
+      "top": 33.8,
+      "bottom": 28.0
+    },
+    "primary_contrast_light": 16.58,
+    "static_bytes": 8027,
+    "animated_bytes": 10345,
+    "validate_pass": true
+  },
+  {
+    "slug": "08-kufi-vault-ar",
+    "title": "Kufi Vault (صندوق)",
+    "lang": "Arabic",
+    "category": "Kufic Fintech",
+    "anim": "tide",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0B1F3A",
+      "#0D9488"
+    ],
+    "concept": "Open-corner square Kufic vault with upward breakthrough arrow paired with bold Kufi Arabic.",
+    "path_count": 2,
+    "max_subpath_length": 220.14,
+    "min_feature_F": 8.64,
+    "clearance_px": {
+      "left": 59.3,
+      "right": 24.0,
+      "top": 26.0,
+      "bottom": 26.0
+    },
+    "primary_contrast_light": 16.52,
+    "static_bytes": 3385,
+    "animated_bytes": 4234,
+    "validate_pass": true
+  },
+  {
+    "slug": "09-naskh-treasury-ar",
+    "title": "Naskh Treasury Seal",
+    "lang": "Arabic",
+    "category": "Islamic Geometric",
+    "anim": "engrave",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#11392B",
+      "#B8892D",
+      "#FEFCE8"
+    ],
+    "concept": "Classical Rub-el-Hizb octagram treasury seal paired with refined Naskh Arabic calligraphy.",
+    "path_count": 3,
+    "max_subpath_length": 207.18,
+    "min_feature_F": 9.85,
+    "clearance_px": {
+      "left": 53.9,
+      "right": 24.0,
+      "top": 26.0,
+      "bottom": 26.0
+    },
+    "primary_contrast_light": 12.77,
+    "static_bytes": 4623,
+    "animated_bytes": 6020,
+    "validate_pass": true
+  },
+  {
+    "slug": "10-kufi-pillar-ar",
+    "title": "Capital Pillars (صندوق)",
+    "lang": "Arabic",
+    "category": "Institutional Arabic",
+    "anim": "blinds",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#1E293B",
+      "#2563EB",
+      "#0284C7"
+    ],
+    "concept": "Three stepped fund-allocation monoliths rising above a stable foundation plinth.",
+    "path_count": 3,
+    "max_subpath_length": 221.45,
+    "min_feature_F": 8.06,
+    "clearance_px": {
+      "left": 66.3,
+      "right": 24.0,
+      "top": 26.0,
+      "bottom": 28.0
+    },
+    "primary_contrast_light": 14.63,
+    "static_bytes": 3246,
+    "animated_bytes": 5275,
+    "validate_pass": true
+  },
+  {
+    "slug": "11-modern-flow-ar",
+    "title": "Sovereign Ribbon",
+    "lang": "Arabic",
+    "category": "Wealth Burgundy",
+    "anim": "chevron",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#5B1626",
+      "#C98F24"
+    ],
+    "concept": "Sweeping liquidity ribbons cradling a golden capital node with bold Arabic sans.",
+    "path_count": 2,
+    "max_subpath_length": 209.38,
+    "min_feature_F": 7.65,
+    "clearance_px": {
+      "left": 41.7,
+      "right": 26.0,
+      "top": 26.0,
+      "bottom": 28.0
+    },
+    "primary_contrast_light": 13.23,
+    "static_bytes": 4577,
+    "animated_bytes": 5327,
+    "validate_pass": true
+  },
+  {
+    "slug": "12-compass-fund-ar",
+    "title": "Meridian Compass",
+    "lang": "Arabic",
+    "category": "Allocation Mark",
+    "anim": "diamond",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0A2E2A",
+      "#16A34A"
+    ],
+    "concept": "Four-point capital-allocation compass diamond in deep pine and emerald jade.",
+    "path_count": 2,
+    "max_subpath_length": 220.94,
+    "min_feature_F": 8.36,
+    "clearance_px": {
+      "left": 58.5,
+      "right": 24.0,
+      "top": 22.0,
+      "bottom": 22.0
+    },
+    "primary_contrast_light": 14.61,
+    "static_bytes": 2930,
+    "animated_bytes": 3539,
+    "validate_pass": true
+  },
+  {
+    "slug": "13-coin-stack-ar",
+    "title": "Treasury Layers",
+    "lang": "Arabic",
+    "category": "Multi-Asset Stack",
+    "anim": "rings",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#171717",
+      "#B45309",
+      "#D99B16"
+    ],
+    "concept": "Three isometric portfolio layers stacked in carbon, amber bronze, and bullion gold.",
+    "path_count": 3,
+    "max_subpath_length": 202.59,
+    "min_feature_F": 7.47,
+    "clearance_px": {
+      "left": 54.8,
+      "right": 26.0,
+      "top": 26.0,
+      "bottom": 28.0
+    },
+    "primary_contrast_light": 17.93,
+    "static_bytes": 4557,
+    "animated_bytes": 6471,
+    "validate_pass": true
+  },
+  {
+    "slug": "14-arch-gateway-ar",
+    "title": "Treasury Arch (صندوق)",
+    "lang": "Arabic",
+    "category": "Architectural Heritage",
+    "anim": "slash",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0F2942",
+      "#EA580C"
+    ],
+    "concept": "Pointed architectural gateway enclosing a rising financial pillar in marine blue and terracotta.",
+    "path_count": 3,
+    "max_subpath_length": 226.73,
+    "min_feature_F": 7.67,
+    "clearance_px": {
+      "left": 71.6,
+      "right": 28.0,
+      "top": 22.0,
+      "bottom": 26.0
+    },
+    "primary_contrast_light": 14.83,
+    "static_bytes": 3086,
+    "animated_bytes": 4010,
+    "validate_pass": true
+  },
+  {
+    "slug": "15-bilingual-sovereign",
+    "title": "Sovereign Dual Lockup",
+    "lang": "Bilingual",
+    "category": "Flagship Identity",
+    "anim": "zipper",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0D1B2A",
+      "#047857",
+      "#C59B27"
+    ],
+    "concept": "Hexagonal vault shield paired with balanced stacked Arabic صندوق and tracked English SNDUK.",
+    "path_count": 4,
+    "max_subpath_length": 396.4,
+    "min_feature_F": 2.2,
+    "clearance_px": {
+      "left": 23.7,
+      "right": 46.0,
+      "top": 21.0,
+      "bottom": 21.0
+    },
+    "primary_contrast_light": 17.39,
+    "static_bytes": 4990,
+    "animated_bytes": 8233,
+    "validate_pass": true
+  },
+  {
+    "slug": "16-bilingual-bridge",
+    "title": "East-West Bridge",
+    "lang": "Bilingual",
+    "category": "Dual Horizontal",
+    "anim": "spotlight",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#1E293B",
+      "#0284C7"
+    ],
+    "concept": "Symmetric vault brackets uniting English SNDUK and Arabic صندوق across a central azure axis.",
+    "path_count": 2,
+    "max_subpath_length": 178.0,
+    "min_feature_F": 5.07,
+    "clearance_px": {
+      "left": 18.0,
+      "right": 18.0,
+      "top": 28.0,
+      "bottom": 28.0
+    },
+    "primary_contrast_light": 14.63,
+    "static_bytes": 4629,
+    "animated_bytes": 6710,
+    "validate_pass": true
+  },
+  {
+    "slug": "17-bilingual-crescent",
+    "title": "Compounding Orbit",
+    "lang": "Bilingual",
+    "category": "Quant & Growth",
+    "anim": "orbit",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#111827",
+      "#C2410C",
+      "#D97706"
+    ],
+    "concept": "Counter-rotating capital orbits paired with bold Arabic and precision monospace SNDUK.",
+    "path_count": 3,
+    "max_subpath_length": 144.39,
+    "min_feature_F": 5.28,
+    "clearance_px": {
+      "left": 27.9,
+      "right": 107.0,
+      "top": 20.0,
+      "bottom": 26.0
+    },
+    "primary_contrast_light": 17.74,
+    "static_bytes": 6381,
+    "animated_bytes": 7559,
+    "validate_pass": true
+  },
+  {
+    "slug": "18-bilingual-shield",
+    "title": "Custody Shield Dual",
+    "lang": "Bilingual",
+    "category": "Trust & Security",
+    "anim": "unroll",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0B2B26",
+      "#059669"
+    ],
+    "concept": "Custody shield housing twin ascending return chevrons with bilingual SNDUK FUNDS lockup.",
+    "path_count": 3,
+    "max_subpath_length": 215.31,
+    "min_feature_F": 5.88,
+    "clearance_px": {
+      "left": 24.0,
+      "right": 57.0,
+      "top": 22.0,
+      "bottom": 22.0
+    },
+    "primary_contrast_light": 15.13,
+    "static_bytes": 6198,
+    "animated_bytes": 6858,
+    "validate_pass": true
+  },
+  {
+    "slug": "19-bilingual-horizon",
+    "title": "Editorial Vault Dual",
+    "lang": "Bilingual",
+    "category": "Editorial Luxury",
+    "anim": "focus",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#1C1917",
+      "#B45309"
+    ],
+    "concept": "Refined architectural vault box uniting serif SNDUK and Naskh صندوق in charcoal and copper.",
+    "path_count": 3,
+    "max_subpath_length": 237.12,
+    "min_feature_F": 5.17,
+    "clearance_px": {
+      "left": 18.0,
+      "right": 18.0,
+      "top": 28.0,
+      "bottom": 28.0
+    },
+    "primary_contrast_light": 17.49,
+    "static_bytes": 7983,
+    "animated_bytes": 8554,
+    "validate_pass": true
+  },
+  {
+    "slug": "20-monogram-s-vault",
+    "title": "S-Vault Octagon",
+    "lang": "Monogram",
+    "category": "App Icon Emblem",
+    "anim": "pulse",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#0B132B",
+      "#0891B2",
+      "#D99B16"
+    ],
+    "concept": "Beveled octagonal custody badge enclosing a sharp interlocking S-vault monogram.",
+    "path_count": 4,
+    "max_subpath_length": 465.31,
+    "min_feature_F": 8.0,
+    "clearance_px": {
+      "left": 19.8,
+      "right": 19.8,
+      "top": 19.8,
+      "bottom": 19.8
+    },
+    "primary_contrast_light": 18.38,
+    "static_bytes": 969,
+    "animated_bytes": 1801,
+    "validate_pass": true
+  },
+  {
+    "slug": "21-monogram-sad-cube",
+    "title": "Arabic ص Vault Seal",
+    "lang": "Monogram",
+    "category": "Arabic App Icon",
+    "anim": "prism-loop",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#064E3B",
+      "#10B981",
+      "#F8FAFC",
+      "#F59E0B"
+    ],
+    "concept": "Hexagonal emerald vault badge spotlighting a bold Arabic ص lettermark crowned by a gold yield vector.",
+    "path_count": 4,
+    "max_subpath_length": 444.01,
+    "min_feature_F": 14.07,
+    "clearance_px": {
+      "left": 25.9,
+      "right": 25.9,
+      "top": 16.0,
+      "bottom": 16.0
+    },
+    "primary_contrast_light": 9.72,
+    "static_bytes": 1333,
+    "animated_bytes": 2739,
+    "validate_pass": true
+  },
+  {
+    "slug": "22-monogram-octagram",
+    "title": "Octagram Crest",
+    "lang": "Monogram",
+    "category": "Heritage Badge",
+    "anim": "glimmer",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#111827",
+      "#CA8A04"
+    ],
+    "concept": "Eight-point sovereign star emblem housing a sculptural gold display S inside a recessed mint ring.",
+    "path_count": 2,
+    "max_subpath_length": 418.64,
+    "min_feature_F": 62.0,
+    "clearance_px": {
+      "left": 16.0,
+      "right": 16.0,
+      "top": 16.0,
+      "bottom": 16.0
+    },
+    "primary_contrast_light": 17.74,
+    "static_bytes": 1450,
+    "animated_bytes": 2830,
+    "validate_pass": true
+  },
+  {
+    "slug": "23-monogram-prism-s",
+    "title": "Origami Prism S",
+    "lang": "Monogram",
+    "category": "Multi-Asset Ribbon",
+    "anim": "pinwheel",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#1F2937",
+      "#991B1B",
+      "#DC2626",
+      "#374151"
+    ],
+    "concept": "Three-tone folded origami ribbon S inside a rounded square frame symbolizing diversified fund sleeves.",
+    "path_count": 4,
+    "max_subpath_length": 538.16,
+    "min_feature_F": 26.0,
+    "clearance_px": {
+      "left": 18.0,
+      "right": 18.0,
+      "top": 18.0,
+      "bottom": 18.0
+    },
+    "primary_contrast_light": 14.68,
+    "static_bytes": 934,
+    "animated_bytes": 2523,
+    "validate_pass": true
+  },
+  {
+    "slug": "24-monogram-coin-crest",
+    "title": "Sovereign Mint Seal",
+    "lang": "Bilingual",
+    "category": "Circular Seal",
+    "anim": "sonar-loop",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#0F2942",
+      "#0D9488",
+      "#C89B3C"
+    ],
+    "concept": "Institutional circular treasury mint uniting Arabic صندوق, ascending fund bars, and SNDUK.",
+    "path_count": 3,
+    "max_subpath_length": 312.0,
+    "min_feature_F": 3.28,
+    "clearance_px": {
+      "left": 12.0,
+      "right": 12.0,
+      "top": 41.0,
+      "bottom": 48.3
+    },
+    "primary_contrast_light": 14.83,
+    "static_bytes": 5274,
+    "animated_bytes": 6071,
+    "validate_pass": true
+  },
+  {
+    "slug": "25-vault-keyhole-en",
+    "title": "Treasury Keyhole",
+    "lang": "English",
+    "category": "Custody Vault",
+    "anim": "hexagon",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0F172A",
+      "#C89B3C"
+    ],
+    "concept": "Chamfered armored safe silhouette with crisp keyhole aperture and gold locking bar.",
+    "path_count": 3,
+    "max_subpath_length": 250.23,
+    "min_feature_F": 2.58,
+    "clearance_px": {
+      "left": 20.0,
+      "right": 49.6,
+      "top": 16.0,
+      "bottom": 24.0
+    },
+    "primary_contrast_light": 17.85,
+    "static_bytes": 4481,
+    "animated_bytes": 5190,
+    "validate_pass": true
+  },
+  {
+    "slug": "26-bullion-bars-en",
+    "title": "Bullion Reserves",
+    "lang": "English",
+    "category": "Commodity & Reserve",
+    "anim": "staircase",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#1C1917",
+      "#B45309",
+      "#D99B16"
+    ],
+    "concept": "Three staggered trapezoid bullion ingots stepping upward beside bold display serif.",
+    "path_count": 3,
+    "max_subpath_length": 305.88,
+    "min_feature_F": 2.7,
+    "clearance_px": {
+      "left": 20.0,
+      "right": 30.0,
+      "top": 31.3,
+      "bottom": 31.5
+    },
+    "primary_contrast_light": 17.49,
+    "static_bytes": 7627,
+    "animated_bytes": 11732,
+    "validate_pass": true
+  },
+  {
+    "slug": "27-candlestick-pulse-en",
+    "title": "Market Pulse",
+    "lang": "English",
+    "category": "Quant & Trading",
+    "anim": "typewriter",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0B1F3A",
+      "#059669"
+    ],
+    "concept": "Minimalist four-candle financial pulse chart framed by a clean L-axis.",
+    "path_count": 2,
+    "max_subpath_length": 234.44,
+    "min_feature_F": 2.02,
+    "clearance_px": {
+      "left": 20.0,
+      "right": 61.9,
+      "top": 25.0,
+      "bottom": 27.0
+    },
+    "primary_contrast_light": 16.52,
+    "static_bytes": 7352,
+    "animated_bytes": 8218,
+    "validate_pass": true
+  },
+  {
+    "slug": "28-infinity-pool-en",
+    "title": "Liquidity Loop",
+    "lang": "English",
+    "category": "Pooled Capital",
+    "anim": "crosshair",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0F3D3E",
+      "#0284C7"
+    ],
+    "concept": "Interlocking twin-diamond infinity loop expressing continuous fund liquidity.",
+    "path_count": 3,
+    "max_subpath_length": 252.3,
+    "min_feature_F": 22.89,
+    "clearance_px": {
+      "left": 18.0,
+      "right": 30.6,
+      "top": 34.0,
+      "bottom": 34.0
+    },
+    "primary_contrast_light": 11.95,
+    "static_bytes": 2241,
+    "animated_bytes": 3836,
+    "validate_pass": true
+  },
+  {
+    "slug": "29-atlas-globe-en",
+    "title": "Atlas Meridian",
+    "lang": "English",
+    "category": "Global Macro",
+    "anim": "frame",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#102A43",
+      "#C2410C"
+    ],
+    "concept": "Precision geometric globe meridian accented with a copper apex beacon.",
+    "path_count": 2,
+    "max_subpath_length": 254.63,
+    "min_feature_F": 2.32,
+    "clearance_px": {
+      "left": 21.0,
+      "right": 28.0,
+      "top": 29.0,
+      "bottom": 29.0
+    },
+    "primary_contrast_light": 14.64,
+    "static_bytes": 7724,
+    "animated_bytes": 9273,
+    "validate_pass": true
+  },
+  {
+    "slug": "30-sentinel-tower-en",
+    "title": "Sentinel Tower",
+    "lang": "English",
+    "category": "Institutional Wealth",
+    "anim": "anvil",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#18181B",
+      "#B8862D",
+      "#047857"
+    ],
+    "concept": "Art-Deco stepped financial monolith uniting charcoal, antique gold, and emerald.",
+    "path_count": 3,
+    "max_subpath_length": 252.81,
+    "min_feature_F": 2.82,
+    "clearance_px": {
+      "left": 22.0,
+      "right": 44.2,
+      "top": 14.0,
+      "bottom": 27.0
+    },
+    "primary_contrast_light": 17.72,
+    "static_bytes": 5027,
+    "animated_bytes": 6278,
+    "validate_pass": true
+  },
+  {
+    "slug": "31-delta-compound-en",
+    "title": "Delta Compound",
+    "lang": "English",
+    "category": "Alpha & Yield",
+    "anim": "spring",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0A2E2A",
+      "#10B981",
+      "#D97706"
+    ],
+    "concept": "Nested double capital delta symbolizing compounded alpha over time.",
+    "path_count": 4,
+    "max_subpath_length": 281.78,
+    "min_feature_F": 14.0,
+    "clearance_px": {
+      "left": 20.0,
+      "right": 28.0,
+      "top": 14.0,
+      "bottom": 32.0
+    },
+    "primary_contrast_light": 14.61,
+    "static_bytes": 3441,
+    "animated_bytes": 4170,
+    "validate_pass": true
+  },
+  {
+    "slug": "32-kufi-cube-ar",
+    "title": "Isometric Chest (صندوق)",
+    "lang": "Arabic",
+    "category": "Geometric Vault",
+    "anim": "horizon",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0D1B2A",
+      "#0D9488",
+      "#D99B16"
+    ],
+    "concept": "Literal three-face isometric treasury chest crowned by a golden value diamond.",
+    "path_count": 3,
+    "max_subpath_length": 220.14,
+    "min_feature_F": 8.64,
+    "clearance_px": {
+      "left": 59.3,
+      "right": 28.0,
+      "top": 14.0,
+      "bottom": 26.0
+    },
+    "primary_contrast_light": 17.39,
+    "static_bytes": 3026,
+    "animated_bytes": 4346,
+    "validate_pass": true
+  },
+  {
+    "slug": "33-mosaic-tile-ar",
+    "title": "Andalusian Tile",
+    "lang": "Arabic",
+    "category": "Islamic Geometric",
+    "anim": "checker",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#11392B",
+      "#C59B27",
+      "#059669"
+    ],
+    "concept": "Interlocking Andalusian star-and-square tile enclosing a solid emerald fund core.",
+    "path_count": 4,
+    "max_subpath_length": 220.94,
+    "min_feature_F": 8.36,
+    "clearance_px": {
+      "left": 58.5,
+      "right": 23.0,
+      "top": 25.0,
+      "bottom": 25.0
+    },
+    "primary_contrast_light": 12.77,
+    "static_bytes": 3331,
+    "animated_bytes": 10847,
+    "validate_pass": true
+  },
+  {
+    "slug": "34-nile-delta-ar",
+    "title": "Delta Yield (صندوق)",
+    "lang": "Arabic",
+    "category": "Modern Arabic Fintech",
+    "anim": "fan",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0F2942",
+      "#0284C7",
+      "#0D9488"
+    ],
+    "concept": "Open circular horizon framing twin rising delta yield chevrons in marine and azure.",
+    "path_count": 3,
+    "max_subpath_length": 209.38,
+    "min_feature_F": 7.65,
+    "clearance_px": {
+      "left": 39.7,
+      "right": 27.0,
+      "top": 29.0,
+      "bottom": 33.0
+    },
+    "primary_contrast_light": 14.83,
+    "static_bytes": 4656,
+    "animated_bytes": 5928,
+    "validate_pass": true
+  },
+  {
+    "slug": "35-lantern-vault-ar",
+    "title": "Lantern Treasury",
+    "lang": "Arabic",
+    "category": "Heritage Editorial",
+    "anim": "vignette",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#271C19",
+      "#C2410C"
+    ],
+    "concept": "Faceted architectural lantern casing housing an illuminated amber value diamond.",
+    "path_count": 3,
+    "max_subpath_length": 211.21,
+    "min_feature_F": 9.85,
+    "clearance_px": {
+      "left": 59.9,
+      "right": 30.0,
+      "top": 20.0,
+      "bottom": 20.0
+    },
+    "primary_contrast_light": 16.58,
+    "static_bytes": 4493,
+    "animated_bytes": 5303,
+    "validate_pass": true
+  },
+  {
+    "slug": "36-kufi-lock-ar",
+    "title": "Custody Lock (صندوق)",
+    "lang": "Arabic",
+    "category": "Trust & Custody",
+    "anim": "trapdoor",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#1E293B",
+      "#10B981"
+    ],
+    "concept": "Minimalist geometric custody padlock engraved with an emerald growth arrow.",
+    "path_count": 2,
+    "max_subpath_length": 221.45,
+    "min_feature_F": 8.0,
+    "clearance_px": {
+      "left": 66.3,
+      "right": 28.0,
+      "top": 31.0,
+      "bottom": 26.0
+    },
+    "primary_contrast_light": 14.63,
+    "static_bytes": 3037,
+    "animated_bytes": 3593,
+    "validate_pass": true
+  },
+  {
+    "slug": "37-growth-sprout-ar",
+    "title": "Seed Capital (صندوق)",
+    "lang": "Arabic",
+    "category": "Sustainable Growth",
+    "anim": "book",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0C2D22",
+      "#16A34A",
+      "#D4AF37"
+    ],
+    "concept": "Twin geometric growth leaves rising out of a solid treasury foundation box.",
+    "path_count": 3,
+    "max_subpath_length": 202.59,
+    "min_feature_F": 6.0,
+    "clearance_px": {
+      "left": 54.8,
+      "right": 24.0,
+      "top": 22.0,
+      "bottom": 28.0
+    },
+    "primary_contrast_light": 14.85,
+    "static_bytes": 4744,
+    "animated_bytes": 5331,
+    "validate_pass": true
+  },
+  {
+    "slug": "38-crescent-scale-ar",
+    "title": "Equilibrium Scale",
+    "lang": "Arabic",
+    "category": "Balanced Funds",
+    "anim": "tumble",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#5B1626",
+      "#C98F24"
+    ],
+    "concept": "Minimalist geometric balance beam expressing disciplined risk-return equilibrium.",
+    "path_count": 2,
+    "max_subpath_length": 220.97,
+    "min_feature_F": 7.0,
+    "clearance_px": {
+      "left": 67.6,
+      "right": 26.0,
+      "top": 31.0,
+      "bottom": 27.0
+    },
+    "primary_contrast_light": 13.23,
+    "static_bytes": 3054,
+    "animated_bytes": 3768,
+    "validate_pass": true
+  },
+  {
+    "slug": "39-bilingual-vault-chest",
+    "title": "Open Chest Dual",
+    "lang": "Bilingual",
+    "category": "Treasury Flagship",
+    "anim": "domino",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0B1F3A",
+      "#0D9488",
+      "#D99B16"
+    ],
+    "concept": "Iconic treasury chest with golden clasp paired with stacked صندوق and SNDUK CAPITAL.",
+    "path_count": 3,
+    "max_subpath_length": 195.4,
+    "min_feature_F": 5.05,
+    "clearance_px": {
+      "left": 18.0,
+      "right": 44.4,
+      "top": 21.0,
+      "bottom": 28.0
+    },
+    "primary_contrast_light": 16.52,
+    "static_bytes": 6370,
+    "animated_bytes": 9781,
+    "validate_pass": true
+  },
+  {
+    "slug": "40-bilingual-stairs",
+    "title": "Compounding Steps",
+    "lang": "Bilingual",
+    "category": "Growth Dual",
+    "anim": "carousel",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0F172A",
+      "#0284C7",
+      "#0D9488"
+    ],
+    "concept": "Four ascending capital steps in obsidian, azure, and teal beside stacked bilingual wordmarks.",
+    "path_count": 3,
+    "max_subpath_length": 156.56,
+    "min_feature_F": 5.28,
+    "clearance_px": {
+      "left": 20.0,
+      "right": 107.0,
+      "top": 20.0,
+      "bottom": 26.0
+    },
+    "primary_contrast_light": 17.85,
+    "static_bytes": 6577,
+    "animated_bytes": 9566,
+    "validate_pass": true
+  },
+  {
+    "slug": "41-bilingual-stamp",
+    "title": "Treasury Pill Dual",
+    "lang": "Bilingual",
+    "category": "Editorial Stamp",
+    "anim": "venetian",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#1C1917",
+      "#991B1B",
+      "#F59E0B"
+    ],
+    "concept": "Crimson vertical sovereign stamp with gold serif S beside balanced SNDUK and صندوق.",
+    "path_count": 3,
+    "max_subpath_length": 239.36,
+    "min_feature_F": 4.46,
+    "clearance_px": {
+      "left": 18.0,
+      "right": 18.0,
+      "top": 22.0,
+      "bottom": 22.0
+    },
+    "primary_contrast_light": 17.49,
+    "static_bytes": 6797,
+    "animated_bytes": 9499,
+    "validate_pass": true
+  },
+  {
+    "slug": "42-bilingual-prism",
+    "title": "Tri-Asset Prism",
+    "lang": "Bilingual",
+    "category": "Multi-Asset Dual",
+    "anim": "parallax",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#111827",
+      "#059669",
+      "#D97706"
+    ],
+    "concept": "Three-facet triangular allocation prism representing diversified fund sleeves.",
+    "path_count": 3,
+    "max_subpath_length": 166.6,
+    "min_feature_F": 5.88,
+    "clearance_px": {
+      "left": 20.0,
+      "right": 117.3,
+      "top": 21.0,
+      "bottom": 25.5
+    },
+    "primary_contrast_light": 17.74,
+    "static_bytes": 4675,
+    "animated_bytes": 5718,
+    "validate_pass": true
+  },
+  {
+    "slug": "43-bilingual-frame",
+    "title": "Sovereign Frame",
+    "lang": "Bilingual",
+    "category": "Private Banking",
+    "anim": "tunnel",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0B2B26",
+      "#B8862D"
+    ],
+    "concept": "Architectural gold corner brackets framing Palatino SNDUK and Naskh صندوق around a center diamond.",
+    "path_count": 2,
+    "max_subpath_length": 151.33,
+    "min_feature_F": 6.19,
+    "clearance_px": {
+      "left": 18.0,
+      "right": 18.0,
+      "top": 24.0,
+      "bottom": 24.0
+    },
+    "primary_contrast_light": 15.13,
+    "static_bytes": 8072,
+    "animated_bytes": 9996,
+    "validate_pass": true
+  },
+  {
+    "slug": "44-bilingual-ledger",
+    "title": "Modular Matrix Dual",
+    "lang": "Bilingual",
+    "category": "Swiss Quant",
+    "anim": "slingshot",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#18181B",
+      "#DC2626",
+      "#475569"
+    ],
+    "concept": "Swiss 2x2 portfolio allocation grid accented with a vermilion top-right active quadrant.",
+    "path_count": 3,
+    "max_subpath_length": 155.84,
+    "min_feature_F": 5.67,
+    "clearance_px": {
+      "left": 22.0,
+      "right": 82.3,
+      "top": 21.0,
+      "bottom": 30.0
+    },
+    "primary_contrast_light": 17.72,
+    "static_bytes": 6409,
+    "animated_bytes": 7240,
+    "validate_pass": true
+  },
+  {
+    "slug": "45-monogram-chest-s",
+    "title": "Vault-S App Icon",
+    "lang": "Monogram",
+    "category": "Mobile App Icon",
+    "anim": "starburst",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#0F172A",
+      "#F8FAFC",
+      "#10B981"
+    ],
+    "concept": "Obsidian iOS/Android squircle icon housing a luminous white-and-emerald geometric S.",
+    "path_count": 3,
+    "max_subpath_length": 540.4,
+    "min_feature_F": 16.0,
+    "clearance_px": {
+      "left": 16.0,
+      "right": 16.0,
+      "top": 16.0,
+      "bottom": 16.0
+    },
+    "primary_contrast_light": 17.85,
+    "static_bytes": 663,
+    "animated_bytes": 1580,
+    "validate_pass": true
+  },
+  {
+    "slug": "46-monogram-dual-s-sad",
+    "title": "Dual S + ص Crest",
+    "lang": "Bilingual",
+    "category": "Split Medallion",
+    "anim": "duotone",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#102A43",
+      "#059669",
+      "#F8FAFC"
+    ],
+    "concept": "Split circular medallion uniting Latin S on Prussian navy with Arabic ص on emerald.",
+    "path_count": 3,
+    "max_subpath_length": 296.0,
+    "min_feature_F": 9.74,
+    "clearance_px": {
+      "left": 38.4,
+      "right": 27.0,
+      "top": 16.0,
+      "bottom": 16.0
+    },
+    "primary_contrast_light": 14.64,
+    "static_bytes": 1735,
+    "animated_bytes": 2708,
+    "validate_pass": true
+  },
+  {
+    "slug": "47-monogram-shield-bars",
+    "title": "Sovereign Shield",
+    "lang": "Monogram",
+    "category": "Institutional Badge",
+    "anim": "sepia",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#0C2D22",
+      "#D99B16"
+    ],
+    "concept": "Deep forest custody shield spotlighting three ascending bullion performance pillars.",
+    "path_count": 2,
+    "max_subpath_length": 451.97,
+    "min_feature_F": 34.0,
+    "clearance_px": {
+      "left": 26.0,
+      "right": 26.0,
+      "top": 16.0,
+      "bottom": 16.0
+    },
+    "primary_contrast_light": 14.85,
+    "static_bytes": 752,
+    "animated_bytes": 1303,
+    "validate_pass": true
+  },
+  {
+    "slug": "48-monogram-hex-nexus",
+    "title": "Vault Cube Nexus",
+    "lang": "Monogram",
+    "category": "3D Geometric Icon",
+    "anim": "cyanotype",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#0B1F3A",
+      "#0284C7",
+      "#0D9488",
+      "#F8FAFC"
+    ],
+    "concept": "Precision three-plane isometric vault cube with clean geometric channels.",
+    "path_count": 4,
+    "max_subpath_length": 257.99,
+    "min_feature_F": 32.0,
+    "clearance_px": {
+      "left": 30.0,
+      "right": 30.0,
+      "top": 22.0,
+      "bottom": 22.0
+    },
+    "primary_contrast_light": 16.52,
+    "static_bytes": 606,
+    "animated_bytes": 1786,
+    "validate_pass": true
+  },
+  {
+    "slug": "49-monogram-compass-s",
+    "title": "Compass Rose S",
+    "lang": "Monogram",
+    "category": "Navigation Crest",
+    "anim": "heartbeat",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#271C19",
+      "#C2410C"
+    ],
+    "concept": "Circular compass dial with four cardinal pointers centering a classical serif S.",
+    "path_count": 2,
+    "max_subpath_length": 345.39,
+    "min_feature_F": 12.0,
+    "clearance_px": {
+      "left": 14.0,
+      "right": 14.0,
+      "top": 14.0,
+      "bottom": 14.0
+    },
+    "primary_contrast_light": 16.58,
+    "static_bytes": 1119,
+    "animated_bytes": 1666,
+    "validate_pass": true
+  },
+  {
+    "slug": "50-monogram-arabic-kufi-sq",
+    "title": "Sovereign Kufi Stamp",
+    "lang": "Bilingual",
+    "category": "Heritage App Icon",
+    "anim": "float",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#5B1626",
+      "#D4AF37",
+      "#FEFCE8"
+    ],
+    "concept": "Square burgundy treasury seal framed in fine gold hosting bold Arabic صندوق and SNDUK.",
+    "path_count": 3,
+    "max_subpath_length": 564.48,
+    "min_feature_F": 3.5,
+    "clearance_px": {
+      "left": 16.0,
+      "right": 16.0,
+      "top": 16.0,
+      "bottom": 16.0
+    },
+    "primary_contrast_light": 13.23,
+    "static_bytes": 5068,
+    "animated_bytes": 5753,
+    "validate_pass": true
+  },
+  {
+    "slug": "51-abacus-ledger-en",
+    "title": "Abacus Ledger",
+    "lang": "English",
+    "category": "Fund Accounting",
+    "anim": "accordion",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#13293D",
+      "#0E7490",
+      "#D97706"
+    ],
+    "concept": "Precision three-rod geometric abacus symbolizing transparent portfolio accounting.",
+    "path_count": 4,
+    "max_subpath_length": 261.68,
+    "min_feature_F": 1.97,
+    "clearance_px": {
+      "left": 18.0,
+      "right": 49.6,
+      "top": 26.0,
+      "bottom": 26.0
+    },
+    "primary_contrast_light": 14.87,
+    "static_bytes": 8428,
+    "animated_bytes": 12072,
+    "validate_pass": true
+  },
+  {
+    "slug": "52-hourglass-yield-en",
+    "title": "Time Yield",
+    "lang": "English",
+    "category": "Compounding Wealth",
+    "anim": "assemble",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#1E242B",
+      "#475569",
+      "#047857"
+    ],
+    "concept": "Minimalist compounding hourglass illustrating disciplined multi-year capital growth.",
+    "path_count": 3,
+    "max_subpath_length": 306.73,
+    "min_feature_F": 1.29,
+    "clearance_px": {
+      "left": 26.0,
+      "right": 32.0,
+      "top": 22.0,
+      "bottom": 22.0
+    },
+    "primary_contrast_light": 15.64,
+    "static_bytes": 6421,
+    "animated_bytes": 7462,
+    "validate_pass": true
+  },
+  {
+    "slug": "53-prism-beam-en",
+    "title": "Refract Capital",
+    "lang": "English",
+    "category": "Asset Allocation",
+    "anim": "breathe-opacity",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0F1C2E",
+      "#0D9488",
+      "#D97706",
+      "#B91C1C"
+    ],
+    "concept": "Optical allocation prism splitting one core deposit into three diversified return streams.",
+    "path_count": 5,
+    "max_subpath_length": 240.21,
+    "min_feature_F": 9.0,
+    "clearance_px": {
+      "left": 15.1,
+      "right": 55.2,
+      "top": 24.0,
+      "bottom": 32.0
+    },
+    "primary_contrast_light": 17.13,
+    "static_bytes": 2297,
+    "animated_bytes": 2737,
+    "validate_pass": true
+  },
+  {
+    "slug": "54-helix-alpha-en",
+    "title": "Helix Alpha",
+    "lang": "English",
+    "category": "Quantitative Funds",
+    "anim": "chisel",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#063729",
+      "#0284C7",
+      "#CA8A04"
+    ],
+    "concept": "Intertwining geometric double-helix curves representing twin-engine risk-adjusted alpha.",
+    "path_count": 3,
+    "max_subpath_length": 246.29,
+    "min_feature_F": 2.17,
+    "clearance_px": {
+      "left": 24.0,
+      "right": 39.9,
+      "top": 31.5,
+      "bottom": 26.0
+    },
+    "primary_contrast_light": 13.24,
+    "static_bytes": 4505,
+    "animated_bytes": 7293,
+    "validate_pass": true
+  },
+  {
+    "slug": "55-lighthouse-beacon-en",
+    "title": "Beacon Trust",
+    "lang": "English",
+    "category": "Fiduciary Advisory",
+    "anim": "chroma",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0B2545",
+      "#D97706"
+    ],
+    "concept": "Minimalist lighthouse silhouette casting twin amber guidance beams beside Palatino serif.",
+    "path_count": 2,
+    "max_subpath_length": 257.05,
+    "min_feature_F": 2.7,
+    "clearance_px": {
+      "left": 18.0,
+      "right": 30.0,
+      "top": 22.0,
+      "bottom": 27.0
+    },
+    "primary_contrast_light": 15.39,
+    "static_bytes": 7698,
+    "animated_bytes": 9127,
+    "validate_pass": true
+  },
+  {
+    "slug": "56-origami-falcon-en",
+    "title": "Falcon Equity",
+    "lang": "English",
+    "category": "Growth Equity",
+    "anim": "chroma-v",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#1E293B",
+      "#B45309"
+    ],
+    "concept": "Three angular origami-falcon wing planes sweeping into sharp forward momentum.",
+    "path_count": 2,
+    "max_subpath_length": 252.81,
+    "min_feature_F": 2.21,
+    "clearance_px": {
+      "left": 18.0,
+      "right": 44.2,
+      "top": 26.0,
+      "bottom": 32.0
+    },
+    "primary_contrast_light": 14.63,
+    "static_bytes": 5507,
+    "animated_bytes": 6947,
+    "validate_pass": true
+  },
+  {
+    "slug": "57-bridge-arch-en",
+    "title": "Span Markets",
+    "lang": "English",
+    "category": "Cross-Border Funds",
+    "anim": "chrome-liquid",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#1E3A5F",
+      "#0F766E"
+    ],
+    "concept": "Twin suspension pylons and parabolic cable curve linking savers to institutional markets.",
+    "path_count": 2,
+    "max_subpath_length": 279.29,
+    "min_feature_F": 1.99,
+    "clearance_px": {
+      "left": 18.0,
+      "right": 30.0,
+      "top": 30.0,
+      "bottom": 31.5
+    },
+    "primary_contrast_light": 11.5,
+    "static_bytes": 7601,
+    "animated_bytes": 16098,
+    "validate_pass": true
+  },
+  {
+    "slug": "58-turbine-flow-en",
+    "title": "Turbine Liquidity",
+    "lang": "English",
+    "category": "Cash Management",
+    "anim": "colorize",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0C4A6E",
+      "#0891B2",
+      "#D99B16"
+    ],
+    "concept": "Four-blade kinetic hydro-turbine expressing continuous automated fund liquidity.",
+    "path_count": 3,
+    "max_subpath_length": 252.13,
+    "min_feature_F": 8.0,
+    "clearance_px": {
+      "left": 21.0,
+      "right": 36.4,
+      "top": 27.0,
+      "bottom": 27.0
+    },
+    "primary_contrast_light": 9.46,
+    "static_bytes": 2147,
+    "animated_bytes": 3085,
+    "validate_pass": true
+  },
+  {
+    "slug": "59-chess-rook-en",
+    "title": "Citadel Rook",
+    "lang": "English",
+    "category": "Capital Defense",
+    "anim": "comet",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#18181B",
+      "#B8862D"
+    ],
+    "concept": "Architectural chess rook fortress embodying disciplined protection of long-term reserves.",
+    "path_count": 2,
+    "max_subpath_length": 305.88,
+    "min_feature_F": 2.7,
+    "clearance_px": {
+      "left": 22.0,
+      "right": 32.0,
+      "top": 24.0,
+      "bottom": 26.0
+    },
+    "primary_contrast_light": 17.72,
+    "static_bytes": 9254,
+    "animated_bytes": 18843,
+    "validate_pass": true
+  },
+  {
+    "slug": "60-radar-sweep-en",
+    "title": "Horizon Radar",
+    "lang": "English",
+    "category": "Market Analytics",
+    "anim": "crt",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0F172A",
+      "#059669",
+      "#EA580C"
+    ],
+    "concept": "Concentric telemetry radar dial with green sweep wedge and bright target beacon.",
+    "path_count": 3,
+    "max_subpath_length": 243.03,
+    "min_feature_F": 2.64,
+    "clearance_px": {
+      "left": 20.0,
+      "right": 82.9,
+      "top": 32.0,
+      "bottom": 31.6
+    },
+    "primary_contrast_light": 17.85,
+    "static_bytes": 5616,
+    "animated_bytes": 6561,
+    "validate_pass": true
+  },
+  {
+    "slug": "61-kestrel-wings-en",
+    "title": "Ascent Wings",
+    "lang": "English",
+    "category": "Venture & Growth",
+    "anim": "drop",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0D3B2E",
+      "#10B981",
+      "#D99B16"
+    ],
+    "concept": "Three aerodynamic stacked pinion wings soaring upward in spruce, emerald, and gold.",
+    "path_count": 3,
+    "max_subpath_length": 253.02,
+    "min_feature_F": 20.0,
+    "clearance_px": {
+      "left": 18.0,
+      "right": 42.6,
+      "top": 24.0,
+      "bottom": 32.0
+    },
+    "primary_contrast_light": 12.48,
+    "static_bytes": 2231,
+    "animated_bytes": 2866,
+    "validate_pass": true
+  },
+  {
+    "slug": "62-aperture-lens-en",
+    "title": "Focus Aperture",
+    "lang": "English",
+    "category": "Index Investing",
+    "anim": "elastic-entrance",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#111827",
+      "#0F766E",
+      "#D97706"
+    ],
+    "concept": "Six-blade precision optical iris framing a bright amber portfolio nucleus.",
+    "path_count": 3,
+    "max_subpath_length": 240.21,
+    "min_feature_F": 2.24,
+    "clearance_px": {
+      "left": 21.2,
+      "right": 57.0,
+      "top": 27.0,
+      "bottom": 27.0
+    },
+    "primary_contrast_light": 17.74,
+    "static_bytes": 6041,
+    "animated_bytes": 6704,
+    "validate_pass": true
+  },
+  {
+    "slug": "63-anchor-harbor-en",
+    "title": "Harbor Custody",
+    "lang": "English",
+    "category": "Fixed Income",
+    "anim": "etch",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#102A43",
+      "#B45309"
+    ],
+    "concept": "Bold architectural maritime anchor projecting stability for fixed-income and sovereign funds.",
+    "path_count": 2,
+    "max_subpath_length": 259.54,
+    "min_feature_F": 2.07,
+    "clearance_px": {
+      "left": 22.0,
+      "right": 30.0,
+      "top": 30.0,
+      "bottom": 31.4
+    },
+    "primary_contrast_light": 14.64,
+    "static_bytes": 7581,
+    "animated_bytes": 15695,
+    "validate_pass": true
+  },
+  {
+    "slug": "64-wave-crest-en",
+    "title": "Tide Capital",
+    "lang": "English",
+    "category": "Liquid Markets",
+    "anim": "exposure",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0B2948",
+      "#0284C7",
+      "#0D9488"
+    ],
+    "concept": "Three rhythmic geometric tide curves conveying steady multi-cycle market cashflow.",
+    "path_count": 3,
+    "max_subpath_length": 252.3,
+    "min_feature_F": 19.0,
+    "clearance_px": {
+      "left": 18.0,
+      "right": 30.3,
+      "top": 37.0,
+      "bottom": 25.0
+    },
+    "primary_contrast_light": 14.74,
+    "static_bytes": 2278,
+    "animated_bytes": 2849,
+    "validate_pass": true
+  },
+  {
+    "slug": "65-palm-canopy-ar",
+    "title": "Palm Oasis (صندوق)",
+    "lang": "Arabic",
+    "category": "MENA Sovereign",
+    "anim": "flashbulb",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0B3B2E",
+      "#059669",
+      "#C89B3C"
+    ],
+    "concept": "Stylized five-frond Arabian palm canopy rising above a solid plinth alongside Kufi Black.",
+    "path_count": 3,
+    "max_subpath_length": 220.14,
+    "min_feature_F": 7.0,
+    "clearance_px": {
+      "left": 57.3,
+      "right": 22.0,
+      "top": 16.0,
+      "bottom": 27.0
+    },
+    "primary_contrast_light": 12.51,
+    "static_bytes": 3335,
+    "animated_bytes": 4090,
+    "validate_pass": true
+  },
+  {
+    "slug": "66-dhow-sail-ar",
+    "title": "Dhow Trade (صندوق)",
+    "lang": "Arabic",
+    "category": "Maritime Commerce",
+    "anim": "flip",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0C2D48",
+      "#0284C7",
+      "#D97706"
+    ],
+    "concept": "Twin billowing Arabian dhow lateen sails gliding above a clean naval hull.",
+    "path_count": 3,
+    "max_subpath_length": 209.38,
+    "min_feature_F": 7.65,
+    "clearance_px": {
+      "left": 39.7,
+      "right": 24.0,
+      "top": 22.0,
+      "bottom": 28.0
+    },
+    "primary_contrast_light": 14.15,
+    "static_bytes": 4578,
+    "animated_bytes": 5159,
+    "validate_pass": true
+  },
+  {
+    "slug": "67-arabesque-dome-ar",
+    "title": "Treasury Dome",
+    "lang": "Arabic",
+    "category": "Architectural Heritage",
+    "anim": "glitch",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#3B1824",
+      "#D49B27"
+    ],
+    "concept": "Pointed Mashriqi treasury dome with recessed arch and centered gold coin core.",
+    "path_count": 3,
+    "max_subpath_length": 215.99,
+    "min_feature_F": 5.5,
+    "clearance_px": {
+      "left": 57.9,
+      "right": 22.0,
+      "top": 20.0,
+      "bottom": 24.5
+    },
+    "primary_contrast_light": 15.65,
+    "static_bytes": 4677,
+    "animated_bytes": 7565,
+    "validate_pass": true
+  },
+  {
+    "slug": "68-astrolabe-dial-ar",
+    "title": "Astrolabe Dial",
+    "lang": "Arabic",
+    "category": "Navigation & Precision",
+    "anim": "grain",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#1A2530",
+      "#C28B1E",
+      "#0D9488"
+    ],
+    "concept": "Classical geometric astrolabe with offset ecliptic ring and sighting alidade.",
+    "path_count": 3,
+    "max_subpath_length": 220.94,
+    "min_feature_F": 8.0,
+    "clearance_px": {
+      "left": 58.5,
+      "right": 25.0,
+      "top": 22.0,
+      "bottom": 34.0
+    },
+    "primary_contrast_light": 15.54,
+    "static_bytes": 3100,
+    "animated_bytes": 4233,
+    "validate_pass": true
+  },
+  {
+    "slug": "69-minaret-spire-ar",
+    "title": "Minaret Wealth",
+    "lang": "Arabic",
+    "category": "Institutional Heritage",
+    "anim": "holo",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#231F20",
+      "#CA8A04"
+    ],
+    "concept": "Three-tiered geometric spire tower crowned by a golden apex needle.",
+    "path_count": 2,
+    "max_subpath_length": 221.45,
+    "min_feature_F": 8.06,
+    "clearance_px": {
+      "left": 66.3,
+      "right": 32.0,
+      "top": 16.0,
+      "bottom": 28.0
+    },
+    "primary_contrast_light": 16.3,
+    "static_bytes": 3317,
+    "animated_bytes": 7740,
+    "validate_pass": true
+  },
+  {
+    "slug": "70-caravan-dunes-ar",
+    "title": "Dune Horizon",
+    "lang": "Arabic",
+    "category": "Regional Wealth",
+    "anim": "inkbleed",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#2D1E17",
+      "#B45309",
+      "#D97706"
+    ],
+    "concept": "Sweeping layered golden desert dunes beneath an elevated terracotta sun disc.",
+    "path_count": 3,
+    "max_subpath_length": 202.59,
+    "min_feature_F": 7.47,
+    "clearance_px": {
+      "left": 48.8,
+      "right": 24.0,
+      "top": 30.0,
+      "bottom": 30.0
+    },
+    "primary_contrast_light": 16.03,
+    "static_bytes": 4533,
+    "animated_bytes": 5532,
+    "validate_pass": true
+  },
+  {
+    "slug": "71-kufi-maze-ar",
+    "title": "Kufic Labyrinth",
+    "lang": "Arabic",
+    "category": "Square Kufic",
+    "anim": "lantern",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0F172A",
+      "#10B981"
+    ],
+    "concept": "Square-Kufic geometric treasury meander guarding a bright emerald inner chamber.",
+    "path_count": 2,
+    "max_subpath_length": 220.14,
+    "min_feature_F": 7.0,
+    "clearance_px": {
+      "left": 59.3,
+      "right": 26.0,
+      "top": 28.0,
+      "bottom": 28.0
+    },
+    "primary_contrast_light": 17.85,
+    "static_bytes": 3220,
+    "animated_bytes": 3989,
+    "validate_pass": true
+  },
+  {
+    "slug": "72-pearl-shell-ar",
+    "title": "Gulf Pearl (صندوق)",
+    "lang": "Arabic",
+    "category": "Private Treasury",
+    "anim": "laser-h",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0E2F44",
+      "#D99B16"
+    ],
+    "concept": "Radiating five-rib pearl shell fan cradling a golden treasury pearl.",
+    "path_count": 2,
+    "max_subpath_length": 207.18,
+    "min_feature_F": 6.5,
+    "clearance_px": {
+      "left": 55.9,
+      "right": 30.1,
+      "top": 27.0,
+      "bottom": 29.5
+    },
+    "primary_contrast_light": 13.92,
+    "static_bytes": 4540,
+    "animated_bytes": 5676,
+    "validate_pass": true
+  },
+  {
+    "slug": "73-fountain-basin-ar",
+    "title": "Oasis Fountain",
+    "lang": "Arabic",
+    "category": "Dividend Flow",
+    "anim": "loading-loop",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#132A3E",
+      "#0284C7",
+      "#0D9488"
+    ],
+    "concept": "Symmetric courtyard fountain with twin flowing arcs representing recurring yield distributions.",
+    "path_count": 3,
+    "max_subpath_length": 220.97,
+    "min_feature_F": 7.67,
+    "clearance_px": {
+      "left": 71.6,
+      "right": 26.0,
+      "top": 22.0,
+      "bottom": 30.0
+    },
+    "primary_contrast_light": 14.7,
+    "static_bytes": 2942,
+    "animated_bytes": 6736,
+    "validate_pass": true
+  },
+  {
+    "slug": "74-cedar-crest-ar",
+    "title": "Evergreen Trust",
+    "lang": "Arabic",
+    "category": "Endowment Funds",
+    "anim": "marquee",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0A3622",
+      "#15803D",
+      "#92400E"
+    ],
+    "concept": "Three-tier evergreen conifer silhouette symbolizing resilient multi-generational endowments.",
+    "path_count": 3,
+    "max_subpath_length": 209.82,
+    "min_feature_F": 7.79,
+    "clearance_px": {
+      "left": 51.5,
+      "right": 28.0,
+      "top": 22.0,
+      "bottom": 28.0
+    },
+    "primary_contrast_light": 13.43,
+    "static_bytes": 4563,
+    "animated_bytes": 5187,
+    "validate_pass": true
+  },
+  {
+    "slug": "75-lattice-screen-ar",
+    "title": "Mashrabiya Grid",
+    "lang": "Arabic",
+    "category": "Architectural Grid",
+    "anim": "morse",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#11392B",
+      "#C59B27",
+      "#0F766E"
+    ],
+    "concept": "Framed four-diamond architectural lattice screen uniting pine, gold, and teal facets.",
+    "path_count": 4,
+    "max_subpath_length": 235.4,
+    "min_feature_F": 8.36,
+    "clearance_px": {
+      "left": 62.5,
+      "right": 27.0,
+      "top": 28.0,
+      "bottom": 28.0
+    },
+    "primary_contrast_light": 12.77,
+    "static_bytes": 3286,
+    "animated_bytes": 3798,
+    "validate_pass": true
+  },
+  {
+    "slug": "76-key-ward-ar",
+    "title": "Sovereign Key",
+    "lang": "Arabic",
+    "category": "Private Access",
+    "anim": "mosaic",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0F2942",
+      "#C89B3C"
+    ],
+    "concept": "Diagonal heirloom custody key symbolizing exclusive access to curated investment funds.",
+    "path_count": 2,
+    "max_subpath_length": 221.45,
+    "min_feature_F": 8.06,
+    "clearance_px": {
+      "left": 64.3,
+      "right": 25.9,
+      "top": 31.5,
+      "bottom": 34.0
+    },
+    "primary_contrast_light": 14.83,
+    "static_bytes": 2949,
+    "animated_bytes": 7543,
+    "validate_pass": true
+  },
+  {
+    "slug": "77-reed-pen-ar",
+    "title": "Qalam Ledger",
+    "lang": "Arabic",
+    "category": "Editorial Finance",
+    "anim": "neon",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#1C1917",
+      "#059669"
+    ],
+    "concept": "Calligraphic pen nib emblem paired with classic Naskh typography and emerald ink accent.",
+    "path_count": 3,
+    "max_subpath_length": 207.18,
+    "min_feature_F": 8.0,
+    "clearance_px": {
+      "left": 59.9,
+      "right": 27.5,
+      "top": 22.0,
+      "bottom": 31.0
+    },
+    "primary_contrast_light": 17.49,
+    "static_bytes": 4527,
+    "animated_bytes": 5582,
+    "validate_pass": true
+  },
+  {
+    "slug": "78-sundial-arc-ar",
+    "title": "Sundial Yield",
+    "lang": "Arabic",
+    "category": "Enduring Horizon",
+    "anim": "neon-loop",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#4C1124",
+      "#D99B16"
+    ],
+    "concept": "Semicircular golden sundial dial with sharp angled gnomon marking patient capital cycles.",
+    "path_count": 2,
+    "max_subpath_length": 220.14,
+    "min_feature_F": 6.5,
+    "clearance_px": {
+      "left": 53.3,
+      "right": 24.0,
+      "top": 32.0,
+      "bottom": 31.5
+    },
+    "primary_contrast_light": 14.86,
+    "static_bytes": 3005,
+    "animated_bytes": 3704,
+    "validate_pass": true
+  },
+  {
+    "slug": "79-bilingual-abacus-bar",
+    "title": "Track Ledger Dual",
+    "lang": "Bilingual",
+    "category": "Modern Lockup",
+    "anim": "orbit-loop",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0F172A",
+      "#C2410C",
+      "#0F766E"
+    ],
+    "concept": "Three precision ledger tracks with an illuminated copper marker beside bilingual lockup.",
+    "path_count": 3,
+    "max_subpath_length": 163.07,
+    "min_feature_F": 6.4,
+    "clearance_px": {
+      "left": 36.0,
+      "right": 44.4,
+      "top": 21.0,
+      "bottom": 28.5
+    },
+    "primary_contrast_light": 17.85,
+    "static_bytes": 6496,
+    "animated_bytes": 7068,
+    "validate_pass": true
+  },
+  {
+    "slug": "80-bilingual-hourglass",
+    "title": "Equinox Bow Dual",
+    "lang": "Bilingual",
+    "category": "Balanced Lockup",
+    "anim": "pendulum",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#102A43",
+      "#047857",
+      "#D99B16"
+    ],
+    "concept": "Converging twin balance triangles locking onto a central gold value diamond.",
+    "path_count": 3,
+    "max_subpath_length": 163.68,
+    "min_feature_F": 6.19,
+    "clearance_px": {
+      "left": 36.0,
+      "right": 85.6,
+      "top": 21.0,
+      "bottom": 25.0
+    },
+    "primary_contrast_light": 14.64,
+    "static_bytes": 6510,
+    "animated_bytes": 7196,
+    "validate_pass": true
+  },
+  {
+    "slug": "81-bilingual-ribbon-knot",
+    "title": "Alliance Knot Dual",
+    "lang": "Bilingual",
+    "category": "Partnership Funds",
+    "anim": "pendulum-loop",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#18181B",
+      "#0284C7"
+    ],
+    "concept": "Interlocking square frames representing aligned co-investment between fund and investor.",
+    "path_count": 4,
+    "max_subpath_length": 157.68,
+    "min_feature_F": 5.54,
+    "clearance_px": {
+      "left": 36.0,
+      "right": 91.7,
+      "top": 20.0,
+      "bottom": 25.5
+    },
+    "primary_contrast_light": 17.72,
+    "static_bytes": 6748,
+    "animated_bytes": 7253,
+    "validate_pass": true
+  },
+  {
+    "slug": "82-bilingual-fan-sectors",
+    "title": "Sector Pie Dual",
+    "lang": "Bilingual",
+    "category": "Multi-Sector Funds",
+    "anim": "pixel-step",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0C352C",
+      "#059669",
+      "#D97706"
+    ],
+    "concept": "Three-slice exploded allocation wheel highlighting disciplined portfolio diversification.",
+    "path_count": 3,
+    "max_subpath_length": 164.05,
+    "min_feature_F": 3.92,
+    "clearance_px": {
+      "left": 62.8,
+      "right": 37.1,
+      "top": 21.0,
+      "bottom": 29.8
+    },
+    "primary_contrast_light": 13.45,
+    "static_bytes": 6734,
+    "animated_bytes": 7174,
+    "validate_pass": true
+  },
+  {
+    "slug": "83-bilingual-column-cap",
+    "title": "Doric Capital Dual",
+    "lang": "Bilingual",
+    "category": "Institutional Bank",
+    "anim": "polarity",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#1F242D",
+      "#B8862D"
+    ],
+    "concept": "Classical three-flute architectural capital column paired with Naskh and serif typography.",
+    "path_count": 2,
+    "max_subpath_length": 177.09,
+    "min_feature_F": 6.99,
+    "clearance_px": {
+      "left": 34.0,
+      "right": 95.8,
+      "top": 18.0,
+      "bottom": 25.0
+    },
+    "primary_contrast_light": 15.57,
+    "static_bytes": 8056,
+    "animated_bytes": 8918,
+    "validate_pass": true
+  },
+  {
+    "slug": "84-bilingual-chevron-gate",
+    "title": "Velocity Gate Dual",
+    "lang": "Bilingual",
+    "category": "Horizontal Bridge",
+    "anim": "posterize",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0F2942",
+      "#0D9488",
+      "#D97706"
+    ],
+    "concept": "Twin forward momentum chevrons bridging English SNDUK and Arabic صندوق.",
+    "path_count": 3,
+    "max_subpath_length": 163.27,
+    "min_feature_F": 5.59,
+    "clearance_px": {
+      "left": 20.0,
+      "right": 18.0,
+      "top": 34.0,
+      "bottom": 34.0
+    },
+    "primary_contrast_light": 14.83,
+    "static_bytes": 4709,
+    "animated_bytes": 5770,
+    "validate_pass": true
+  },
+  {
+    "slug": "85-bilingual-sunburst",
+    "title": "Dawn Reserves Dual",
+    "lang": "Bilingual",
+    "category": "Wealth Horizon",
+    "anim": "prism",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#271C19",
+      "#D97706",
+      "#065F46"
+    ],
+    "concept": "Radiant five-ray rising sun cresting a crisp horizon bar beside bilingual typography.",
+    "path_count": 3,
+    "max_subpath_length": 169.19,
+    "min_feature_F": 6.0,
+    "clearance_px": {
+      "left": 30.0,
+      "right": 86.4,
+      "top": 21.0,
+      "bottom": 25.0
+    },
+    "primary_contrast_light": 16.58,
+    "static_bytes": 6053,
+    "animated_bytes": 7595,
+    "validate_pass": true
+  },
+  {
+    "slug": "86-bilingual-circuit-node",
+    "title": "Quant Node Dual",
+    "lang": "Bilingual",
+    "category": "Fintech Network",
+    "anim": "radar",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0F172A",
+      "#0891B2"
+    ],
+    "concept": "Three-node quantitative fintech network graph anchored by an electric cyan apex node.",
+    "path_count": 2,
+    "max_subpath_length": 144.39,
+    "min_feature_F": 5.28,
+    "clearance_px": {
+      "left": 33.0,
+      "right": 97.0,
+      "top": 21.0,
+      "bottom": 29.0
+    },
+    "primary_contrast_light": 17.85,
+    "static_bytes": 7604,
+    "animated_bytes": 9061,
+    "validate_pass": true
+  },
+  {
+    "slug": "87-bilingual-wave-band",
+    "title": "Flow Spectrum Dual",
+    "lang": "Bilingual",
+    "category": "Liquidity Dual",
+    "anim": "ripple",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0B2948",
+      "#059669"
+    ],
+    "concept": "Twin sweeping liquidity crests in marine navy and vibrant mint paired with bilingual lockup.",
+    "path_count": 2,
+    "max_subpath_length": 172.35,
+    "min_feature_F": 5.97,
+    "clearance_px": {
+      "left": 32.0,
+      "right": 52.2,
+      "top": 21.0,
+      "bottom": 28.5
+    },
+    "primary_contrast_light": 14.74,
+    "static_bytes": 5780,
+    "animated_bytes": 6857,
+    "validate_pass": true
+  },
+  {
+    "slug": "88-bilingual-crown-crest",
+    "title": "Crown Treasury Dual",
+    "lang": "Bilingual",
+    "category": "Sovereign Wealth",
+    "anim": "rise",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#4C1124",
+      "#C5901E"
+    ],
+    "concept": "Minimalist three-peak sovereign treasury crown paired with Kufi Black and display serif.",
+    "path_count": 2,
+    "max_subpath_length": 241.88,
+    "min_feature_F": 6.4,
+    "clearance_px": {
+      "left": 34.0,
+      "right": 91.2,
+      "top": 21.0,
+      "bottom": 25.0
+    },
+    "primary_contrast_light": 14.86,
+    "static_bytes": 6053,
+    "animated_bytes": 6515,
+    "validate_pass": true
+  },
+  {
+    "slug": "89-bilingual-book-ledger",
+    "title": "Open Ledger Dual",
+    "lang": "Bilingual",
+    "category": "Transparency Funds",
+    "anim": "scanner",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#1E293B",
+      "#0F766E",
+      "#D99B16"
+    ],
+    "concept": "Crisp open institutional ledger book with a gold bookmark ribbon beside bilingual wordmarks.",
+    "path_count": 3,
+    "max_subpath_length": 163.68,
+    "min_feature_F": 4.8,
+    "clearance_px": {
+      "left": 32.0,
+      "right": 36.4,
+      "top": 21.0,
+      "bottom": 29.0
+    },
+    "primary_contrast_light": 14.63,
+    "static_bytes": 5873,
+    "animated_bytes": 6881,
+    "validate_pass": true
+  },
+  {
+    "slug": "90-bilingual-hex-honeycomb",
+    "title": "Tri-Hive Funds Dual",
+    "lang": "Bilingual",
+    "category": "Pooled Cells",
+    "anim": "solarize",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#0B3B2E",
+      "#0D9488",
+      "#CA8A04"
+    ],
+    "concept": "Three clustered hexagonal fund cells representing modular multi-strategy investment pools.",
+    "path_count": 3,
+    "max_subpath_length": 144.7,
+    "min_feature_F": 5.33,
+    "clearance_px": {
+      "left": 37.3,
+      "right": 101.7,
+      "top": 21.0,
+      "bottom": 25.5
+    },
+    "primary_contrast_light": 12.51,
+    "static_bytes": 6207,
+    "animated_bytes": 7259,
+    "validate_pass": true
+  },
+  {
+    "slug": "91-bilingual-target-rings",
+    "title": "Alpha Bullseye Dual",
+    "lang": "Bilingual",
+    "category": "Target-Date Funds",
+    "anim": "spark",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#111827",
+      "#B91C1C"
+    ],
+    "concept": "Concentric target rings pierced by an ascending crimson alpha vector beside bilingual lockup.",
+    "path_count": 2,
+    "max_subpath_length": 164.05,
+    "min_feature_F": 5.97,
+    "clearance_px": {
+      "left": 34.0,
+      "right": 105.0,
+      "top": 21.0,
+      "bottom": 25.5
+    },
+    "primary_contrast_light": 17.74,
+    "static_bytes": 4758,
+    "animated_bytes": 5807,
+    "validate_pass": true
+  },
+  {
+    "slug": "92-bilingual-diamond-grid",
+    "title": "Quattro Diamond Dual",
+    "lang": "Bilingual",
+    "category": "Four-Pillar Funds",
+    "anim": "sprint",
+    "width": 360,
+    "height": 120,
+    "palette": [
+      "#1F2937",
+      "#C2410C"
+    ],
+    "concept": "Four precision rotated diamonds expressing four core asset pillars with a terracotta spotlight.",
+    "path_count": 2,
+    "max_subpath_length": 147.02,
+    "min_feature_F": 6.74,
+    "clearance_px": {
+      "left": 36.0,
+      "right": 34.6,
+      "top": 18.0,
+      "bottom": 29.0
+    },
+    "primary_contrast_light": 14.68,
+    "static_bytes": 7288,
+    "animated_bytes": 7957,
+    "validate_pass": true
+  },
+  {
+    "slug": "93-monogram-sad-ring",
+    "title": "Orbital ص Badge",
+    "lang": "Monogram",
+    "category": "Arabic App Icon",
+    "anim": "stamp",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#0B2545",
+      "#D99B16",
+      "#F8FAFC"
+    ],
+    "concept": "Deep navy circular app icon with open golden orbital ring centering bold Kufi ص.",
+    "path_count": 3,
+    "max_subpath_length": 296.0,
+    "min_feature_F": 5.14,
+    "clearance_px": {
+      "left": 16.0,
+      "right": 16.0,
+      "top": 50.0,
+      "bottom": 63.4
+    },
+    "primary_contrast_light": 15.39,
+    "static_bytes": 1112,
+    "animated_bytes": 1734,
+    "validate_pass": true
+  },
+  {
+    "slug": "94-monogram-s-ribbon",
+    "title": "Diagonal Ribbon S",
+    "lang": "Monogram",
+    "category": "Modern App Icon",
+    "anim": "static",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#082F2A",
+      "#F8FAFC",
+      "#10B981"
+    ],
+    "concept": "Interlocking diagonal ribbon S carved in ivory and mint inside a deep pine app squircle.",
+    "path_count": 3,
+    "max_subpath_length": 543.84,
+    "min_feature_F": 48.0,
+    "clearance_px": {
+      "left": 16.0,
+      "right": 16.0,
+      "top": 16.0,
+      "bottom": 16.0
+    },
+    "primary_contrast_light": 14.48,
+    "static_bytes": 655,
+    "animated_bytes": 1801,
+    "validate_pass": true
+  },
+  {
+    "slug": "95-monogram-vault-dial",
+    "title": "Safe Wheel Dial",
+    "lang": "Monogram",
+    "category": "Custody Icon",
+    "anim": "stencil",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#1E293B",
+      "#0F766E",
+      "#D97706"
+    ],
+    "concept": "Six-spoke armored bank vault combination wheel with glowing amber center hub.",
+    "path_count": 3,
+    "max_subpath_length": 288.0,
+    "min_feature_F": 8.0,
+    "clearance_px": {
+      "left": 18.0,
+      "right": 18.0,
+      "top": 36.0,
+      "bottom": 36.0
+    },
+    "primary_contrast_light": 14.63,
+    "static_bytes": 954,
+    "animated_bytes": 1574,
+    "validate_pass": true
+  },
+  {
+    "slug": "96-monogram-pyramid-apex",
+    "title": "Apex Pyramid",
+    "lang": "Monogram",
+    "category": "Sovereign Icon",
+    "anim": "thermal",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#0F172A",
+      "#1E3A5F",
+      "#D99B16"
+    ],
+    "concept": "Three-tier stepped architectural pyramid crowned by an elevated golden apex capstone.",
+    "path_count": 3,
+    "max_subpath_length": 336.1,
+    "min_feature_F": 32.0,
+    "clearance_px": {
+      "left": 18.0,
+      "right": 18.0,
+      "top": 22.0,
+      "bottom": 34.0
+    },
+    "primary_contrast_light": 17.85,
+    "static_bytes": 487,
+    "animated_bytes": 1439,
+    "validate_pass": true
+  },
+  {
+    "slug": "97-monogram-leaf-box",
+    "title": "ESG Leaf Box",
+    "lang": "Monogram",
+    "category": "ESG & Green Icon",
+    "anim": "wave-h",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#064E3B",
+      "#F8FAFC",
+      "#F59E0B"
+    ],
+    "concept": "Emerald squircle badge showcasing a crisp ivory botanical leaf over a gold yield baseline.",
+    "path_count": 4,
+    "max_subpath_length": 543.84,
+    "min_feature_F": 10.0,
+    "clearance_px": {
+      "left": 16.0,
+      "right": 16.0,
+      "top": 16.0,
+      "bottom": 16.0
+    },
+    "primary_contrast_light": 9.72,
+    "static_bytes": 838,
+    "animated_bytes": 3232,
+    "validate_pass": true
+  },
+  {
+    "slug": "98-monogram-crown-s",
+    "title": "Sovereign Crown S",
+    "lang": "Monogram",
+    "category": "Private Wealth Icon",
+    "anim": "wave-loop",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#1C1917",
+      "#D99B16",
+      "#FEFCE8"
+    ],
+    "concept": "Rotated diamond obsidian badge pairing a sculptural serif S beneath a gold crown.",
+    "path_count": 3,
+    "max_subpath_length": 429.92,
+    "min_feature_F": 24.0,
+    "clearance_px": {
+      "left": 14.0,
+      "right": 14.0,
+      "top": 14.0,
+      "bottom": 14.0
+    },
+    "primary_contrast_light": 17.49,
+    "static_bytes": 1437,
+    "animated_bytes": 3456,
+    "validate_pass": true
+  },
+  {
+    "slug": "99-monogram-pie-glyph",
+    "title": "Allocation Donut",
+    "lang": "Monogram",
+    "category": "Portfolio App Icon",
+    "anim": "wave-v",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#0B2545",
+      "#0D9488",
+      "#DC2626"
+    ],
+    "concept": "Three-segment architectural donut ring with an elevated breakout growth slice.",
+    "path_count": 3,
+    "max_subpath_length": 268.83,
+    "min_feature_F": 58.42,
+    "clearance_px": {
+      "left": 72.4,
+      "right": 18.2,
+      "top": 18.6,
+      "bottom": 22.3
+    },
+    "primary_contrast_light": 15.39,
+    "static_bytes": 637,
+    "animated_bytes": 2890,
+    "validate_pass": true
+  },
+  {
+    "slug": "100-monogram-centennial-seal",
+    "title": "Centennial Seal",
+    "lang": "Monogram",
+    "category": "Flagship Emblem",
+    "anim": "xray",
+    "width": 180,
+    "height": 180,
+    "palette": [
+      "#0F172A",
+      "#D4AF37",
+      "#F8FAFC"
+    ],
+    "concept": "Twelve-point scalloped institutional seal uniting صندوق and SNDUK in obsidian and gold.",
+    "path_count": 3,
+    "max_subpath_length": 512.89,
+    "min_feature_F": 3.0,
+    "clearance_px": {
+      "left": 16.0,
+      "right": 16.0,
+      "top": 16.0,
+      "bottom": 16.0
+    },
+    "primary_contrast_light": 17.85,
+    "static_bytes": 5041,
+    "animated_bytes": 10808,
+    "validate_pass": true
+  }
+]

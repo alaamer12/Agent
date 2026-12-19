@@ -8,6 +8,7 @@ import argparse
 import os
 import posixpath
 import re
+from datetime import datetime
 from urllib.parse import unquote
 
 # ---------------------------------------------------------------------------
@@ -73,10 +74,11 @@ def read_frontmatter(path: Path) -> tuple[dict[str, Any] | None, str | None]:
     parsed = parse_minimal_frontmatter(raw)
     return (parsed, None) if parsed else (None, "frontmatter is empty or unparsable")
 
-# `state` and `derived` are status/provenance metadata, not content. The version
-# tracker strips them before hashing SKILL.md so changing a lifecycle state never
-# looks like an unbumped content edit (see _Docs/skill-state.md).
-VERSION_NEUTRAL_LINE_RE = re.compile(r"^(?:state|derived)[ \t]*:.*(?:\r?\n|$)", re.M)
+# `state`, `derived` and `last_updated_at` are status/provenance metadata, not
+# content. The version tracker strips them before hashing SKILL.md so changing a
+# lifecycle state or the update date never looks like an unbumped content edit
+# (see _Docs/skill-state.md and _Docs/last-updated.md).
+VERSION_NEUTRAL_LINE_RE = re.compile(r"^(?:state|derived|last_updated_at)[ \t]*:.*(?:\r?\n|$)", re.M)
 
 def version_neutral_text(path: Path, text: str) -> str:
     """SKILL.md text with the version-neutral frontmatter keys removed."""
@@ -468,6 +470,21 @@ def state_problem(data: dict[str, Any], archived: bool) -> str | None:
                 "_Archive/ or mark it deprecated instead")
     return None
 
+LAST_UPDATED_RE = re.compile(r"^\d{4}/\d{2}/\d{2}$")
+
+def last_updated_problem(data: dict[str, Any]) -> str | None:
+    """Validate the `last_updated_at` key: a real calendar day as YYYY/MM/DD."""
+    if "last_updated_at" not in data or data["last_updated_at"] is None:
+        return "missing last_updated_at (expected a day as YYYY/MM/DD)"
+    value = data["last_updated_at"]
+    if not isinstance(value, str) or not LAST_UPDATED_RE.fullmatch(value.strip()):
+        return f"invalid last_updated_at {value!r} (expected a day as YYYY/MM/DD)"
+    try:
+        datetime.strptime(value.strip(), "%Y/%m/%d")
+    except ValueError:
+        return f"invalid last_updated_at {value!r} (not a real calendar day)"
+    return None
+
 DERIVED_NAME_RE = re.compile(r"[a-z0-9][a-z0-9-]*")
 
 def derived_problem(data: dict[str, Any], own_name: str,
@@ -501,9 +518,9 @@ def archive_roots(root: Path) -> list[Path]:
         dirnames[:] = keep
     return sorted(found)
 
-def archive_state_findings(registry: Path) -> list[tuple[Path, dict[str, Any], str]]:
-    """State findings for archived skills, which normal lint deliberately skips."""
-    findings: list[tuple[Path, dict[str, Any], str]] = []
+def archive_state_findings(registry: Path) -> list[tuple[Path, dict[str, Any], str, str]]:
+    """Metadata findings for archived skills, which normal lint deliberately skips."""
+    findings: list[tuple[Path, dict[str, Any], str, str]] = []
     seen: set[str] = set()
     for root in archive_roots(registry):
         for path in walk_skills(root, prune=False):
@@ -514,9 +531,10 @@ def archive_state_findings(registry: Path) -> list[tuple[Path, dict[str, Any], s
             data, _error = read_frontmatter(path / "SKILL.md")
             if data is None:
                 continue
-            problem = state_problem(data, archived=True)
-            if problem:
-                findings.append((path, data, problem))
+            for rule, problem in (("state", state_problem(data, archived=True)),
+                                  ("last-updated", last_updated_problem(data))):
+                if problem:
+                    findings.append((path, data, rule, problem))
     return findings
 
 def skill_size(path: Path) -> tuple[int, bool]:
@@ -1020,6 +1038,9 @@ def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequen
         state_issue = state_problem(data, in_archive_folder(path)) if label == "registry" else None
         if state_issue:
             emit("state", state_issue)
+        updated_issue = last_updated_problem(data) if label == "registry" else None
+        if updated_issue:
+            emit("last-updated", updated_issue)
         if label == "registry":
             problem = specialized_problem(data)
             if problem:
@@ -1083,14 +1104,14 @@ def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequen
         if length > limit:
             emit("description-length", "over limit", length)
 
-    for archived_path, archived_data, reason in archive_state_findings(registry):
-        if "state" in disabled_rules:
-            suppressed["state"] += 1
+    for archived_path, archived_data, rule, reason in archive_state_findings(registry):
+        if rule in disabled_rules:
+            suppressed[rule] += 1
             continue
         accept, _problems = lint_acceptances(archived_data)
-        if "state" in accept:
+        if rule in accept:
             accepted.append((archived_path.name, "registry", archived_path / "SKILL.md",
-                             reason, "state", accept["state"]))
+                             reason, rule, accept[rule]))
         else:
             warnings.append((archived_path.name, "registry", archived_path / "SKILL.md",
                              None, reason))

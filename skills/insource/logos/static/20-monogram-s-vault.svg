@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" version="1.1">
+  <path id="path-deepnavy-oct" d="M 160.21 119.08 L 119.08 160.21 L 60.92 160.21 L 19.79 119.08 L 19.79 60.92 L 60.92 19.79 L 119.08 19.79 L 160.21 60.92 Z M 147.28 113.73 L 113.73 147.28 L 66.27 147.28 L 32.72 113.73 L 32.72 66.27 L 66.27 32.72 L 113.73 32.72 L 147.28 66.27 Z" stroke="none" fill="#0B132B" fill-rule="evenodd"/>
+  <path id="path-deepnavy-s" d="M 56 52 L 124 52 L 124 67 L 73 67 L 73 82 L 124 82 L 124 96 L 56 96 Z" stroke="none" fill="#0B132B" fill-rule="nonzero"/>
+  <path id="path-cyan" d="M 56 113 L 107 113 L 107 98 L 124 98 L 124 128 L 56 128 Z" stroke="none" fill="#0891B2" fill-rule="nonzero"/>
+  <path id="path-gold" d="M 110 40 L 122 40 A 2 2 0 0 1 124 42 L 124 46 A 2 2 0 0 1 122 48 L 110 48 A 2 2 0 0 1 108 46 L 108 42 A 2 2 0 0 1 110 40 Z" stroke="none" fill="#D99B16" fill-rule="nonzero"/>
+</svg>

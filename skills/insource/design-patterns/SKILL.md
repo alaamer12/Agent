@@ -1,5 +1,6 @@
 ---
 name: design-patterns
+last_updated_at: 2026/12/17
 description: >-
   Select, disambiguate, architect, implement, and audit software design patterns
   across classical and modern engineering (140+ patterns & variants): all 23 Gang

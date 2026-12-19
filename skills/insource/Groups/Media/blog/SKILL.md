@@ -2,6 +2,7 @@
 name: blog
 version: 1.0.0
 state: stable
+last_updated_at: 2026/12/17
 specialized: none
 description: >
   Write a new blog article from scratch for Google rankings and AI citations,

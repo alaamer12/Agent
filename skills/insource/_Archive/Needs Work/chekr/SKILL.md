@@ -1,6 +1,7 @@
 ---
 name: chekr
 state: archive
+last_updated_at: 2026/12/17
 description: >-
   Run and remediate SNDUK Chekr architectural checks (@chekr/cli v0.3.2).
   Use when fixing check-violations, writing custom .chekr/checks, using

@@ -2,6 +2,7 @@
 name: steering-tech
 version: 1.0.0
 state: stable
+last_updated_at: 2026/12/17
 author: Amr
 specialized: none
 description: 'Thin technical-runtime steering backbone for Viber v2. Captures ONLY stack, system-wide runtime mechanisms (steering function folder), concise engineering doctrine principles, and operational playbooks under {docs-root}/steering-tech/. Contains NO structure/ directory (owned by steering-topology) and strictly enforces the Graduation Rule: any technical topic adopted by a Specialist Lens (pages, analysis, testing, etc.) graduates out, leaving a single one-line pointer link. Uses mandatory per-directory interviews and anti-assumption discipline.'

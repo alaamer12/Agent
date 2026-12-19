@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" version="1.1">
+  <defs>
+    <path id="path-obsidian" d="M 46 16 L 134 16 A 30 30 0 0 1 164 46 L 164 134 A 30 30 0 0 1 134 164 L 46 164 A 30 30 0 0 1 16 134 L 16 46 A 30 30 0 0 1 46 16 Z" stroke="none" fill="#0F172A" fill-rule="nonzero"/>
+    <path id="path-ivory" d="M 52 46 L 128 46 L 114 66 L 72 66 L 72 82 L 52 90 Z M 128 90 L 108 98 L 108 114 L 66 114 L 52 134 L 128 134 Z" stroke="none" fill="#F8FAFC" fill-rule="nonzero"/>
+    <path id="path-mint" d="M 52 90 L 72 82 L 128 90 L 108 98 Z" stroke="none" fill="#10B981" fill-rule="nonzero"/>
+    <clipPath id="star-clip" clipPathUnits="userSpaceOnUse">
+      <polygon class="star-p" points="90.0,-204.0 134.8,-77.1 237.0,-164.6 212.3,-32.3 344.6,-57.0 257.1,45.2 384.0,90.0 257.1,134.8 344.6,237.0 212.3,212.3 237.0,344.6 134.8,257.1 90.0,384.0 45.2,257.1 -57.0,344.6 -32.3,212.3 -164.6,237.0 -77.1,134.8 -204.0,90.0 -77.1,45.2 -164.6,-57.0 -32.3,-32.3 -57.0,-164.6 45.2,-77.1"/>
+    </clipPath>
+  </defs>
+  <style>
+    .star-p { transform-box: view-box; transform-origin: 90.0px 90.0px; transform: scale(0) rotate(-18deg); animation: st-pop 1.15s cubic-bezier(0.2,0.9,0.28,1) forwards; }
+    @keyframes st-pop { to { transform: scale(1) rotate(0deg); } }
+    @media (prefers-reduced-motion: reduce) { .star-p { animation: none; transform: none; } }
+  </style>
+  <g clip-path="url(#star-clip)">
+    <use href="#path-obsidian"/>
+    <use href="#path-ivory"/>
+    <use href="#path-mint"/>
+  </g>
+</svg>

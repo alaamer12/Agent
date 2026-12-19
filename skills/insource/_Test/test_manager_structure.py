@@ -33,7 +33,7 @@ class ManagerFixture(unittest.TestCase):
         version_field = "version: 1.0.0\n" if version else ""
         specialized_field = "" if specialized is None else f"specialized: {specialized}\n"
         self.write(path / "SKILL.md", f"---\nname: {path.name}\n{version_field}{specialized_field}"
-                   "state: stable\n"
+                   "state: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Instructions for the fixture.\n---\n\n# Fixture\n")
         return path
 
@@ -88,7 +88,7 @@ class SkillStructureTests(ManagerFixture):
         battery = self.skill("battery")
         self.write(battery / "mode" / "references" / "guide.md")
         self.write(battery / "SKILL.md",
-                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Read `mode/`.\n")
         result = self.cli("lint", "--strict", "--no-version")
@@ -99,7 +99,7 @@ class SkillStructureTests(ManagerFixture):
     def test_battery_module_must_be_referenced_from_skill_md_body(self):
         battery = self.skill("battery")
         self.write(battery / "mode" / "method.md")
-        result = self.cli("lint", "--strict", "--no-version")
+        result = self.cli("lint", "--strict", "--no-version", "--full")
         self.assertEqual(result.returncode, 1, result.stderr)
         self.assertIn("is not routed in SKILL.md", result.stdout)
 
@@ -107,7 +107,7 @@ class SkillStructureTests(ManagerFixture):
         battery = self.skill("battery")
         self.write(battery / "mode" / "method.md")
         self.write(battery / "SKILL.md",
-                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Mention mode in the description only.\n---\n\n# Fixture\n")
         result = self.cli("lint", "--strict", "--no-version")
         self.assertEqual(result.returncode, 1, result.stderr)
@@ -118,7 +118,7 @@ class SkillStructureTests(ManagerFixture):
         self.write(battery / "first" / "method.md")
         self.write(battery / "second" / "method.md")
         self.write(battery / "SKILL.md",
-                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Read `first/method.md` or `second/method.md`.\n")
         result = self.cli("lint", "--strict", "--no-version", "--verbose")
@@ -178,7 +178,7 @@ class SkillStructureTests(ManagerFixture):
         root = self.skill("battery")
         self.write(root / "mode" / "method.md", "No YAML needed for a module.\n")
         self.write(root / "SKILL.md",
-                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Read `mode/method.md`.\n")
         result = self.cli("lint", "--strict", "--no-version", "--verbose")
@@ -565,8 +565,8 @@ class SkillLengthTests(ManagerFixture):
         self.grow(skill, 230)
         self.write(skill / "SKILL.md",
                    (skill / "SKILL.md").read_text(encoding="utf-8").replace(
-                       "specialized: none\nstate: stable\n",
-                       "specialized: none\nstate: stable\nlint-accept:\n"
+                       "specialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n",
+                       "specialized: none\nstate: stable\nlast_updated_at: 2026/01/01\nlint-accept:\n"
                        '  skill-length: "Reference tables are the payload."\n'))
         result = self.lint_strict()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -578,7 +578,7 @@ class SkillLengthTests(ManagerFixture):
         battery = self.skill("battery")
         self.write(battery / "mode" / "method.md", "rule\n" * 250)
         self.write(battery / "SKILL.md",
-                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Read `mode/method.md`.\n")
         result = self.lint_strict()
@@ -652,8 +652,8 @@ class FolderNameLintTests(ManagerFixture):
         skill = self.skill("skill2")
         self.write(skill / "SKILL.md",
                    (skill / "SKILL.md").read_text(encoding="utf-8").replace(
-                       "state: stable\n",
-                       "state: stable\nlint-accept:\n"
+                       "state: stable\nlast_updated_at: 2026/01/01\n",
+                       "state: stable\nlast_updated_at: 2026/01/01\nlint-accept:\n"
                        '  folder-name: "Imported name; renaming breaks upstream sync."\n'))
         result = self.lint()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -709,7 +709,7 @@ class PackageManagerLintTests(ManagerFixture):
         skill = self.skill("tool")
         self.write(skill / "references" / "setup.md", text)
         self.write(skill / "SKILL.md",
-                   "---\nname: tool\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: tool\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Instructions for the fixture.\n---\n\n# Fixture\n\n"
                    "Read `references/setup.md`.\n")
         return skill
@@ -746,7 +746,7 @@ class PortableScriptsLintTests(ManagerFixture):
         skill = self.skill("tool")
         self.write(skill / "scripts" / name, text)
         self.write(skill / "SKILL.md",
-                   "---\nname: tool\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: tool\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Instructions for the fixture.\n---\n\n# Fixture\n\n"
                    f"Run `scripts/{name}` as needed.\n")
         return skill
@@ -781,7 +781,7 @@ class LintAcceptTests(ManagerFixture):
         self.write(root / "mode" / "method.md")
         spec = "specialized: none\n" if specialized else ""
         self.write(root / "SKILL.md",
-                   f"---\nname: hybrid\nversion: 1.0.0\n{spec}state: stable\n{accept_yaml}"
+                   f"---\nname: hybrid\nversion: 1.0.0\n{spec}state: stable\nlast_updated_at: 2026/01/01\n{accept_yaml}"
                    "description: Fixture.\n---\n\n# Fixture\n\nRead `mode/method.md`.\n")
         return root
 
@@ -836,7 +836,7 @@ class LintAcceptTests(ManagerFixture):
         root = self.skill("battery")
         self.write(root / "mode" / "references" / "guide.md")
         self.write(root / "SKILL.md",
-                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "lint-accept:\n"
                    "  battery-method: \"Mode is a reference bundle, not a method.\"\n"
                    "  battery-reference: \"Documented inline.\"\n"
@@ -913,7 +913,7 @@ class InstructionsSourceTests(ManagerFixture):
 class ArgumentHintTests(ManagerFixture):
     def surface(self, name: str, body: str, *, hint: str | None = None,
                 accept: bool = False) -> Path:
-        fm = ("---\n" f"name: {name}\n" "version: 1.0.0\n" "specialized: none\nstate: stable\n"
+        fm = ("---\n" f"name: {name}\n" "version: 1.0.0\n" "specialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
               "description: Fixture description.\n")
         if accept:
             fm += ('lint-accept:\n'
@@ -1007,7 +1007,7 @@ class DescriptionMarkupTests(ManagerFixture):
             accept_yaml = f'lint-accept:\n  description-markup: "{accept}"\n'
         path = self.registry / "demo" / "SKILL.md"
         self.write(path,
-                   f"---\nname: demo\nversion: 1.0.0\nspecialized: none\nstate: stable\n{accept_yaml}"
+                   f"---\nname: demo\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n{accept_yaml}"
                    f"description: '{value}'\n---\n\n# Fixture\n")
         return path
 
@@ -1072,7 +1072,7 @@ class OrphanFileTests(ManagerFixture):
         self.write(skill / ".gitignore", "*.tmp\n")
         self.write(skill / "README.md", "# Readme\n")
         self.write(skill / "SKILL.md",
-                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Read [the guide](references/guide.md); the logo lives in assets/logo.svg.\n"
                    "More examples live in `examples/`.\n")
@@ -1087,7 +1087,7 @@ class OrphanFileTests(ManagerFixture):
         self.write(battery / "mode" / "stray.md", "Nothing routes here.\n")
         self.write(battery / "mode" / "references" / "stray-deep.md", "Unrouted too.\n")
         self.write(battery / "SKILL.md",
-                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\nRead `mode/`.\n")
         result = self.lint()
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
@@ -1105,7 +1105,7 @@ class OrphanFileTests(ManagerFixture):
         self.write(child / "stray.txt", "Nothing routes here.\n")
         self.write(child / "references" / "stray-deep.md", "Unrouted too.\n")
         self.write(outer / "SKILL.md",
-                   "---\nname: outer\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: outer\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\nRead `child/`.\n")
         result = self.lint()
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
@@ -1121,7 +1121,7 @@ class OrphanFileTests(ManagerFixture):
         skill = self.skill("solo")
         self.write(skill / "stray.md", "Kept deliberately.\n")
         self.write(skill / "SKILL.md",
-                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    'lint-accept:\n  orphan-file: "Fixture kept on purpose."\n'
                    "description: Fixture description.\n---\n\n# Fixture\n")
         result = self.lint()
@@ -1141,7 +1141,7 @@ class AbsolutePathTests(ManagerFixture):
     def test_drive_path_is_reported(self):
         skill = self.skill("solo")
         self.write(skill / "SKILL.md",
-                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Open `C:\\Users\\me\\notes.md`.\n")
         result = self.lint()
@@ -1153,7 +1153,7 @@ class AbsolutePathTests(ManagerFixture):
     def test_posix_home_and_temp_paths_are_reported(self):
         skill = self.skill("solo")
         self.write(skill / "SKILL.md",
-                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Reads `/home/me/project/data.json` and `/tmp/session/events.json`.\n")
         result = self.lint()
@@ -1164,7 +1164,7 @@ class AbsolutePathTests(ManagerFixture):
     def test_unc_and_forward_slash_drive_paths_are_reported(self):
         skill = self.skill("solo")
         self.write(skill / "SKILL.md",
-                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Copy `\\\\build-server\\drop\\app.zip` and `C:/Windows/Fonts/arial.ttf`.\n")
         result = self.lint()
@@ -1176,7 +1176,7 @@ class AbsolutePathTests(ManagerFixture):
         skill = self.skill("solo")
         self.write(skill / "references" / "guide.md", "# Guide\n")
         self.write(skill / "SKILL.md",
-                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Use `%APPDATA%\\app\\config.json`, `$HOME/.config/app`, `~/notes.md`, "
                    "`references/guide.md`, and `/etc/hosts`.\n\n"
@@ -1189,7 +1189,7 @@ class AbsolutePathTests(ManagerFixture):
     def test_placeholders_and_bare_roots_are_not_reported(self):
         skill = self.skill("solo")
         self.write(skill / "SKILL.md",
-                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Matches `/home/[A-Za-z]`, `/Users/[A-Za-z]`, and `/tmp/`; "
                    "bare roots such as `/home` and `/tmp` are not paths here.\n")
@@ -1202,7 +1202,7 @@ class AbsolutePathTests(ManagerFixture):
         self.write(battery / "mode" / "method.md", "Read `guide.md`.\n")
         self.write(battery / "mode" / "guide.md", "Store under `C:\\Users\\me\\data`.\n")
         self.write(battery / "SKILL.md",
-                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: battery\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\nRead `mode/`.\n")
         result = self.lint()
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
@@ -1217,11 +1217,11 @@ class AbsolutePathTests(ManagerFixture):
         child = self.skill("outer/child")
         self.write(child / "references" / "guide.md", "Store under `C:\\Users\\me`.\n")
         self.write(child / "SKILL.md",
-                   "---\nname: child\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: child\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Read `references/guide.md`.\n")
         self.write(outer / "SKILL.md",
-                   "---\nname: outer\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: outer\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n\nRead `child/`.\n")
         result = self.lint()
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
@@ -1234,7 +1234,7 @@ class AbsolutePathTests(ManagerFixture):
     def test_absolute_path_can_be_accepted(self):
         skill = self.skill("solo")
         self.write(skill / "SKILL.md",
-                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\n"
+                   "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: stable\nlast_updated_at: 2026/01/01\n"
                    'lint-accept:\n  absolute-path: "Anti-example of a rejected path."\n'
                    "description: Fixture description.\n---\n\n# Fixture\n\n"
                    "Never write `C:\\Users\\me\\data.json`.\n")
@@ -1256,6 +1256,7 @@ class SkillStateTests(ManagerFixture):
         skill = self.skill("solo")
         self.write(skill / "SKILL.md",
                    "---\nname: solo\nversion: 1.0.0\nspecialized: none\n"
+                   "last_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n")
         result = self.lint()
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
@@ -1266,6 +1267,7 @@ class SkillStateTests(ManagerFixture):
         skill = self.skill("solo")
         self.write(skill / "SKILL.md",
                    "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: preview\n"
+                   "last_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n")
         result = self.lint()
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
@@ -1276,6 +1278,7 @@ class SkillStateTests(ManagerFixture):
         for value in ("stable", "experimental", "deprecated"):
             self.write(skill / "SKILL.md",
                        f"---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: {value}\n"
+                       "last_updated_at: 2026/01/01\n"
                        "description: Fixture description.\n---\n\n# Fixture\n")
             result = self.lint()
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -1297,6 +1300,7 @@ class SkillStateTests(ManagerFixture):
         skill = self.skill("_Archive/old")
         self.write(skill / "SKILL.md",
                    "---\nname: old\nversion: 1.0.0\nspecialized: none\nstate: archive\n"
+                   "last_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n")
         result = self.lint()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -1305,6 +1309,7 @@ class SkillStateTests(ManagerFixture):
         skill = self.skill("solo")
         self.write(skill / "SKILL.md",
                    "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: archive\n"
+                   "last_updated_at: 2026/01/01\n"
                    "description: Fixture description.\n---\n\n# Fixture\n")
         result = self.lint()
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
@@ -1314,6 +1319,7 @@ class SkillStateTests(ManagerFixture):
         skill = self.skill("solo")
         self.write(skill / "SKILL.md",
                    "---\nname: solo\nversion: 1.0.0\nspecialized: none\nstate: preview\n"
+                   "last_updated_at: 2026/01/01\n"
                    'lint-accept:\n  state: "Preview stage recorded elsewhere."\n'
                    "description: Fixture description.\n---\n\n# Fixture\n")
         result = self.lint()
@@ -1324,9 +1330,11 @@ class SkillStateTests(ManagerFixture):
 
     def test_state_and_derived_are_version_neutral(self):
         path = self.skill("solo") / "SKILL.md"
-        base = ("---\nname: solo\nversion: 1.0.0\nstate: stable\n"
+        base = ("---\nname: solo\nversion: 1.0.0\nstate: stable\nlast_updated_at: 2026/01/01\n"
                 "description: Fixture description.\n---\n\n# Fixture\n")
-        tagged = base.replace("state: stable\n", "state: deprecated\nderived: other\n")
+        tagged = base.replace(
+            "state: stable\nlast_updated_at: 2026/01/01\n",
+            "state: deprecated\nlast_updated_at: 2020/01/01\nderived: other\n")
         self.assertEqual(manager.version_neutral_text(path, base),
                          manager.version_neutral_text(path, tagged))
         changed = base.replace("# Fixture", "# Fixture changed")
@@ -1345,7 +1353,7 @@ class DerivedSkillTests(ManagerFixture):
         field = "" if derived is None else f"derived: {derived}\n"
         self.write(skill / "SKILL.md",
                    f"---\nname: {skill.name}\nversion: 1.0.0\nspecialized: none\n"
-                   f"state: stable\n{field}"
+                   f"state: stable\nlast_updated_at: 2026/01/01\n{field}"
                    "description: Fixture description.\n---\n\n# Fixture\n")
         return skill
 
@@ -1385,8 +1393,8 @@ class DerivedSkillTests(ManagerFixture):
         self.make("steering-topology", "missing-skill")
         skill = self.registry / "steering-topology" / "SKILL.md"
         self.write(skill, skill.read_text(encoding="utf-8").replace(
-            "state: stable\n",
-            "state: stable\n"
+            "state: stable\nlast_updated_at: 2026/01/01\n",
+            "state: stable\nlast_updated_at: 2026/01/01\n"
             'lint-accept:\n  derived: "Source is supplied by an external collection."\n'))
         result = self.lint()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

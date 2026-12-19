@@ -2,6 +2,7 @@
 name: watch-video
 version: 1.0.2
 state: stable
+last_updated_at: 2026/12/17
 author: Amr
 specialized: none
 argument-hint: <video-url-or-local-path> [section or question]

@@ -1,6 +1,7 @@
 ---
 name: vue
 state: archive
+last_updated_at: 2026/12/17
 description: Use when planning or implementing Vue 3 projects - helps architect component structure, plan feature implementation, and enforce TypeScript-first patterns with Composition API, defineModel for bindings, Testing Library for user-behavior tests, and MSW for API mocking. Especially useful in planning phase to guide proper patterns before writing code.
 ---
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" version="1.1">
+  <path id="path-slate" d="M 40 18 L 140 18 A 22 22 0 0 1 162 40 L 162 140 A 22 22 0 0 1 140 162 L 40 162 A 22 22 0 0 1 18 140 L 18 40 A 22 22 0 0 1 40 18 Z M 43.2 26 L 136.8 26 A 17.2 17.2 0 0 1 154 43.2 L 154 136.8 A 17.2 17.2 0 0 1 136.8 154 L 43.2 154 A 17.2 17.2 0 0 1 26 136.8 L 26 43.2 A 17.2 17.2 0 0 1 43.2 26 Z" stroke="none" fill="#1F2937" fill-rule="evenodd"/>
+  <path id="path-crimson" d="M 132 38 L 56 38 L 46 52 L 46 86 L 68 76 L 68 58 L 122 58 Z" stroke="none" fill="#991B1B" fill-rule="nonzero"/>
+  <path id="path-vermilion" d="M 46 86 L 68 76 L 134 94 L 112 104 Z" stroke="none" fill="#DC2626" fill-rule="nonzero"/>
+  <path id="path-slate-bot" d="M 134 94 L 134 128 L 124 142 L 48 142 L 58 122 L 112 122 L 112 104 Z" stroke="none" fill="#374151" fill-rule="nonzero"/>
+</svg>

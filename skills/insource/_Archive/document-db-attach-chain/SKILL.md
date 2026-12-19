@@ -1,6 +1,7 @@
 ---
 name: document-db-attach-chain
 state: archive
+last_updated_at: 2026/12/17
 description: Batched, immutable, order-guarded cross-collection reads for document databases (RxDB, PouchDB, Dexie/IndexedDB, MongoDB) via an engine-agnostic attachOne/attachMany/attachGroup chain (attachTo(...).one().many().group()) built on a small per-engine FetchAdapter. Use whenever writing query code that combines documents from two or more collections/tables on RxDB, PouchDB, Dexie, or MongoDB — e.g. attaching a post's author, a user's related records, or "posts with comments and comment authors" style reads. Also use when asked for a "join" helper, an "ODM-style" or "Drizzle-like" relation utility for these engines, or when attachOne/attachMany/attachGroup/attachTo are named directly. On MongoDB, check "Choosing a strategy" first — this pattern is the fallback there, not the default (prefer $lookup). Do NOT use for one schema-declared relationship read repeatedly on an engine with native population (e.g. RxDB's .populate()) — see "When NOT to use this."
 ---
 

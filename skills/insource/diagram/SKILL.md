@@ -1,6 +1,7 @@
 ---
 name: diagram
 state: stable
+last_updated_at: 2026/12/17
 description: Generate interactive, editable, high-resolution exportable HTML diagrams powered by the Universal Interactive Diagram Studio (AntV X6 engine). Use whenever the user invokes /diagram (such as "/diagram flowchart", "/diagram use-case", "/diagram activity", "/diagram architecture", "/diagram state", "/diagram er") or asks to create, draw, visualize, or export an interactive diagram, flowchart, use-case diagram, UML activity diagram, swimlane workflow, system architecture diagram, state machine, or node-and-edge graph.
 ---
 

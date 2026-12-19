@@ -1,6 +1,7 @@
 ---
 name: stories
 state: archive
+last_updated_at: 2026/12/17
 description: 'Behavior stories for a system application, discovered systematically and written into the verification code itself. One real-world way a system can be entered or broken, told by four facts: cause (T Timeframe / U User / S service-platform / X meta covering all), true frequency (H/M/L/Rare), what the user is PROMISED to see - the promise bar, not ideal behavior, naming what is NOT - and the concrete condition that ends it. Ids [CASE-FREQ-Snumber] like [T-L-S17] head the story string, report-visible via the runner''s own carrier. The accuracy rule: every claim gets who/what exactly, why, under what condition, what is seen - ''Android kills the process via low-memory kill under pressure (see docs/platform.md)'' beats ''the OS terminated it''; name the mechanism, cite the reference, never lecture, never settle for category words. Use: discover what a feature must survive, write story strings, audit tests that state behavior without cause. Not test mechanics (test), not perf (benchmark), not agile ''As a user'' tickets.'
 when_to_use: A feature needs its behavior stories discovered, numbered, or written into verification code; a suite exists but its tests don't say who caused what; the user says "write the stories for X", "what can go wrong here - cover it", or mentions story ids. Also /stories.
 argument-hint: "[the feature or flow, or 'audit' over existing stories]"

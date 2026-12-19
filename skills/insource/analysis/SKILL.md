@@ -1,5 +1,6 @@
 ---
 name: analysis
+last_updated_at: 2026/12/17
 description: Describe the charts a system needs as an organized `analysis/` documentation tree. For every chart it records the question it answers, the data it needs, how each number is calculated, what the viewer sees (axes, marks, states, interactions) and how it behaves at scale. Give it a source (an HTML or prototype file, a codebase, a running app, screenshots, a spec or a description) and ask, for example, "create docs /analysis about this html file". Use whenever the user wants charts, dashboards, visualizations or analytics flows documented, specified, planned or explained, asks how a chart's numbers are computed or what data it needs, or wants empty, low-data, huge-data or interaction behaviour written down, or mentions `/analysis`, even if they never say "documentation". It discovers the project first, verifies data instead of assuming it, asks about anything the project cannot tell it (number display, volumes, thresholds, definitions), and writes stack-neutral pseudo-code, never chart-library code.
 ---
 

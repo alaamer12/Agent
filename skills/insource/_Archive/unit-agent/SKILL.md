@@ -1,6 +1,7 @@
 ---
 name: unit-agent
 state: archive
+last_updated_at: 2026/12/17
 description: Command-line Junie interface for running code tasks. Use this skill to orchestrate Junie subtasks via CLI, especially when you need specific configurations like --plan, --brave, or custom project locations.
 ---
 

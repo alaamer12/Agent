@@ -2,6 +2,7 @@
 name: adapt-scripts
 version: 1.0.0
 state: stable
+last_updated_at: 2026/12/17
 specialized: none
 author: Amr
 description: 'When a skill you use ships scripts, do not treat them as canon - adapt them to the project. Default approach: copy the script into the project and modify it to fit the codebase conventions, stack, paths and constraints; create a new script only when the shipped one fits poorly or an equivalent utility already exists. Preserve real invariants (checks, format contracts), change incidental choices (libraries, folder layouts) freely, and never run a script verbatim when it hardcodes assumptions that differ. Triggers: using a skill that bundles scripts, "run the skill script here", adapting a shipped script.'

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" version="1.1">
+  <defs>
+    <path id="path-prussian" d="M 90 16 A 74 74 0 0 0 90 164 Z" stroke="none" fill="#102A43" fill-rule="nonzero"/>
+    <path id="path-emerald" d="M 90 16 A 74 74 0 0 1 90 164 Z" stroke="none" fill="#059669" fill-rule="nonzero"/>
+    <path id="path-ivory" d="M71.94 100.22Q71.94 104.37 70.07 107.75Q68.19 111.12 64.24 113.06Q60.29 115 54.02 115Q49.39 115 46.33 114.25Q43.26 113.5 39.99 112V101.44Q43.67 103.15 47.45 104.31Q51.23 105.46 54.37 105.46Q57.09 105.46 58.35 104.2Q59.61 102.94 59.61 101.04Q59.61 98.72 57.74 97.25Q55.86 95.79 51.37 93.88Q48.03 92.45 45.54 90.65Q43.06 88.84 41.69 86.08Q40.33 83.32 40.33 79.03Q40.33 74.47 42.48 71.37Q44.62 68.27 48.51 66.63Q52.39 65 57.5 65Q61.99 65 65.57 65.99Q69.15 66.98 72.01 68.41L68.19 77.47Q65.26 76.04 62.4 75.25Q59.54 74.47 57.16 74.47Q54.77 74.47 53.65 75.63Q52.53 76.78 52.53 78.56Q52.53 79.99 53.38 81.04Q54.23 82.1 56.2 83.19Q58.18 84.28 61.52 85.98Q64.86 87.55 67.17 89.42Q69.49 91.29 70.71 93.85Q71.94 96.4 71.94 100.22Z M110.78 107.17Q106.65 107.17 103.79 105.7Q100.92 104.24 99.46 101.58Q98 98.91 98 95.35Q98 93.18 98.62 90.84Q99.24 88.49 100.32 86.65H106.89Q106.29 89.06 105.91 91.42Q105.53 93.78 105.53 95.19Q105.53 97.75 107.08 99.39Q108.62 101.04 111.06 101.04H111.66Q114.51 101.04 115.85 99.31Q117.19 97.59 117.19 94.66V77.24H124.84V83.21Q126.65 80 129.27 78.42Q131.9 76.83 135.54 76.83Q146 76.83 146 87.77V97.35H124.8Q124.28 102 120.88 104.58Q117.47 107.17 111.74 107.17ZM138.31 91.42V87.45Q138.31 85.05 137.15 83.91Q135.98 82.76 133.5 82.76Q128.61 82.76 124.84 88.45V91.42Z" stroke="none" fill="#F8FAFC" fill-rule="nonzero"/>
+    <filter id="duo-fx" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.10 0.10 0.10 0 0.02  0.35 0.45 0.35 0 0.32  0.40 0.45 0.50 0 0.38  0 0 0 1 0"/>
+    </filter>
+  </defs>
+  <style>
+    .duo-l { opacity: 0; animation: df 1.45s linear forwards; }
+    .duo-s { opacity: 0; animation: ds 0.55s ease-out 0.85s forwards; }
+    @keyframes df { 0% { opacity: 0; } 18% { opacity: 1; } 65% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes ds { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .duo-l { animation: none; opacity: 0; filter: none; } .duo-s { animation: none; opacity: 1; } }
+  </style>
+  <g class="duo-l" filter="url(#duo-fx)">
+    <use href="#path-prussian"/>
+    <use href="#path-emerald"/>
+    <use href="#path-ivory"/>
+  </g>
+  <g class="duo-s">
+    <use href="#path-prussian"/>
+    <use href="#path-emerald"/>
+    <use href="#path-ivory"/>
+  </g>
+</svg>

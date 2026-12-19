@@ -1,6 +1,7 @@
 ---
 name: client-response
 state: archive
+last_updated_at: 2026/12/17
 description: Turns a client's project requirement message plus a Q&A conversation (developer questions and the client's answers) into one organized project-description file. Content is only reorganized and rephrased, never added to or omitted. Use whenever the user pastes a client brief and/or a Q&A thread and asks to organize it, write the client response, or produce the project requirements document, or invokes /client-response.
 ---
 

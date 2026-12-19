@@ -2,6 +2,7 @@
 name: design
 version: 1.1.0
 state: stable
+last_updated_at: 2026/12/17
 author: Amr
 specialized: none
 description: 'Design work, one skill, five modes: design-md (author the project''s canonical DESIGN.md: machine-readable tokens + human rationale), playfile (design-review surfaces: screen files + shared state/feedback kits + live index.html gallery driving ?state= URLs), prototype (interactive URL-driven prototype system: dev dock, component stories, per-component state trees, dedup guards), calibrate (extract a North-Star reference''s full visual and interaction DNA and apply it to this project - "calibrate the /design of X to Y"), diverge (preview n genuinely different redesign directions side by side in a picker that hands back a paste-ready prompt, or prove one direction on a single file). The router picks ONE mode and reads only its method.md. Triggers: DESIGN.md, design tokens, playfile, prototype this, dev dock, stories gallery, calibrate design, design directions, show me different takes. Not for UI redesign passes, page inventories or mockup-to-device parity - those stay separate skills (denoise, pages, parity).'

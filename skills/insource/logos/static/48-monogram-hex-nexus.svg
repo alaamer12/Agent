@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" version="1.1">
+  <path id="path-navy" d="M 30 62 L 86 94 L 86 158 L 30 126 Z" stroke="none" fill="#0B1F3A" fill-rule="nonzero"/>
+  <path id="path-azure" d="M 90 22 L 146 54 L 90 86 L 34 54 Z" stroke="none" fill="#0284C7" fill-rule="nonzero"/>
+  <path id="path-teal" d="M 150 62 L 94 94 L 94 158 L 150 126 Z" stroke="none" fill="#0D9488" fill-rule="nonzero"/>
+  <path id="path-ivory" d="M 90 42 L 118 58 L 90 74 L 62 58 Z" stroke="none" fill="#F8FAFC" fill-rule="nonzero"/>
+</svg>

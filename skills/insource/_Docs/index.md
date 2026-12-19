@@ -7,6 +7,7 @@ The catalog data split out of [README.md](../README.md) on 2026-11-16. The READM
 | [skill-types.md](skill-types.md) | The three composition types (Meta-Skill, Battery-Skill, Skill), groups and support folders, how to inspect types. |
 | [specialization.md](specialization.md) | The `specialized` frontmatter: meaning, naming conventions, and how to add a specialized skill to a battery. |
 | [skill-state.md](skill-state.md) | The `state` frontmatter (`stable`/`experimental`/`deprecated`/`archive`), the Archive-folder rule, and why state is independent from SemVer. |
+| [last-updated.md](last-updated.md) | The `last_updated_at` frontmatter (`YYYY/MM/DD`): the last content-change date, version-neutral like `state`, enforced on archives too. |
 | [derived.md](derived.md) | The optional `derived` provenance key: naming the source skill, and how it differs from `specialized` and composition. |
 | [lint-accept.md](lint-accept.md) | `lint-accept` frontmatter: waiving an intentional lint finding with a recorded reason, rule ids, behavior. |
 | [argument-hint.md](argument-hint.md) | The command/mode → `argument-hint` declaration rule: what the detector counts, what it ignores, how to waive a misfire. |

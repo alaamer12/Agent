@@ -2,6 +2,7 @@
 name: clean-architecture
 version: 1.0.0
 state: stable
+last_updated_at: 2026/12/17
 author: Amr
 specialized: none
 description: "Enforces the complete Clean Architecture canon for AI coding agents across TypeScript, Python, Go, Rust, C#, Java, and C/C++ in six domains: dependency-rule boundaries and two-speed circles (core), the locked-oracle test boundary (testing), screaming components and ADP/SDP/SAP metrics (structure), details isolation with spikes and bounded safety constraints (details), balanced coupling and service economics (boundaries), and the principles canon - SOLID, mutability, deep modules, keeping options open (principles). Backed by six deterministic harnesses (76 rules), hooks, contracts, and evals. Use when scaffolding or refactoring services, reviewing PRs for architectural drift, designing test/component/boundary structure, or installing automated architecture checks. Not for CSS, naming, or throwaway scripts."

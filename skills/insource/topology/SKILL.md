@@ -1,6 +1,7 @@
 ---
 name: topology
 state: stable
+last_updated_at: 2026/12/17
 description: Discover, stress-test, and enforce a project's root folder topology and top-level architectural tiers directly from the product's ontological nature rather than applying boilerplate stereotypes (features/, modules/, Clean Architecture, generic monorepo splits, or borrowed folder names from other architectures). Enforces a strict Zero-Assumption Protocol (inspects existing repositories first, tags every claim as [OBSERVED], [USER-CONFIRMED], or [UNVERIFIED], and blocks finalizing until critical unknowns are confirmed) and an Anti-Anchoring / Minimum-Viable-Tiers rule so folder names and tier counts are earned strictly from this product's confirmed tensions. Uncovers subtle inter-tier seams when present (live authority sync channels, non-commutative intent arbitration vs CRDT, control-flow inversion, lifecycle handoffs, and zero-domain purity), audits hidden first-class citizens, and produces an enforceable Topology ADR with static boundary rules. Use when designing a new repository or workspace layout, deciding top-level folder structure, refactoring messy root directories, partitioning runnable targets and architectural boundaries, or when asked "how should we structure this project?" or /topology. Do not use for file-internal code style, component CSS styling, SQL table schema design, or low-level algorithm implementation.
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: contribute-agents
 state: archive
+last_updated_at: 2026/12/17
 description: Coordinate multiple AI subagents that collaboratively work on a task, critique each other's reasoning, and converge on a documented conclusion. Use when the user wants two or more agents to discuss, debate, review, or jointly solve a problem (e.g. "have two agents argue about X", "run a panel of reviewers on this design", "make agents challenge each other's evidence") and wants a supervised discussion with an explicit termination condition and a final report.
 license: N/A
 compatibility: Requires a host agent/runtime capable of spawning and monitoring subagents (e.g. an agent-orchestration tool). Falls back to a file-based shared workspace when subagents can only communicate via the filesystem.

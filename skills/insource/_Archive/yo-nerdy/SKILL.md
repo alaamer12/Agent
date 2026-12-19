@@ -1,6 +1,7 @@
 ---
 name: yo-nerdy
 state: archive
+last_updated_at: 2026/12/17
 description: >
   Use whenever a user wants to deeply study, dissect, reverse-engineer, or fully specify
   every detail of ONE specific part, feature, flow, or subsystem of a larger system — e.g.

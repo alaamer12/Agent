@@ -2,6 +2,7 @@
 name: tray-inspection
 version: 1.0.2
 state: stable
+last_updated_at: 2026/12/17
 author: Amr
 specialized: win32
 lint-accept:

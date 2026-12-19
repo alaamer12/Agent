@@ -32,6 +32,7 @@ SPECIALIZED_ALIASES = {
 LINT_RULE_IDS = {
     "mixed-composition", "battery-method", "battery-reference",
     "frontmatter", "version", "specialized", "state", "derived",
+    "last-updated",
     "name", "name-mismatch", "duplicate-name", "folder-name",
     "description", "description-multiline", "description-markup", "description-length",
     "skill-length", "argument-hint", "orphan-file", "absolute-path",

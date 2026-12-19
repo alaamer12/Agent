@@ -1,6 +1,7 @@
 ---
 name: yo-engineer
 state: archive
+last_updated_at: 2026/12/17
 description: Produces a professional structure.md — a project's folder tree paired with an Authority Table mapping every shared decision to one owner — built only from documented evidence about the project. Refuses to draft structure until the project's purpose, scope, expected output, and load-bearing domain decisions are established in docs or stated plainly by the user, and instead guides the user through the specific questions needed to establish them. Use whenever the user invokes /yo-engineer, asks to structure, architect, or organize a codebase or repository, asks for a project tree or folder layout, or asks how a project's shared decisions (constants, rules, query logic) should be organized across an app or across multiple clients. Also use when a project has drifted (the same rule or constant defined in more than one place) and needs its structure re-grounded around single-ownership.
 ---
 

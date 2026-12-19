@@ -2,6 +2,7 @@
 name: dont-hold-back
 version: 1.0.0
 state: stable
+last_updated_at: 2026/12/17
 specialized: none
 argument-hint: "[task or goal to pursue at full ambition]"
 description: Activates maximal-effort, best-solution mode for a task. Use when the user invokes /dont-hold-back, says don't hold back, go all out, give me the best possible result, or asks for the optimal/complete/professional version of a piece of work. The agent stops optimizing for speed, minimal diff, or caution and instead pursues the strongest achievable outcome — deeper analysis, bolder refactors, better architecture, fuller test and polish coverage — verified to the highest bar the task admits. Not for read-only questions, brainstorming, or requests that explicitly ask for a quick or minimal fix.

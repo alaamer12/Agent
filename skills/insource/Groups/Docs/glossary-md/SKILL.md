@@ -2,6 +2,7 @@
 name: glossary-md
 version: 1.0.3
 state: stable
+last_updated_at: 2026/12/17
 author: Amr
 specialized: none
 description: 'Maintains one unambiguous project vocabulary in alphabetical blocks. A block is earned when a word carries project-specific meaning: redefined common words, coinages, abbreviations, transliterations, Franco forms, names or codenames. The project language is the canon; bilingual terms show both forms; article-led names file under the head noun. Each block has the canonical term, aliases, a 2-5 line meaning, and Used in references; identities stay generic and revoke runs before external sharing. Lives in the AGENTS.md Glossary section or GLOSSARY.md when large. Self-invokes on learning and writes in the same task; unknown meanings are asked immediately, marked only with a structured Pending (Drafting) marker after explicit deferral, and closed before Draft [DR] completion. Also /glossary-md, add this term, or what does X mean here. Owns glossary content; agents-md owns AGENTS.md.'

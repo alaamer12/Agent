@@ -2,6 +2,7 @@
 name: full-access-mode
 version: 1.0.0
 state: stable
+last_updated_at: 2026/12/17
 specialized: none
 argument-hint: "[task or goal to execute autonomously]"
 description: Grants the agent full autonomous execution authority to accomplish a goal end-to-end without stopping for routine permission prompts. Use when the user invokes /full-access-mode, enables full access or autonomous mode, or tells the agent to do whatever it takes to unblock a task such as downloading external binaries, installing tools, creating test credentials for end-to-end testing, spinning up services, or resolving environment blockers independently. Do not use for read-only reviews, brainstorming, or requests asking for a plan before taking action. When high-authority actions are taken (system-wide or global changes such as switching the system GDK/SDK/toolchain version, OS packages or config, external binaries, credentials on external services), records each one in a Full Access Mode.md ledger; writes nothing when only routine project-local work happened.

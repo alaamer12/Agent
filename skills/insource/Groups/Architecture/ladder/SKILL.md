@@ -2,6 +2,7 @@
 name: ladder
 version: 1.0.2
 state: stable
+last_updated_at: 2026/12/17
 author: Amr
 specialized: none
 description: 'Find, design and harden ladders: ordered decision structures where rungs (a condition paired with an outcome) are evaluated in one order until something wins. Built for asks such as whether the code already has tiers, layers or fallbacks between its parts, whether errors escalate instead of being swallowed, and whether a guarantee is actually guaranteed: it audits the code for the precedence chains already in it, reports findings with file:line evidence, presents the fitting shapes with trade-offs and asks which to take, then records the decision in the project''s own doc format and implements to it. Names the twelve shapes and four semantics (first-match, all-strictest, all-permissive, exactly-one) and the defects it detects (shadows, unreachable rungs, missing terminal rung, severity inversion, swallowed failures). Writes them without nested conditionals: pure decide over data, effects at the boundary, in the repo''s own paradigm.'

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" version="1.1">
+  <path id="p97-forest" d="M 42 18 L 138 18 A 24 24 0 0 1 162 42 L 162 138 A 24 24 0 0 1 138 162 L 42 162 A 24 24 0 0 1 18 138 L 18 42 A 24 24 0 0 1 42 18 Z" stroke="none" fill="#064E3B" fill-rule="nonzero"/>
+  <path id="p97-ivory" d="M 54 116 C 54 64, 88 42, 130 42 C 130 88, 106 116, 54 116 Z" stroke="none" fill="#F8FAFC" fill-rule="nonzero"/>
+  <path id="p97-vein" d="M 58.42 116.52 L 108.42 68.52 L 103.58 63.48 L 53.58 111.48 Z" stroke="none" fill="#064E3B" fill-rule="nonzero"/>
+  <path id="p97-gold" d="M 56 126 L 124 126 A 4 4 0 0 1 128 130 L 128 132 A 4 4 0 0 1 124 136 L 56 136 A 4 4 0 0 1 52 132 L 52 130 A 4 4 0 0 1 56 126 Z" stroke="none" fill="#F59E0B" fill-rule="nonzero"/>
+</svg>

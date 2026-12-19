@@ -1,6 +1,7 @@
 ---
 name: fatal
 state: archive
+last_updated_at: 2026/12/17
 description: Investigate fatal, unrecoverable process terminations (crashes, fail-fasts, silent disappearances) on any platform - Windows .dmp/minidump/WER, Linux core files, macOS/iOS .ips/.crash, Android tombstones/ANR, JVM hs_err, Node/Go/Rust aborts - and explain them with evidence. Use whenever an app "just disappears", "closes after N hours", "tray icon vanishes", "stops without an error", exits with 0xC000027B/0xC0000005/0xC0000409/SIGSEGV/SIGABRT/SIGKILL/139/137, or the user mentions a dump, crash report, stack scan, symbolication (PDB/dSYM/DWARF/mapping.txt/source map), watchdog, Sentry not catching a crash, or asks concept questions like "off-thread", "fail-fast", "finalizer", "is this a race condition", "what is a .pdb", "what is it called on macOS". Also use to read huge crash-investigation transcripts or logs. Trigger even if the user never says "fatal".
 ---
 

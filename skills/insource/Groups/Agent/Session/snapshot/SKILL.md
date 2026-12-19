@@ -2,6 +2,7 @@
 name: snapshot
 version: 1.0.0
 state: stable
+last_updated_at: 2026/12/17
 author: Amr
 specialized: none
 description: 'Session continuity, one skill two modes over one file set. Flash persists working state before session end, handoff, environment change, loss or context overflow: CONTEXT.md, PLAN.md, SNAPSHOT.md, STATUS.md + append-only SESSIONS.md journal — one job per note, compression never transcript; kebab-case session name + sequence in every note header; Unknown stays Unknown; cross-note consistency checked. Context rebuilds a reliable mental model from docs, source, config, git (5-commit default), these notes and visuals before any work — light (default, read-only) or utter (active verification); docs unverified, conflicts by priority (current state > source > docs > git > notes > history). Shared contract: same filenames, project-root location, session naming, state vocabulary — flash writes what context reads. Triggers: snapshot, flush, save state, hand off, load context, get oriented.'

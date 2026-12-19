@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" version="1.1">
+  <defs>
+    <path id="p99-navy" d="M 72.4 155.68 A 68 68 0 0 1 84.07 22.26 L 86.86 54.14 A 36 36 0 0 0 80.68 124.77 Z" stroke="none" fill="#0B2545" fill-rule="nonzero"/>
+    <path id="p99-teal" d="M 155.68 107.6 A 68 68 0 0 1 84.07 157.74 L 86.86 125.86 A 36 36 0 0 0 124.77 99.32 Z" stroke="none" fill="#0D9488" fill-rule="nonzero"/>
+    <path id="p99-crimson" d="M 106.91 18.62 A 64 64 0 0 1 161.76 87.58 L 131.87 84.96 A 34 34 0 0 0 102.73 48.33 Z" stroke="none" fill="#DC2626" fill-rule="nonzero"/>
+    <clipPath id="wv-0" clipPathUnits="userSpaceOnUse"><rect x="0.0" y="0" width="30.4" height="180"/></clipPath>
+    <clipPath id="wv-1" clipPathUnits="userSpaceOnUse"><rect x="30.0" y="0" width="30.4" height="180"/></clipPath>
+    <clipPath id="wv-2" clipPathUnits="userSpaceOnUse"><rect x="60.0" y="0" width="30.4" height="180"/></clipPath>
+    <clipPath id="wv-3" clipPathUnits="userSpaceOnUse"><rect x="90.0" y="0" width="30.4" height="180"/></clipPath>
+    <clipPath id="wv-4" clipPathUnits="userSpaceOnUse"><rect x="120.0" y="0" width="30.4" height="180"/></clipPath>
+    <clipPath id="wv-5" clipPathUnits="userSpaceOnUse"><rect x="150.0" y="0" width="30.0" height="180"/></clipPath>
+  </defs>
+  <style>
+    .wv0 { clip-path: url(#wv-0); opacity: 0; animation: wva 0.72s cubic-bezier(0.22,0.86,0.28,1) 0.04s forwards; }
+    .wv1 { clip-path: url(#wv-1); opacity: 0; animation: wva 0.72s cubic-bezier(0.22,0.86,0.28,1) 0.115s forwards; }
+    .wv2 { clip-path: url(#wv-2); opacity: 0; animation: wva 0.72s cubic-bezier(0.22,0.86,0.28,1) 0.19s forwards; }
+    .wv3 { clip-path: url(#wv-3); opacity: 0; animation: wva 0.72s cubic-bezier(0.22,0.86,0.28,1) 0.265s forwards; }
+    .wv4 { clip-path: url(#wv-4); opacity: 0; animation: wva 0.72s cubic-bezier(0.22,0.86,0.28,1) 0.34s forwards; }
+    .wv5 { clip-path: url(#wv-5); opacity: 0; animation: wva 0.72s cubic-bezier(0.22,0.86,0.28,1) 0.415s forwards; }
+    @keyframes wva { 0% { transform: translateY(16px); opacity: 0; } 28% { opacity: 1; } 100% { transform: translateY(0px); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { g[class^="wv"] { animation: none; opacity: 1; transform: none; } }
+  </style>
+  <g class="wv0"><use href="#p99-navy"/><use href="#p99-teal"/><use href="#p99-crimson"/></g>
+  <g class="wv1"><use href="#p99-navy"/><use href="#p99-teal"/><use href="#p99-crimson"/></g>
+  <g class="wv2"><use href="#p99-navy"/><use href="#p99-teal"/><use href="#p99-crimson"/></g>
+  <g class="wv3"><use href="#p99-navy"/><use href="#p99-teal"/><use href="#p99-crimson"/></g>
+  <g class="wv4"><use href="#p99-navy"/><use href="#p99-teal"/><use href="#p99-crimson"/></g>
+  <g class="wv5"><use href="#p99-navy"/><use href="#p99-teal"/><use href="#p99-crimson"/></g>
+</svg>

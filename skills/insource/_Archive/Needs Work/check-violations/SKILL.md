@@ -1,6 +1,7 @@
 ---
 name: check-violations
 state: archive
+last_updated_at: 2026/12/17
 description: Universal, language-agnostic agent skill to audit codebases, architectures, contracts, and visual/data invariants for rule violations using fast scriptable checkers (regex, lightweight rules, scriptable Python/JS/C#), reserving AST only when strictly necessary.
 ---
 

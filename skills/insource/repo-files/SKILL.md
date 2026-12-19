@@ -2,6 +2,7 @@
 name: repo-files
 version: 2.0.0
 state: stable
+last_updated_at: 2026/12/17
 author: Amr
 specialized: none
 description: "Repository-files battery — a router over two internal methods. Routes any standard repo file request to the method that owns it: `readme` (README.md — evidence-grounded project introductions) and `conventions` (LICENSE, NOTICE, CITATION.cff, AUTHORS/CONTRIBUTORS, CHANGELOG, SECURITY.md, security.txt, CODEOWNERS, GOVERNANCE, MAINTAINERS, CONTRIBUTING, CODE_OF_CONDUCT, SUPPORT, issue/PR/discussion templates, ACCESSIBILITY, FUNDING.yml, ARCHITECTURE, ROADMAP, .editorconfig, .mailmap, .gitignore, .gitattributes). The documentation baseline trio — README.md + INSTALL.md + USAGE.md — is the major priority for any project, with strict ownership: README never carries install or usage detail. Use for repo health or community files, open-source setup, convention-file audits, README creation or refresh. Not AGENTS.md (agents-md), full architecture suites (architecture), or code changes."

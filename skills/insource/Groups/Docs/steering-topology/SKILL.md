@@ -2,6 +2,7 @@
 name: steering-topology
 version: 1.0.0
 state: stable
+last_updated_at: 2026/12/17
 derived: topology
 author: Amr
 specialized: none

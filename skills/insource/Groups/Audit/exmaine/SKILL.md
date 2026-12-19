@@ -2,6 +2,7 @@
 name: exmaine
 version: 1.0.3
 state: stable
+last_updated_at: 2026/12/17
 author: Amr
 specialized: none
 description: >-

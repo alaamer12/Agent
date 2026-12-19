@@ -1150,6 +1150,28 @@
 
 ---
 
+#### `logos`
+
+- **Path:** [`logos/SKILL.md`](../logos/SKILL.md)
+- **Description:** Library of 100 production-ready SVG brand marks for the SNDUK investment funds platform. Use when the user needs a logo, brand mark, app icon, or animated SVG emblem for SNDUK or a similar fintech brand, wants to browse or pick a logo variation, or needs the static master and animated pair of a mark. Covers English, Arabic, bilingual lockups, and square monograms across distinct animation styles. Includes an offline review gallery and a machine-readable manifest. Not for generating new logo artwork from scratch or for non-SNDUK brands.
+- **Usage:** `/logos [brand keywords, category, or slug] [en|ar|bilingual|monogram]`
+
+---
+
+#### `native`
+
+- **Path:** [`native/SKILL.md`](../native/SKILL.md)
+- **Description:** Design, architect, implement, audit, and verify genuinely native-feeling mobile experiences across iOS and Android (Swift/SwiftUI/UIKit, Kotlin/Jetpack Compose/Views, React Native, Flutter, Ionic/Capacitor/WebView, and mobile web/PWA). Use whenever building, refactoring, or auditing mobile interactions, cross-platform iOS/Android adaptations, bottom sheets, drawers, dialogs, navigation stacks, contextual authentication gates and workflow resumption, gestures, springs, haptics, mobile forms, keyboard choreography, safe areas, startup/splash handoff, lists, media/audio focus, offline resilience, lifecycle restoration, accessibility, or running a /native audit.
+
+---
+
+#### `prompt`
+
+- **Path:** [`prompt/SKILL.md`](../prompt/SKILL.md)
+- **Description:** Compile rough, brief, typo-ridden, or mixed-language task notes into a sharp, production-grade execution prompt for coding agents, written in whatever language the user is working in. Use whenever the user asks to improve, rewrite, expand, or compile a prompt (e.g., "/prompt", "new prompt", "rewrite this prompt", "improve my prompt"). Operates standalone from the user's message without inspecting a repository, scales depth proportionally to task size, asks clarifying questions when critical details are missing, expands implicit domain requirements beyond any fixed checklist, binds explicit obligations vs. prohibitions, and closes with a binary Definition of Done.
+
+---
+
 #### `pythonic`
 
 - **Path:** [`pythonic/SKILL.md`](../pythonic/SKILL.md)

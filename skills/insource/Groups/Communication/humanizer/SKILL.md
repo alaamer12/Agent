@@ -1,6 +1,7 @@
 ---
 name: humanizer
 state: stable
+last_updated_at: 2026/12/17
 description: |
   Rewrite AI-sounding text so it reads naturally without changing what it says.
   Use when editing or reviewing prose for inflated claims,

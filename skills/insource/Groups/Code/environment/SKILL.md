@@ -2,6 +2,7 @@
 name: environment
 version: 1.1.2
 state: stable
+last_updated_at: 2026/12/17
 specialized: none
 description: Audit, unify and enforce one source of truth (SSOT) for environments in any codebase, language or stack - environment modes (dev/test/staging/production), env vars, URLs/origins/ports, loopback and cookie handling, business identity (domain, support email, app id), dev/test shortcuts, build-time vs runtime config, containers, and mobile/desktop build env - then fix every violation, add an enforcement gate, and document it. Use whenever the user mentions environments, env vars, .env files, NODE_ENV or its equivalent, dev vs staging vs production, "production-like", hardcoded domains/localhost/ports/emails, env reads scattered everywhere, dev-login or test-only routes leaking into production, localhost vs 127.0.0.1 cookie/CORS bugs, framework/bundler/SSR/edge/mobile env loading, or says "unify/centralize/fix the environment" or "/environment" - even if they never say "single source of truth". Also trigger for Arabic requests such as "وحّد البيئات", "بيئة موحدة", "صلّح الـ env".
 ---
