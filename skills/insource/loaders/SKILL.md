@@ -121,4 +121,5 @@ All 20 loaders live in `loaders/` and can be previewed live in [`examples/showca
 | [`scripts/verify_loaders.py`](scripts/verify_loaders.py) | Contract verifier + light/dark PNG contact sheets | Every verification pass |
 | [`scripts/selftest.py`](scripts/selftest.py) | Proves verifier passes clean SVGs & catches broken fixtures | After editing verifier or loaders |
 | [`scripts/catalog.py`](scripts/catalog.py) | Query/add/stamp/export CLI for `data.csv` & `log.csv` | Discovering or registering loaders |
+| [`assets/palettes.json`](assets/palettes.json) | Curated color palette presets (aurora-emerald, electric-indigo, …) for loader surfaces | Picking brand/surface colors for a new loader |
 | [`examples/showcase.html`](examples/showcase.html) | Interactive 60fps browser showcase (light/dark, size slider, copy/download) | Live visual inspection |

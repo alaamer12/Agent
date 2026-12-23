@@ -3,6 +3,8 @@ name: thin
 state: stable
 last_updated_at: 2026/12/17
 description: "Make anything thin: take bloated files, functions, classes, components, scripts, configs, or whole modules in any language or framework and refactor them into thin, declarative entrypoints backed by small, cohesive, single-concern modules — with zero behavior or logic changes. Use this skill whenever the user says 'thin', 'thin this', 'slim this down', 'make this modular', 'split this up', 'this file is too big/bloated', 'extract this into modules', or points at any large or tangled file and wants it cleaner, even if they don't use the word 'thin' or 'refactor'."
+specialized: none
+
 ---
 
 # `thin` Skill

@@ -5,6 +5,8 @@ state: stable
 last_updated_at: 2026/12/17
 author: Amr
 specialized: none
+lint-accept:
+  single-language: "labeled fences are shell invocations of local preview/lint commands; the skill is language-agnostic."
 description: 'Markdown documents: five jobs, the default entry whenever a task produces, restructures, shortens or rewords a document - self-invoked. WRITE a new document (normal/comprehensive/concise) to the user''s purpose and evidence rules. REORGANIZE a messy doc set into one-concern-per-file with a README per directory as the map. SEPARATE the subject the user names into its own readable document. SUMMARIZE without losing meaning (normal/extreme): TL;DR, executive summary, digest, recap. REPHRASE sentence by sentence - improve grammar, flow and word choice inside each sentence; structure, claims and voice preserved; return the reworded text alone. Triggers: ''write a report about X'', ''refactor these docs'', ''summarize this'', ''rephrase this'', ''what went wrong''. Each job loads only its own method. Restructuring pair: separate first, then reorganize. POSTMORTEM, incident report, RCA, bug write-up: the `postmortem` method owns them; job A writes prose. Not for code, slides, or spreadsheets.'
 when_to_use: Any task that produces, restructures, shortens or rewords a Markdown document — writing one, reorganizing a doc set, giving a named subject its own document, summarizing/condensing a source, rephrasing sentences without touching structure, or writing a postmortem / incident report / RCA through its postmortem method — whether or not the user names this skill.
 argument-hint: "[what to write, the docs to reorganize, the seam to cut, the source to summarize, the incident to write up, or the text to rephrase]"

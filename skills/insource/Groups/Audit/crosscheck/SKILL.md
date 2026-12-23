@@ -195,6 +195,4 @@ INVESTIGATION TASK:
 {DETAILED_TASK_DESCRIPTION}
 ```
 
-## Reference walkthrough
-
-A worked end-to-end run - two orthogonal routes, scout prompts, findings, and reconciliation - is in [reference.md](./reference.md).
+Worked end-to-end example (two routes, scout prompts, reconciliation): [reference.md](./reference.md).

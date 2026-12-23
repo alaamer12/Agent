@@ -111,7 +111,8 @@ AGENT_SOURCE = Path("_Resources") / "AGENTS.md"
 REFERENCE_SUFFIXES = {".md", ".mdx", ".txt", ".rst"}
 REFERENCE_TOKEN_RE = re.compile(r"[\w-]+")
 SKILL_SUPPORT_DIRS = {"reference", "references", "examples", "assets", "scripts", "templates",
-                      "research", "docs", "tests", "evals", "fixtures", "data", "resources", "legacy"}
+                      "research", "docs", "tests", "evals", "fixtures", "data", "resources", "legacy",
+                      "modes"}
 SKILL_TYPES = {"skill": "Skill", "meta-skill": "Meta-Skill", "battery-skill": "Battery-Skill"}
 MIGRATION_AGENTS = {"qoder", "gemini"}
 # Orphan-file lint: files that no other document in their owning scope names.

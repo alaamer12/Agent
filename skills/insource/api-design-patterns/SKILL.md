@@ -1,6 +1,11 @@
 ---
 name: api-design-patterns
 description: Architect, design, implement, review, audit, and harden production-grade resource-oriented Web APIs end-to-end — covering all 30 chapters of JJ Geewax's API Design Patterns, AIP.dev, Zalando/HTTP/IETF RFCs (RFC 9110, RFC 9457, RFC 9421, RFC 9530, RFC 9562, Idempotency-Key), OWASP API Security Top 10 (BOLA/BFLA/BOPLA/API4/SSRF), AND full implementation engineering (OpenAPI contract SSOT & route builders, config/env SSOT, narrow domain typing & DTO boundaries, real-engine persistence & seeding, thin handlers & adapter seams, temporal types & localization/digit formatting, HTTP caching/ETags/webhooks/uploads/observability, strict contract/E2E testing, and dependency hygiene).
+specialized: none
+state: stable
+last_updated_at: 2026/12/23
+argument-hint: "[architect|audit|harden] [api scope or path]"
+
 ---
 
 # API Design, Security & Implementation Playbook (`/api-design-patterns` v3)
@@ -33,49 +38,25 @@ Classify every rule into one of four categories so critical security/data bugs a
 
 ## 2. Canonical 5-Layer API Reference Architecture
 
-```text
-         [ Human Dev | Polyglot SDK | Distributed Service | AI Agent ]
-                                      |
-                                      v
-+-----------------------------------------------------------------------------+
-| LAYER 1: Transport, Contract SSOT, AuthN & Ingress Hardening                |
-|  - OpenAPI 3.1/3.2 or Protobuf SSOT -> Route Registry & Typed Builders      |
-|  - AuthN (OAuth2 / RFC 9421 + RFC 9530), BFLA guards, CORS, body/rate caps  |
-|  - ETag/If-Match/Cache-Control/Vary, Retry-After (sec), traceparent, probes |
-+-----------------------------------------------------------------------------+
-                                      |
-                                      v
-+-----------------------------------------------------------------------------+
-| LAYER 2: Thin Handler, Schema Boundary & Cross-Cutting Safety Guards        |
-|  - Shared Zod/Pydantic/Serde schemas (reject over-bounds, 4-state null/miss)|
-|  - BOPLA allowlisted Input DTOs (zero mass assignment), FieldMask parsing   |
-|  - Dedup (requestId + SHA-256 + in-flight lock), validateOnly / Purge guard |
-+-----------------------------------------------------------------------------+
-                                      |
-                                      v
-+-----------------------------------------------------------------------------+
-| LAYER 3: Pure Domain Services, BOLA Guards & Adapter/Testing Seams          |
-|  - Narrow internal types (zero `any`), typed dispatch tables (no if/else)   |
-|  - Standard CRUD (zero side effects) + Scoped Custom Methods (`:` verb)     |
-|  - Thin Vendor Adapters ("date, don't marry"), language-neutral codes       |
-+-----------------------------------------------------------------------------+
-                                      |
-                                      v
-+-----------------------------------------------------------------------------+
-| LAYER 4: Async Execution, Collective Engines, Events & History              |
-|  - Top-level LRO Manager (`/operations/*`), Rerunnable Jobs + Executions    |
-|  - Encrypted Cursor Pagination, Hermetic AST Filtering, Import/Export       |
-|  - Soft Delete, Resource Revisions, Signed Outbound Webhooks + DLQ + SSRF   |
-+-----------------------------------------------------------------------------+
-                                      |
-                                      v
-+-----------------------------------------------------------------------------+
-| LAYER 5: Real Persistence, BOLA-Scoped Repos & Config/Environment SSOT      |
-|  - Tenant/owner-scoped queries + BOPLA Response DTO mappers (0 ORM leaks)   |
-|  - API-to-DB constraint & default parity, ACID txn for Batch/Dedup/Restore  |
-|  - Startup-validated 3-bucket Config SSOT, real-engine test DB + reset/seed |
-+-----------------------------------------------------------------------------+
-```
+Requests flow top-down through five layers; each layer's full checklist lives in the routing
+table below and `references/synthesis/33-audit-gates-and-verification.md`.
+
+1. **Transport, Contract SSOT, AuthN & Ingress Hardening** — OpenAPI/Protobuf SSOT → Route
+   Registry & Typed Builders; AuthN (OAuth2 / RFC 9421 + RFC 9530), BFLA guards, CORS, body/rate
+   caps; `ETag`/`Cache-Control`/`Vary`, `Retry-After`, `traceparent`, probes.
+2. **Thin Handler, Schema Boundary & Cross-Cutting Guards** — shared validation schemas
+   (over-bounds reject, 4-state null/missing), BOPLA allowlisted Input DTOs (zero mass
+   assignment), `FieldMask` parsing, Dedup (`requestId` + SHA-256 + in-flight lock),
+   `validateOnly` / Purge guard.
+3. **Pure Domain Services, BOLA Guards & Adapter/Testing Seams** — narrow internal types, typed
+   dispatch tables, standard CRUD (zero side effects) + scoped `:verb` custom methods, thin
+   vendor adapters ("date, don't marry"), language-neutral codes.
+4. **Async Execution, Collective Engines, Events & History** — top-level LRO Manager
+   (`/operations/*`), rerunnable Jobs + Executions, encrypted cursor pagination, hermetic AST
+   filtering, import/export, soft delete, resource revisions, signed webhooks + DLQ + SSRF.
+5. **Real Persistence, BOLA-Scoped Repos & Config/Env SSOT** — tenant/owner-scoped queries +
+   BOPLA response DTO mappers (zero ORM leaks), API-to-DB constraint/default parity, ACID txn
+   for Batch/Dedup/Restore, startup-validated 3-bucket Config SSOT, real-engine test DB.
 
 ---
 
@@ -83,9 +64,7 @@ Classify every rule into one of four categories so critical security/data bugs a
 
 **Task-level routing lives in `MAP.md`** — it maps intents ("IF YOU WANT XYZ") to files and states the mandatory reading obligations per mode. Open it first when unsure which files a task requires.
 
-References are grouped by corpus: `references/book/` (the 30 book chapters + 2 front-matter syntheses), `references/modules/` (implementation-engineering modules 34–41), `references/synthesis/` (stack playbooks, pitfalls catalog, audit gates). Start at `references/README.md` for the local map and numbering legend; per-directory maps live in `book/README.md` and `modules/README.md`.
-
-Load **only** the reference files needed for the current task (or all relevant modules during a full `/api-design-patterns` audit).
+References are grouped by corpus: `references/book/` (30 chapters + 2 syntheses), `references/modules/` (implementation modules 34–41), `references/synthesis/` (stack playbooks, pitfalls catalog, audit gates). Local map: `references/README.md`; per-directory maps in `book/README.md` and `modules/README.md`. Load **only** the files the current task needs (or all relevant modules during a full audit).
 
 ### Foundation & Cross-Cutting Contract
 
@@ -163,6 +142,7 @@ Load **only** the reference files needed for the current task (or all relevant m
 | `references/synthesis/31-stack-playbooks.md` | Polyglot | Idiomatic patterns for **TypeScript (OpenAPI/Zod/Hono)**, **Python (FastAPI/Pydantic v2/Django DRF)**, **Go (net/http/Connect/Protobuf)**, **Rust (Axum)**, and **C#/.NET**. |
 | `references/synthesis/32-pitfalls-catalog.md` | All | Risk-prioritized (`P0`/`P1`/`P2`) index of **380+ classified API design, OWASP security & implementation failure modes (`API-001` - `API-385`)**. |
 | `references/synthesis/33-audit-gates-and-verification.md` | Audit/CI | **5 Lifecycle Phase Gates**, **25-Area Audit Checklist**, spec + code Grep/Spectral/Buf heuristics, 7-Field Finding Format + 13-Field Rule Metadata, **12 CI Quality Gates**, 22-Row Test Matrix, 6 Hostile Suites, Scenarios A-G. |
+| `references/synthesis/34-red-line-rules.md` | Enforcement | The **20 `T1` Universal Blocker rules** behind §6 — the non-negotiable per-API checklist. |
 
 ---
 
@@ -188,7 +168,7 @@ Load **only** the reference files needed for the current task (or all relevant m
 1. **Gate 1 (Design):** Load `references/book/00`, `01`, `02`–`06`, `38`, `41`. Complete the 10-Point Pre-Design Checklist, lock `T3`/`T4` choices in `API-CONTRACT.md`, and establish the Domain Glossary, Verb Semantics Matrix, and Temporal Type classifications.
 2. **Gate 2 (Contract):** Author the canonical OpenAPI (3.1 / 3.2.1) or Protobuf contract first (DTOs, `RFC 9457` errors, Pagination/Filtering, Versioning policy, explicit BOLA/BFLA/BOPLA authz rules).
 3. **Gate 3 (Implementation):** Load `references/synthesis/31`, `34`–`37`, `39` + relevant Part 4–6 modules. Build Contract-backed Route Builders, 3-bucket Config/Env SSOT, narrow domain types, thin handlers, vendor adapters ("date, don't marry"), and real durable storage.
-4. **Gate 4 (Testing):** Load `references/modules/40` & `33`. Build isolated real-engine Test DB, deterministic scenario seeds + `db:reset`, 22-Row Test Matrix, strict schema parity checks, and E2E UI state/console assertions.
+4. **Gate 4 (Testing):** Load `references/modules/40` & `33`. Build isolated real-engine Test DB, deterministic seeds + `db:reset`, 22-Row Test Matrix, strict schema parity checks, and E2E UI state/console assertions.
 5. **Gate 5 (Production Readiness):** Pass all **12 CI Quality Gates** and **Hostile Suites `H1`–`H6`**.
 
 ### Mode B: Running an `/api-design-patterns` Full Spec + Codebase Audit
@@ -196,8 +176,8 @@ Load **only** the reference files needed for the current task (or all relevant m
 1. Inspect real repository artifacts (OpenAPI/Protobuf specs, routes, authz/BOLA queries, DTOs, config/env, DB schemas/migrations/seeds, error handlers, tests, lockfiles/manifests). Never emit ungrounded advice.
 2. Load `references/synthesis/33-audit-gates-and-verification.md`, `references/synthesis/32-pitfalls-catalog.md`, `references/modules/41-owasp-api-security-and-authz.md`, and `examples/06-retrial-auth-testing-and-audit-outputs.md`.
 3. Execute the **25-Area Audit Checklist** and **Spec + Code Recon Heuristics**.
-4. Report every finding using the **Mandatory 7-Field Finding Format**, tagged with Priority (`P0`/`P1`/`P2`), Policy Tier (`T1`/`T2`/`T3`/`T4`), Rule ID (`API-xxx`), and Epistemic Status (`Confirmed Defect` | `Architectural Risk` | `Unverified Recommendation`).
-5. Split remediation into **Phase 1: Critical Safety, OWASP Security, Persistence & Breaking-Risk Fixes (`P0`/`P1`)** (evaluating Ch 24 impact) and **Phase 2: Implementation Hygiene, Scalability & Maintainability (`P2`)**.
+4. Report every finding in the **Mandatory 7-Field Finding Format**, tagged with Priority (`P0`/`P1`/`P2`), Policy Tier (`T1`–`T4`), Rule ID (`API-xxx`), and Epistemic Status (`Confirmed Defect` | `Architectural Risk` | `Unverified Recommendation`).
+5. Split remediation into **Phase 1: Critical Safety, OWASP, Persistence & Breaking-Risk (`P0`/`P1`)** (evaluating Ch 24 impact) and **Phase 2: Hygiene, Scalability & Maintainability (`P2`)**.
 
 ### Mode C: Targeted Subsystem Hardening
 
@@ -207,23 +187,5 @@ Load the exact 1–2 relevant `references/` files PLUS the matching `examples/` 
 
 ## 6. Twenty Non-Negotiable Red-Line Rules (`T1` Universal Blockers)
 
-1. **Zero Broken Object/Function/Property AuthZ (BOLA/BFLA/BOPLA):** Enforce tenant/owner scoping on every resource & indirect ID, default-deny function roles, and explicit read/write property allowlists — UUIDs never replace authorization.
-2. **Zero Existence Leaks on Unauthorized Lookups:** Mask unauthorized single-resource lookups consistently (`404`); return `405` (never `404`) for unsupported methods.
-3. **Zero Side Effects in Standard Methods & Safe `GET`:** `GET` never mutates state (`RFC 9110`); `Create`/`Get`/`List`/`Update`/`Delete` stay pure; move state transitions and external calls to Custom Methods (`:verb`).
-4. **Zero Silent Truncation or Lossy Wire Numbers:** Reject over-bound inputs (`400`); enforce UTF-8 NFC on IDs/map keys; serialize >53-bit integers and exact decimals as JSON strings.
-5. **Zero Unbounded Collections or `OFFSET`/`LIMIT` Leakage:** Paginate every `List` from Day 1 with `maxPageSize` and encrypted opaque `pageToken`; terminate only on empty `nextPageToken`.
-6. **Zero Unprotected Bulk Destruction (`Purge`):** Default `:purge` to preview-only (`force: false`) with non-underestimated `purgeCount` + `purgeSample`.
-7. **Zero Partial-Success Ambiguity in Atomic Batches:** Batch methods succeed or roll back 100%, preserve exact input order, and reject conflicting hoisted fields.
-8. **Zero Array-Index Addressing on the Wire:** Ban `items[0]` in `FieldMask`, `PATCH`, and `Filter`; treat lists atomically or promote to Map/Subcollection.
-9. **Zero Polymorphic Methods:** Never expose `DELETE /*/*` across distinct resource types; use polymorphic resources with immutable `type`.
-10. **Zero Unverified Request Deduplication Collisions:** Never hash bodies to invent `requestId`; verify `(caller, endpoint, key)` + SHA-256 fingerprint (`409` on mismatch) + in-flight lock.
-11. **Zero Silent Filter Failures or SQL Injection:** Parse `filter: string` into an allowlisted AST with parameterized queries; reject unknown static fields/type mismatches (`400`); evaluate hermetically.
-12. **Zero Clock-Dependent Retries or Unjittered Loops:** Send `Retry-After` as integer seconds; enforce bounded exponential backoff + non-additive random jitter.
-13. **Zero Server-Generated Private Keys or Unsigned Targets:** Client generates/holds private keys; `RFC 9421` + `RFC 9530` signatures cover method, path, host, freshness timestamp, and raw body digest.
-14. **Zero Fake Persistence, ORM Leakage, or Mass Assignment:** Persist durably in real storage (never `/tmp`/RAM/session stubs); map all writes through allowlisted input DTOs and all reads through explicit response DTOs.
-15. **Zero Production DB or Fake-Engine Mismatch in Tests & Zero Fixtures in Prod:** Enforce env DB isolation with abort guards, test DB behavior against the real production DB engine, and ban `if (NODE_ENV === "test")` / mocks in production code.
-16. **Zero Empty Exception Handlers, Generic Errors, or Cryptic UI Leaks:** Ban `catch {}` / `except: pass` and raw `Error("Something went wrong")`; separate Developer logs, Admin context, and End-User localized messages.
-17. **Zero Temporal Conflation:** Never convert civil dates (`birthDate`) to UTC timestamps or store future scheduled wall-clock events without an explicit IANA timezone ID (fixed offset != TZ).
-18. **Zero Unverified Library Claims or Silenced Quality Gates:** Verify third-party library behavior in official docs/source; never ship failing lint/typecheck/build/contract tests or lazy `eslint-disable`/`@ts-ignore` suppressions.
-19. **Zero Unhardened Ingress/Outbound Boundaries (OWASP API4/7/8):** Enforce rate limits (especially login/reset/expensive ops), body size caps (`413`), server timeouts, private `Cache-Control`/`Vary`, magic-byte upload checks, and webhook/import SSRF IP blocking.
-20. **Zero Shadow Endpoints or Unvalidated Upstream Consumption (OWASP API9/10):** Track all deployed endpoints in the OpenAPI/Protobuf inventory and strictly validate, timeout, and bound every third-party upstream response.
+The 20 universal blocker rules live in `references/synthesis/34-red-line-rules.md` —
+enforce every one on every API; the Tier-1 row in §1 summarizes their scope.

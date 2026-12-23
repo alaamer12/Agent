@@ -11,6 +11,11 @@ description: >
   and Capacitor. Use whenever designing notification flows, diagnosing missing/delayed pushes,
   choosing between notifications vs. overlays vs. background services, handling FGS/WorkManager/BGTask
   quotas, migrating legacy devices (Android 10–17 / iOS 14–26), or running a /notifications audit.
+specialized: none
+state: stable
+last_updated_at: 2026/12/23
+argument-hint: "[architect|audit|troubleshoot] [notification scope]"
+
 ---
 
 # Mobile Notification Systems & OS Boundaries Playbook (`/notifications`)

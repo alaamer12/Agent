@@ -107,7 +107,7 @@ Split remediation into **Phase 1: Critical Safety, Security (BOLA/BOPLA), Persis
 9. **Gate 9 - Async LRO & Revision Gate:** Tests `GetOperation` `200 OK` + `OperationError` on failed job, `:wait` unblocking on `:cancel`, `:deleteRevision` `412` on current, and `GET id@revId` echoing exact `id`.
 10. **Gate 10 - Real-Engine Persistence & Env Isolation Gate:** Verifies DB-constraint error translation (`23505 -> 409`), real storage durability across restarts, same-engine test DB parity, non-test `DATABASE_URL` abort guard, and idempotent `db:reset` + scenario seed.
 11. **Gate 11 - Localization, E2E & Contract Parity Gate:** Verifies 100% translation-key parity across locales, zero raw ORM extra fields via strict schema checks, live spec parity (Schemathesis/integration tests), and E2E loading/empty/error/console-error assertions.
-12. **Gate 12 - Dead Code & Dependency Hygiene Gate:** Runs unused-code/unused-dep checks (`knip`/`ruff`/`depcheck`), monorepo version alignment (`syncpack`), and vulnerability audit (`npm audit`/`pip-audit`/`cargo audit`).
+12. **Gate 12 - Dead Code & Dependency Hygiene Gate:** Runs unused-code/unused-dep checks (`knip`/`ruff`/`depcheck`), monorepo version alignment (`syncpack`), and vulnerability audit (`bun audit`/`pip-audit`/`cargo audit`).
 
 ---
 

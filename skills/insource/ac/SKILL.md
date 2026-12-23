@@ -1,6 +1,11 @@
 ---
 name: ac
 description: Apply the Abstraction–Concrete (AC) pattern to documentation and source code. Give every shared concept ONE abstract owner (its definition, named slots, closed vocabulary, thresholds, defaults) and make every place that uses it concrete (it fills the slots, picks from the vocabulary, records exceptions). Scans all files for opportunities (the same rule or definition repeated, blocks duplicated with only literals changed, magic numbers/strings/colors, parallel switch/if chains on the same options, copy-pasted components, repeated tables, one term defined in several places, configs that differ only by overrides), ranks them, and applies them without changing behaviour or meaning, verifying every step. Use whenever the user mentions DRY, duplication, drift, single source of truth, consolidating, extracting constants, config, shared components or a glossary, "the same rule is in many places", "make this more maintainable", abstraction vs concrete, or `/ac`, even if they never say "refactor".
+specialized: none
+state: stable
+last_updated_at: 2026/12/23
+argument-hint: "[scan|apply|check] [paths|ids]"
+
 ---
 
 # AC: Abstraction–Concrete

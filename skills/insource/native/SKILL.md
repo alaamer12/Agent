@@ -2,6 +2,10 @@
 name: native
 last_updated_at: 2026/12/17
 description: Design, architect, implement, audit, and verify genuinely native-feeling mobile experiences across iOS and Android (Swift/SwiftUI/UIKit, Kotlin/Jetpack Compose/Views, React Native, Flutter, Ionic/Capacitor/WebView, and mobile web/PWA). Use whenever building, refactoring, or auditing mobile interactions, cross-platform iOS/Android adaptations, bottom sheets, drawers, dialogs, navigation stacks, contextual authentication gates and workflow resumption, gestures, springs, haptics, mobile forms, keyboard choreography, safe areas, startup/splash handoff, lists, media/audio focus, offline resilience, lifecycle restoration, accessibility, or running a /native audit.
+specialized: none
+state: stable
+argument-hint: "[audit|design|build|review] [mobile surface or flow]"
+
 ---
 
 # Native

@@ -5,6 +5,8 @@ state: stable
 last_updated_at: 2026/12/17
 author: Amr
 specialized: none
+lint-accept:
+  single-language: "labeled fences are shell invocations of the skill's own scripts/commands; the skill is language-agnostic."
 description: 'Runs a deep, budgeted, multi-source dig to understand not just what a class of thing looks like but WHY - and, when asked to decide, runs the options through a fair trial and ranks them. Three modes: read-mining (repos, docs, papers, talks, and their why) ends in a distilled document; run-mining (one identical hard-case trial per candidate) ends in a ranked verdict with a score table; case-mining (a topic''s distinct concrete situations, each attested or labeled derived) ends in a coverage-mapped catalog where the count is a target, never padding. The user can direct the how ("/mine this PDF, 100 pages per subagent" is honored literally). Long artifacts get a noise map first; reach pipelines are gated on one real sample. Every source is dated with evidence against the run''s declared time-sensitivity. Resumes from plan.md. Trigger on "/mine", mining a topic, resuming a dig, "find the best 5 libraries for X and test them on hard cases", or "enumerate the cases of X". Approve a verified source plan first.'
 argument-hint: "[read|run|case] <topic or source> [budget]"
 ---

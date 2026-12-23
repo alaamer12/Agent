@@ -17,6 +17,7 @@ user-invocable: true
 argument-hint: "<topic>"
 license: MIT
 lint-accept:
+  single-language: "labeled fences are shell invocations of the blog pipeline scripts; the skill is language-agnostic."
   skill-length: "Verbatim import of the claude-blog article-writer (MIT, upstream structure kept); depth split deferred to an owner decision, same as other borrowed skills."
 ---
 

@@ -3,6 +3,10 @@ name: fc
 version: 1.0.0
 specialized: none
 description: Declarative Feature Capability orchestration for multi-source, multi-provider, multi-tenant, or multi-platform systems. Models inherent capabilities as an arbitrary-depth hierarchy tied to real code/schema artifacts, isolates provider manifests under the Open/Closed Principle (OCP), adapts terminology automatically between single-source native terms and multi-source neutral terms, generates parity matrices from live declarations, and drives graceful UI/API degradation (`Full` / `Partial` / `Unavailable`). Use whenever systems differ by provider or tenant, when designing feature/column parity, avoiding provider-name `if` branches in shared code, onboarding a new source, handling partial/missing support cleanly, or authoring adaptive labels. Triggers include feature capability, capability matrix, multi-source parity, graceful degradation, provider differences, قدرات الميزة, تكافؤ المنصات, تدهور لطيف, `/fc`. Not for reversible rollout switches (`ff`) or raw value/schema-drift ingestion (`de-pipeline`).
+state: stable
+last_updated_at: 2026/12/23
+argument-hint: "[design|add-source|degrade|audit] [capability scope]"
+
 ---
 
 # FC — Feature Capability Orchestration

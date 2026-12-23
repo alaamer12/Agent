@@ -2,7 +2,9 @@
 name: topology
 state: stable
 last_updated_at: 2026/12/17
-description: Discover, stress-test, and enforce a project's root folder topology and top-level architectural tiers directly from the product's ontological nature rather than applying boilerplate stereotypes (features/, modules/, Clean Architecture, generic monorepo splits, or borrowed folder names from other architectures). Enforces a strict Zero-Assumption Protocol (inspects existing repositories first, tags every claim as [OBSERVED], [USER-CONFIRMED], or [UNVERIFIED], and blocks finalizing until critical unknowns are confirmed) and an Anti-Anchoring / Minimum-Viable-Tiers rule so folder names and tier counts are earned strictly from this product's confirmed tensions. Uncovers subtle inter-tier seams when present (live authority sync channels, non-commutative intent arbitration vs CRDT, control-flow inversion, lifecycle handoffs, and zero-domain purity), audits hidden first-class citizens, and produces an enforceable Topology ADR with static boundary rules. Use when designing a new repository or workspace layout, deciding top-level folder structure, refactoring messy root directories, partitioning runnable targets and architectural boundaries, or when asked "how should we structure this project?" or /topology. Do not use for file-internal code style, component CSS styling, SQL table schema design, or low-level algorithm implementation.
+description: 'Discover, stress-test, and enforce a project''s root folder topology and top-level architectural tiers from the product''s ontological nature rather than boilerplate stereotypes (features/, modules/, Clean Architecture, generic monorepo splits). Enforces a Zero-Assumption Protocol (inspects existing repos first, tags every claim [OBSERVED]/[USER-CONFIRMED]/[UNVERIFIED], blocks finalizing until critical unknowns are confirmed) and an Anti-Anchoring / Minimum-Viable-Tiers rule so folder names and tier counts are earned from confirmed tensions. Uncovers inter-tier seams (authority sync, intent arbitration vs CRDT, lifecycle handoffs, zero-domain purity), audits hidden first-class citizens, and produces an enforceable Topology ADR with static boundary rules. Use when designing a repo layout, deciding top-level structure, refactoring messy roots, or asked "how should we structure this project?" or /topology. Not for file-internal style, CSS, SQL schema, or low-level algorithms.'
+specialized: none
+
 ---
 
 # Topology
@@ -192,9 +194,6 @@ Output the finalized topology using `assets/topology-adr-template.md` and `refer
 
 ## Critical Gotchas
 
-- **Reference-vocabulary anchoring:** Copying `runtime/`, `platform/`, `collaboration/`, `capabilities/`, or `packages/sync/` from the case studies into a repo that does not have those exact tensions is a direct violation of Core Rule 2. Earn every folder name from this product's reality.
-- **Silent assumption creep:** The moment you think "they probably also want a CLI" or "they probably need a live runtime tier," STOP and log it as `[UNVERIFIED]` in the Confirmation Brief.
-- **Over-tiering simple products:** A 2-tier or 3-tier repo with crystal-clear boundaries beats a speculative 6-tier repo every single time.
-- **Naming tiers after temporary mental scaffolding:** Never ship `system1/`, `system2/`, `v2/`, `new-arch/`, or `frontend-core/`. Tier names must tell a newcomer what kind of product lives in the repo.
-- **Declaring tiers "independent" without checking cross-tier mutations:** Independence without an explicit contract or sync channel breaks the first time one tier must react to a state change in another.
-- **Drawing an unenforced diagram:** A beautiful ASCII tree without a dependency matrix and CI/`AGENTS.md` boundary rules rots within weeks. Always ship the enforcement rules with the tree.
+See [references/07-critical-gotchas.md](references/07-critical-gotchas.md) — reference-vocabulary
+anchoring, silent assumption creep, over-tiering, scaffold names, unchecked independence, and
+unenforced diagrams.

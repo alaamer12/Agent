@@ -5,18 +5,7 @@ state: stable
 last_updated_at: 2026/12/17
 author: Amr
 specialized: none
-description: >-
-  Change something everywhere it lives, leaving no stale copy behind. Use for ANY change
-  request: reword copy or docs; rename a term, identifier, file, route, or brand; change a value
-  (price, limit, version, color, date), a behavior, or a rule; alter an interface or schema;
-  swap a dependency; move a path; upgrade, deprecate, or restyle. Trigger on update, change,
-  rename, replace, reword, rebrand, bump, correct, migrate, "switch X to Y", "we no longer do
-  X", "it says X but should say Y", "make the docs match", even when only one file, line, or
-  string is named. Pins the claim, finds its source of truth, sweeps by exact text, naming
-  variants, i18n/locale files in every language, tests, docs, config, SEO/a11y text, and by
-  meaning; classifies hits, asks how far to go instead of deciding scope alone, applies, and
-  proves nothing stale remains. Prefers a token-less dry-run batch script over file-by-file edits whenever a mechanical change touches 3+ files. Not for
-  new features; for a true defect, find the root cause first.
+description: 'Change something everywhere it lives, leaving no stale copy behind. Use for ANY change request: reword copy or docs; rename a term, identifier, file, route, or brand; change a value (price, limit, version, color, date), a behavior, or a rule; alter an interface or schema; swap a dependency; move a path; upgrade, deprecate, or restyle. Trigger on update, change, rename, replace, reword, rebrand, bump, correct, migrate, "switch X to Y", "we no longer do X", "it says X but should say Y", "make the docs match", even when only one file, line, or string is named. Pins the claim, finds its source of truth, sweeps by exact text, naming variants, i18n/locale files in every language, tests, docs, config, SEO/a11y text, and by meaning; classifies hits, asks how far to go instead of deciding scope alone, applies, and proves nothing stale remains. Prefers a token-less dry-run batch script over file-by-file edits for mechanical changes touching 3+ files. Not for new features; for a true defect, find the root cause first.'
 ---
 
 # Update

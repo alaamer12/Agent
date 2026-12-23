@@ -1,25 +1,7 @@
 ---
 name: design-patterns
 last_updated_at: 2026/12/17
-description: >-
-  Select, disambiguate, architect, implement, and audit software design patterns
-  across classical and modern engineering (140+ patterns & variants): all 23 Gang
-  of Four (GoF) patterns and every variant; Enterprise, DDD & Database Scaling
-  patterns (Repository, UoW, Outbox, Sharding, Multi-Tenancy, Expand-Contract);
-  UI & Frontend architectures (MVC, MVP, MVVM, MVI/UDF, VIPER, RIBs, Islands,
-  Optimistic UI); System Architectures (Hexagonal, Clean, Vertical Slice,
-  Modular Monolith, Cell-Based, CQRS, Event Sourcing); Enterprise Integration
-  (EIP), Cloud & Resilience patterns (Circuit Breaker, Bulkhead, Hedged Requests,
-  Retry Budget, Claim Check, Saga, Strangler Fig, Canary/Feature Flags);
-  Concurrency, Parallelism & Resource Lifecycle patterns (RAII, Intent vs Actual
-  FSM, Generation/Epoch Tokens, Fencing Tokens, Actor, Reactor/Proactor,
-  Structured Concurrency); Game & Data-Oriented patterns (ECS, SoA, Spatial
-  Partition, Dirty Flag, Double Buffer, Bytecode VM); Functional & AI Agent
-  patterns (ADTs, Railway Result, Functional Core, Lenses, ReAct, Plan-Execute,
-  Orchestrator-Workers, Guardrails); Testing & Security patterns (Meszaros Test
-  Doubles, Humble Object, Contract Testing, PDP/PEP, Zero Trust). Use when
-  designing systems, choosing pattern variants, refactoring coupled code,
-  preventing failure modes, or reviewing architectures in any language.
+description: 'Select, disambiguate, architect, implement, and audit software design patterns (140+ patterns & variants): all 23 GoF patterns and every variant; Enterprise, DDD & Database Scaling (Repository, UoW, Outbox, Sharding, Multi-Tenancy, Expand-Contract); UI & Frontend architectures (MVC/MVVM/MVI, VIPER, RIBs, Islands, Optimistic UI); System Architectures (Hexagonal, Clean, Vertical Slice, Modular Monolith, CQRS, Event Sourcing); Enterprise Integration (EIP), Cloud & Resilience (Circuit Breaker, Bulkhead, Saga, Strangler Fig, Feature Flags); Concurrency & Resource Lifecycle (RAII, FSM, Epoch/Fencing Tokens, Actor, Reactor/Proactor, Structured Concurrency); Game & Data-Oriented (ECS, SoA, Dirty Flag, Double Buffer, VM); Functional & AI Agent (ADTs, Railway Result, Functional Core, Lenses, ReAct, Plan-Execute, Orchestrator-Workers, Guardrails); Testing & Security (Test Doubles, Humble Object, Contract Testing, PDP/PEP, Zero Trust). Use when designing systems, choosing variants, or refactoring coupled code.'
 license: MIT
 compatibility: Language- and framework-agnostic (polyglot guidance spanning Static OOP, Dynamic/FP, and Systems/Ownership paradigms).
 metadata:
@@ -27,6 +9,10 @@ metadata:
   version: "2.0.0"
   domain: software-architecture
   scope: universal-design-patterns
+specialized: none
+state: stable
+argument-hint: "[select|refactor|critique] [design problem or code]"
+
 ---
 
 # Universal Software Design Patterns & Architectural Mastery

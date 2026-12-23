@@ -3,6 +3,10 @@ name: de-pipeline
 version: 1.0.0
 specialized: none
 description: Multi-source Data Engineering unification pipeline architecture under Open/Closed Principle (OCP) isolation. Replaces naive "data cleaning" with polymorphic lossless canonical contracts, T->T+1 inference-first schema drift recovery, single-field fault isolation, bounded drift telemetry, OCP locale/unit dictionaries, and project-driven heterogeneity normalization (cadence mismatches, sparse/absent vs. zero semantics, chart/consumer readiness verdicts, volume vs. rate scaling). Use when ingesting or unifying heterogeneous APIs/feeds/scrapers, preventing aggregate poisoning, surviving upstream format changes, normalizing across languages/units/cadences, or auditing ETL/ingestion pipelines. Triggers include data pipeline, data ingestion, schema drift, canonical data model, data lineage, comparability, توحيد البيانات, توحيد المقامات, خط أنابيب البيانات, تغير الهيكلة, `/de-pipeline`. Not for structural UI feature gating (`fc`) or general micro-decision helpers (`bugfree`).
+state: stable
+last_updated_at: 2026/12/23
+argument-hint: "[design|normalize|aggregate|audit] [pipeline scope]"
+
 ---
 
 # DE-Pipeline — Multi-Source Data Engineering & Canonical Unification

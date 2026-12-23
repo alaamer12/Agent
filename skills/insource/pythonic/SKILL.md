@@ -17,6 +17,9 @@ metadata:
   version: "4.0.0"
   domain: software-engineering
   language: python
+specialized: python
+state: stable
+
 ---
 
 # Pythonic Engineering: Idiomatic Design, Architecture & Production Mastery

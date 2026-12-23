@@ -3,6 +3,9 @@ name: ff
 state: stable
 last_updated_at: 2026/12/17
 description: Feature flags done right, sized to the project. Add, close, reopen, retire or audit feature flags/toggles/kill switches with no leaks, ON/OFF tests, per-platform targeting (web, iOS/Android, desktop), and a Flag Dossier so a closed feature can be reopened months later without git archaeology. Scales from a solo project (lite) to 100+ flags across teams (scale - naming hierarchy, parent/child, registry, cleanup tickets, CI). Use whenever the user mentions feature flag/toggle, kill switch, dark launch, percentage rollout, canary, "turn off/hide/close/pull a feature", "bring back/re-enable the feature we disabled", "clean up old flags", "too many flags", flag naming/registry, or per-platform on/off, even without the word "flag". Also when about to strip or comment out large code for a feature that may return. Arabic triggers include فيتشر فلاج, قفل فيتشر, FF.
+specialized: none
+argument-hint: "[init|new|close|reopen|retire|audit] [flag or scope]"
+
 ---
 
 # FF — Feature flags done right, sized to the project

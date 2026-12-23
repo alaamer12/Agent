@@ -6,6 +6,8 @@ specialized: none
 description: 'Pure single-skill Viber v2 umbrella: zero-CLI project knowledge organization with a Three-Layer architecture (Umbrella + Thin Split Backbone steering-perception/steering-topology/thin steering-tech + extensible Specialist Lenses), Graduation Rule, Unified Spec Grammar (_context.md basis, _{primitive}/ owners, state/uses frontmatter, derived index.md), selectable docs topology (project-driven or feature-driven with _shared/ promotion), outcome-driven workflows (sequential 100% or batched ~90%), and strict Two-Layer Memory (.viber/session/ continuity vs thin pointer ledgers). Includes self-contained init bootstrap and zero-dependency check_specs.mjs / check_orphans.mjs validators.'
 when_to_use: Any work inside a project whose AGENTS.md declares Viber — bootstrapping Viber (/viber init), organizing docs, applying the Specialist Lens Spec Grammar, separating session handoff from project specs, enforcing the Graduation Rule, or on /viber requests.
 argument-hint: "[init | status | the work under viber]"
+last_updated_at: 2026/12/23
+
 ---
 
 # Viber v2 — The Pure Umbrella

@@ -176,19 +176,13 @@ good report; "all assets fully tested" after one happy-path run is not.
 
 ## The pair
 
-These two skills are halves of one loop and are meant to live together:
+[`heir`](../heir/SKILL.md) is the other half of this loop: it opens `bequest/INDEX.md` at task start,
+evaluates a matching asset, runs its tests before trusting it, and improves it in place — it never writes
+assets (the selection gate and test-before-claim rules live only here).
 
 ```text
-end of session            start of next task
-bequeath  ---------->  bequest/  ---------->  heir
-(propose, select,          INDEX.md +            (match, evaluate, verify,
- generalize, test,         cards + tests         reuse/adapt, cite)
- store)
+bequeath -> bequest/ (INDEX.md + cards + tests) -> heir
 ```
-
-[`heir`](../heir/SKILL.md) opens `bequest/INDEX.md` at the start of a task, evaluates a matching asset against
-that task, runs its tests before trusting it, and improves it in place. It never writes assets — the selection
-gate and the test-before-claim rules are bequeath's, and they must exist in exactly one place.
 
 ## References and assets
 

@@ -12,6 +12,9 @@ description: >-
   expands implicit domain requirements beyond any fixed checklist, binds
   explicit obligations vs. prohibitions, and closes with a binary Definition
   of Done.
+specialized: none
+state: stable
+
 ---
 
 # Prompt Compiler

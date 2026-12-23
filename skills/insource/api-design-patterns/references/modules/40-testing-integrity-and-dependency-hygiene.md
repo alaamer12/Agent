@@ -43,7 +43,7 @@ Every API endpoint test suite MUST cover **six mandatory scenario classes**, not
 ### 3.2 Package-Manager Resolution & Monorepo Version Alignment
 - **No Hand-Typed Guessed Versions:** Never manually type arbitrary package version strings into `package.json` / `pyproject.toml` / `Cargo.toml`. Use the package manager (`npm`/`bun`/`pnpm add`, `uv add`, `cargo add`, `go get`) so dependency resolution and lockfiles stay valid and deterministic.
 - **Monorepo Version Consistency:** Across multi-package workspaces (e.g., `apps/api`, `packages/schemas`, `apps/web`), manage shared dependencies (`zod`, `typescript`, `pydantic`, `openapi-typescript`) via workspace catalogs / root overrides and enforce version-sync checks in CI (`syncpack` / `manypkg` / `uv` workspace).
-- **Investigate Dependency Warnings:** Do not ignore peer-dependency conflicts, deprecation notices, or security advisories (`npm audit` / `pip-audit` / `cargo audit` / `govulncheck`) — evaluate and resolve or document them.
+- **Investigate Dependency Warnings:** Do not ignore peer-dependency conflicts, deprecation notices, or security advisories (`bun audit` / `pip-audit` / `cargo audit` / `govulncheck`) — evaluate and resolve or document them.
 - **Prune Unused Installed Libraries:** Verify every dependency listed in manifests is actively imported; remove abandoned packages added during experiments.
 
 ### 3.3 Persist Verified Official References

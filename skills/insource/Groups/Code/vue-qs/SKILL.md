@@ -3,6 +3,8 @@ name: vue-qs
 state: stable
 last_updated_at: 2026/12/17
 description: "Type-safe URL query parameters state management for Vue 3 and Nuxt using vue-qs (port of nuqs). Guides setup, parsers, bidirectional binding, Arabic/i18n URL encoding, and critical reactivity traps."
+specialized: vue
+
 ---
 
 # `vue-qs` Skill
