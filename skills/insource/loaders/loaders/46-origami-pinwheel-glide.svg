@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Origami Pinwheel Glide" data-loader="46-origami-pinwheel-glide">
+  <title>Origami Pinwheel Glide</title>
+  <style>
+    .pw{transform-box:view-box;transform-origin:60px 60px;animation:pwSpin 2.4s linear infinite}
+    .sail{transform-box:view-box;transform-origin:60px 60px;animation:pwB 1.2s cubic-bezier(.65,0,.35,1) infinite}
+    @keyframes pwSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+    @keyframes pwB{0%,100%{transform:scale(1)}50%{transform:scale(.84)}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <g class="pw"><g class="sail">
+    <g transform="rotate(0 60 60)"><polygon points="60,60 60,18 92,38" fill="#10B981"/><polygon points="60,60 92,38 76,54" fill="#047857"/></g>
+    <g transform="rotate(90 60 60)"><polygon points="60,60 60,18 92,38" fill="#0EA5E9"/><polygon points="60,60 92,38 76,54" fill="#0369A1"/></g>
+    <g transform="rotate(180 60 60)"><polygon points="60,60 60,18 92,38" fill="#8B5CF6"/><polygon points="60,60 92,38 76,54" fill="#5B21B6"/></g>
+    <g transform="rotate(270 60 60)"><polygon points="60,60 60,18 92,38" fill="#F59E0B"/><polygon points="60,60 92,38 76,54" fill="#B45309"/></g>
+  </g></g>
+  <circle cx="60" cy="60" r="6.5" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+</svg>

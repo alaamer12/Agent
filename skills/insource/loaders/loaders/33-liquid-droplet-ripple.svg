@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Liquid Droplet Ripple" data-loader="33-liquid-droplet-ripple">
+  <title>Liquid Droplet Ripple</title>
+  <style>
+    .drp{transform-box:view-box;transform-origin:60px 30px;animation:dropFall 1.8s infinite}
+    .rp1{transform-box:view-box;transform-origin:60px 84px;animation:wRip 1.8s cubic-bezier(.18,.82,.32,1) -0.9s infinite}
+    .rp2{transform-box:view-box;transform-origin:60px 84px;animation:wRip 1.8s cubic-bezier(.18,.82,.32,1) -1.35s infinite}
+    @keyframes dropFall{
+      0%{transform:translateY(0px) scale(.92);opacity:.95;animation-timing-function:cubic-bezier(.55,.04,.82,.42)}
+      46%{transform:translateY(52px) scale(.84,1.22);opacity:1;animation-timing-function:linear}
+      52%{transform:translateY(56px) scale(1.25,.35);opacity:0;animation-timing-function:linear}
+      72%{transform:translateY(-6px) scale(.38);opacity:0;animation-timing-function:ease-out}
+      100%{transform:translateY(0px) scale(.92);opacity:.95}
+    }
+    @keyframes wRip{
+      0%{transform:scale(.14);opacity:0}
+      16%{transform:scale(.30);opacity:.95}
+      100%{transform:scale(1.02);opacity:0}
+    }
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <ellipse cx="60" cy="84" rx="44" ry="14" fill="#0EA5E9" opacity="0.16"/>
+  <ellipse class="rp1" cx="60" cy="84" rx="44" ry="14" fill="none" stroke="#0EA5E9" stroke-width="3.4"/>
+  <ellipse class="rp2" cx="60" cy="84" rx="44" ry="14" fill="none" stroke="#38BDF8" stroke-width="2.6"/>
+  <path class="drp" d="M 60 18 C 60 18, 69 30, 69 36 A 9 9 0 1 1 51 36 C 51 30, 60 18, 60 18 Z" fill="#06B6D4"/>
+</svg>

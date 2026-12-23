@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Kinetic Ribbon Braid" data-loader="27-kinetic-ribbon-braid">
+  <title>Kinetic Ribbon Braid</title>
+  <style>
+    .br1{animation:brDown 2.0s linear infinite}
+    .br2{animation:brDown 2.0s linear -0.667s infinite}
+    .br3{animation:brDown 2.0s linear -1.333s infinite}
+    @keyframes brDown{0%{transform:translateY(0px)}100%{transform:translateY(-60px)}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <defs>
+    <clipPath id="braid27"><rect x="26" y="14" width="68" height="92" rx="34"/></clipPath>
+  </defs>
+  <rect x="24" y="12" width="72" height="96" rx="36" fill="#0F172A" stroke="#475569" stroke-width="2.2"/>
+  <g clip-path="url(#braid27)">
+    <path class="br1" d="M 60 -60 Q 82.0 -45.0, 60.0 -30.0 T 60.0 0.0 Q 82.0 15.0, 60.0 30.0 T 60.0 60.0 Q 82.0 75.0, 60.0 90.0 T 60.0 120.0 Q 82.0 135.0, 60.0 150.0 T 60.0 180.0 Q 82.0 195.0, 60.0 210.0 T 60.0 240.0" fill="none" stroke="#F43F5E" stroke-width="5.2" stroke-linecap="round"/>
+    <path class="br2" d="M 60 -60 Q 82.0 -45.0, 60.0 -30.0 T 60.0 0.0 Q 82.0 15.0, 60.0 30.0 T 60.0 60.0 Q 82.0 75.0, 60.0 90.0 T 60.0 120.0 Q 82.0 135.0, 60.0 150.0 T 60.0 180.0 Q 82.0 195.0, 60.0 210.0 T 60.0 240.0" fill="none" stroke="#38BDF8" stroke-width="5.2" stroke-linecap="round" opacity="0.92"/>
+    <path class="br3" d="M 60 -60 Q 82.0 -45.0, 60.0 -30.0 T 60.0 0.0 Q 82.0 15.0, 60.0 30.0 T 60.0 60.0 Q 82.0 75.0, 60.0 90.0 T 60.0 120.0 Q 82.0 135.0, 60.0 150.0 T 60.0 180.0 Q 82.0 195.0, 60.0 210.0 T 60.0 240.0" fill="none" stroke="#F59E0B" stroke-width="5.2" stroke-linecap="round" opacity="0.90"/>
+  </g>
+</svg>

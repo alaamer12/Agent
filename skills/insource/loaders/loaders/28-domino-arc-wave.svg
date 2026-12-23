@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Domino Arc Wave" data-loader="28-domino-arc-wave">
+  <title>Domino Arc Wave</title>
+  <style>
+    .dm{transform-box:view-box;animation:domTip 1.8s cubic-bezier(.65,0,.35,1) infinite}
+    @keyframes domTip{
+      0%,100%{transform:rotate(0deg) scaleY(1);opacity:.55}
+      35%{transform:rotate(26deg) scaleY(1.14);opacity:1}
+      70%{transform:rotate(0deg) scaleY(1);opacity:.55}
+    }
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <circle cx="60" cy="60" r="10" fill="#64748B" opacity="0.24"/>
+  <g transform="rotate(-126.0 60 60)"><rect class="dm" x="56.5" y="16" width="7" height="22" rx="3.5" fill="#10B981" style="transform-origin:60px 38px;animation-delay:-0.000s"/></g>
+  <g transform="rotate(-90.0 60 60)"><rect class="dm" x="56.5" y="16" width="7" height="22" rx="3.5" fill="#14B8A6" style="transform-origin:60px 38px;animation-delay:-0.225s"/></g>
+  <g transform="rotate(-54.0 60 60)"><rect class="dm" x="56.5" y="16" width="7" height="22" rx="3.5" fill="#06B6D4" style="transform-origin:60px 38px;animation-delay:-0.450s"/></g>
+  <g transform="rotate(-18.0 60 60)"><rect class="dm" x="56.5" y="16" width="7" height="22" rx="3.5" fill="#0EA5E9" style="transform-origin:60px 38px;animation-delay:-0.675s"/></g>
+  <g transform="rotate(18.0 60 60)"><rect class="dm" x="56.5" y="16" width="7" height="22" rx="3.5" fill="#3B82F6" style="transform-origin:60px 38px;animation-delay:-0.900s"/></g>
+  <g transform="rotate(54.0 60 60)"><rect class="dm" x="56.5" y="16" width="7" height="22" rx="3.5" fill="#6366F1" style="transform-origin:60px 38px;animation-delay:-1.125s"/></g>
+  <g transform="rotate(90.0 60 60)"><rect class="dm" x="56.5" y="16" width="7" height="22" rx="3.5" fill="#8B5CF6" style="transform-origin:60px 38px;animation-delay:-1.350s"/></g>
+  <g transform="rotate(126.0 60 60)"><rect class="dm" x="56.5" y="16" width="7" height="22" rx="3.5" fill="#A855F7" style="transform-origin:60px 38px;animation-delay:-1.575s"/></g>
+</svg>

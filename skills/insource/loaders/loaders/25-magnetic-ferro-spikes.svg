@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Magnetic Ferro Spikes" data-loader="25-magnetic-ferro-spikes">
+  <title>Magnetic Ferro Spikes</title>
+  <style>
+    .sp{transform-box:view-box;transform-origin:60px 60px;animation:spikeP 2.0s cubic-bezier(.65,0,.35,1) infinite}
+    .hub{transform-box:view-box;transform-origin:60px 60px;animation:hubP 1.0s ease-in-out infinite}
+    @keyframes spikeP{0%,100%{transform:translateY(0px)}50%{transform:translateY(-10px)}}
+    @keyframes hubP{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <defs>
+    <radialGradient id="ferro25" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#38BDF8"/><stop offset="55%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#1E1B4B"/>
+    </radialGradient>
+  </defs>
+  <g transform="rotate(0 60 60)"><polygon class="sp" points="60,24 67,56 53,56" fill="#38BDF8" style="animation-delay:-0.00s"/></g>
+  <g transform="rotate(45 60 60)"><polygon class="sp" points="60,24 67,56 53,56" fill="#6366F1" style="animation-delay:-0.25s"/></g>
+  <g transform="rotate(90 60 60)"><polygon class="sp" points="60,24 67,56 53,56" fill="#38BDF8" style="animation-delay:-0.50s"/></g>
+  <g transform="rotate(135 60 60)"><polygon class="sp" points="60,24 67,56 53,56" fill="#6366F1" style="animation-delay:-0.75s"/></g>
+  <g transform="rotate(180 60 60)"><polygon class="sp" points="60,24 67,56 53,56" fill="#38BDF8" style="animation-delay:-1.00s"/></g>
+  <g transform="rotate(225 60 60)"><polygon class="sp" points="60,24 67,56 53,56" fill="#6366F1" style="animation-delay:-1.25s"/></g>
+  <g transform="rotate(270 60 60)"><polygon class="sp" points="60,24 67,56 53,56" fill="#38BDF8" style="animation-delay:-1.50s"/></g>
+  <g transform="rotate(315 60 60)"><polygon class="sp" points="60,24 67,56 53,56" fill="#6366F1" style="animation-delay:-1.75s"/></g>
+  <circle class="hub" cx="60" cy="60" r="18" fill="url(#ferro25)" stroke="#94A3B8" stroke-width="1.6"/>
+</svg>

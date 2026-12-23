@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Penrose Triangle Flow" data-loader="23-penrose-triangle-flow">
+  <title>Penrose Triangle Flow</title>
+  <style>
+    .tr1{stroke-dasharray:44 196;animation:triFlow 2.4s linear infinite}
+    .tr2{stroke-dasharray:44 196;animation:triFlow 2.4s linear -0.8s infinite}
+    .tr3{stroke-dasharray:44 196;animation:triFlow 2.4s linear -1.6s infinite}
+    @keyframes triFlow{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-240}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <path d="M 60 18 L 101 89 L 29 89 L 36 77 L 80 77 L 53 30 Z" fill="#0EA5E9" opacity="0.88"/>
+  <path d="M 101 89 L 19 89 L 53 30 L 60 42 L 40 77 L 94 77 Z" fill="#6366F1" opacity="0.88"/>
+  <path d="M 19 89 L 60 18 L 87 65 L 73 65 L 60 42 L 33 89 Z" fill="#10B981" opacity="0.88"/>
+  <path class="tr1" d="M 60 25 L 95 85 L 25 85 Z" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" pathLength="240" opacity="0.90"/>
+  <path class="tr2" d="M 60 25 L 95 85 L 25 85 Z" fill="none" stroke="#FDE047" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" pathLength="240" opacity="0.85"/>
+  <path class="tr3" d="M 60 25 L 95 85 L 25 85 Z" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" pathLength="240" opacity="0.90"/>
+</svg>

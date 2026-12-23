@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Prism Light Refraction" data-loader="29-prism-light-refraction">
+  <title>Prism Light Refraction</title>
+  <style>
+    .inRay{stroke-dasharray:20 40;animation:rayIn 1.8s linear infinite}
+    .outR{stroke-dasharray:26 44;animation:rayOut 1.8s linear infinite}
+    .outG{stroke-dasharray:26 44;animation:rayOut 1.8s linear -0.14s infinite}
+    .outB{stroke-dasharray:26 44;animation:rayOut 1.8s linear -0.28s infinite}
+    .tri{transform-box:view-box;transform-origin:56px 64px;animation:triB 1.8s ease-in-out infinite}
+    @keyframes rayIn{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-60}}
+    @keyframes rayOut{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-70}}
+    @keyframes triB{0%,100%{opacity:.92}50%{opacity:1}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <defs>
+    <linearGradient id="pr29" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.48"/><stop offset="100%" stop-color="#94A3B8" stop-opacity="0.16"/>
+    </linearGradient>
+  </defs>
+  <line x1="12" y1="70" x2="43" y2="59" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" opacity="0.32"/>
+  <line class="inRay" x1="12" y1="70" x2="43" y2="59" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" pathLength="60"/>
+  <line x1="68" y1="54" x2="108" y2="42" stroke="#F43F5E" stroke-width="3.6" stroke-linecap="round" opacity="0.22"/>
+  <line x1="70" y1="60" x2="108" y2="60" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round" opacity="0.22"/>
+  <line x1="72" y1="66" x2="108" y2="78" stroke="#10B981" stroke-width="3.6" stroke-linecap="round" opacity="0.22"/>
+  <line class="outR" x1="68" y1="54" x2="108" y2="42" stroke="#F43F5E" stroke-width="3.8" stroke-linecap="round" pathLength="70"/>
+  <line class="outG" x1="70" y1="60" x2="108" y2="60" stroke="#F59E0B" stroke-width="3.8" stroke-linecap="round" pathLength="70"/>
+  <line class="outB" x1="72" y1="66" x2="108" y2="78" stroke="#10B981" stroke-width="3.8" stroke-linecap="round" pathLength="70"/>
+  <polygon class="tri" points="56,24 85,84 27,84" fill="url(#pr29)" stroke="#64748B" stroke-width="2.6" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Origami Prism Fold" data-loader="05-origami-prism-fold">
+  <title>Origami Prism Fold</title>
+  <style>
+    .p{transform-box:view-box;transform-origin:60px 60px}
+    .p1{animation:fold 2.4s cubic-bezier(.65,0,.35,1) infinite}
+    .p2{animation:fold 2.4s cubic-bezier(.65,0,.35,1) -0.6s infinite}
+    .p3{animation:fold 2.4s cubic-bezier(.65,0,.35,1) -1.2s infinite}
+    .p4{animation:fold 2.4s cubic-bezier(.65,0,.35,1) -1.8s infinite}
+    .core{transform-box:view-box;transform-origin:60px 60px;animation:coreTurn 2.4s cubic-bezier(.65,0,.35,1) infinite}
+    @keyframes fold{
+      0%,100%{transform:scale(1);opacity:.96}
+      50%{transform:scale(.64);opacity:.44}
+    }
+    @keyframes coreTurn{
+      0%{transform:rotate(45deg) scale(1)}
+      50%{transform:rotate(90deg) scale(.86)}
+      100%{transform:rotate(135deg) scale(1)}
+    }
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <g transform="rotate(0 60 60)"><polygon class="p p1" points="60,16 96,52 60,52" fill="#10B981"/></g>
+  <g transform="rotate(90 60 60)"><polygon class="p p2" points="60,16 96,52 60,52" fill="#0EA5E9"/></g>
+  <g transform="rotate(180 60 60)"><polygon class="p p3" points="60,16 96,52 60,52" fill="#6366F1"/></g>
+  <g transform="rotate(270 60 60)"><polygon class="p p4" points="60,16 96,52 60,52" fill="#F59E0B"/></g>
+  <rect class="core" x="53" y="53" width="14" height="14" rx="3" fill="#F8FAFC" stroke="#64748B" stroke-width="1.2"/>
+</svg>

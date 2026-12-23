@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Aurora Eclipse Corona" data-loader="17-aurora-eclipse-corona">
+  <title>Aurora Eclipse Corona</title>
+  <style>
+    .ringA{transform-box:view-box;transform-origin:60px 60px;animation:rotA 2.0s linear infinite}
+    .ringB{transform-box:view-box;transform-origin:60px 60px;animation:rotB 3.0s linear infinite}
+    .halo{transform-box:view-box;transform-origin:60px 60px;animation:haloB 3.0s ease-in-out infinite}
+    @keyframes rotA{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+    @keyframes rotB{0%{transform:rotate(0deg)}100%{transform:rotate(-360deg)}}
+    @keyframes haloB{0%,100%{opacity:.32}50%{opacity:.62}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <defs>
+    <linearGradient id="c17a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/><stop offset="50%" stop-color="#818CF8"/><stop offset="100%" stop-color="#EC4899" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="c17b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/><stop offset="60%" stop-color="#F97316"/><stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="46" fill="#0B1120" stroke="#1E293B" stroke-width="2"/>
+  <circle class="halo" cx="60" cy="60" r="41" fill="none" stroke="#38BDF8" stroke-width="1.4"/>
+  <circle class="ringA" cx="63" cy="60" r="34" fill="none" stroke="url(#c17a)" stroke-width="6.5" stroke-linecap="round"/>
+  <circle class="ringB" cx="57" cy="60" r="29" fill="none" stroke="url(#c17b)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="60" cy="60" r="24" fill="#0B1120"/>
+</svg>

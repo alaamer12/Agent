@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Magnetic 3x3 Lattice" data-loader="11-magnetic-dot-lattice">
+  <title>Magnetic 3x3 Lattice</title>
+  <style>
+    .grid{transform-box:view-box;transform-origin:60px 60px;animation:gridTurn 3.0s cubic-bezier(.76,0,.24,1) infinite}
+    .d{transform-box:view-box;animation:dotWave 1.5s cubic-bezier(.65,0,.35,1) infinite}
+    @keyframes gridTurn{
+      0%,12%{transform:rotate(0deg)}
+      38%,62%{transform:rotate(45deg)}
+      88%,100%{transform:rotate(90deg)}
+    }
+    @keyframes dotWave{
+      0%,100%{transform:scale(1);opacity:1}
+      50%{transform:scale(.46);opacity:.42}
+    }
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <g class="grid">
+    <circle class="d" cx="34" cy="34" r="8.2" fill="#38BDF8" style="transform-origin:34px 34px;animation-delay:-0.50s"/>
+    <circle class="d" cx="60" cy="34" r="8.2" fill="#64748B" style="transform-origin:60px 34px;animation-delay:-0.25s"/>
+    <circle class="d" cx="86" cy="34" r="8.2" fill="#38BDF8" style="transform-origin:86px 34px;animation-delay:-0.50s"/>
+    <circle class="d" cx="34" cy="60" r="8.2" fill="#64748B" style="transform-origin:34px 60px;animation-delay:-0.25s"/>
+    <circle class="d" cx="60" cy="60" r="8.2" fill="#F43F5E" style="transform-origin:60px 60px;animation-delay:-0.00s"/>
+    <circle class="d" cx="86" cy="60" r="8.2" fill="#64748B" style="transform-origin:86px 60px;animation-delay:-0.25s"/>
+    <circle class="d" cx="34" cy="86" r="8.2" fill="#38BDF8" style="transform-origin:34px 86px;animation-delay:-0.50s"/>
+    <circle class="d" cx="60" cy="86" r="8.2" fill="#64748B" style="transform-origin:60px 86px;animation-delay:-0.25s"/>
+    <circle class="d" cx="86" cy="86" r="8.2" fill="#38BDF8" style="transform-origin:86px 86px;animation-delay:-0.50s"/>
+  </g>
+</svg>

@@ -121,6 +121,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "hyperframes": {
+      "commit": "5b28e91abb54f059f95cc0061e4d9edc8f75d9ea",
+      "computedHash": "3c409dfae5864638aba0aadf4ab6fc4ce1556d398f7aaf9795129a19e96cd7e4",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
     "implement": {
       "computedHash": "",
       "skillPath": "skills/engineering/implement/SKILL.md",

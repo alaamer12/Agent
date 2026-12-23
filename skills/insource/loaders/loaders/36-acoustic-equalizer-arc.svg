@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Acoustic Equalizer Arc" data-loader="36-acoustic-equalizer-arc">
+  <title>Acoustic Equalizer Arc</title>
+  <style>
+    .eq{transform-box:view-box;animation:eqWave 1.6s cubic-bezier(.45,.05,.55,.95) infinite}
+    @keyframes eqWave{0%,100%{transform:scaleY(.32);opacity:.58}50%{transform:scaleY(1);opacity:1}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <rect class="eq" x="18.5" y="43.0" width="7" height="34" rx="3.5" fill="#10B981" style="transform-origin:22.0px 60px;animation-delay:-0.00s"/>
+  <rect class="eq" x="30.5" y="36.0" width="7" height="48" rx="3.5" fill="#14B8A6" style="transform-origin:34.0px 60px;animation-delay:-0.16s"/>
+  <rect class="eq" x="42.5" y="29.0" width="7" height="62" rx="3.5" fill="#06B6D4" style="transform-origin:46.0px 60px;animation-delay:-0.32s"/>
+  <rect class="eq" x="54.5" y="24.0" width="7" height="72" rx="3.5" fill="#3B82F6" style="transform-origin:58.0px 60px;animation-delay:-0.48s"/>
+  <rect class="eq" x="66.5" y="29.0" width="7" height="62" rx="3.5" fill="#6366F1" style="transform-origin:70.0px 60px;animation-delay:-0.64s"/>
+  <rect class="eq" x="78.5" y="36.0" width="7" height="48" rx="3.5" fill="#8B5CF6" style="transform-origin:82.0px 60px;animation-delay:-0.80s"/>
+  <rect class="eq" x="90.5" y="43.0" width="7" height="34" rx="3.5" fill="#EC4899" style="transform-origin:94.0px 60px;animation-delay:-0.96s"/>
+</svg>

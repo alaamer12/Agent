@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="3D Gimbal Gyroscope" data-loader="20-gimbal-gyroscope-3d">
+  <title>3D Gimbal Gyroscope</title>
+  <style>
+    .g1{transform-box:view-box;transform-origin:60px 60px;animation:gimCW 3.0s linear infinite}
+    .g2{transform-box:view-box;transform-origin:60px 60px;animation:gimCCW 2.0s linear infinite}
+    .g3{transform-box:view-box;transform-origin:60px 60px;animation:gimCW 1.5s linear infinite}
+    .core{transform-box:view-box;transform-origin:60px 60px;animation:cPulse 1.5s cubic-bezier(.65,0,.35,1) infinite}
+    @keyframes gimCW{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+    @keyframes gimCCW{0%{transform:rotate(0deg)}100%{transform:rotate(-360deg)}}
+    @keyframes cPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <defs>
+    <radialGradient id="core20" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#1D4ED8"/>
+    </radialGradient>
+  </defs>
+  <g class="g1"><ellipse cx="60" cy="60" rx="44" ry="22" fill="none" stroke="#10B981" stroke-width="3.6" transform="rotate(-18 60 60)"/></g>
+  <g class="g2"><ellipse cx="60" cy="60" rx="40" ry="18" fill="none" stroke="#38BDF8" stroke-width="3.4" transform="rotate(42 60 60)"/></g>
+  <g class="g3"><ellipse cx="60" cy="60" rx="34" ry="14" fill="none" stroke="#EC4899" stroke-width="3.2" transform="rotate(102 60 60)"/></g>
+  <polygon class="core" points="60,47 71,60 60,73 49,60" fill="url(#core20)"/>
+</svg>

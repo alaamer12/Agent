@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Architectural Hourglass Flip" data-loader="12-architectural-hourglass-flip">
+  <title>Architectural Hourglass Flip</title>
+  <style>
+    .hg{transform-box:view-box;transform-origin:60px 60px;animation:flip 2.6s cubic-bezier(.76,0,.24,1) infinite}
+    .topSand{transform-box:view-box;transform-origin:60px 57px;animation:drain 2.6s cubic-bezier(.35,.10,.65,.90) infinite}
+    .botSand{transform-box:view-box;transform-origin:60px 91px;animation:fill 2.6s cubic-bezier(.35,.10,.65,.90) infinite}
+    .stream{animation:flow 2.6s linear infinite}
+    @keyframes flip{0%,70%{transform:rotate(0deg)}96%,100%{transform:rotate(180deg)}}
+    @keyframes drain{0%{transform:scale(1)}68%,100%{transform:scale(0)}}
+    @keyframes fill{0%{transform:scale(0)}68%,100%{transform:scale(1)}}
+    @keyframes flow{
+      0%{opacity:0;stroke-dashoffset:0}
+      4%{opacity:.95;stroke-dashoffset:-3}
+      65%{opacity:.95;stroke-dashoffset:-48}
+      70%,100%{opacity:0;stroke-dashoffset:-52}
+    }
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <g class="hg">
+    <rect x="30" y="19" width="60" height="6" rx="3" fill="#475569"/>
+    <rect x="30" y="95" width="60" height="6" rx="3" fill="#475569"/>
+    <path d="M 36 25 L 84 25 L 63 60 L 84 95 L 36 95 L 57 60 Z" fill="#E2E8F0" fill-opacity="0.22" stroke="#64748B" stroke-width="3.4" stroke-linejoin="round"/>
+    <polygon class="topSand" points="42,29 78,29 60,57" fill="#F59E0B"/>
+    <polygon class="botSand" points="60,63 78,91 42,91" fill="#F59E0B"/>
+    <line class="stream" x1="60" y1="57" x2="60" y2="91" stroke="#F59E0B" stroke-width="2.4" stroke-dasharray="3 3" stroke-linecap="round"/>
+  </g>
+</svg>

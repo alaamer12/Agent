@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Cyber Circuit Pulse" data-loader="32-cyber-circuit-pulse">
+  <title>Cyber Circuit Pulse</title>
+  <style>
+    .pk{stroke-dasharray:16 64;animation:pkt 2.0s linear infinite}
+    .nd{transform-box:view-box;animation:ndPing 2.0s ease-out infinite}
+    .chip{transform-box:view-box;transform-origin:60px 60px;animation:chipB 2.0s ease-in-out infinite}
+    @keyframes pkt{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-80}}
+    @keyframes ndPing{0%,45%{transform:scale(1);opacity:.48}60%{transform:scale(1.38);opacity:1}100%{transform:scale(1);opacity:.48}}
+    @keyframes chipB{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <path d="M 60 44 L 60 22 L 38 22" fill="none" stroke="#64748B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.30"/>
+  <path class="pk" d="M 60 44 L 60 22 L 38 22" fill="none" stroke="#10B981" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" pathLength="80" style="animation-delay:0.00s"/>
+  <circle class="nd" cx="38" cy="22" r="5.2" fill="#10B981" style="transform-origin:38px 22px;animation-delay:0.00s"/>
+  <path d="M 76 60 L 98 60 L 98 38" fill="none" stroke="#64748B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.30"/>
+  <path class="pk" d="M 76 60 L 98 60 L 98 38" fill="none" stroke="#0EA5E9" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" pathLength="80" style="animation-delay:-0.50s"/>
+  <circle class="nd" cx="98" cy="38" r="5.2" fill="#0EA5E9" style="transform-origin:98px 38px;animation-delay:-0.50s"/>
+  <path d="M 60 76 L 60 98 L 82 98" fill="none" stroke="#64748B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.30"/>
+  <path class="pk" d="M 60 76 L 60 98 L 82 98" fill="none" stroke="#8B5CF6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" pathLength="80" style="animation-delay:-1.00s"/>
+  <circle class="nd" cx="82" cy="98" r="5.2" fill="#8B5CF6" style="transform-origin:82px 98px;animation-delay:-1.00s"/>
+  <path d="M 44 60 L 22 60 L 22 82" fill="none" stroke="#64748B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.30"/>
+  <path class="pk" d="M 44 60 L 22 60 L 22 82" fill="none" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" pathLength="80" style="animation-delay:-1.50s"/>
+  <circle class="nd" cx="22" cy="82" r="5.2" fill="#F59E0B" style="transform-origin:22px 82px;animation-delay:-1.50s"/>
+  <rect class="chip" x="45" y="45" width="30" height="30" rx="7" fill="#1E293B" stroke="#38BDF8" stroke-width="2.4"/>
+  <rect x="54" y="54" width="12" height="12" rx="3" fill="#38BDF8"/>
+</svg>

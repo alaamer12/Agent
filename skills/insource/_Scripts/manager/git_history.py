@@ -394,13 +394,16 @@ def _cmd_restore(args: argparse.Namespace, registry: Path) -> int:
     if unpack and args.name:
         raise ManagerError("--name does not apply to --unpack; the archive's "
                            "own structure decides the folder names")
+    from .projects import resolve_project_path
+    into_root = resolve_project_path(
+        args.into, no_aliasing=getattr(args, "no_aliasing", False), registry=registry)
     if unpack:
-        dest = Path(args.into).expanduser().resolve()
+        dest = into_root
     else:
         name = args.name or target.rsplit("/", 1)[-1]
         if not name or name in {".", ".."} or "/" in name or "\\" in name:
             raise ManagerError(f"invalid --name: '{args.name}'")
-        dest = (Path(args.into).expanduser() / name).resolve()
+        dest = (into_root / name).resolve()
     try:
         dest.relative_to(registry.resolve())
         inside_registry = True

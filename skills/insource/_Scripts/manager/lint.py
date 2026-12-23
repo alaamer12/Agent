@@ -960,7 +960,9 @@ def cmd_lint(args: argparse.Namespace, registry: Path, jobs: int, issues: Sequen
     limit = args.max_description
     if limit <= 0:
         raise ManagerError("--max-description must be a positive number")
-    extra_roots = [resolve_into(value) for value in (args.into or [])]
+    extra_roots = [resolve_into(value, no_aliasing=getattr(args, "no_aliasing", False),
+                                registry=registry)
+                   for value in (args.into or [])]
     remote_roots: list[tuple[Path, str]] = []
     if getattr(args, "remote", False):
         for info in remotes_all().values():

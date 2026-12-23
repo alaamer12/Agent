@@ -610,7 +610,8 @@ def cmd_collection_install(args: argparse.Namespace, registry: Path,
             "into local projects, not global agent targets")
     if {"-T", "--targets", "-A", "--agents"} & invoked:
         raise ManagerError("--into targets one folder; drop --targets")
-    into = resolve_into(args.into)
+    into = resolve_into(args.into, no_aliasing=getattr(args, "no_aliasing", False),
+                        registry=registry)
 
     hard = bool(args.hard_copy or args.mode == "copy")
     if args.hard_copy and args.mode == "symlink" and ("-M", "--mode") & invoked:

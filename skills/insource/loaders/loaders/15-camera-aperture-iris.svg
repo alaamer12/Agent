@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Camera Aperture Iris" data-loader="15-camera-aperture-iris">
+  <title>Camera Aperture Iris</title>
+  <style>
+    .iris{transform-box:view-box;transform-origin:60px 60px;animation:irisTwist 2.8s cubic-bezier(.65,0,.35,1) infinite}
+    .bl{transform-box:view-box;transform-origin:60px 60px;animation:bladeOpen 2.8s cubic-bezier(.65,0,.35,1) infinite}
+    .lensCore{transform-box:view-box;transform-origin:60px 60px;animation:coreGlow 2.8s cubic-bezier(.65,0,.35,1) infinite}
+    @keyframes irisTwist{0%,100%{transform:rotate(0deg)}50%{transform:rotate(28deg)}}
+    @keyframes bladeOpen{0%,100%{transform:translateY(-6px) rotate(0deg)}50%{transform:translateY(-19px) rotate(13deg)}}
+    @keyframes coreGlow{0%,100%{opacity:.82}50%{opacity:1}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <defs>
+    <clipPath id="ap15"><circle cx="60" cy="60" r="44"/></clipPath>
+    <radialGradient id="core15" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#F59E0B"/>
+    </radialGradient>
+  </defs>
+  <circle class="lensCore" cx="60" cy="60" r="45" fill="url(#core15)"/>
+  <g clip-path="url(#ap15)"><g class="iris">
+    <g transform="rotate(0 60 60)"><polygon class="bl" points="40,14 96,14 78,56 44,44" fill="#1E293B" stroke="#F8FAFC" stroke-width="2.2" stroke-linejoin="round"/></g>
+    <g transform="rotate(60 60 60)"><polygon class="bl" points="40,14 96,14 78,56 44,44" fill="#334155" stroke="#F8FAFC" stroke-width="2.2" stroke-linejoin="round"/></g>
+    <g transform="rotate(120 60 60)"><polygon class="bl" points="40,14 96,14 78,56 44,44" fill="#0F766E" stroke="#F8FAFC" stroke-width="2.2" stroke-linejoin="round"/></g>
+    <g transform="rotate(180 60 60)"><polygon class="bl" points="40,14 96,14 78,56 44,44" fill="#1E293B" stroke="#F8FAFC" stroke-width="2.2" stroke-linejoin="round"/></g>
+    <g transform="rotate(240 60 60)"><polygon class="bl" points="40,14 96,14 78,56 44,44" fill="#334155" stroke="#F8FAFC" stroke-width="2.2" stroke-linejoin="round"/></g>
+    <g transform="rotate(300 60 60)"><polygon class="bl" points="40,14 96,14 78,56 44,44" fill="#0F766E" stroke="#F8FAFC" stroke-width="2.2" stroke-linejoin="round"/></g>
+  </g></g>
+  <circle cx="60" cy="60" r="45" fill="none" stroke="#475569" stroke-width="3.2"/>
+</svg>

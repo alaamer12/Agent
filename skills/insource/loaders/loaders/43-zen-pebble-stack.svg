@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Zen Pebble Stack" data-loader="43-zen-pebble-stack">
+  <title>Zen Pebble Stack</title>
+  <style>
+    .pb1{animation:lev1 2.6s cubic-bezier(.45,.05,.55,.95) infinite}
+    .pb2{animation:lev2 2.6s cubic-bezier(.45,.05,.55,.95) infinite}
+    .pb3{animation:lev3 2.6s cubic-bezier(.45,.05,.55,.95) infinite}
+    .zSh{transform-box:view-box;transform-origin:60px 98px;animation:zShd 2.6s cubic-bezier(.45,.05,.55,.95) infinite}
+    @keyframes lev1{0%,100%{transform:translateY(0px)}50%{transform:translateY(-4px)}}
+    @keyframes lev2{0%,100%{transform:translateY(0px)}50%{transform:translateY(-10px)}}
+    @keyframes lev3{0%,100%{transform:translateY(0px)}50%{transform:translateY(-17px)}}
+    @keyframes zShd{0%,100%{transform:scaleX(1);opacity:.30}50%{transform:scaleX(.76);opacity:.16}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <ellipse class="zSh" cx="60" cy="98" rx="30" ry="5.5" fill="#64748B"/>
+  <ellipse class="pb1" cx="60" cy="82" rx="28" ry="12" fill="#475569"/>
+  <ellipse class="pb2" cx="60" cy="61" rx="21" ry="10" fill="#0D9488"/>
+  <ellipse class="pb3" cx="60" cy="43" rx="13" ry="8" fill="#F59E0B"/>
+</svg>

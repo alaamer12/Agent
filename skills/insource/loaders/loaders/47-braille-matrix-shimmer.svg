@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Braille Matrix Shimmer" data-loader="47-braille-matrix-shimmer">
+  <title>Braille Matrix Shimmer</title>
+  <style>
+    .bm{transform-box:view-box;animation:bmP 2.4s cubic-bezier(.65,0,.35,1) infinite}
+    @keyframes bmP{0%,100%{transform:scale(.58);opacity:.30}25%{transform:scale(1.12);opacity:1}55%{transform:scale(.58);opacity:.30}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <rect x="10" y="30" width="100" height="60" rx="16" fill="#64748B" opacity="0.14"/>
+  <circle class="bm" cx="24" cy="46" r="8.2" fill="#10B981" style="transform-origin:24px 46px;animation-delay:-0.00s"/>
+  <circle class="bm" cx="48" cy="46" r="8.2" fill="#14B8A6" style="transform-origin:48px 46px;animation-delay:-0.30s"/>
+  <circle class="bm" cx="72" cy="46" r="8.2" fill="#06B6D4" style="transform-origin:72px 46px;animation-delay:-0.60s"/>
+  <circle class="bm" cx="96" cy="46" r="8.2" fill="#0EA5E9" style="transform-origin:96px 46px;animation-delay:-0.90s"/>
+  <circle class="bm" cx="96" cy="74" r="8.2" fill="#3B82F6" style="transform-origin:96px 74px;animation-delay:-1.20s"/>
+  <circle class="bm" cx="72" cy="74" r="8.2" fill="#6366F1" style="transform-origin:72px 74px;animation-delay:-1.50s"/>
+  <circle class="bm" cx="48" cy="74" r="8.2" fill="#8B5CF6" style="transform-origin:48px 74px;animation-delay:-1.80s"/>
+  <circle class="bm" cx="24" cy="74" r="8.2" fill="#EC4899" style="transform-origin:24px 74px;animation-delay:-2.10s"/>
+</svg>

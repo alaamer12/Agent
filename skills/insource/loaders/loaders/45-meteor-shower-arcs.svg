@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Meteor Shower Arcs" data-loader="45-meteor-shower-arcs">
+  <title>Meteor Shower Arcs</title>
+  <style>
+    .m1{stroke-dasharray:68 182;animation:mFlow 2.0s linear infinite}
+    .m2{stroke-dasharray:56 194;animation:mFlowR 2.0s linear -0.5s infinite}
+    .m3{stroke-dasharray:46 204;animation:mFlow 1.0s linear infinite}
+    @keyframes mFlow{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-250}}
+    @keyframes mFlowR{0%{stroke-dashoffset:0}100%{stroke-dashoffset:250}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <circle cx="60" cy="60" r="44" fill="none" stroke="#64748B" stroke-width="4" opacity="0.18"/>
+  <circle cx="60" cy="60" r="32" fill="none" stroke="#64748B" stroke-width="4" opacity="0.18"/>
+  <circle cx="60" cy="60" r="20" fill="none" stroke="#64748B" stroke-width="4" opacity="0.18"/>
+  <circle class="m1" cx="60" cy="60" r="44" fill="none" stroke="#38BDF8" stroke-width="4.4" stroke-linecap="round" pathLength="250"/>
+  <circle class="m2" cx="60" cy="60" r="32" fill="none" stroke="#EC4899" stroke-width="4.4" stroke-linecap="round" pathLength="250"/>
+  <circle class="m3" cx="60" cy="60" r="20" fill="none" stroke="#F59E0B" stroke-width="4.4" stroke-linecap="round" pathLength="250"/>
+  <circle cx="60" cy="60" r="5" fill="#10B981"/>
+</svg>

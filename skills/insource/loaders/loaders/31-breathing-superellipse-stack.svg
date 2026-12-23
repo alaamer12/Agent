@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Breathing Superellipse Stack" data-loader="31-breathing-superellipse-stack">
+  <title>Breathing Superellipse Stack</title>
+  <style>
+    .sqR{transform-box:view-box;transform-origin:60px 60px;animation:sqExpand 2.4s cubic-bezier(.25,.65,.35,1) infinite}
+    .sqC{transform-box:view-box;transform-origin:60px 60px;animation:sqCore 1.2s ease-in-out infinite}
+    @keyframes sqExpand{
+      0%{transform:scale(.24) rotate(0deg);opacity:0}
+      18%{transform:scale(.44) rotate(8deg);opacity:.92}
+      100%{transform:scale(1.04) rotate(45deg);opacity:0}
+    }
+    @keyframes sqCore{0%,100%{transform:scale(1)}50%{transform:scale(.86)}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <rect class="sqR" x="20" y="20" width="80" height="80" rx="22" fill="none" stroke="#06B6D4" stroke-width="3.6" style="animation-delay:-0.00s"/>
+  <rect class="sqR" x="20" y="20" width="80" height="80" rx="22" fill="none" stroke="#3B82F6" stroke-width="3.6" style="animation-delay:-0.60s"/>
+  <rect class="sqR" x="20" y="20" width="80" height="80" rx="22" fill="none" stroke="#8B5CF6" stroke-width="3.6" style="animation-delay:-1.20s"/>
+  <rect class="sqR" x="20" y="20" width="80" height="80" rx="22" fill="none" stroke="#EC4899" stroke-width="3.6" style="animation-delay:-1.80s"/>
+  <rect class="sqC" x="50" y="50" width="20" height="20" rx="6" fill="#0EA5E9"/>
+</svg>

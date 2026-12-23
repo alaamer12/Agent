@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Crystal Facet Orbit" data-loader="40-crystal-facet-orbit">
+  <title>Crystal Facet Orbit</title>
+  <style>
+    .orbA{transform-box:view-box;transform-origin:60px 60px;animation:oCW 2.4s linear infinite}
+    .orbB{transform-box:view-box;transform-origin:60px 60px;animation:oCCW 3.6s linear infinite}
+    .gem{transform-box:view-box;transform-origin:60px 60px;animation:gemF 1.2s cubic-bezier(.45,.05,.55,.95) infinite}
+    @keyframes oCW{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+    @keyframes oCCW{0%{transform:rotate(0deg)}100%{transform:rotate(-360deg)}}
+    @keyframes gemF{0%,100%{transform:scale(1)}50%{transform:scale(1.10)}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <circle cx="60" cy="60" r="39" fill="none" stroke="#38BDF8" stroke-width="1.6" opacity="0.35"/>
+  <circle cx="60" cy="60" r="28" fill="none" stroke="#A855F7" stroke-width="1.6" opacity="0.35"/>
+  <g class="orbA"><circle cx="60" cy="21" r="5.5" fill="#38BDF8"/><circle cx="60" cy="99" r="5.5" fill="#06B6D4"/></g>
+  <g class="orbB"><circle cx="32" cy="60" r="4.8" fill="#EC4899"/><circle cx="88" cy="60" r="4.8" fill="#A855F7"/></g>
+  <g class="gem">
+    <polygon points="60,40 76,60 60,80 44,60" fill="#6366F1"/>
+    <polygon points="60,40 76,60 60,60" fill="#A5B4FC" opacity="0.72"/>
+    <polygon points="60,40 44,60 60,60" fill="#38BDF8" opacity="0.58"/>
+  </g>
+</svg>

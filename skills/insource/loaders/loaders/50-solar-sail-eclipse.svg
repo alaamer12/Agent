@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Solar Sail Eclipse" data-loader="50-solar-sail-eclipse">
+  <title>Solar Sail Eclipse</title>
+  <style>
+    .sals{transform-box:view-box;transform-origin:60px 60px;animation:sailRot 3.0s linear infinite}
+    .sol{transform-box:view-box;transform-origin:60px 60px;animation:solP 1.5s cubic-bezier(.45,.05,.55,.95) infinite}
+    .vn{transform-box:view-box;transform-origin:60px 60px;animation:vnB 3.0s cubic-bezier(.65,0,.35,1) infinite}
+    @keyframes sailRot{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+    @keyframes solP{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+    @keyframes vnB{0%,100%{transform:scale(1);opacity:.82}50%{transform:scale(.86);opacity:.48}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <defs>
+    <radialGradient id="sun50" cx="42%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#FEF08A"/><stop offset="65%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#EA580C"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="45" fill="none" stroke="#64748B" stroke-width="1.8" opacity="0.35"/>
+  <g class="sals">
+    <g transform="rotate(0 60 60)"><path class="vn" d="M 60 16 A 44 44 0 0 1 98 38 L 60 60 Z" fill="#38BDF8" style="animation-delay:-0.00s"/></g>
+    <g transform="rotate(120 60 60)"><path class="vn" d="M 60 16 A 44 44 0 0 1 98 38 L 60 60 Z" fill="#8B5CF6" style="animation-delay:-1.00s"/></g>
+    <g transform="rotate(240 60 60)"><path class="vn" d="M 60 16 A 44 44 0 0 1 98 38 L 60 60 Z" fill="#EC4899" style="animation-delay:-2.00s"/></g>
+  </g>
+  <circle class="sol" cx="60" cy="60" r="15" fill="url(#sun50)" stroke="#FEF9C3" stroke-width="1.6"/>
+</svg>

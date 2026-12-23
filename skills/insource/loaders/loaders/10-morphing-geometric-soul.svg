@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Morphing Geometric Soul" data-loader="10-morphing-geometric-soul">
+  <title>Morphing Geometric Soul</title>
+  <style>
+    .spin{transform-box:view-box;transform-origin:60px 60px;animation:slowSpin 6.4s linear infinite}
+    .dot10{transform-box:view-box;transform-origin:60px 60px;animation:core10 1.6s cubic-bezier(.65,0,.35,1) infinite}
+    @keyframes slowSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+    @keyframes core10{0%,100%{transform:scale(1)}50%{transform:scale(.76)}}
+    .rm-static{display:none}@media (prefers-reduced-motion: reduce){.anim-layer{display:none !important}.rm-static{display:inline !important;animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <defs>
+    <linearGradient id="g10" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6"/><stop offset="50%" stop-color="#EC4899"/><stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <g class="anim-layer"><g class="spin">
+    <path d="M 52.9 28.9 Q 60.0 12.0 67.1 28.9 Q 74.1 45.9 91.1 52.9 Q 108.0 60.0 91.1 67.1 Q 74.1 74.1 67.1 91.1 Q 60.0 108.0 52.9 91.1 Q 45.9 74.1 28.9 67.1 Q 12.0 60.0 28.9 52.9 Q 45.9 45.9 52.9 28.9 Z" fill="url(#g10)">
+      <animate attributeName="d" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.65 0 0.35 1;0.65 0 0.35 1;0.65 0 0.35 1;0.65 0 0.35 1" values="M 52.9 28.9 Q 60.0 12.0 67.1 28.9 Q 74.1 45.9 91.1 52.9 Q 108.0 60.0 91.1 67.1 Q 74.1 74.1 67.1 91.1 Q 60.0 108.0 52.9 91.1 Q 45.9 74.1 28.9 67.1 Q 12.0 60.0 28.9 52.9 Q 45.9 45.9 52.9 28.9 Z;M 46.6 27.6 Q 60.0 22.0 73.4 27.6 Q 86.9 33.1 92.4 46.6 Q 98.0 60.0 92.4 73.4 Q 86.9 86.9 73.4 92.4 Q 60.0 98.0 46.6 92.4 Q 33.1 86.9 27.6 73.4 Q 22.0 60.0 27.6 46.6 Q 33.1 33.1 46.6 27.6 Z;M 43.4 26.9 Q 60.0 27.0 76.6 26.9 Q 93.2 26.8 93.1 43.4 Q 93.0 60.0 93.1 76.6 Q 93.2 93.2 76.6 93.1 Q 60.0 93.0 43.4 93.1 Q 26.8 93.2 26.9 76.6 Q 27.0 60.0 26.9 43.4 Q 26.8 26.8 43.4 26.9 Z;M 43.4 32.4 Q 60.0 38.0 76.6 32.4 Q 93.2 26.8 87.6 43.4 Q 82.0 60.0 87.6 76.6 Q 93.2 93.2 76.6 87.6 Q 60.0 82.0 43.4 87.6 Q 26.8 93.2 32.4 76.6 Q 38.0 60.0 32.4 43.4 Q 26.8 26.8 43.4 32.4 Z;M 52.9 28.9 Q 60.0 12.0 67.1 28.9 Q 74.1 45.9 91.1 52.9 Q 108.0 60.0 91.1 67.1 Q 74.1 74.1 67.1 91.1 Q 60.0 108.0 52.9 91.1 Q 45.9 74.1 28.9 67.1 Q 12.0 60.0 28.9 52.9 Q 45.9 45.9 52.9 28.9 Z"/>
+    </path>
+    <circle class="dot10" cx="60" cy="60" r="10.5" fill="#FFFFFF" opacity="0.92"/>
+  </g></g>
+  <g class="rm-static">
+    <path d="M 52.9 28.9 Q 60.0 12.0 67.1 28.9 Q 74.1 45.9 91.1 52.9 Q 108.0 60.0 91.1 67.1 Q 74.1 74.1 67.1 91.1 Q 60.0 108.0 52.9 91.1 Q 45.9 74.1 28.9 67.1 Q 12.0 60.0 28.9 52.9 Q 45.9 45.9 52.9 28.9 Z" fill="url(#g10)"/>
+    <circle cx="60" cy="60" r="10.5" fill="#FFFFFF" opacity="0.92"/>
+  </g>
+</svg>

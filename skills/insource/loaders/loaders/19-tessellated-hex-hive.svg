@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Tessellated Hex Hive" data-loader="19-tessellated-hex-hive">
+  <title>Tessellated Hex Hive</title>
+  <style>
+    .hx{transform-box:view-box;animation:hexPulse 1.8s cubic-bezier(.65,0,.35,1) infinite}
+    .hc{transform-box:view-box;transform-origin:60px 60px;animation:coreHex 1.8s cubic-bezier(.65,0,.35,1) infinite}
+    @keyframes hexPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.46);opacity:.30}}
+    @keyframes coreHex{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.78);opacity:.72}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <polygon class="hc" points="72.6,67.2 60.0,74.5 47.4,67.2 47.4,52.8 60.0,45.5 72.6,52.8" fill="#F59E0B"/>
+  <polygon class="hx" points="72.6,38.2 60.0,45.5 47.4,38.3 47.4,23.8 60.0,16.5 72.6,23.8" fill="#10B981" style="transform-origin:60.0px 31.0px;animation-delay:-0.00s"/>
+  <polygon class="hx" points="97.7,52.8 85.1,60.0 72.6,52.8 72.6,38.3 85.1,31.0 97.7,38.3" fill="#14B8A6" style="transform-origin:85.1px 45.5px;animation-delay:-0.30s"/>
+  <polygon class="hx" points="97.7,81.8 85.1,89.0 72.6,81.8 72.6,67.2 85.1,60.0 97.7,67.2" fill="#0EA5E9" style="transform-origin:85.1px 74.5px;animation-delay:-0.60s"/>
+  <polygon class="hx" points="72.6,96.2 60.0,103.5 47.4,96.2 47.4,81.8 60.0,74.5 72.6,81.8" fill="#6366F1" style="transform-origin:60.0px 89.0px;animation-delay:-0.90s"/>
+  <polygon class="hx" points="47.4,81.8 34.9,89.0 22.3,81.8 22.3,67.3 34.9,60.0 47.4,67.3" fill="#8B5CF6" style="transform-origin:34.9px 74.5px;animation-delay:-1.20s"/>
+  <polygon class="hx" points="47.4,52.8 34.9,60.0 22.3,52.8 22.3,38.3 34.9,31.0 47.4,38.3" fill="#EC4899" style="transform-origin:34.9px 45.5px;animation-delay:-1.50s"/>
+</svg>

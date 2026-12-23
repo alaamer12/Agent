@@ -11,11 +11,35 @@ import os
 # ---------------------------------------------------------------------------
 
 
-def resolve_into(raw: str) -> Path:
-    path = Path(raw).expanduser()
-    if path.exists() and not path.is_dir():
-        raise ManagerError(f"--into path is not a directory: {path}")
-    return path.resolve()
+# Conventional per-project skills directories, checked in order when ``--into``
+# resolves to a project root rather than a skills folder itself.
+PROJECT_SKILLS_DIRS = (
+    ".agents/skills", ".claude/skills", ".junie/skills", ".qoder/skills",
+    ".config/opencode/skills", ".gemini/config/skills",
+)
+
+
+def resolve_into(raw: str, *, no_aliasing: bool = False,
+                 registry: Path | None = None) -> Path:
+    """Resolve an ``--into`` argument: literal path or smart project alias.
+
+    ``--into`` names the skills folder links land in. When it resolves to a
+    project root that contains exactly one conventional skills directory
+    (``.agents/skills`` etc.), deploy there instead of littering the root."""
+    from .projects import resolve_project_path
+    path = resolve_project_path(raw, no_aliasing=no_aliasing, registry=registry)
+    if not path.is_dir() or (path / "SKILL.md").exists():
+        return path
+    found = [path / rel for rel in PROJECT_SKILLS_DIRS if (path / rel).is_dir()]
+    if len(found) == 1:
+        display_info(f"[into] '{path}' looks like a project root; "
+                     f"using {found[0]}")
+        return found[0]
+    if len(found) > 1:
+        display_warn(f"[into] '{path}' contains several skills dirs "
+                     f"({', '.join(str(d) for d in found)}); using it literally — "
+                     "pass the skills folder explicitly")
+    return path
 
 
 def scan_existing(base: Path, known: set[str]) -> dict[str, list[Path]]:
@@ -58,7 +82,8 @@ def cmd_skill(args: argparse.Namespace, registry: Path, jobs: int, invoked: set[
         display_table(["Skill", "Path"], rows, title=f"{len(skills)} registry skills", always=True)
         return 0
 
-    into = resolve_into(args.into) if args.into else None
+    into = resolve_into(args.into, no_aliasing=getattr(args, "no_aliasing", False),
+                        registry=registry) if args.into else None
     if into is not None and ({"-T", "--targets", "-A", "--agents"} & invoked):
         raise ManagerError("--into targets one folder; drop --targets")
 

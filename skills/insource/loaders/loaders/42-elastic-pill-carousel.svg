@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Elastic Pill Carousel" data-loader="42-elastic-pill-carousel">
+  <title>Elastic Pill Carousel</title>
+  <style>
+    .pl{transform-box:view-box;animation:pillB 2.1s cubic-bezier(.65,0,.35,1) infinite}
+    @keyframes pillB{
+      0%,100%{transform:scaleX(.62) scaleY(1);opacity:.48}
+      33%{transform:scaleX(1.18) scaleY(1.12);opacity:1}
+      66%{transform:scaleX(.62) scaleY(1);opacity:.48}
+    }
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <rect class="pl" x="15" y="51" width="24" height="18" rx="9" fill="#0EA5E9" style="transform-origin:27px 60px;animation-delay:0s"/>
+  <rect class="pl" x="48" y="51" width="24" height="18" rx="9" fill="#6366F1" style="transform-origin:60px 60px;animation-delay:-0.70s"/>
+  <rect class="pl" x="81" y="51" width="24" height="18" rx="9" fill="#EC4899" style="transform-origin:93px 60px;animation-delay:-1.40s"/>
+</svg>

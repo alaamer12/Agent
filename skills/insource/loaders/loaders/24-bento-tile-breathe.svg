@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Bento Tile Breathe" data-loader="24-bento-tile-breathe">
+  <title>Bento Tile Breathe</title>
+  <style>
+    .bt{transform-box:view-box;animation:bentoP 2.4s cubic-bezier(.65,0,.35,1) infinite}
+    @keyframes bentoP{0%,100%{transform:scale(1);opacity:.96}50%{transform:scale(.82);opacity:.48}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <rect x="14" y="14" width="92" height="92" rx="18" fill="#64748B" opacity="0.16"/>
+  <rect class="bt" x="21" y="21" width="46" height="36" rx="8" fill="#3B82F6" style="transform-origin:44px 39px;animation-delay:0s"/>
+  <rect class="bt" x="73" y="21" width="26" height="36" rx="8" fill="#06B6D4" style="transform-origin:86px 39px;animation-delay:-0.48s"/>
+  <rect class="bt" x="21" y="63" width="26" height="36" rx="8" fill="#10B981" style="transform-origin:34px 81px;animation-delay:-0.96s"/>
+  <rect class="bt" x="53" y="63" width="46" height="15" rx="6" fill="#F59E0B" style="transform-origin:76px 70.5px;animation-delay:-1.44s"/>
+  <rect class="bt" x="53" y="84" width="46" height="15" rx="6" fill="#EC4899" style="transform-origin:76px 91.5px;animation-delay:-1.92s"/>
+</svg>

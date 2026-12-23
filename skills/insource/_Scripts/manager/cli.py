@@ -190,7 +190,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "-V", "--version", action="version", version=f"%(prog)s {__version__}"
     )
-    subparsers = parser.add_subparsers(dest="command", metavar="{skill,instructions,targets,claim,remote,upstream,interactive,lint,viber,report,find,crossreference,collection,git,specs}")
+    subparsers = parser.add_subparsers(dest="command", metavar="{skill,instructions,targets,claim,remote,upstream,interactive,lint,viber,report,find,crossreference,collection,git,specs,projects}")
 
     skill = subparsers.add_parser(
         "skill",
@@ -225,6 +225,8 @@ def build_parser() -> argparse.ArgumentParser:
                             "are removed (backed up first); unmanaged directories need --force; "
                             "registry sources are always protected")
     skill.add_argument("-i", "--into", default=None, help="project folder to install into instead of target folders")
+    skill.add_argument("--no-aliasing", action="store_true",
+                       help="disable smart project auto-aliasing for this run: --into takes literal paths only")
     skill.add_argument("-c", "--copy", dest="hard_copy", action="store_true",
                        help="copy instead of link and track sync")
     add_hidden_alias(skill, "--hard-copy", dest="hard_copy", action="store_true")
@@ -258,6 +260,8 @@ def build_parser() -> argparse.ArgumentParser:
     add_hidden_alias(viber, "-A", "--agents", dest="targets")
     viber.add_argument("-l", "--lock", action="store_true", help="record installs in the manager database")
     viber.add_argument("-i", "--into", default=None, help="project folder to install into instead of target folders")
+    viber.add_argument("--no-aliasing", action="store_true",
+                       help="disable smart project auto-aliasing for this run: --into takes literal paths only")
     viber.add_argument("-c", "--copy", dest="hard_copy", action="store_true",
                        help="copy instead of link and track sync")
     add_hidden_alias(viber, "--hard-copy", dest="hard_copy", action="store_true")
@@ -486,6 +490,8 @@ def build_parser() -> argparse.ArgumentParser:
     add_hidden_alias(interactive, "-A", "--agents", dest="targets")
     interactive.add_argument("-i", "--into", default=None,
                              help="project folder to reconcile instead of target folders")
+    interactive.add_argument("--no-aliasing", action="store_true",
+                             help="disable smart project auto-aliasing for this run: --into takes literal paths only")
     interactive.add_argument("-c", "--copy", dest="hard_copy", action="store_true",
                              help="installs copy instead of linking")
     add_hidden_alias(interactive, "--hard-copy", dest="hard_copy", action="store_true")
@@ -520,6 +526,8 @@ def build_parser() -> argparse.ArgumentParser:
         "-i", "--into", action="append", default=None, metavar="PATH",
         help="extra project folder to scan (repeatable)",
     )
+    lint.add_argument("--no-aliasing", action="store_true",
+                      help="disable smart project auto-aliasing for this run: -i takes literal paths only")
     lint.add_argument(
         "-m", "--max-description", type=int, default=DEFAULT_DESCRIPTION_LIMIT,
         help=f"description character limit (default: {DEFAULT_DESCRIPTION_LIMIT})",
@@ -642,6 +650,8 @@ def build_parser() -> argparse.ArgumentParser:
                      help="--restore: use this commit instead of the newest match")
     git.add_argument("--into", default=".", metavar="DIR",
                      help="--restore: parent directory for the restored folder (default: .)")
+    git.add_argument("--no-aliasing", action="store_true",
+                     help="disable smart project auto-aliasing for this run: --into takes literal paths only")
     git.add_argument("--name", default=None, metavar="NAME",
                      help="--restore: folder/file name override (default: matched name)")
     git.add_argument("--unpack", action="store_true",
@@ -749,6 +759,8 @@ def build_parser() -> argparse.ArgumentParser:
         help="install: project folder to deploy into (required; collections target "
              "local projects, not global agent targets)",
     )
+    collection.add_argument("--no-aliasing", action="store_true",
+                            help="disable smart project auto-aliasing for this run: --into takes literal paths only")
     collection.add_argument(
         "-c", "--copy", dest="hard_copy", action="store_true",
         help="install: copy instead of link and track sync",
@@ -759,6 +771,27 @@ def build_parser() -> argparse.ArgumentParser:
     collection.add_argument(
         "-J", "--json", action="store_true",
         help="list/show: emit JSON instead of tables",
+    )
+
+    projects = subparsers.add_parser(
+        "projects",
+        help="list or forget smart-aliased local projects",
+        description="Show the projects registered by smart auto-aliasing "
+                    "(--into fingerprints), or forget one by alias.",
+        formatter_class=_HelpFormatter,
+        epilog=_examples(
+            "projects",
+            "projects forget MostaqlK",
+        ),
+    )
+    add_common(projects)
+    projects.add_argument(
+        "action", nargs="?", default="list", choices=["list", "forget"],
+        help="what to do (default: list)",
+    )
+    projects.add_argument(
+        "alias", nargs="?", default=None,
+        help="forget: alias of the project to remove",
     )
 
     return parser
@@ -971,6 +1004,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return cmd_upstream(args, registry)
         if command == "collection":
             return cmd_collection(args, registry, invoked)
+        if command == "projects":
+            return cmd_projects(args)
         if command == "git":
             display_command_report(
                 "git",
@@ -1109,6 +1144,7 @@ if __name__ == "__main__":
 
 from .audit import audit_all, display_sync_banner
 from .collections import cmd_collection
+from .projects import cmd_projects
 from .compat import Text
 from .constants import (
     AGENT_SOURCE,

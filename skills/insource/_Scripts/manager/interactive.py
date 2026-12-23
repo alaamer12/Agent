@@ -333,7 +333,8 @@ def _confirm_apply(use_tui: bool) -> bool:
 def cmd_interactive(args: argparse.Namespace, registry: Path, jobs: int, invoked: set[str]) -> int:
     """Reconcile what stays installed: multi-select the skills to keep, then
     apply installs/uninstalls behind one [y/N] confirmation."""
-    into = resolve_into(args.into) if args.into else None
+    into = resolve_into(args.into, no_aliasing=getattr(args, "no_aliasing", False),
+                        registry=registry) if args.into else None
     if into is not None and ({"-T", "--targets", "-A", "--agents"} & invoked):
         raise ManagerError("--into targets one folder; drop --targets")
     skills = registry_skills(registry)

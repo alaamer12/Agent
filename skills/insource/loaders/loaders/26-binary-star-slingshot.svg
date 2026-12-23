@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Binary Star Slingshot" data-loader="26-binary-star-slingshot">
+  <title>Binary Star Slingshot</title>
+  <style>
+    .bin{transform-box:view-box;transform-origin:60px 60px;animation:binRot 2.4s linear infinite}
+    .rad{transform-box:view-box;transform-origin:60px 60px;animation:radB 1.2s cubic-bezier(.45,.05,.55,.95) infinite}
+    .bary{transform-box:view-box;transform-origin:60px 60px;animation:baryP 1.2s ease-in-out infinite}
+    @keyframes binRot{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+    @keyframes radB{0%,100%{transform:scale(1)}50%{transform:scale(.70)}}
+    @keyframes baryP{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(1.45);opacity:.72}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <defs>
+    <radialGradient id="stA26" cx="38%" cy="35%" r="65%"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#F97316"/></radialGradient>
+    <radialGradient id="stB26" cx="38%" cy="35%" r="65%"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#0284C7"/></radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="36" fill="none" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4 5" opacity="0.45"/>
+  <circle class="bary" cx="60" cy="60" r="7" fill="#818CF8"/>
+  <g class="bin"><g class="rad">
+    <path d="M 28 60 A 32 32 0 0 1 60 28" fill="none" stroke="#F97316" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    <path d="M 92 60 A 32 32 0 0 1 60 92" fill="none" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    <circle cx="28" cy="60" r="10.5" fill="url(#stA26)"/>
+    <circle cx="92" cy="60" r="10.5" fill="url(#stB26)"/>
+  </g></g>
+</svg>

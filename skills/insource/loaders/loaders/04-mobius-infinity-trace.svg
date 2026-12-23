@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Mobius Infinity Trace" data-loader="04-mobius-infinity-trace">
+  <title>Mobius Infinity Trace</title>
+  <style>
+    .t1{stroke-dasharray:84 166;animation:traceA 2.0s linear infinite}
+    .t2{stroke-dasharray:22 228;animation:traceHead 2.0s linear infinite}
+    .t3{stroke-dasharray:36 214;animation:traceEcho 2.0s linear infinite}
+    @keyframes traceA{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-250}}
+    @keyframes traceHead{0%{stroke-dashoffset:-58}100%{stroke-dashoffset:-308}}
+    @keyframes traceEcho{0%{stroke-dashoffset:-125}100%{stroke-dashoffset:-375}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <defs>
+    <linearGradient id="g04" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/><stop offset="50%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <path d="M 60 60 C 76 34, 104 34, 104 60 C 104 86, 76 86, 60 60 C 44 34, 16 34, 16 60 C 16 86, 44 86, 60 60 Z" fill="none" stroke="#64748B" stroke-width="8" stroke-linecap="round" opacity="0.24"/>
+  <path class="t3" d="M 60 60 C 76 34, 104 34, 104 60 C 104 86, 76 86, 60 60 C 44 34, 16 34, 16 60 C 16 86, 44 86, 60 60 Z" fill="none" stroke="#0EA5E9" stroke-width="6" stroke-linecap="round" pathLength="250" opacity="0.42"/>
+  <path class="t1" d="M 60 60 C 76 34, 104 34, 104 60 C 104 86, 76 86, 60 60 C 44 34, 16 34, 16 60 C 16 86, 44 86, 60 60 Z" fill="none" stroke="url(#g04)" stroke-width="8.5" stroke-linecap="round" pathLength="250"/>
+  <path class="t2" d="M 60 60 C 76 34, 104 34, 104 60 C 104 86, 76 86, 60 60 C 44 34, 16 34, 16 60 C 16 86, 44 86, 60 60 Z" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" pathLength="250" opacity="0.88"/>
+</svg>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Kinetic Origami Wings" data-loader="18-kinetic-origami-wings">
+  <title>Kinetic Origami Wings</title>
+  <style>
+    .bird{animation:hover 1.4s cubic-bezier(.45,.05,.55,.95) -0.22s infinite}
+    .wL{transform-box:view-box;transform-origin:60px 64px;animation:flapL 1.4s cubic-bezier(.45,.05,.55,.95) infinite}
+    .wR{transform-box:view-box;transform-origin:60px 64px;animation:flapR 1.4s cubic-bezier(.45,.05,.55,.95) infinite}
+    @keyframes hover{0%,100%{transform:translateY(4px)}50%{transform:translateY(-6px)}}
+    @keyframes flapL{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(24deg)}}
+    @keyframes flapR{0%,100%{transform:rotate(20deg)}50%{transform:rotate(-24deg)}}
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <g class="bird">
+    <polygon class="wL" points="60,64 16,38 28,74" fill="#38BDF8"/>
+    <polygon class="wR" points="60,64 104,38 92,74" fill="#0284C7"/>
+    <polygon points="60,42 70,68 60,84 50,68" fill="#1E3A5F"/>
+    <polygon points="60,42 70,68 60,84" fill="#7DD3FC" opacity="0.55"/>
+  </g>
+</svg>

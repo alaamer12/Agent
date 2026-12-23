@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="status" aria-label="Isometric Cube Shuffle" data-loader="01-isometric-cube-shuffle">
+  <title>Isometric Cube Shuffle</title>
+  <style>
+    .c1{animation:sh1 2.7s cubic-bezier(.65,0,.35,1) infinite}
+    .c2{animation:sh2 2.7s cubic-bezier(.65,0,.35,1) infinite}
+    .c3{animation:sh3 2.7s cubic-bezier(.65,0,.35,1) infinite}
+    .sh{transform-box:view-box;transform-origin:60px 96px;animation:shP 0.9s cubic-bezier(.65,0,.35,1) infinite}
+    @keyframes sh1{
+      0%,100%{transform:translate(0px,0px)}
+      16.667%{transform:translate(14px,8px)}
+      33.333%{transform:translate(20px,32px)}
+      50%{transform:translate(0px,40px)}
+      66.667%{transform:translate(-20px,32px)}
+      83.333%{transform:translate(-14px,8px)}
+    }
+    @keyframes sh2{
+      0%,100%{transform:translate(0px,0px)}
+      16.667%{transform:translate(-20px,8px)}
+      33.333%{transform:translate(-40px,0px)}
+      50%{transform:translate(-34px,-24px)}
+      66.667%{transform:translate(-20px,-32px)}
+      83.333%{transform:translate(-6px,-24px)}
+    }
+    @keyframes sh3{
+      0%,100%{transform:translate(0px,0px)}
+      16.667%{transform:translate(6px,-24px)}
+      33.333%{transform:translate(20px,-32px)}
+      50%{transform:translate(34px,-24px)}
+      66.667%{transform:translate(40px,0px)}
+      83.333%{transform:translate(20px,8px)}
+    }
+    @keyframes shP{
+      0%,100%{transform:scale(1);opacity:.26}
+      50%{transform:scale(.90);opacity:.17}
+    }
+    @media (prefers-reduced-motion: reduce){svg *{animation:none !important;transform:none !important}svg{animation:rmBreathe 3.2s ease-in-out infinite}}@keyframes rmBreathe{0%,100%{opacity:1}50%{opacity:.52}}
+  </style>
+  <ellipse class="sh" cx="60" cy="96" rx="34" ry="8.5" fill="#64748B"/>
+  <g class="c1"><polygon points="60.0,24.5 73.4,32.2 60.0,40.0 46.6,32.2" fill="#6EE7B7" stroke="#6EE7B7" stroke-width="0.5" stroke-linejoin="round"/><polygon points="46.6,32.2 60.0,40.0 60.0,55.5 46.6,47.8" fill="#10B981" stroke="#10B981" stroke-width="0.5" stroke-linejoin="round"/><polygon points="73.4,32.2 73.4,47.8 60.0,55.5 60.0,40.0" fill="#047857" stroke="#047857" stroke-width="0.5" stroke-linejoin="round"/></g>
+  <g class="c3"><polygon points="40.0,56.5 53.4,64.2 40.0,72.0 26.6,64.2" fill="#FDE68A" stroke="#FDE68A" stroke-width="0.5" stroke-linejoin="round"/><polygon points="26.6,64.2 40.0,72.0 40.0,87.5 26.6,79.8" fill="#F59E0B" stroke="#F59E0B" stroke-width="0.5" stroke-linejoin="round"/><polygon points="53.4,64.2 53.4,79.8 40.0,87.5 40.0,72.0" fill="#B45309" stroke="#B45309" stroke-width="0.5" stroke-linejoin="round"/></g>
+  <g class="c2"><polygon points="80.0,56.5 93.4,64.2 80.0,72.0 66.6,64.2" fill="#7DD3FC" stroke="#7DD3FC" stroke-width="0.5" stroke-linejoin="round"/><polygon points="66.6,64.2 80.0,72.0 80.0,87.5 66.6,79.8" fill="#0EA5E9" stroke="#0EA5E9" stroke-width="0.5" stroke-linejoin="round"/><polygon points="93.4,64.2 93.4,79.8 80.0,87.5 80.0,72.0" fill="#0369A1" stroke="#0369A1" stroke-width="0.5" stroke-linejoin="round"/></g>
+</svg>
