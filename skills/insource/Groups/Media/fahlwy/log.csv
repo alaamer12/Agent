@@ -1,4 +1,21 @@
 date,action,category,subject,detail
+2026-12-23,NOTE,game-assets,"sweep method: 16 rows added across 3d-texture/3d-model/game-audio/game-component after 22/22 deep-download proofs (ffprobe duration+codec for audio, GLB JSON-chunk mesh count, zip namelist+testzip for archives, PNG IHDR / Radiance resolution line for images).",Magic-byte verify alone is NOT enough for game assets - a GLB with 0 meshes or a 3s music file passes sniff but is useless; deep-validate structure before stamping verified. itch.io has NO keyless direct file URL (claim flow only) - always hunt a GitHub mirror first (KayKit has one). Kenney needs the two-step download-link flow with Referer. Freesound previews are keyless; originals need OAuth2.
+2026-12-23,ADD,game-component,opengameart-packs,added verified archive source: https://opengameart.org/sites/default/files/<file>.zip
+2026-12-23,ADD,game-component,opengameart-2d,added verified image source: https://opengameart.org/sites/default/files/<file>
+2026-12-23,ADD,game-component,game-icons-gh,added verified image source: https://raw.githubusercontent.com/game-icons/icons/master/<author>/<name>.svg
+2026-12-23,ADD,game-component,game-icons,added verified image source: https://game-icons.net/icons/<fg>/<bg>/<dim>/1x1/<author>/<name>.<svg|png>
+2026-12-23,ADD,game-audio,opengameart-audio,added verified audio source: https://opengameart.org/sites/default/files/<file>
+2026-12-23,ADD,game-audio,incompetech,added verified audio source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/<Name>.mp3
+2026-12-23,ADD,game-audio,freesound-previews,added verified audio source: https://cdn.freesound.org/previews/<a>/<id>_<uid>-<lq|hq>.<mp3|ogg>
+2026-12-23,ADD,3d-model,quaternius,added site-only any source: https://quaternius.itch.io/<pack>
+2026-12-23,ADD,game-component,kenney,added site-only archive source: https://kenney.nl/assets/<slug>
+2026-12-23,ADD,3d-model,kaykit,added verified model3d source: https://raw.githubusercontent.com/KayKit-Game-Assets/<repo>/main/addons/<pack>/Assets/gltf/<name>.gltf.glb
+2026-12-23,ADD,3d-model,nasa-3d,added verified model3d source: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/<path>.<ext>
+2026-12-23,ADD,3d-model,poly-pizza,added verified model3d source: https://static.poly.pizza/<uuid>.glb
+2026-12-23,ADD,3d-texture,ambientcg,added verified archive source: https://ambientCG.com/get?file=<ID>_<Res>-<FMT>.zip
+2026-12-23,ADD,3d-texture,polyhaven-hdri,added verified hdr source: https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/<res>/<id>_<res>.hdr
+2026-12-23,ADD,3d-texture,polyhaven-exr-maps,added verified hdr source: https://dl.polyhaven.org/file/ph-assets/Textures/exr/<res>/<id>/<id>_nor_gl_<res>.exr
+2026-12-23,ADD,3d-texture,polyhaven-diff-tex,added verified image source: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/<res>/<id>/<id>_diff_<res>.jpg
 2026-10-26,NOTE,catalog,templated-url-forms,"urls piped into verify_sources.py only prove rows whose url_form is a concrete URL. Rows containing <placeholders> (e.g. pexels-video <id>, pixabay-audio <date>/<hash>) report BAD 403/404 for a reason that says nothing about the provider - re-resolve a real id first, then stamp that row. Never stamp a placeholder row from a bulk pipe run."
 2026-10-26,DOWNGRADE,video,w3-sintel,media.w3.org 403 on sintel trailer.mp4 at re-verify 2026-10-26; prior status was degraded (rate-limited)
 2026-10-26,CONFIRM,audio,w3schools-audio,2026-10-26 re-verify: 200 audio/* real bytes via urls --category audio | verify_sources.py (9/10 passed)

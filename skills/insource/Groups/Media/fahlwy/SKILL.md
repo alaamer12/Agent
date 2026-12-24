@@ -1,14 +1,14 @@
 ---
 name: fahlwy
-version: 1.1.1
+version: 1.2.0
 state: stable
 last_updated_at: 2026/12/17
 author: Amr
 specialized: none
 lint-accept:
   single-language: "labeled fences are shell invocations of the skill's own scripts/commands; the skill is language-agnostic."
-description: 'Over-smart asset-source hunter. Find and PROVE a required number of working free asset sources (images, avatars, video, audio, icons, fonts, PDF books, brand logos) by fetching real bytes and validating magic signatures - never stopping at a guessed URL. Keeps its catalog as queryable CSV (data.csv: category, provider, family, url_form, kind, status, last_proven, access, rights, coverage, notes) plus an append-only growth ledger (log.csv), read and written through scripts/catalog.py. Use whenever asked to "find N sources", build an asset/placeholder source list, wire mockup media, or hunt down reliable hotlink/direct-download endpoints, then keep going until every slot is verified.'
-when_to_use: The user wants a countable list of working external asset URLs (images/avatars/video/audio/icons/fonts/PDF books/brand logos), asks to "find a way" to source media for a mockup/demo, wants verified placeholder/stock endpoints, or asks what the catalog already knows (`catalog.py list/search/stale`).
+description: 'Over-smart asset-source hunter. Find and PROVE a required number of working free asset sources (images, avatars, video, audio, icons, fonts, PDF books, brand logos, 3D textures/models, game audio/components) by fetching real bytes and validating magic signatures - never stopping at a guessed URL. Keeps its catalog as queryable CSV (data.csv: category, provider, family, url_form, kind, status, last_proven, access, rights, coverage, notes) plus an append-only growth ledger (log.csv), read and written through scripts/catalog.py. Use whenever asked to "find N sources", build an asset/placeholder source list, wire mockup media, or hunt down reliable hotlink/direct-download endpoints, then keep going until every slot is verified.'
+when_to_use: The user wants a countable list of working external asset URLs (images/avatars/video/audio/icons/fonts/PDF books/brand logos/3D textures+models/game audio+components), asks to "find a way" to source media for a mockup/demo, wants verified placeholder/stock endpoints, or asks what the catalog already knows (`catalog.py list/search/stale`).
 argument-hint: "[<N asset kinds to source> | catalog <list|search|stats|get|stale>]"
 ---
 
@@ -44,7 +44,7 @@ serves a 200 with a tiny stub. Always validate:
 - video: `Content-Type: video/*` **or** magic `ftyp` at offset 4 / EBML `1A 45 DF A3`
 - audio: `Content-Type: audio/*` / `application/ogg` **or** magic `ID3`/`OggS`/`RIFF…WAVE`/`fLaC`/MPEG frame-sync `FF Ex`
 
-Use `python scripts/verify_sources.py <image|video|audio|pdf|doc|any> URL [URL...]`
+Use `python scripts/verify_sources.py <image|video|audio|pdf|doc|model3d|hdr|archive|any> URL [URL...]`
 — it does exactly this, retries transient 5xx with backoff, prints one clean line
 per URL, and exits non-zero unless all pass. Two environment facts: on Windows run
 it with `python`, because `python3` is usually a Microsoft Store stub that fails
@@ -93,6 +93,7 @@ that says nothing about the provider. Re-resolve a real id first, and never
 |---|---|---|
 | PDF books | the **rights gate comes first**: licence-gated routes, `pdf_identity.py` proof, refuse-rows are catalog material | [`references/documents-pdf-books.md`](references/documents-pdf-books.md) |
 | Brand logos | a **filename-resolution** task, not URL-hunting: pull each provider's own slug index, pin `tags.latest`, exact names only, hash-compare for stubs, trademark rights gate | [`references/brand-logos.md`](references/brand-logos.md) |
+| 3D textures/models, game audio/components | binary kinds verify on magic only; itch.io is never keyless; Kenney needs the download-link flow; Freesound previews ≠ originals | [`references/game-assets.md`](references/game-assets.md) |
 | Any category | source families to spawn candidates + field gotchas (UA traps, Wikimedia width sets, look-alike domains) | [`references/source-families.md`](references/source-families.md) |
 | Catalog writes | schema, `add/stamp/set/log` discipline, never-delete, ledger-explains rule, date-evidence rule | [`references/catalog-and-scripts.md`](references/catalog-and-scripts.md) |
 

@@ -9,7 +9,10 @@ Usage:
     verify_sources.py image URL [URL ...]
     verify_sources.py video URL [URL ...]
     verify_sources.py audio URL [URL ...]
-    verify_sources.py any URL [URL ...]      # image|video|audio, auto-detect
+    verify_sources.py model3d URL [URL ...]   # glb/gltf/obj/fbx/stl/dae/blend/ply/3mf
+    verify_sources.py hdr URL [URL ...]       # Radiance .hdr / OpenEXR / TIFF / KTX2
+    verify_sources.py archive URL [URL ...]   # zip-based packs (asset bundles)
+    verify_sources.py any URL [URL ...]       # auto-detect all kinds
 
 Exit code 0 only if every URL passes. Prints one LLM-friendly line per URL.
 """
@@ -25,7 +28,7 @@ UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
 
 
 def sniff(buf: bytes) -> str | None:
-    """Return 'video'|'audio'|'image'|'pdf' from magic bytes, or None."""
+    """Return 'video'|'audio'|'image'|'pdf'|'model3d'|'hdr'|'archive'|None."""
     if buf[4:8] == b"ftyp" or buf[:4] == b"\x1a\x45\xdf\xa3":  # mp4/mov | webm/mkv
         return "video"
     if (buf[:3] == b"ID3" or buf[:4] == b"OggS" or buf[:4] == b"fLaC"
@@ -36,8 +39,41 @@ def sniff(buf: bytes) -> str | None:
         return "image"
     if buf[:4] == b"RIFF" and buf[8:12] == b"WEBP":
         return "image"
+    if buf.lstrip()[:4] == b"<svg" or buf.lstrip()[:5] == b"<?xml":
+        # SVG / XML-based vector; '<?xml' alone is weak but paired with svg root
+        # it is fine — a bare '<?xml' that is not SVG still counts as image only
+        # when the svg tag appears in the head.
+        head = buf[:1024].lstrip()
+        if head[:4] == b"<svg" or (head[:5] == b"<?xml" and b"<svg" in head):
+            return "image"
     if buf.startswith(b"%PDF-"):
         return "pdf"
+    # --- 3D model containers ---
+    if (buf[:4] == b"glTF"                       # GLB binary
+            or buf[:15] == b"Kaydara FBX Bin"   # FBX binary
+            or buf[:7] == b"BLENDER"             # .blend
+            or buf[:4] == b"ply\n"               # PLY ascii/binary-ish
+            or buf[:5] == b"solid"               # STL ascii
+            or buf[:4] == b"<?xm" and b"COLLADA" in buf[:512]):  # .dae
+        return "model3d"
+    # glTF JSON: starts with '{' and names an asset/meshes/accessors within the head
+    if buf[:1] == b"{" and (b'"asset"' in buf[:2048] or b'"meshes"' in buf[:2048]):
+        return "model3d"
+    # OBJ: first meaningful line is a vertex/face/comment group
+    head = buf[:2048].lstrip()
+    if head[:2] in (b"v ", b"o ", b"vn", b"vt", b"f ", b"g ") or head[:1] == b"#":
+        # '#' alone is too weak (comments everywhere); require a v/f line too
+        if b"\nv " in b"\n" + buf[:8192] or buf[:2] == b"v " or b"\r\nv " in buf[:8192]:
+            return "model3d"
+    # --- HDR / EXR / TIFF / KTX2 ---
+    if (buf.startswith(b"#?RADIANCE") or buf.startswith(b"#?RGBE")  # Radiance HDR
+            or buf[:4] == b"\x76\x2f\x31\x01"     # OpenEXR magic (LE 20000630)
+            or buf[:4] in (b"II*\x00", b"MM\x00*")  # TIFF
+            or buf[:12] == b"\xabKTX 20\xbb\r\n\x1a\n"):  # KTX2
+        return "hdr"
+    # --- zip archives (asset packs) ---
+    if buf[:4] in (b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08"):
+        return "archive"
     return None
 
 
@@ -66,6 +102,23 @@ def check(url: str, want: str, retries: int = 3) -> tuple[bool, str]:
                     ok = ct.startswith("image/") and len(buf) > 256
                 elif want in ("video", "audio"):
                     ok = ct.startswith(want + "/") or ct == "application/ogg" or sniff(buf) == want
+                elif want in ("model3d", "hdr", "archive"):
+                    # binary asset kinds: CT is unreliable (octet-stream, wrong
+                    # vendor types), so magic bytes decide; a plausible CT only
+                    # helps when magic is inconclusive (e.g. OBJ is plain text).
+                    magic = sniff(buf)
+                    ok = magic == want
+                    if not ok and magic is None:
+                        ct_ok = {
+                            "model3d": ("model/", "application/octet-stream",
+                                        "application/x-", "text/plain"),
+                            "hdr": ("image/", "application/octet-stream",
+                                    "image/vnd.radiance", "image/x-exr",
+                                    "image/tiff"),
+                            "archive": ("application/zip", "application/x-zip",
+                                        "application/octet-stream"),
+                        }[want]
+                        ok = ct.startswith(ct_ok) and len(buf) > 64
                 elif want in ("pdf", "doc"):
                     # release assets legitimately serve octet-stream, so CT lies:
                     # magic is required, and the trailer must be real.
@@ -81,7 +134,7 @@ def check(url: str, want: str, retries: int = 3) -> tuple[bool, str]:
                     return ok, f"{r.status} {size/1e6:.1f}MB{note}"
                 else:  # any
                     ok = sniff(buf) is not None or ct.split("/")[0] in ("image", "video", "audio")
-                return ok, f"{r.status} {ct[:24]:24} {len(buf)}B"
+                return ok, f"{r.status} {ct[:24]:24} {len(buf)}B {sniff(buf) or '-'}"
         except urllib.error.HTTPError as e:
             if e.code < 500:  # 4xx: bad URL / auth / geo -- do not retry
                 return False, f"{e.code} HTTPError"
@@ -94,7 +147,8 @@ def check(url: str, want: str, retries: int = 3) -> tuple[bool, str]:
 
 
 def main(argv: list[str]) -> int:
-    kinds = ("image", "video", "audio", "pdf", "doc", "any")
+    kinds = ("image", "video", "audio", "pdf", "doc", "model3d", "hdr",
+             "archive", "any")
     if len(argv) < 3 or argv[0] not in kinds:
         print(f"usage: verify_sources.py <{'|'.join(kinds)}> URL [URL ...]")
         return 2

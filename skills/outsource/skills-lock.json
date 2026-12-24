@@ -221,6 +221,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "telegram-bot-builder": {
+      "commit": "43fe0c7e06d3d4fdc85615b780a78ff16c50b568",
+      "computedHash": "c9cb89cd427caa570cd2b65f13edf11da0c8f21db71b18461158d85fc6fc7661",
+      "skillPath": "cli-tool/components/skills/enterprise-communication/telegram-bot-builder/SKILL.md",
+      "source": "davila7/claude-code-templates",
+      "sourceType": "github"
+    },
     "testing-changes": {
       "computedHash": "",
       "skillPath": "plugins/principal-engineer/skills/testing-changes/SKILL.md",

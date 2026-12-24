@@ -40,7 +40,7 @@ COLS = ["id", "category", "provider", "family", "host", "url_form", "kind",
         "status", "last_proven", "first_seen", "access", "rights", "coverage", "notes"]
 LOGCOLS = ["date", "action", "category", "subject", "detail"]
 STATUSES = ("verified", "degraded", "site-only", "dead", "refuse")
-KINDS = ("image", "video", "audio", "pdf", "any")
+KINDS = ("image", "video", "audio", "pdf", "any", "model3d", "hdr", "archive")
 ACTIONS = ("ADD", "UPGRADE", "DOWNGRADE", "CONFIRM", "CORRECTION", "NOTE", "MIGRATE")
 FILTER_COLS = ("category", "status", "kind", "family", "host", "access", "rights")
 

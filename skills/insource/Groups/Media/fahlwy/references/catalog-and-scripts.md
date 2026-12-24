@@ -2,16 +2,19 @@
 
 ## What `data.csv` is
 
-`data.csv` **is** the catalog: 209 rows across images/avatars/video/audio/icons/
-illustrations/PDF-books/**brand-logos**, in 148 provider families — 145
-`verified`, 9 `degraded`, 13 `site-only` (library sites with no proven
-hotlink), and 42 `dead`/`refuse` rows, 37 of them filed under `graveyard-*`. It
+`data.csv` **is** the catalog: 225 rows across images/avatars/video/audio/icons/
+illustrations/PDF-books/**brand-logos** plus the game/3D categories
+(`3d-texture`, `3d-model`, `game-audio`, `game-component` — see
+[game-assets.md](game-assets.md)) — 159 provider families, 159 `verified`,
+9 `degraded`, 15 `site-only` (library sites with no proven hotlink), and 42
+`dead`/`refuse` rows, 37 of them filed under `graveyard-*`. It
 is data, not prose, so it can be filtered instead of skimmed — `python
 scripts/catalog.py list --category icon --status verified`, `... urls --category
 audio | xargs ...`, `... stale --days 30`.
 
 Every row carries: `category, provider, family` (the dedup group), `host`,
-`url_form`, `kind` (what `verify_sources.py` expects), `status` (`verified ·
+`url_form`, `kind` (what `verify_sources.py` expects: `image · video · audio ·
+pdf · doc · model3d · hdr · archive · any`), `status` (`verified ·
 degraded · site-only · dead · refuse`), `last_proven` / `first_seen` (ISO
 dates), `access` (`keyless · rate-limited · browser-ua · index-required ·
 expiring-path · manual-download · blocked · rights-blocked`), `rights`,
@@ -88,6 +91,9 @@ leaves the catalog bigger, fresher and better documented than it found it.
 ```bash
 # Prove candidates (real bytes of the declared kind, never just a 200):
 python scripts/verify_sources.py video URL1 URL2 URL3
+python scripts/verify_sources.py model3d URL   # glb/gltf/obj/fbx/stl/dae/blend/ply
+python scripts/verify_sources.py hdr URL       # Radiance .hdr / OpenEXR / TIFF / KTX2
+python scripts/verify_sources.py archive URL   # zip asset packs
 
 # Ask the catalog anything instead of skimming it:
 python scripts/catalog.py stats
